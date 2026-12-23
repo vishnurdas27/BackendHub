@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GraphQL · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="graphql" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#2347C9;--sc-bg:#E6ECFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details open style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql" class="cur" aria-current="page"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-01" class="sec-pill">01 · API Design</a><span>/</span><span>Topic 3 of 6</span></nav><h1 class="title">GraphQL</h1><p class="desc">Query language for APIs with flexible data fetching</p><div class="meta"><span><b>26</b> min read</span><span><b>14</b> sections</span><span><b>20</b> flashcards</span><span><b>9</b> interview questions</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="rest.html" data-slug-link="rest"><span class="tick"></span>REST</a><a class="chip" href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></div></div><div class="lesson-banner"><p><b>Interactive lesson available</b>Diagrams, a live playground and demos for this topic.</p><a href="graphql-lesson.html">Open the lesson</a></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">GraphQL is a query language for APIs. The server publishes a typed schema, the client sends one query describing exactly the fields it wants (including nested related data), and the response comes back in that same shape. It usually lives at a single <code>/graphql</code> endpoint.</p><p class="ana"><b>Think of it like</b>Ordering à la carte on one slip instead of a fixed thali: you list exactly the dishes you want and they arrive together.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Three operation types: <b>query</b> (read), <b>mutation</b> (write), <b>subscription</b> (live push).</span></li><li><span>Resolvers are functions that fetch each field; naive ones cause the N+1 problem, fixed with DataLoader batching.</span></li><li><span>Errors usually come back with HTTP 200 inside an <code>errors</code> array, often next to partial data.</span></li><li><span>Protect the server with depth and complexity limits; disable introspection in production.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>A GraphQL query resolving</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "A GraphQL query resolving", "n": [["c", "React app", 75, 125, "client"], ["g", "GraphQL", 270, 125, "api"], ["u", "Users", 470, 55, "db"], ["p", "Posts", 470, 195, "db"]], "s": [{"c": "One <b>POST /graphql<\/b> names exactly the fields the screen needs.", "m": [["c", "g", "user { name posts }"]]}, {"c": "The <b>user<\/b> resolver runs first…", "m": [["g", "u", "user(42)"], ["u", "g", "Asha", "g"]]}, {"c": "…then <b>posts<\/b>. For a list of users, a naive resolver fires one query per user: the N+1 problem.", "m": [["g", "p", "posts u=42", "w"], ["g", "p", "posts u=43", "w", "p"], ["g", "p", "posts u=44", "w", "p"]]}, {"c": "DataLoader batches those into one query per tick.", "m": [["g", "p", "WHERE id IN (…)", "g"], ["p", "g", "rows", "g"]]}, {"c": "The response mirrors the query: no over-fetching, one round trip.", "m": [["g", "c", "{ data: … }", "g"]]}, {"c": "Partial failure still returns HTTP 200, with both <b>data<\/b> and an <b>errors<\/b> array.", "m": [["g", "c", "data + errors", "w"]]}], "id": "graphql"}</script></figure></section><details class="toc-inline"><summary>On this page (20)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#what-is-graphql">What is GraphQL?</a></li><li><a href="#concepts-of-graphql">Concepts of GraphQL</a></li><li><a href="#graphql-vs-rest">GraphQL vs REST</a></li><li><a href="#query-execution-and-performance">Query Execution and Performance</a></li><li><a href="#best-practices-for-graphql">Best Practices for GraphQL</a></li><li><a href="#the-n-1-problem-and-dataloader">The N+1 Problem and DataLoader</a></li><li><a href="#fragments">Fragments</a></li><li><a href="#error-handling">Error Handling</a></li><li><a href="#pagination-patterns">Pagination Patterns</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#introspection">Introspection</a></li><li><a href="#working-with-graphql-from-the-client-side">Working with GraphQL from the Client Side</a></li><li><a href="#example-commands-with-curl">Example Commands with curl</a></li><li><a href="#subscriptions-example">Subscriptions Example</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>GraphQL is a query language for APIs that allows clients to request exactly the data they need in a single request. It provides a type system to describe data and offers a more efficient, flexible, and powerful alternative to traditional REST-based architectures. These notes explore the fundamentals of GraphQL, including its anatomy, how it processes queries, common best practices, and example commands illustrating how to interact with a GraphQL server. ASCII diagrams and code blocks provide additional clarity.</p>
+<h2 id="what-is-graphql">What is GraphQL?<a class="hd-anchor" href="#what-is-graphql" aria-label="Link to this section">#</a></h2>
+<p>GraphQL is a specification and set of tools that enable clients to define the structure of the data required and receive precisely that data from a server. It was initially developed by Facebook to improve the efficiency and flexibility of data fetching in mobile apps, but it has since been widely adopted in various contexts.</p>
+<p>The  diagram below offers a conceptual view of how a GraphQL client communicates with a GraphQL server, which in turn interacts with one or more data sources (databases, microservices, etc.):</p>
+<figure class="svgfig"><div class="diagram"><svg viewBox="0 0 820 250" role="img" aria-label="GraphQL client sends a query to one endpoint; server resolves fields from several data sources and returns one shaped response">
+            <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker>
+            <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <rect x="10" y="60" width="170" height="120" rx="12" class="box-a"/>
+            <text x="95" y="86" text-anchor="middle" font-weight="700">Client</text>
+            <text x="30" y="112" class="mono" font-size="11">{ book(id:"1") {</text>
+            <text x="44" y="128" class="mono" font-size="11">title</text>
+            <text x="44" y="144" class="mono" font-size="11">author { name }</text>
+            <text x="30" y="160" class="mono" font-size="11">} }</text>
+            <path d="M180 95 L326 95" class="ln-a" marker-end="url(#a1)"/>
+            <text x="253" y="85" text-anchor="middle" font-size="12" class="acc" font-weight="700">POST /graphql</text>
+            <rect x="330" y="40" width="200" height="160" rx="12" class="box"/>
+            <text x="430" y="64" text-anchor="middle" font-weight="700">GraphQL server</text>
+            <g font-size="12"><text x="350" y="92">1 · Parse</text><text x="350" y="114">2 · Validate vs schema</text><text x="350" y="136">3 · Run resolvers</text><text x="350" y="158">4 · Shape the result</text></g>
+            <text x="430" y="186" text-anchor="middle" font-size="11" class="muted">one endpoint, many fields</text>
+            <rect x="640" y="20" width="170" height="50" rx="10" class="box-b"/><text x="725" y="50" text-anchor="middle" font-size="13">PostgreSQL</text>
+            <rect x="640" y="95" width="170" height="50" rx="10" class="box-b"/><text x="725" y="125" text-anchor="middle" font-size="13">Reviews microservice</text>
+            <rect x="640" y="170" width="170" height="50" rx="10" class="box-b"/><text x="725" y="200" text-anchor="middle" font-size="13">Redis cache</text>
+            <path d="M530 90 L636 45 M530 120 L636 120 M530 150 L636 195" class="ln" marker-end="url(#m1)"/>
+            <path d="M326 165 L184 165" class="ln-g" marker-end="url(#g1)"/>
+            <text x="255" y="185" text-anchor="middle" font-size="12" class="grn" font-weight="700">{ "data": { … } }</text>
+            <text x="255" y="202" text-anchor="middle" font-size="11" class="muted">same shape as the query</text>
+          </svg></div><details class="orig"><summary>Show the original ASCII diagram</summary><pre>+------------------------+                  +-------------------------+
+|                        |                  |                         |
+|    GraphQL Client      |                  |    GraphQL Server       |
+| (Web, Mobile, etc.)    |                  | with Schema &amp; Resolvers |
++------------------------+                  +-----------+-------------+
+         | 1. Sends Query or Mutation                  |
+         |--------------------------------------------&gt;|
+         |                     2. Receives Query       |
+         |                        Parses &amp; Validates   |
+         |                        Resolves Fields      |
+         |                        Fetches Data         |
+         |                        from Data Sources    |
+         |                     3. Gathers Results      |
+         |&lt;--------------------------------------------|
+         | 4. Receives Response (Precisely the data needed)
+         |
++------------------------+                   
+|                        |                   
+|  Renders or Processes  |                   
+|  the Returned Data     |                   
+|                        |                   
++------------------------+                   </pre></details></figure>
+<p>The client sends a query or mutation describing the shape of the data it wants, the server resolves that request by retrieving information from data sources, and it sends back exactly what was requested.</p>
+<h2 id="concepts-of-graphql">Concepts of GraphQL<a class="hd-anchor" href="#concepts-of-graphql" aria-label="Link to this section">#</a></h2>
+<p>GraphQL is a query language and runtime for APIs that gives clients more control over the data they receive. Unlike REST, where each endpoint usually returns a fixed response shape, GraphQL allows the client to request exactly the fields it needs. This can reduce over-fetching, where the server returns unnecessary data, and under-fetching, where the client has to make multiple requests to collect related data.</p>
+<p>GraphQL centers around three main concepts: the <strong>schema</strong>, the <strong>query language</strong>, and <strong>resolvers</strong>. The schema defines the structure of the API, including the available data types, fields, and relationships. The query language allows clients to ask for specific data in a clear and nested format. Resolvers are the server-side functions that fetch or compute the actual data requested by the client.</p>
+<p>Together, these concepts make GraphQL flexible and strongly typed. Clients can explore the schema to understand what data is available, while servers can enforce clear rules about what can be requested and how data should be returned.</p>
+<h3 id="schema-definition-language-sdl">Schema Definition Language (SDL)<a class="hd-anchor" href="#schema-definition-language-sdl" aria-label="Link to this section">#</a></h3>
+<p>Schemas in GraphQL are described using a human-readable syntax called the <strong>Schema Definition Language</strong>, or SDL. The schema acts like a contract between the client and the server. It explains what types of data exist, which fields each type contains, how types relate to each other, and which operations clients are allowed to perform.</p>
+<p>For example, a book application might include <code>Book</code> and <code>Author</code> types. A book has an ID, a title, and an author. An author has an ID, a name, and a list of books. These relationships are defined directly in the schema.</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">type</span> Book <span class="hljs-punctuation">{</span>
+  <span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">title</span><span class="hljs-punctuation">:</span> String<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">author</span><span class="hljs-punctuation">:</span> Author<span class="hljs-punctuation">!</span>
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-keyword">type</span> Author <span class="hljs-punctuation">{</span>
+  <span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">name</span><span class="hljs-punctuation">:</span> String<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">books</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>Book<span class="hljs-punctuation">!</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">!</span>
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-keyword">Query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">:</span> Book
+  <span class="hljs-symbol">books</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>Book<span class="hljs-punctuation">!</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">!</span>
+  author<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">:</span> Author
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-keyword">type</span> <span class="hljs-keyword">Mutation</span> <span class="hljs-punctuation">{</span>
+  addBook<span class="hljs-punctuation">(</span><span class="hljs-symbol">title</span><span class="hljs-punctuation">:</span> String<span class="hljs-punctuation">!</span>, <span class="hljs-symbol">authorId</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">:</span> Book<span class="hljs-punctuation">!</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This example schema defines a <code>Book</code> type with an <code>id</code>, <code>title</code>, and <code>author</code>. It also defines a <code>Query</code> type for retrieving books or authors, and a <code>Mutation</code> type for adding new books. The exclamation mark, such as in <code>ID!</code> or <code>String!</code>, means the field is required and cannot return <code>null</code>.</p>
+<p>The example query asks for a single book with the ID <code>&quot;1&quot;</code>. Instead of returning every possible field on the book, the server returns only the requested fields: <code>id</code>, <code>title</code>, and the author’s <code>name</code>. This shows one of GraphQL’s main benefits: clients can shape the response to match their exact needs.</p>
+<h3 id="queries-mutations-and-subscriptions">Queries, Mutations, and Subscriptions<a class="hd-anchor" href="#queries-mutations-and-subscriptions" aria-label="Link to this section">#</a></h3>
+<p>GraphQL offers three primary operation types: <strong>queries</strong>, <strong>mutations</strong>, and <strong>subscriptions</strong>. Each operation has a different purpose, but all use GraphQL’s field-based syntax to describe what data should be returned.</p>
+<p>A <strong>query</strong> is used for reading data. It is comparable to a <code>GET</code> request in REST because it retrieves information without changing it. Queries are commonly used to load pages, show user profiles, display product lists, or fetch related records.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  books <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;API Design Patterns&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alex Johnson&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This query requests a list of books. For each book, the client asks for the book’s <code>id</code>, <code>title</code>, and the author’s <code>name</code>. The response follows the same shape as the query, which makes GraphQL responses predictable and easy to work with.</p>
+<p>A <strong>mutation</strong> is used for creating, updating, or deleting data. It is comparable to REST operations like <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, or <code>DELETE</code>. Mutations are used when the client wants to make a change on the server.</p>
+<p>Example mutation:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">mutation</span> <span class="hljs-punctuation">{</span>
+  addBook<span class="hljs-punctuation">(</span><span class="hljs-symbol">title</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Learning GraphQL&quot;</span>, <span class="hljs-symbol">authorId</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;addBook&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Learning GraphQL&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client creates a new book by calling the <code>addBook</code> mutation. The mutation accepts arguments such as <code>title</code> and <code>authorId</code>, then returns the newly created book. Just like with queries, the client controls which fields are returned after the operation.</p>
+<p>A <strong>subscription</strong> is used for real-time updates. Subscriptions allow clients to stay connected to the server and receive new data when an event happens. They are commonly used for chat apps, notifications, live dashboards, stock prices, or collaborative tools.</p>
+<p>Example subscription:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">subscription</span> <span class="hljs-punctuation">{</span>
+  bookAdded <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;bookAdded&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Real-Time GraphQL&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mia Chen&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client subscribes to the <code>bookAdded</code> event. Whenever a new book is added, the server can push an update to the client. This is different from normal queries, where the client must send a request each time it wants fresh data.</p>
+<h3 id="resolvers">Resolvers<a class="hd-anchor" href="#resolvers" aria-label="Link to this section">#</a></h3>
+<p>Resolvers are functions that connect GraphQL operations to actual backend data. When a client sends a query, GraphQL looks at each requested field and calls the appropriate resolver to produce the value for that field. Resolvers may fetch data from a database, call another API, check permissions, transform data, or compute a value.</p>
+<p>A resolver for <code>Query.book</code> might look like this in JavaScript:</p>
+<div class="blk code"><div class="blk-h"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">const</span> resolvers = {
+  <span class="hljs-title class_">Query</span>: {
+    <span class="hljs-attr">book</span>: <span class="hljs-function">(<span class="hljs-params">parent, args, context, info</span>) =&gt;</span> {
+      <span class="hljs-comment">// parent is the result of the previous resolver in the chain</span>
+      <span class="hljs-comment">// args contains the arguments passed in the query</span>
+      <span class="hljs-comment">// context might hold things like database connections or user info</span>
+      <span class="hljs-comment">// info provides query execution details</span>
+      <span class="hljs-keyword">return</span> context.<span class="hljs-property">db</span>.<span class="hljs-title function_">getBookById</span>(args.<span class="hljs-property">id</span>);
+    },
+    <span class="hljs-attr">books</span>: <span class="hljs-function">(<span class="hljs-params">parent, args, context</span>) =&gt;</span> {
+      <span class="hljs-keyword">return</span> context.<span class="hljs-property">db</span>.<span class="hljs-title function_">getAllBooks</span>();
+    }
+  },
+  <span class="hljs-title class_">Mutation</span>: {
+    <span class="hljs-attr">addBook</span>: <span class="hljs-function">(<span class="hljs-params">parent, args, context</span>) =&gt;</span> {
+      <span class="hljs-keyword">return</span> context.<span class="hljs-property">db</span>.<span class="hljs-title function_">createBook</span>(args.<span class="hljs-property">title</span>, args.<span class="hljs-property">authorId</span>);
+    }
+  },
+  <span class="hljs-title class_">Book</span>: {
+    <span class="hljs-attr">author</span>: <span class="hljs-function">(<span class="hljs-params">parent, args, context</span>) =&gt;</span> {
+      <span class="hljs-keyword">return</span> context.<span class="hljs-property">db</span>.<span class="hljs-title function_">getAuthorById</span>(parent.<span class="hljs-property">authorId</span>);
+    }
+  }
+};</code></pre></div>
+<p>Example query handled by these resolvers:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      id
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the <code>Query.book</code> resolver receives the argument <code>id: &quot;1&quot;</code> and uses it to fetch the matching book from the database. Then, because the query also asks for the book’s author, the <code>Book.author</code> resolver runs and uses the book’s <code>authorId</code> to retrieve the related author.</p>
+<p>Resolvers can also include logic for caching, authorization, validation, and data transformation. For example, a resolver might check whether the user is logged in before returning private data, or it might format a date before sending it back to the client. This makes resolvers one of the most important parts of a GraphQL server because they control how requested fields are actually resolved.</p>
+<h2 id="graphql-vs-rest">GraphQL vs REST<a class="hd-anchor" href="#graphql-vs-rest" aria-label="Link to this section">#</a></h2>
+<p>GraphQL and REST both help clients communicate with servers, but they organize that communication in different ways. REST usually exposes multiple endpoints, where each endpoint represents a resource such as <code>/posts</code>, <code>/users</code>, or <code>/comments</code>. GraphQL, on the other hand, usually exposes a single endpoint where clients send queries that describe exactly what data they want.</p>
+<p>The biggest difference is how much control the client has over the response. In REST, the server decides the shape of each endpoint’s response. This can be useful because it keeps endpoints predictable, but it can also lead to responses that include too much or too little data. In GraphQL, the client defines the response shape by selecting specific fields in the query.</p>
+<p>GraphQL and REST address similar problems but approach them differently:</p>
+<ul>
+<li>GraphQL focuses on <strong>asking for exactly what is needed</strong> in one request.</li>
+<li>REST typically relies on <strong>multiple endpoints</strong> that may return more data than required or less than required, forcing the client to make further requests or filter the responses.</li>
+</ul>
+<p>A performance advantage of GraphQL is that it can reduce <strong>over-fetching</strong> and <strong>under-fetching</strong>. Over-fetching happens when an API returns fields the client does not need. Under-fetching happens when the client has to make several requests to different endpoints to gather all the required data.</p>
+<p>Example REST requests:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl <span class="hljs-string">&quot;http://example.com/books/1&quot;</span>
+curl <span class="hljs-string">&quot;http://example.com/books/1/author&quot;</span>
+curl <span class="hljs-string">&quot;http://example.com/books/1/reviews&quot;</span></code></pre></div>
+<p>Example REST output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A beginner-friendly introduction to GraphQL.&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;publishedYear&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2025</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;isbn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;978-1234567890&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bio&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane writes about APIs and backend systems.&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reviews&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;100&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;rating&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;comment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Clear and practical.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In a REST API, the client may need to call multiple endpoints to collect the book, author, and review data. Some of the returned fields, such as <code>description</code>, <code>publishedYear</code>, <code>isbn</code>, or <code>bio</code>, may not be needed by the client.</p>
+<p>Example GraphQL query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+    reviews <span class="hljs-punctuation">{</span>
+      rating
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example GraphQL output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;reviews&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;rating&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In the GraphQL version, the client asks only for the book title, author name, and review ratings. The response follows the same structure as the query, so the client receives only the fields it requested.</p>
+<h2 id="query-execution-and-performance">Query Execution and Performance<a class="hd-anchor" href="#query-execution-and-performance" aria-label="Link to this section">#</a></h2>
+<p>GraphQL can improve performance in network-limited scenarios because it can reduce the number of round trips between the client and server. Instead of sending several separate REST requests, a client can often send one GraphQL query that collects related data in a single response.</p>
+<p>A simple way to describe this is to compare the total time needed for multiple REST requests with the time needed for one GraphQL request. If a REST client must call <code>N</code> endpoints to build a screen, the total REST time may include the cost of each request plus network latency between them.</p>
+<p>A simplified comparison might look like this:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>T_rest = request_1 + request_2 + request_3 + ... + request_N
+
+T_graph = one GraphQL request</pre></div>
+<p>If:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>T_graph &lt; T_rest</pre></div>
+<p>then GraphQL may provide a faster experience for the client, especially when network latency is high or when the client needs deeply related data.</p>
+<p>Example REST flow:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl <span class="hljs-string">&quot;http://example.com/users/1&quot;</span>
+curl <span class="hljs-string">&quot;http://example.com/users/1/posts&quot;</span>
+curl <span class="hljs-string">&quot;http://example.com/posts/5/comments&quot;</span></code></pre></div>
+<p>Example REST output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;posts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding GraphQL&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;comments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;90&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Very helpful explanation.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This REST flow requires multiple requests: one for the user, one for the user’s posts, and one for the comments on a post. If these requests depend on each other, the client may need to wait for one response before sending the next request.</p>
+<p>Example GraphQL query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  user<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    name
+    posts <span class="hljs-punctuation">{</span>
+      id
+      title
+      comments <span class="hljs-punctuation">{</span>
+        id
+        text
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example GraphQL output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;posts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding GraphQL&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;comments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;90&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Very helpful explanation.&quot;</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">]</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This GraphQL query retrieves the user, the user’s posts, and each post’s comments in one request. However, GraphQL is not automatically faster in every situation. A poorly designed GraphQL query can be expensive if it requests too much nested data or triggers too many database lookups. Performance depends on schema design, resolver efficiency, caching, batching, and query limits.</p>
+<h2 id="best-practices-for-graphql">Best Practices for GraphQL<a class="hd-anchor" href="#best-practices-for-graphql" aria-label="Link to this section">#</a></h2>
+<p>Designing a GraphQL API requires more than just defining types and resolvers. Because GraphQL gives clients a lot of flexibility, API designers need to add structure, performance protections, and security controls. Good GraphQL design helps clients request useful data while preventing slow, expensive, or unsafe queries.</p>
+<p>There are several considerations for designing and deploying a GraphQL API:</p>
+<ul>
+<li>Use <strong>schema stitching or federation</strong> for large projects where multiple teams own different parts of the data.</li>
+<li>Implement <strong>caching</strong> at various layers, such as the resolver level or with data loader patterns, to reduce repetitive database lookups.</li>
+<li>Keep queries <strong>small and focused</strong> when possible, but maintain the flexibility that GraphQL offers.</li>
+<li>Employ <strong>schema versioning</strong> or deprecation strategies to allow clients to adapt over time.</li>
+<li>Pay attention to <strong>security</strong>, especially when exposing GraphiQL or Playground in production environments.</li>
+</ul>
+<p>Example schema deprecation:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">type</span> Book <span class="hljs-punctuation">{</span>
+  <span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> ID<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">title</span><span class="hljs-punctuation">:</span> String<span class="hljs-punctuation">!</span>
+  <span class="hljs-symbol">summary</span><span class="hljs-punctuation">:</span> String
+  <span class="hljs-symbol">description</span><span class="hljs-punctuation">:</span> String <span class="hljs-meta">@deprecated</span><span class="hljs-punctuation">(</span><span class="hljs-symbol">reason</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Use summary instead.&quot;</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    title
+    summary
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;summary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A beginner-friendly guide to GraphQL concepts.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the schema keeps the older <code>description</code> field available but marks it as deprecated. This gives existing clients time to move to the newer <code>summary</code> field without breaking immediately.</p>
+<p>For larger systems, federation can help split one GraphQL API into smaller parts owned by different teams. For example, one team might own user data, another team might own books, and another might own reviews. Federation allows these separate pieces to work together as one graph while still letting teams manage their own areas independently.</p>
+<p>Security is also important. Since GraphQL clients can create deeply nested queries, servers should consider protections such as query depth limits, complexity limits, authentication checks, authorization checks, and disabling public development tools in production unless they are properly protected.</p>
+<h2 id="the-n-1-problem-and-dataloader">The N+1 Problem and DataLoader<a class="hd-anchor" href="#the-n-1-problem-and-dataloader" aria-label="Link to this section">#</a></h2>
+<p>A common challenge with GraphQL is the <strong>N+1 query problem</strong>. This happens when the server first fetches a list of items and then runs a separate query for a related field on each item. The result is one query for the list, plus one extra query for each item in that list.</p>
+<p>For example, imagine a client asks for 50 books and the author of each book. The server might first run one query to fetch the books. Then, for each book, it might run another query to fetch that book’s author. That creates 51 total queries: one query for the books and 50 separate author queries.</p>
+<p>Without batching, the resolver might behave like this:</p>
+<div class="blk code"><div class="blk-h"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">const</span> resolvers = {
+  <span class="hljs-title class_">Book</span>: {
+    <span class="hljs-attr">author</span>: <span class="hljs-keyword">async</span> (parent, args, context) =&gt; {
+      <span class="hljs-keyword">return</span> context.<span class="hljs-property">db</span>.<span class="hljs-title function_">getAuthorById</span>(parent.<span class="hljs-property">authorId</span>);
+    }
+  }
+};</code></pre></div>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  books <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      id
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;API Design Patterns&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;11&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alex Johnson&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The output looks correct, but the server may have done unnecessary work behind the scenes. If there are many books, calling the database once per author can become slow and inefficient.</p>
+<p>DataLoader helps solve this problem by batching and caching lookups during a single request cycle. Instead of fetching each author one by one, DataLoader collects all requested author IDs and sends one batch query.</p>
+<div class="blk code"><div class="blk-h"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">const</span> <span class="hljs-title class_">DataLoader</span> = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;dataloader&#x27;</span>);
+
+<span class="hljs-keyword">const</span> authorLoader = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DataLoader</span>(<span class="hljs-keyword">async</span> (authorIds) =&gt; {
+  <span class="hljs-comment">// Single batch query instead of N individual queries</span>
+  <span class="hljs-keyword">const</span> authors = <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">getAuthorsByIds</span>(authorIds);
+  <span class="hljs-keyword">return</span> authorIds.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">id</span> =&gt;</span> authors.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">a</span> =&gt;</span> a.<span class="hljs-property">id</span> === id));
+});
+
+<span class="hljs-keyword">const</span> resolvers = {
+  <span class="hljs-title class_">Book</span>: {
+    <span class="hljs-attr">author</span>: <span class="hljs-function">(<span class="hljs-params">parent</span>) =&gt;</span> authorLoader.<span class="hljs-title function_">load</span>(parent.<span class="hljs-property">authorId</span>)
+  }
+};</code></pre></div>
+<p>Example batched lookup:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Requested author IDs: [10, 11, 12, 13]
+Single database query: db.getAuthorsByIds([10, 11, 12, 13])</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;API Design Patterns&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;11&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alex Johnson&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Without DataLoader, fetching 50 books and their authors could trigger 51 queries: one query for the books and 50 queries for the authors. With DataLoader, it can become 2 queries: one query for the books and one batched query for all authors.</p>
+<p>This improves performance without changing the GraphQL response shape. The client still receives the same clean nested data, but the server performs fewer database calls to produce it.</p>
+<h2 id="fragments">Fragments<a class="hd-anchor" href="#fragments" aria-label="Link to this section">#</a></h2>
+<p>Fragments allow reusable sets of fields to be defined once and referenced in multiple queries. This helps reduce duplication and keeps GraphQL documents easier to maintain. Instead of repeating the same list of fields every time a client requests a <code>Book</code>, the shared fields can be placed into a fragment and reused wherever that same shape is needed.</p>
+<p>Fragments are especially helpful in client applications where the same data appears in several parts of the user interface. For example, a book card, a featured book panel, and a recent books list might all need the book’s <code>id</code>, <code>title</code>, and author name. By using a fragment, the client can keep that shared field selection consistent across the application.</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">fragment</span> BookFields <span class="hljs-keyword">on</span> Book <span class="hljs-punctuation">{</span>
+  id
+  title
+  author <span class="hljs-punctuation">{</span>
+    name
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+
+<span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-symbol">recentBooks</span><span class="hljs-punctuation">:</span> books<span class="hljs-punctuation">(</span><span class="hljs-symbol">limit</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-punctuation">...</span>BookFields
+  <span class="hljs-punctuation">}</span>
+  <span class="hljs-symbol">featuredBook</span><span class="hljs-punctuation">:</span> book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-punctuation">...</span>BookFields
+    description
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;recentBooks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;API Design Patterns&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alex Johnson&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;featuredBook&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Basics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A beginner-friendly introduction to GraphQL concepts.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the <code>BookFields</code> fragment is reused in two places. The <code>recentBooks</code> field returns a list of books using the shared fields, while <code>featuredBook</code> uses the same fragment and also requests an extra <code>description</code> field. This keeps the query concise while still allowing each part of the query to request additional fields when needed.</p>
+<h2 id="error-handling">Error Handling<a class="hd-anchor" href="#error-handling" aria-label="Link to this section">#</a></h2>
+<p>GraphQL handles errors differently from many REST APIs. Instead of relying only on HTTP status codes, GraphQL usually returns errors inside the response body. This allows the server to return both successful data and error details in the same response.</p>
+<p>This is useful because GraphQL queries often request several fields at once. One field might fail while another field succeeds. In that case, the server can still return the successful parts of the response while also including an <code>errors</code> array that explains what went wrong.</p>
+<p>A typical error response looks like this:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Book not found&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;locations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;column&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;book&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;extensions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;NOT_FOUND&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example query that could produce this error:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  book<span class="hljs-punctuation">(</span><span class="hljs-symbol">id</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;999&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    id
+    title
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Book not found&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;locations&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;column&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;book&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;extensions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;NOT_FOUND&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client requested a book with the ID <code>&quot;999&quot;</code>, but the server could not find it. The <code>data.book</code> value is <code>null</code>, and the <code>errors</code> array explains the problem. The <code>path</code> field shows which part of the query failed, while the <code>extensions.code</code> field provides a machine-readable error code that the client can use for conditional handling.</p>
+<p>Because partial data can be returned alongside errors, clients should always check the <code>errors</code> array even when <code>data</code> is present. A response may not be a total failure just because it contains an error. The client needs to decide whether it can still use the partial data or whether it should show an error message to the user.</p>
+<h2 id="pagination-patterns">Pagination Patterns<a class="hd-anchor" href="#pagination-patterns" aria-label="Link to this section">#</a></h2>
+<p>GraphQL APIs commonly use cursor-based pagination for large lists of data. This is often implemented using the Relay connection pattern, which organizes paginated results into <code>edges</code>, <code>nodes</code>, and <code>pageInfo</code>.</p>
+<p>In this pattern, each item is wrapped in an <code>edge</code>. The actual resource, such as a book, appears inside the <code>node</code> field. The <code>cursor</code> field marks the item’s position in the list. The <code>pageInfo</code> object provides metadata about the current page, including whether more results are available and which cursor should be used to request the next page.</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  books<span class="hljs-punctuation">(</span><span class="hljs-symbol">first</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span>, <span class="hljs-symbol">after</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cursor_abc&quot;</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+    edges <span class="hljs-punctuation">{</span>
+      node <span class="hljs-punctuation">{</span>
+        id
+        title
+      <span class="hljs-punctuation">}</span>
+      cursor
+    <span class="hljs-punctuation">}</span>
+    pageInfo <span class="hljs-punctuation">{</span>
+      hasNextPage
+      endCursor
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;edges&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;node&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;11&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Advanced GraphQL Patterns&quot;</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;cursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cursor_011&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;node&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;12&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Building APIs with GraphQL&quot;</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;cursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cursor_012&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;pageInfo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;hasNextPage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;endCursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cursor_012&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server returns a page of books after the cursor <code>&quot;cursor_abc&quot;</code>. Each returned book has its own cursor, and the <code>pageInfo.endCursor</code> value can be used to request the next page.</p>
+<p>The <code>pageInfo.hasNextPage</code> value tells the client whether more results exist. If it is <code>true</code>, the client can send another query using the <code>endCursor</code> value as the next <code>after</code> argument. This approach scales well for large datasets and avoids the offset-drift problems found in offset-based pagination, where newly inserted or deleted records can cause items to shift between pages.</p>
+<h2 id="security-considerations">Security Considerations<a class="hd-anchor" href="#security-considerations" aria-label="Link to this section">#</a></h2>
+<p>GraphQL gives clients a lot of flexibility, but that flexibility can also create security and performance risks. Because clients can request deeply nested data, a poorly controlled GraphQL API may allow expensive queries that overload the server or database.</p>
+<p>For example, a client might send a query that asks for authors, each author’s books, each book’s reviews, and each review’s user. If that nesting continues too deeply, the server may need to perform a large amount of work for a single request. Security controls help prevent clients from accidentally or intentionally sending queries that are too expensive.</p>
+<p>Several techniques help mitigate abuse:</p>
+<ul>
+<li><strong>Query depth limiting</strong> rejects queries that nest beyond a configured depth, preventing deeply recursive requests.</li>
+<li><strong>Query complexity analysis</strong> assigns a cost to each field and rejects queries whose total cost exceeds a threshold.</li>
+<li><strong>Persisted queries</strong> require clients to send a query hash instead of the full query text, limiting what operations the server will execute.</li>
+<li><strong>Rate limiting</strong> can be applied per client or per query complexity unit to cap resource usage.</li>
+<li><strong>Introspection controls</strong> disable the schema introspection query in production to prevent attackers from discovering the full API surface.</li>
+</ul>
+<p>Example query that may be too deeply nested:</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">query</span> <span class="hljs-punctuation">{</span>
+  authors <span class="hljs-punctuation">{</span>
+    books <span class="hljs-punctuation">{</span>
+      reviews <span class="hljs-punctuation">{</span>
+        user <span class="hljs-punctuation">{</span>
+          reviews <span class="hljs-punctuation">{</span>
+            book <span class="hljs-punctuation">{</span>
+              author <span class="hljs-punctuation">{</span>
+                books <span class="hljs-punctuation">{</span>
+                  title
+                <span class="hljs-punctuation">}</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example error output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errors&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Query depth limit exceeded&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;extensions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUERY_DEPTH_LIMIT_EXCEEDED&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;maxDepth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server rejects the query because it is nested too deeply. Instead of trying to execute a potentially expensive operation, the server returns an error explaining that the query exceeded the allowed depth.</p>
+<p>These protections are especially important for public APIs. A GraphQL server should validate not only whether a query is syntactically correct, but also whether it is safe and reasonable to execute. Authentication and authorization checks should also be applied inside resolvers so users can access only the data they are allowed to see.</p>
+<h2 id="introspection">Introspection<a class="hd-anchor" href="#introspection" aria-label="Link to this section">#</a></h2>
+<p>GraphQL servers support introspection, which allows clients and tools to query the schema itself. Introspection makes it possible to discover available types, fields, arguments, and relationships directly from the API. This is one reason GraphQL works well with developer tools, documentation generators, and interactive query explorers.</p>
+<p>During development, introspection is extremely useful. Tools such as GraphiQL, GraphQL Playground, and API documentation systems can use introspection to show developers what queries and mutations are available. This makes it easier to explore the API without manually reading separate documentation.</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  __schema <span class="hljs-punctuation">{</span>
+    types <span class="hljs-punctuation">{</span>
+      name
+      fields <span class="hljs-punctuation">{</span>
+        name
+        <span class="hljs-keyword">type</span> <span class="hljs-punctuation">{</span>
+          name
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;__schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;types&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Book&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;id&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID&quot;</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;title&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;String&quot;</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;author&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Author&quot;</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">]</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Author&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;fields&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;id&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ID&quot;</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;name&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+                <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;String&quot;</span>
+              <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">]</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This introspection query asks the server to return information about the schema’s types and fields. In the example output, the client can see that the API has a <code>Book</code> type with fields such as <code>id</code>, <code>title</code>, and <code>author</code>.</p>
+<p>Introspection is valuable during development, but many teams restrict or disable it in production. The reason is that introspection can reveal the full API surface, including types and fields that an attacker could study. If introspection remains enabled in production, it should be protected with authentication, authorization, or other access controls.</p>
+<h2 id="working-with-graphql-from-the-client-side">Working with GraphQL from the Client Side<a class="hd-anchor" href="#working-with-graphql-from-the-client-side" aria-label="Link to this section">#</a></h2>
+<p>Client applications usually communicate with a GraphQL server by sending an HTTP <code>POST</code> request to a GraphQL endpoint, such as <code>/graphql</code>. The request body is sent as JSON and commonly includes the GraphQL operation, any variable values, and sometimes the name of the operation to run.</p>
+<p>This approach is different from REST, where the HTTP method and URL usually describe the action being performed. In GraphQL, most requests go to the same endpoint, and the operation inside the request body tells the server what data to read or modify.</p>
+<p>The table below highlights a few common fields often included in the request:</p>
+<div class="tbl"><table><thead><tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead><tbody><tr>
+<td><code>query</code></td>
+<td>The GraphQL query or mutation string</td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td>A JSON object holding variable values for the query</td>
+</tr>
+<tr>
+<td><code>operationName</code></td>
+<td>Identifies which named operation in the request should execute</td>
+</tr>
+</tbody></table></div>
+<p>The <code>query</code> field contains the actual GraphQL operation. The <code>variables</code> field allows values to be passed separately from the query string, which makes requests easier to reuse and safer than directly inserting values into the query. The <code>operationName</code> field is useful when a request contains more than one named operation and the server needs to know which one to execute.</p>
+<h2 id="example-commands-with-curl">Example Commands with curl<a class="hd-anchor" href="#example-commands-with-curl" aria-label="Link to this section">#</a></h2>
+<p>Below are some practical examples of how to interact with a GraphQL API using <code>curl</code>. Each example command is followed by an example response and a brief interpretation.</p>
+<h3 id="1-query-single-book">1) Query Single Book<a class="hd-anchor" href="#1-query-single-book" aria-label="Link to this section">#</a></h3>
+<p>This example shows how to request one specific book by ID. The query is named <code>GetBook</code>, and the <code>$id</code> variable is used to pass the book ID into the request. Using variables keeps the query reusable because the same query can be used with different book IDs.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+  &quot;query&quot;: &quot;query GetBook($id: ID!) { book(id: $id) { id title author { name } } }&quot;,
+  &quot;variables&quot;: {&quot;id&quot;: &quot;1&quot;}
+}&#x27;</span> \
+http://example.com/graphql</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;book&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Handbook&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Doe&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server returned a JSON object with the requested book data, including the author’s name. The response follows the same general shape as the query. Since the query requested only <code>id</code>, <code>title</code>, and <code>author.name</code>, no other book fields are included.</p>
+<h3 id="2-query-list-of-books">2) Query List of Books<a class="hd-anchor" href="#2-query-list-of-books" aria-label="Link to this section">#</a></h3>
+<p>This example requests a list of books from the server. The query asks only for each book’s <code>id</code> and <code>title</code>, so the response contains just those fields for each item in the list.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+  &quot;query&quot;: &quot;query { books { id title } }&quot;
+}&#x27;</span> \
+http://example.com/graphql</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;books&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GraphQL Handbook&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Learning GraphQL&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server responded with an array of books. Each book contains only the <code>id</code> and <code>title</code> fields because those were the only fields requested in the query. This demonstrates how GraphQL lets the client control the response shape and avoid unnecessary fields.</p>
+<h3 id="3-mutation-add-a-book">3) Mutation: Add a Book<a class="hd-anchor" href="#3-mutation-add-a-book" aria-label="Link to this section">#</a></h3>
+<p>This example uses a mutation to create a new book. The client sends the book title and author ID as variables, and the server creates the new resource. After the mutation runs, the response returns the fields requested inside the <code>addBook</code> selection set.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+  &quot;query&quot;: &quot;mutation AddBook($title: String!, $authorId: ID!) { addBook(title: $title, authorId: $authorId) { id title author { name } } }&quot;,
+  &quot;variables&quot;: {&quot;title&quot;: &quot;New Book&quot;, &quot;authorId&quot;: &quot;123&quot;}
+}&#x27;</span> \
+http://example.com/graphql</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;addBook&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;New Book&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Author Name&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A new book was successfully created. The response includes the new book’s <code>id</code>, <code>title</code>, and associated author name because those fields were requested in the mutation. If the client needed more fields, such as <code>createdAt</code> or <code>description</code>, it could add them to the mutation response selection.</p>
+<h2 id="subscriptions-example">Subscriptions Example<a class="hd-anchor" href="#subscriptions-example" aria-label="Link to this section">#</a></h2>
+<p>Subscriptions enable real-time data updates in GraphQL. Instead of sending a single request and receiving a single response, a client keeps an active connection open with the server. The server can then push new data to the client whenever a relevant event occurs.</p>
+<p>Subscriptions are commonly used for chat messages, notifications, live dashboards, collaborative editing, or any feature where the client should update automatically when data changes. While <code>curl</code> is not typically used for real-time GraphQL subscriptions, the subscription syntax looks similar to a query.</p>
+<div class="blk code"><div class="blk-h"><span>graphql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">subscription</span> <span class="hljs-punctuation">{</span>
+  bookAdded <span class="hljs-punctuation">{</span>
+    id
+    title
+    author <span class="hljs-punctuation">{</span>
+      name
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example event output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;bookAdded&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Real-Time GraphQL&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mia Chen&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client subscribes to the <code>bookAdded</code> event. When a new book is added, the server sends the new book data to the client automatically. The response includes only the fields requested in the subscription: <code>id</code>, <code>title</code>, and the author’s <code>name</code>.</p>
+<p>Although subscriptions are part of GraphQL, they usually require a transport such as WebSockets or server-sent events rather than a simple one-time HTTP request. This is why normal <code>curl</code> examples are better suited for queries and mutations, while subscriptions are usually tested with GraphQL clients, browser tools, or application code.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Facebook (Meta)</div><h3>Where GraphQL came from</h3><p>In 2012 Facebook rebuilt its iOS app natively. The News Feed needed deeply nested data (stories, authors, comments, likes), and assembling it from many REST-style endpoints over mobile networks was slow and brittle. GraphQL let the app describe each screen's data in one query. Facebook open-sourced the spec in 2015, and it now lives at the GraphQL Foundation.</p><p class="takeaway"><b>Takeaway:</b> GraphQL was designed for client-driven data needs over slow networks.</p></div><div class="case"><div class="lab">GitHub</div><h3>A public GraphQL API with point-based limits</h3><p>GitHub's API v4 is GraphQL. Because one query can ask for a lot, GitHub limits by cost: each query is scored in points based on the nodes it could return, with an hourly point budget per user, and <code>first</code>/<code>last</code> arguments are required and capped on connections. You can even query your remaining budget through the <code>rateLimit</code> field.</p><p class="takeaway"><b>Takeaway:</b> Public GraphQL needs cost-based limits, not just request counts.</p></div><div class="case"><div class="lab">Netflix &amp; Shopify</div><h3>Federation and calculated query cost</h3><p>Netflix moved many APIs to a federated graph where domain teams own subgraphs, and open-sourced its DGS framework for Spring Boot. Shopify's GraphQL Admin API throttles with a leaky-bucket algorithm based on each query's calculated cost and returns the cost in the response's <code>extensions</code>, so clients can see how expensive their queries are.</p><p class="takeaway"><b>Takeaway:</b> At scale, GraphQL succeeds through ownership boundaries (federation) and visible cost controls.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html">All interview questions →</a></p><div class="iq" data-iq="graphql:i0" data-topic="graphql" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is GraphQL and how is it different from REST?</p>
+<textarea id="ans-graphql-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>GraphQL is a query language and runtime for APIs. The server publishes a typed <b>schema</b>; the client sends a query describing exactly which fields it wants, including nested related data, and gets back JSON in that same shape, usually through one <code>/graphql</code> endpoint. REST exposes many endpoints, each with a server-defined response shape, so clients often over-fetch or need several round trips. GraphQL trades that for more server complexity: query cost control, N+1 handling and harder HTTP caching.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i1" data-topic="graphql" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are queries, mutations and subscriptions?</p>
+<textarea id="ans-graphql-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Queries</b> read data (like GET). <b>Mutations</b> change data (like POST/PUT/DELETE) and, like queries, let the client choose which fields of the result to return. Top-level mutation fields run in order, queries may run in parallel. <b>Subscriptions</b> keep a long-lived connection (usually WebSockets, protocol <code>graphql-ws</code>) and push an event every time something happens, such as a new chat message.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i2" data-topic="graphql" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Explain the N+1 problem and how you'd solve it.</p>
+<textarea id="ans-graphql-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Query <code>books { author { name } }</code> with naive resolvers: <code>Query.books</code> runs one SQL query, then <code>Book.author</code> runs once per book, so N books = N+1 queries. Fix with <b>DataLoader</b>: <code>Book.author</code> calls <code>authorLoader.load(parent.authorId)</code>; DataLoader collects every id requested in that event-loop tick and calls one batch function, <code>SELECT * FROM authors WHERE id = ANY($1)</code>, returning results in key order. Create loaders per request in <code>context</code>. Alternatives: join-based look-ahead using <code>info</code>, or caching.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i3" data-topic="graphql" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How does error handling work in GraphQL, and how would you design errors for clients?</p>
+<textarea id="ans-graphql-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Responses usually return HTTP 200 with an <code>errors</code> array; each error has <code>message</code>, <code>locations</code>, <code>path</code> and <code>extensions</code>. Because one query touches many fields, you can get partial data plus errors. Good design: put a machine-readable <code>extensions.code</code> (NOT_FOUND, UNAUTHENTICATED, FORBIDDEN, BAD_USER_INPUT), never leak stack traces in production, and for expected business outcomes in mutations consider typed results such as a union <code>AddBookResult = Book | ValidationError</code> so clients handle them with the schema rather than by parsing strings.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i4" data-topic="graphql" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you paginate in GraphQL?</p>
+<textarea id="ans-graphql-4" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Most APIs use the <b>Relay connection</b> spec: <code>books(first: 10, after: $cursor)</code> returns <code>edges { cursor node { … } }</code> and <code>pageInfo { hasNextPage endCursor }</code>. The client passes <code>endCursor</code> as the next <code>after</code>. Cursors encode a position (often the sort key + id), so new rows don't shift pages; the edge can also carry relationship data. Simple APIs sometimes use <code>limit/offset</code> arguments, with the same drift drawbacks as REST.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i5" data-topic="graphql" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why is caching harder in GraphQL than in REST, and what do teams do about it?</p>
+<textarea id="ans-graphql-5" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>REST GETs have unique URLs that CDNs and browsers cache by default. GraphQL usually sends POSTs to one URL with the query in the body, so HTTP caches can't key on it. Teams use: <b>client-side normalized caches</b> (Apollo Client, urql, Relay store objects by <code>__typename</code> + <code>id</code>), <b>persisted queries</b> sent as GET with a hash so CDNs can cache them, <b>server-side</b> caching inside resolvers or with DataLoader, and response caching with cache hints per field.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i6" data-topic="graphql" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How would you secure a public GraphQL API?</p>
+<textarea id="ans-graphql-6" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Layers: (1) <b>authentication</b> in the request context and <b>authorization</b> per field or resolver, never only in the UI; (2) <b>query depth and complexity limits</b> so cyclic schemas can't be abused; (3) <b>cost-based rate limiting</b> (GitHub charges points per query, Shopify a calculated cost); (4) <b>persisted queries</b> for first-party apps so only known operations run; (5) disable or protect <b>introspection</b> and GraphiQL in production; (6) limit page sizes (<code>first: 100</code> max), set timeouts, and mask internal errors.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i7" data-topic="graphql" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is federation and when would you use it?</p>
+<textarea id="ans-graphql-7" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Federation splits one graph into <b>subgraphs</b> owned by different teams (users, orders, reviews). Each subgraph publishes its part of the schema and can extend types owned by others (e.g. add <code>reviews</code> to <code>Product</code>). A <b>gateway/router</b> composes the supergraph, plans each query across subgraphs and merges the results. Use it when several teams contribute to one API and a single monolithic schema becomes a bottleneck; avoid it for small teams, where the operational overhead isn't worth it. Apollo Federation and Netflix's DGS are well-known implementations.</div><div class="fb" hidden></div></div><div class="iq" data-iq="graphql:i8" data-topic="graphql" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">GraphQL</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">You're designing a mobile app backend. GraphQL or REST? Justify.</p>
+<textarea id="ans-graphql-8" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>For a mobile app with varied screens pulling related data (profile + posts + comments), GraphQL is a good fit: one round trip per screen saves latency on mobile networks, clients take exactly the fields they render, and the schema evolves without versions. I'd add DataLoader, depth/cost limits and persisted queries. If the app were mostly simple CRUD with heavy CDN caching needs, or public third-party access mattered most, REST would be simpler to operate.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-graphql" data-proj="graphql" data-steps="10" style="--sc:#2347C9;--sc-bg:#E6ECFC"><div class="proj-h"><div><div class="lab">GraphQL · practice project</div><h3>Add a GraphQL API with Apollo Server and DataLoader</h3><p class="stack">Node.js · Apollo Server · PostgreSQL · DataLoader</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A books and authors GraphQL API that shows schema design, resolvers, N+1 elimination, pagination and safe limits.</p><a class="btn-s solid" href="projects.html#proj-graphql">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="graphql"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="3"><p class="qt">1. What does GraphQL mainly solve compared with REST?</p><div class="opts"><button type="button">Database indexing</button><button type="button">DNS lookups</button><button type="button">Encryption</button><button type="button">Over-fetching and under-fetching</button></div><div class="why" hidden>The client picks fields, so it gets neither too much nor too little in one round trip.</div></div><div class="qq" data-a="2"><p class="qt">2. 50 books, each with an author, using a naive resolver. How many DB queries?</p><div class="opts"><button type="button">1</button><button type="button">2</button><button type="button">51</button><button type="button">50</button></div><div class="why" hidden>1 for the books plus 1 per author: N + 1. DataLoader reduces it to 2.</div></div><div class="qq" data-a="1"><p class="qt">3. Which operation would a live chat use to receive messages?</p><div class="opts"><button type="button">query</button><button type="button">subscription</button><button type="button">mutation</button><button type="button">fragment</button></div><div class="why" hidden>Subscriptions keep a connection open (usually WebSockets) and push events.</div></div></section><section class="mynotes" id="my-notes" data-notes="graphql">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>20 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="graphql">Add to my review deck</button><a class="btn-s" href="review.html#practice-graphql">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-graphql" class="visually-hidden">My notes for GraphQL</label><textarea id="note-graphql" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="rest.html"><div class="dir">← Previous</div><div class="nm">REST</div></a><a class="next" href="grpc.html"><div class="dir">Next →</div><div class="nm">gRPC</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC</a><a class="chip" href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a><a class="chip" href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-01">6 API Design examples</a>. Ready to test yourself? <a href="test-01.html">Take the API Design section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards, interview questions, case studies and project added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#what-is-graphql">What is GraphQL?</a></li><li><a href="#concepts-of-graphql">Concepts of GraphQL</a></li><li><a href="#graphql-vs-rest">GraphQL vs REST</a></li><li><a href="#query-execution-and-performance">Query Execution and Performance</a></li><li><a href="#best-practices-for-graphql">Best Practices for GraphQL</a></li><li><a href="#the-n-1-problem-and-dataloader">The N+1 Problem and DataLoader</a></li><li><a href="#fragments">Fragments</a></li><li><a href="#error-handling">Error Handling</a></li><li><a href="#pagination-patterns">Pagination Patterns</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#introspection">Introspection</a></li><li><a href="#working-with-graphql-from-the-client-side">Working with GraphQL from the Client Side</a></li><li><a href="#example-commands-with-curl">Example Commands with curl</a></li><li><a href="#subscriptions-example">Subscriptions Example</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

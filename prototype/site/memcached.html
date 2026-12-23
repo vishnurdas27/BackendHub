@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memcached · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="memcached" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#C2373B;--sc-bg:#FBE6E6"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details open style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached" class="cur" aria-current="page"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-05" class="sec-pill">05 · Caching</a><span>/</span><span>Topic 5 of 8</span></nav><h1 class="title">Memcached</h1><p class="desc">Distributed in-memory key-value cache</p><div class="meta"><span><b>14</b> min read</span><span><b>10</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Memcached is a simple, very fast, distributed in-memory key-value cache. It stores strings or blobs with optional expiry, uses a slab allocator to manage memory, evicts with LRU when full, and spreads keys across servers through client-side hashing. It has no persistence and no replication: it's purely a cache.</p><p class="ana"><b>Think of it like</b>A row of fast, forgetful assistants: each remembers a few things, and if one leaves, you just ask the database again.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Multi-threaded, very low overhead, great for simple get/set caching.</span></li><li><span>Clients pick the server with consistent hashing, so adding a node remaps few keys.</span></li><li><span>No persistence: losing a node means cache misses, not data loss.</span></li><li><span>Choose Redis instead when you need data structures, persistence or pub/sub.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Client-side sharding in memcached</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Client-side sharding in memcached", "n": [["app", "App (client)", 90, 125, "api"], ["m1", "mc-1", 440, 45, "cache"], ["m2", "mc-2", 440, 125, "cache"], ["m3", "mc-3", 440, 205, "cache"]], "s": [{"c": "The client hashes each key to choose a server; servers never talk to each other.", "m": [["app", "m2", "get user:42"], ["m2", "app", "value", "g"]]}, {"c": "Different keys land on different servers.", "m": [["app", "m1", "get cart:7"], ["app", "m3", "get p:9", "a", "p"]]}, {"c": "mc-2 dies, and its keys start missing…", "x": ["m2"], "m": [["app", "m2", "get user:42", "b", "x"]]}, {"c": "…with consistent hashing only mc-2's keys move; the rest keep hitting.", "m": [["app", "m3", "user:42 (miss)", "w"], ["app", "m1", "cart:7 (hit)", "g"]]}], "id": "memcached"}</script></figure></section><details class="toc-inline"><summary>On this page (16)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#memory-management">Memory Management</a></li><li><a href="#using-memcached-as-a-database-cache">Using Memcached as a Database Cache</a></li><li><a href="#cache-invalidation">Cache Invalidation</a></li><li><a href="#common-usage-patterns">Common Usage Patterns</a></li><li><a href="#memcached-vs-redis">Memcached vs Redis</a></li><li><a href="#monitoring-and-maintenance">Monitoring and Maintenance</a></li><li><a href="#failure-behavior">Failure Behavior</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Memcached is a high-performance, distributed, in-memory key-value cache. It is designed for one main purpose: storing small pieces of frequently accessed data in RAM so applications can avoid repeatedly querying slower systems such as relational databases, APIs, or disk-backed storage.</p>
+<p>Unlike Redis, Memcached is intentionally simple. It stores keys and values, supports expiration, distributes data across multiple cache nodes through client-side hashing, and focuses on very fast cache reads and writes. It does not provide rich data structures, persistence, streams, Pub/Sub, or built-in replication in the same way Redis does.</p>
+<p>Memcached is best understood as a <strong>temporary, disposable cache</strong>. If a Memcached node restarts or evicts data, the application should be able to rebuild missing values from the source of truth, usually a database.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  +-----------+        +-----------+        +-----------+
+  | Client A  |        | Client B  |        | Client C  |
+  | Web App   |        | Worker    |        | API       |
+  +-----+-----+        +-----+-----+        +-----+-----+
+        |                     |                     |
+        | get/set             | get/set             | get/delete
+        |                     |                     |
+        +----------+----------+----------+----------+
+                   |
+                   v
+        +-------------------------------------------+
+        |              Memcached Layer              |
+        |-------------------------------------------|
+        |  Storage: In-memory key-value cache        |
+        |  Model: Simple strings / binary values     |
+        |  Expiration: TTL-based item expiry         |
+        |  Distribution: Client-side hashing         |
+        |  Persistence: None                         |
+        |  Best use: Disposable database cache        |
+        +---------------------+---------------------+
+                              |
+                              | cache miss
+                              v
+                    +-------------------+
+                    | Primary Database  |
+                    | Source of Truth   |
+                    +-------------------+</pre></div>
+<h2 id="concepts">Concepts<a class="hd-anchor" href="#concepts" aria-label="Link to this section">#</a></h2>
+<p>Memcached is deliberately minimal. Its simplicity is one of its main strengths. It works well when the application needs a fast, shared, distributed cache and does not need advanced Redis-style features.</p>
+<h3 id="in-memory-cache">In-Memory Cache<a class="hd-anchor" href="#in-memory-cache" aria-label="Link to this section">#</a></h3>
+<p>Memcached stores data in RAM. This makes it much faster than reading from disk or repeatedly executing database queries.</p>
+<p>Example database query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, name, price
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">8842</span>;</code></pre></div>
+<p>Example cached value in Memcached:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8842</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example cache behavior:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If the key is missing, the application queries the database and stores the result in Memcached for future requests.</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">75</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Memcached should not be treated as durable storage. It can lose data when a node restarts, when memory fills up, or when items expire.</p>
+<h3 id="simple-key-value-model">Simple Key-Value Model<a class="hd-anchor" href="#simple-key-value-model" aria-label="Link to this section">#</a></h3>
+<p>Memcached stores data by key. Each key maps to a value, which is usually a string, serialized object, JSON blob, or binary payload.</p>
+<p>Example keys:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>product:8842:details
+user:1001:profile
+dashboard:orders:last_30_days
+category:7:popular_products</pre></div>
+<p>Example command style:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>set product:8842:details 0 300 52
+{&quot;id&quot;:8842,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:29.99}</pre></div>
+<p>Example retrieval:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>get product:8842:details</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>VALUE product:8842:details 0 52
+{&quot;id&quot;:8842,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:29.99}
+END</pre></div>
+<p>The application is responsible for serialization and deserialization. Memcached does not understand the structure of your value.</p>
+<p>Example application interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;serializedFormat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;JSON&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;applicationParsesValue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="ttl-and-expiration">TTL and Expiration<a class="hd-anchor" href="#ttl-and-expiration" aria-label="Link to this section">#</a></h3>
+<p>Memcached supports expiration times. When setting a key, the application can provide a TTL. After the TTL expires, the item is no longer returned.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>set product:8842:details 0 300 52
+{&quot;id&quot;:8842,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:29.99}</pre></div>
+<p>This stores the product details for 300 seconds.</p>
+<p>Example TTL design:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;productDetails&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;categoryLists&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dashboardAggregates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;15 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;referenceData&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1 hour&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Memcached can also evict items before their TTL expires if memory is full. This is why cached data must always be rebuildable from the database or another source of truth.</p>
+<h3 id="client-side-distribution">Client-Side Distribution<a class="hd-anchor" href="#client-side-distribution" aria-label="Link to this section">#</a></h3>
+<p>Memcached does not have built-in clustering in the same way Redis Cluster does. In most deployments, the client library distributes keys across multiple Memcached servers using hashing.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>hash(product:8842:details) -&gt; memcached-node-2
+hash(user:1001:profile)    -&gt; memcached-node-1
+hash(category:7:popular)   -&gt; memcached-node-3</pre></div>
+<p>Diagram:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>        +-------------+
+        | Application |
+        +------+------+
+               |
+       client-side hashing
+               |
+   +-----------+-----------+
+   |           |           |
+   v           v           v
++------+    +------+    +------+
+| MC 1 |    | MC 2 |    | MC 3 |
++------+    +------+    +------+</pre></div>
+<p>Example routing output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;selectedNode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memcached-node-2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;method&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;client-side hashing&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Many clients use consistent hashing so that adding or removing a Memcached node remaps only a portion of keys rather than the entire keyspace.</p>
+<h3 id="memcached-data-model">Memcached Data Model<a class="hd-anchor" href="#memcached-data-model" aria-label="Link to this section">#</a></h3>
+<p>Memcached has a much simpler data model than Redis. It stores opaque values. The server does not provide lists, sets, sorted sets, hashes, streams, or server-side querying.</p>
+<h3 id="strings-and-serialized-objects">Strings and Serialized Objects<a class="hd-anchor" href="#strings-and-serialized-objects" aria-label="Link to this section">#</a></h3>
+<p>Most Memcached values are strings or serialized objects.</p>
+<p>Example JSON value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;plan&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;premium&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Stored under:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>user:1001:profile</pre></div>
+<p>Example application pseudo-code:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">profile = memcached.get(<span class="hljs-string">&quot;user:1001:profile&quot;</span>)
+
+<span class="hljs-keyword">if</span> profile <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+    profile = db.query_one(
+        <span class="hljs-string">&quot;SELECT id, name, plan FROM users WHERE id = %s&quot;</span>,
+        [<span class="hljs-number">1001</span>]
+    )
+    memcached.<span class="hljs-built_in">set</span>(<span class="hljs-string">&quot;user:1001:profile&quot;</span>, json.dumps(profile), expire=<span class="hljs-number">300</span>)
+
+<span class="hljs-keyword">return</span> json.loads(profile)</code></pre></div>
+<p>Example first request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;storedInMemcached&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example second request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="numeric-counters">Numeric Counters<a class="hd-anchor" href="#numeric-counters" aria-label="Link to this section">#</a></h3>
+<p>Memcached supports atomic increment and decrement operations for numeric values. This is useful for counters, lightweight rate limiting, and temporary metrics.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>set page:123:views 0 3600 1
+0
+
+incr page:123:views 1</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1</pre></div>
+<p>Example use:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rate_limit:ip:203.0.113.10&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;windowSeconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">60</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Counters in Memcached are temporary. They are not durable and should not be used as the only source of truth for important business data.</p>
+<h3 id="cas-compare-and-swap">CAS: Compare-And-Swap<a class="hd-anchor" href="#cas-compare-and-swap" aria-label="Link to this section">#</a></h3>
+<p>Memcached supports CAS, or compare-and-swap, for optimistic concurrency. CAS lets a client update a value only if it has not changed since the client last read it.</p>
+<p>Example flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1. Client reads key with gets.
+2. Memcached returns value plus CAS token.
+3. Client modifies value.
+4. Client writes using cas token.
+5. Write succeeds only if token still matches.</pre></div>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>gets user:1001:profile
+VALUE user:1001:profile 0 38 927364
+{&quot;id&quot;:1001,&quot;name&quot;:&quot;Alice&quot;,&quot;visits&quot;:3}
+END</pre></div>
+<p>The last number is the CAS token.</p>
+<p>Example CAS update:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>cas user:1001:profile 0 300 38 927364
+{&quot;id&quot;:1001,&quot;name&quot;:&quot;Alice&quot;,&quot;visits&quot;:4}</pre></div>
+<p>Example successful output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>STORED</pre></div>
+<p>Example failed output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>EXISTS</pre></div>
+<p><code>EXISTS</code> means another client updated the value first. The application should reread and retry if appropriate.</p>
+<h2 id="memory-management">Memory Management<a class="hd-anchor" href="#memory-management" aria-label="Link to this section">#</a></h2>
+<p>Memcached is designed around fixed memory allocation. When you start Memcached, you assign a memory limit. Memcached uses that memory for cached items and evicts old items when needed.</p>
+<h3 id="slab-allocator">Slab Allocator<a class="hd-anchor" href="#slab-allocator" aria-label="Link to this section">#</a></h3>
+<p>Memcached uses a slab allocator. It divides memory into slab classes for different item sizes. This reduces fragmentation and makes memory allocation fast.</p>
+<p>Conceptual layout:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Memcached Memory
+
++--------------------+
+| Slab Class 1       | small items
++--------------------+
+| Slab Class 2       | medium items
++--------------------+
+| Slab Class 3       | larger items
++--------------------+</pre></div>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;smallItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user session IDs&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mediumItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;profile JSON&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;largeItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dashboard result blobs&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is one reason Memcached is efficient for simple caching workloads.</p>
+<h3 id="eviction">Eviction<a class="hd-anchor" href="#eviction" aria-label="Link to this section">#</a></h3>
+<p>When memory is full, Memcached evicts items. Its traditional eviction policy is based on least recently used behavior within slab classes.</p>
+<p>Example eviction:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;evictedKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:old:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memory pressure&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;slabClass&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;medium&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Eviction does not mean an error occurred. It is normal behavior for a cache. The application should treat evicted keys as cache misses and reload from the database.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheMissReason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;evicted&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fallback&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;query database and repopulate cache&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If evictions are very frequent, the cache may be undersized or storing data that is not useful enough.</p>
+<h3 id="value-size">Value Size<a class="hd-anchor" href="#value-size" aria-label="Link to this section">#</a></h3>
+<p>Memcached is optimized for relatively small values. The default maximum item size is commonly 1 MB, though it can be configured.</p>
+<p>Example poor fit:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;report:huge_export&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;valueSize&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;20MB&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;problem&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;too large for typical Memcached usage&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Better approach:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;largeReportStoredIn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object storage or database&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;memcachedStores&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;small metadata or precomputed summary&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Memcached works best when caching compact values that are frequently reused.</p>
+<h2 id="using-memcached-as-a-database-cache">Using Memcached as a Database Cache<a class="hd-anchor" href="#using-memcached-as-a-database-cache" aria-label="Link to this section">#</a></h2>
+<p>Memcached is most often used to cache database query results. This is its strongest and most common use case.</p>
+<h3 id="cache-aside-pattern">Cache-Aside Pattern<a class="hd-anchor" href="#cache-aside-pattern" aria-label="Link to this section">#</a></h3>
+<p>The cache-aside pattern is the standard Memcached pattern. The application controls the cache.</p>
+<p>Flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1. Application needs product details.
+2. Check Memcached.
+3. If hit, return cached value.
+4. If miss, query database.
+5. Store result in Memcached.
+6. Return result.</pre></div>
+<p>Example pseudo-code:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_product</span>(<span class="hljs-params">product_id</span>):
+    key = <span class="hljs-string">f&quot;product:<span class="hljs-subst">{product_id}</span>:details&quot;</span>
+
+    cached = memcached.get(key)
+    <span class="hljs-keyword">if</span> cached <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> json.loads(cached)
+
+    product = db.query_one(
+        <span class="hljs-string">&quot;&quot;&quot;
+        SELECT id, name, price, stock_count
+        FROM products
+        WHERE id = %s
+        &quot;&quot;&quot;</span>,
+        [product_id]
+    )
+
+    memcached.<span class="hljs-built_in">set</span>(key, json.dumps(product), expire=<span class="hljs-number">300</span>)
+    <span class="hljs-keyword">return</span> product</code></pre></div>
+<p>Example cache miss:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQuery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;executed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;memcachedSet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example cache hit:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQuery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;skipped&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This reduces repeated database reads for popular records.</p>
+<h3 id="caching-single-row-queries">Caching Single-Row Queries<a class="hd-anchor" href="#caching-single-row-queries" aria-label="Link to this section">#</a></h3>
+<p>Single-row primary-key lookups are excellent candidates for Memcached.</p>
+<p>Example SQL:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, username, display_name
+<span class="hljs-keyword">FROM</span> users
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1001</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>user:1001:profile</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;username&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;display_name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This avoids repeating the same database query whenever the user appears in comments, posts, messages, or profile pages.</p>
+<h3 id="caching-expensive-list-queries">Caching Expensive List Queries<a class="hd-anchor" href="#caching-expensive-list-queries" aria-label="Link to this section">#</a></h3>
+<p>Memcached can store results of expensive list queries, as long as the cache key includes all important query parameters.</p>
+<p>Example SQL:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, name, price
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> category_id <span class="hljs-operator">=</span> <span class="hljs-number">7</span> <span class="hljs-keyword">AND</span> active <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> popularity <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">20</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>products:category:7:active:true:sort:popularity:limit:20</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8842</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9910</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;USB-C Dock&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">79.99</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>If the query changes, the key must change. For example, sorting by price needs a different key.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>products:category:7:active:true:sort:price_asc:limit:20</pre></div>
+<h3 id="caching-aggregates">Caching Aggregates<a class="hd-anchor" href="#caching-aggregates" aria-label="Link to this section">#</a></h3>
+<p>Memcached works well for expensive aggregate query results.</p>
+<p>Example SQL:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span>
+  <span class="hljs-type">DATE</span>(created_at) <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>,
+  <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> order_count,
+  <span class="hljs-built_in">SUM</span>(total) <span class="hljs-keyword">AS</span> revenue
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> created_at <span class="hljs-operator">&gt;=</span> <span class="hljs-built_in">CURRENT_DATE</span> <span class="hljs-operator">-</span> <span class="hljs-type">INTERVAL</span> <span class="hljs-string">&#x27;30 days&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-type">DATE</span>(created_at)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>dashboard:orders:last_30_days</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-01&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;order_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">892</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">45210.75</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-02&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;order_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">914</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">46883.20</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>Example benefit:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;dashboardRequestsPerMinute&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">300</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttlSeconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">300</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueriesAvoided&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;many repeated aggregate scans&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Aggregate caching is useful when dashboards are read frequently but can tolerate slightly stale data.</p>
+<h3 id="caching-reference-tables">Caching Reference Tables<a class="hd-anchor" href="#caching-reference-tables" aria-label="Link to this section">#</a></h3>
+<p>Reference tables are strong Memcached candidates because they change rarely and are read often.</p>
+<p>Example SQL:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> code, name, currency
+<span class="hljs-keyword">FROM</span> countries;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>ref:countries</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;DE&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;US&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;United States&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;USD&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example use:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;countryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DE&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;countryName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memcached&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Reference data can often have long TTLs because it changes infrequently.</p>
+<h2 id="cache-invalidation">Cache Invalidation<a class="hd-anchor" href="#cache-invalidation" aria-label="Link to this section">#</a></h2>
+<p>Memcached does not automatically know when the database changes. The application must delete or refresh cached values when underlying database rows change.</p>
+<h3 id="delete-on-write">Delete on Write<a class="hd-anchor" href="#delete-on-write" aria-label="Link to this section">#</a></h3>
+<p>A common strategy is to delete cache entries after updating the database. The next read repopulates the cache.</p>
+<p>Example database update:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">8842</span>;</code></pre></div>
+<p>Example invalidation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>delete product:8842:details
+delete products:category:7:active:true:sort:popularity:limit:20</pre></div>
+<p>Example result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;databaseUpdated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheKeysDeleted&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;products:category:7:active:true:sort:popularity:limit:20&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Deleting is often safer than trying to update every cached copy because the next read will rebuild from the database.</p>
+<h3 id="ttl-based-invalidation">TTL-Based Invalidation<a class="hd-anchor" href="#ttl-based-invalidation" aria-label="Link to this section">#</a></h3>
+<p>TTL-based invalidation lets cached values expire automatically.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>set dashboard:orders:last_30_days 0 300 4096
+...</pre></div>
+<p>This keeps the dashboard result for 5 minutes.</p>
+<p>Example trade-off:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ttl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fewer database queries&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dashboard may show data up to 5 minutes stale&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>TTL-based invalidation is simple, but it allows temporary staleness.</p>
+<h3 id="versioned-keys">Versioned Keys<a class="hd-anchor" href="#versioned-keys" aria-label="Link to this section">#</a></h3>
+<p>Versioned keys avoid stale data when the cached format changes.</p>
+<p>Old key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>v1:user:1001:profile</pre></div>
+<p>New key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>v2:user:1001:profile</pre></div>
+<p>Example result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;oldCacheIgnored&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;newKeyUsed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v2:user:1001:profile&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is useful when application code changes the shape of cached JSON or serialized objects.</p>
+<h2 id="common-usage-patterns">Common Usage Patterns<a class="hd-anchor" href="#common-usage-patterns" aria-label="Link to this section">#</a></h2>
+<p>Memcached is intentionally narrow, but it is very effective in the right roles.</p>
+<h3 id="database-query-cache">Database Query Cache<a class="hd-anchor" href="#database-query-cache" aria-label="Link to this section">#</a></h3>
+<p>This is the primary Memcached use case.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;query&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SELECT id, name, price FROM products WHERE id = 8842&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;300 seconds&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The database remains the source of truth. Memcached only stores a temporary copy.</p>
+<h3 id="session-cache">Session Cache<a class="hd-anchor" href="#session-cache" aria-label="Link to this section">#</a></h3>
+<p>Memcached can store session data, although Redis is often chosen when persistence or richer features are needed.</p>
+<p>Example key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>session:abc123</pre></div>
+<p>Example value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;csrf_token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;token-value&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;expires_at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:30:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If Memcached loses session data, users may be logged out. This may be acceptable for some applications but not others.</p>
+<h3 id="fragment-or-page-cache">Fragment or Page Cache<a class="hd-anchor" href="#fragment-or-page-cache" aria-label="Link to this section">#</a></h3>
+<p>Memcached can store rendered HTML fragments or full pages.</p>
+<p>Example key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>page:/products/8842</pre></div>
+<p>Example value:</p>
+<div class="blk code"><div class="blk-h"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;product&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Laptop Stand<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>$29.99<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Example benefit:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;templateRenderingSkipped&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQuerySkipped&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;servedFrom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memcached&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is useful for high-traffic pages that are expensive to render.</p>
+<h3 id="lightweight-rate-limiting">Lightweight Rate Limiting<a class="hd-anchor" href="#lightweight-rate-limiting" aria-label="Link to this section">#</a></h3>
+<p>Memcached counters can support simple rate limiting.</p>
+<p>Example flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Key: rate:ip:203.0.113.10
+TTL: 60 seconds
+Increment on each request
+Reject when count &gt; 100</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.10&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">84</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;limit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">100</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;allowed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For complex or high-assurance rate limiting, Redis Lua scripts or a dedicated rate-limit service may be better.</p>
+<h2 id="memcached-vs-redis">Memcached vs Redis<a class="hd-anchor" href="#memcached-vs-redis" aria-label="Link to this section">#</a></h2>
+<p>Memcached and Redis are often compared because both are used as in-memory caches. Their design goals are different.</p>
+<div class="tbl"><table><thead><tr>
+<th>Feature</th>
+<th>Memcached</th>
+<th>Redis</th>
+</tr>
+</thead><tbody><tr>
+<td>Main purpose</td>
+<td>Simple distributed cache</td>
+<td>Data structure store, cache, broker, lightweight database</td>
+</tr>
+<tr>
+<td>Data model</td>
+<td>Key-value blobs</td>
+<td>Strings, hashes, lists, sets, sorted sets, streams</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>None</td>
+<td>RDB and AOF available</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Client-side hashing</td>
+<td>Redis Cluster hash slots</td>
+</tr>
+<tr>
+<td>Replication</td>
+<td>Not built-in like Redis</td>
+<td>Built-in primary-replica</td>
+</tr>
+<tr>
+<td>Pub/Sub</td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Streams</td>
+<td>Not supported</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Scripting</td>
+<td>Not supported</td>
+<td>Lua / functions</td>
+</tr>
+<tr>
+<td>Memory model</td>
+<td>Slab allocator</td>
+<td>More varied structures and encodings</td>
+</tr>
+<tr>
+<td>Operational complexity</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Disposable database cache</td>
+<td>Richer caching and data-structure use cases</td>
+</tr>
+</tbody></table></div>
+<p>Example decision:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;chooseMemcachedWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;you need a simple cache&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;values are small serialized blobs&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;data is disposable&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you want low operational complexity&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;chooseRedisWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;you need sorted sets or hashes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need persistence&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need streams or pub/sub&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need atomic server-side logic&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Memcached is often the better choice when the use case is simply “cache database query result by key.” Redis is better when the cache also needs richer behavior.</p>
+<h2 id="monitoring-and-maintenance">Monitoring and Maintenance<a class="hd-anchor" href="#monitoring-and-maintenance" aria-label="Link to this section">#</a></h2>
+<p>Memcached should be monitored because cache health directly affects database load and application latency.</p>
+<p>Useful command:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>stats</pre></div>
+<p>Example metrics:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;curr_items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number of currently stored items&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bytes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memory currently used&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;limit_maxbytes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;configured memory limit&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;get_hits&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;successful cache reads&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;get_misses&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cache misses&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evictions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;items removed due to memory pressure&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;curr_connections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;current client connections&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Important metrics include:</p>
+<ul>
+<li>Hit ratio.</li>
+<li>Miss ratio.</li>
+<li>Eviction count.</li>
+<li>Memory usage.</li>
+<li>Current connections.</li>
+<li>Item count.</li>
+<li>Network throughput.</li>
+<li>Get/set command rates.</li>
+<li>Database load during cache misses.</li>
+</ul>
+<p>Example monitoring output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;hitRatio&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;88%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;memoryUsage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;76%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evictionsLastHour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">320</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;getMissesLastHour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">45000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;healthy&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If hit ratio is low, the cache may not be storing the right data, TTLs may be too short, or keys may be poorly designed.</p>
+<p>If evictions are high, the cache may need more memory or better item selection.</p>
+<h2 id="failure-behavior">Failure Behavior<a class="hd-anchor" href="#failure-behavior" aria-label="Link to this section">#</a></h2>
+<p>Memcached should be treated as an optional acceleration layer. The application should keep working if Memcached is unavailable, although it may be slower.</p>
+<p>Example failure:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;memcached&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;unavailable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fallback&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;query database&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userImpact&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;higher latency&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The danger is that if Memcached fails under heavy traffic, the database may suddenly receive a large number of requests.</p>
+<p>Example failure cascade:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cache_cluster_down&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseTrafficBefore&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5k qps&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseTrafficAfter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;80k qps&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;database overload&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Mitigations include:</p>
+<ul>
+<li>Database query limits.</li>
+<li>Circuit breakers.</li>
+<li>Request coalescing.</li>
+<li>Stale cache fallback where possible.</li>
+<li>Gradual cache warmup.</li>
+<li>Avoiding simultaneous expiration of many hot keys.</li>
+</ul>
+<h2 id="security-considerations">Security Considerations<a class="hd-anchor" href="#security-considerations" aria-label="Link to this section">#</a></h2>
+<p>Memcached should not be exposed to the public internet. It has historically been abused in amplification attacks when publicly reachable over UDP.</p>
+<p>Basic security practices:</p>
+<ul>
+<li>Bind Memcached to private interfaces.</li>
+<li>Use firewall rules or security groups.</li>
+<li>Disable UDP if not needed.</li>
+<li>Restrict access to trusted application servers.</li>
+<li>Do not store sensitive data unless encrypted by the application.</li>
+<li>Use SASL authentication if supported and required.</li>
+<li>Place Memcached inside private networks only.</li>
+</ul>
+<p>Example safe network posture:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;publicInternetAccessible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;allowedClients&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;app-server-subnet&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;udpEnabled&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sensitiveDataStored&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example risky posture:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;port&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">11211</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;publicInternetAccessible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;critical&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Because Memcached is a cache, applications often put user profiles, sessions, or rendered content in it. Treat this data as sensitive if it contains private information.</p>
+<h2 id="best-practices">Best Practices<a class="hd-anchor" href="#best-practices" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Use Memcached for disposable cached data</strong>  The database or source service should remain the source of truth.</li>
+<li><strong>Cache repeated database reads</strong> Focus on primary-key lookups, expensive list queries, aggregates, and reference data.</li>
+<li><strong>Design clear cache keys</strong> Include entity type, ID, filters, sorting, pagination, tenant, and schema version where needed.</li>
+<li><strong>Set appropriate TTLs</strong> Use shorter TTLs for frequently changing data and longer TTLs for stable reference data.</li>
+<li><strong>Invalidate on writes</strong> Delete affected keys after database updates.</li>
+<li><strong>Avoid huge values</strong> Memcached is best for compact serialized values, not large files or reports.</li>
+<li><strong>Monitor hit ratio and evictions</strong> A cache with low hit ratio or high eviction rate may not be helping enough.</li>
+<li><strong>Prepare for cache failure</strong> Applications should degrade gracefully when Memcached is unavailable.</li>
+<li><strong>Use consistent hashing</strong> This reduces key remapping when cache nodes are added or removed.</li>
+<li><strong>Keep it private</strong> Never expose Memcached directly to the internet.</li>
+</ol>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">LiveJournal (2003)</div><h3>Where memcached began</h3><p>Brad Fitzpatrick wrote memcached in 2003 for LiveJournal, whose MySQL databases couldn't keep up with read traffic. Spare RAM across web servers became one big distributed cache. Facebook, Wikipedia, YouTube and many others adopted it.</p><p class="takeaway"><b>Takeaway:</b> A simple, distributed memory cache can unlock a struggling database.</p></div><div class="case"><div class="lab">Facebook</div><h3>Thousands of memcached servers</h3><p>Facebook's memcache paper describes a deployment handling billions of requests per second across clusters and regions, with client-side consistent hashing, a proxy (mcrouter) for routing and replication, and invalidations driven by database commit logs so caches in other regions also get deletes.</p><p class="takeaway"><b>Takeaway:</b> At scale the cache needs its own routing, replication and invalidation pipeline.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-memcached">All interview questions →</a></p><div class="iq" data-iq="memcached:i0" data-topic="memcached" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Memcached</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is memcached and how is it different from Redis?</p>
+<textarea id="ans-memcached-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Memcached is a simple, multi-threaded, in-memory key-value cache: strings in, strings out, with TTLs and LRU eviction, and no persistence or replication. Redis adds rich data structures, persistence, replication, pub/sub, scripting and transactions. Memcached is a good fit for plain caching at high throughput; Redis for anything needing structures or durability.</div><div class="fb" hidden></div></div><div class="iq" data-iq="memcached:i1" data-topic="memcached" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Memcached</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How is data distributed across several memcached servers?</p>
+<textarea id="ans-memcached-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Memcached servers don't talk to each other. The <b>client</b> hashes each key to pick a server, usually with consistent hashing so adding or removing a server only remaps a small share of keys. If a server dies, its keys simply miss and are reloaded from the database.</div><div class="fb" hidden></div></div><div class="iq" data-iq="memcached:i2" data-topic="memcached" data-sec="05" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Memcached</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is the slab allocator, and what problem can it cause?</p>
+<textarea id="ans-memcached-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Memcached divides memory into slab classes of fixed chunk sizes to avoid fragmentation. Each item goes into the smallest chunk that fits. If item sizes change over time, memory can be locked into slab classes that are no longer used ("slab calcification"), so evictions happen even though memory looks free. Modern versions rebalance slabs automatically.</div><div class="fb" hidden></div></div><div class="iq" data-iq="memcached:i3" data-topic="memcached" data-sec="05" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Memcached</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">A memcached node dies and database load spikes. How would you design for this?</p>
+<textarea id="ans-memcached-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Expect node loss: use consistent hashing so only that node's keys miss; protect the DB with request coalescing or leases for hot keys; consider replicating hot keys (mcrouter pools) or a "gutter" pool that temporarily takes over a dead node's keys with short TTLs; size the database for a realistic cold-cache rate; and warm replacement nodes gradually.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-05" data-proj="sec-05" data-steps="10" style="--sc:#C2373B;--sc-bg:#FBE6E6"><div class="proj-h"><div><div class="lab">Caching · practice project</div><h3>Make a slow API fast with Redis: cache-aside, stampede protection and HTTP caching</h3><p class="stack">Node.js · Express · PostgreSQL · Redis (ioredis) · autocannon</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Measure a deliberately slow product API, then layer caching on it the right way and prove each gain.</p><a class="btn-s solid" href="projects.html#proj-sec-05">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="memcached"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. Who decides which Memcached server holds a key?</p><div class="opts"><button type="button">The client library, via hashing</button><button type="button">The database</button><button type="button">DNS</button><button type="button">The servers vote</button></div><div class="why" hidden>Distribution is client-side.</div></div><div class="qq" data-a="3"><p class="qt">2. A Memcached node restarts. What happens to its data?</p><div class="opts"><button type="button">It is restored from disk</button><button type="button">It moves to Redis</button><button type="button">It replicates from a peer</button><button type="button">It's gone; requests become cache misses</button></div><div class="why" hidden>Memcached keeps everything in memory only.</div></div><div class="qq" data-a="0"><p class="qt">3. Why use consistent hashing with Memcached?</p><div class="opts"><button type="button">Adding or removing a node only remaps a small share of keys</button><button type="button">Encryption</button><button type="button">It's required by HTTP</button><button type="button">Faster TLS</button></div><div class="why" hidden>Plain modulo hashing would invalidate almost everything.</div></div></section><section class="mynotes" id="my-notes" data-notes="memcached">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="memcached">Add to my review deck</button><a class="btn-s" href="review.html#practice-memcached">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-memcached" class="visually-hidden">My notes for Memcached</label><textarea id="note-memcached" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="database-caching.html"><div class="dir">← Previous</div><div class="nm">Database Caching</div></a><a class="next" href="http-caching.html"><div class="dir">Next →</div><div class="nm">HTTP Caching</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a><a class="chip" href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-05">4 Caching examples</a>. Ready to test yourself? <a href="test-05.html">Take the Caching section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#memory-management">Memory Management</a></li><li><a href="#using-memcached-as-a-database-cache">Using Memcached as a Database Cache</a></li><li><a href="#cache-invalidation">Cache Invalidation</a></li><li><a href="#common-usage-patterns">Common Usage Patterns</a></li><li><a href="#memcached-vs-redis">Memcached vs Redis</a></li><li><a href="#monitoring-and-maintenance">Monitoring and Maintenance</a></li><li><a href="#failure-behavior">Failure Behavior</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

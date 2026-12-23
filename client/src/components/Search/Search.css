@@ -1,0 +1,12 @@
+.search { position: relative; flex: 1; max-width: 460px; margin-left: auto; min-width: 0; }
+.search input { width: 100%; font: inherit; font-size: 15px; padding: 8px 12px 8px 34px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.search input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
+.results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(21, 32, 51, .14); max-height: 70vh; overflow: auto; padding: 6px; z-index: 40; min-width: min(360px, calc(100vw - 32px)); }
+.results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.results a.sel { background: var(--tint); }
+.results .r-t { font-weight: 700; font-size: 15px; }
+.results .r-s { font-size: 13px; color: var(--muted); }
+.results mark { background: #FFE9A8; color: inherit; border-radius: 2px; }
+.results .empty { padding: 10px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { .results { position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 4px); } }

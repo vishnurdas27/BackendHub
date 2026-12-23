@@ -1,0 +1,49 @@
+.rm-sum { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14.5px; color: var(--ink-2); margin: 0 0 14px; }
+.rm-sum b { font-family: var(--f-display); }
+.rm-track { list-style: none; margin: 0; padding: 6px 2px 14px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; overflow-x: auto; scrollbar-width: thin; }
+.rm-track::before { content: ""; position: absolute; left: 6%; right: 6%; top: 31px; height: 3px; background: var(--line); border-radius: 2px; }
+.rm-track li { position: relative; min-width: 0; }
+.rm-track button { width: 100%; font: inherit; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 2px 8px; color: var(--ink); border-radius: 12px; }
+.rm-track button[aria-selected="true"] { background: var(--paper); box-shadow: 0 0 0 1.5px var(--accent) inset; }
+.rm-track button:hover .rm-ring { transform: scale(1.06); }
+.rm-ring { --p: 0; width: 52px; height: 52px; border-radius: 50%; margin-top: 6px; display: grid; place-items: center; background: conic-gradient(var(--good) calc(var(--p) * 1%), var(--tint) 0); position: relative; transition: transform .15s; }
+.rm-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--paper); }
+.rm-ring b { position: relative; font-family: var(--f-display); font-size: 1.05rem; }
+.rm-track li.done .rm-ring::before { background: var(--good); }
+.rm-track li.done .rm-ring b { color: #fff; }
+.rm-track li.cur .rm-ring { box-shadow: 0 0 0 4px var(--accent-soft); }
+.rm-track li.cur .rm-ring b { color: var(--accent); }
+.rm-t { font-weight: 700; font-size: 13.5px; line-height: 1.25; text-align: center; text-wrap: balance; }
+.rm-track small { font-size: 12px; color: var(--muted); text-align: center; }
+.rm-track li.cur small { color: var(--accent); font-weight: 700; }
+.rm-detail { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.rm-dh { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 28px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.rm-dh h3 { font-family: var(--f-display); font-size: 1.6rem; margin: 2px 0 4px; letter-spacing: -.01em; }
+.rm-dh p { margin: 0; color: var(--ink-2); }
+.rm-dh .lab { color: var(--muted); }
+.rm-dp { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.rm-dp .bar { height: 8px; background: var(--tint); border-radius: 99px; overflow: hidden; }
+.rm-dp .bar i { display: block; height: 100%; background: var(--good); transition: width .4s; }
+.rm-dp .btn { text-align: center; padding: 9px 14px; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rm-done { color: var(--good); font-weight: 700; }
+.rm-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-top: 16px; }
+.rm-cols h4 { font-family: var(--f-display); font-size: 1rem; margin: 0 0 10px; }
+.rm-opt { margin-top: 10px; font-size: 14px; }
+.rm-opt summary { cursor: pointer; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.rm-labs, .rm-chk { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rm-labs a { display: flex; gap: 8px; align-items: center; text-decoration: none; color: var(--ink); font-size: 14.5px; padding: 4px 6px; border-radius: 8px; }
+.rm-labs a:hover { background: var(--tint); }
+.rm-labs i { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--line); flex: none; }
+.rm-labs span { flex: 1; min-width: 0; }
+.rm-chk a { font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.rm-chk a:hover { text-decoration: underline; }
+.rm-none { color: var(--muted); font-size: 14px; margin: 0; }
+.rm-pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rm-pager .btn-s:disabled { opacity: .4; cursor: default; }
+@media (max-width: 900px) {
+  .rm-track { grid-template-columns: repeat(8, 112px); scroll-snap-type: x mandatory; }
+  .rm-track li { scroll-snap-align: center; }
+  .rm-track::before { left: 56px; right: 56px; }
+  .rm-dh, .rm-cols { grid-template-columns: minmax(0, 1fr); }
+  .rm-detail { padding: 16px; }
+}

@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<div style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #DCE2EC;font:600 14px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:10px max(16px, env(safe-area-inset-left, 0px));display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)))"><a href="index.html" style="color:#152033;text-decoration:none;font-weight:800">← Backend Hub</a><span style="color:#5A6678">Interactive lesson</span><a href="rest.html" style="margin-left:auto;color:#2347C9">Full REST notes, interview questions &amp; project</a></div>
+<title>REST API Field Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: study notebook — sticky contents rail on the left, one readable column, HTTP-method colors as the visual language */
+:root{
+  color-scheme: light;
+  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
+  --accent:#2347C9; --accent-soft:#E3E9FB;
+  --get:#16865A; --get-bg:#E2F4EB;
+  --post:#2347C9; --post-bg:#E3E9FB;
+  --put:#B46A00; --put-bg:#FBEFD9;
+  --patch:#7A3FC4; --patch-bg:#F0E7FB;
+  --del:#C2373B; --del-bg:#FBE4E4;
+  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#8FB4FF; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:32px 80px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* contents rail */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+.rail h2{font-family:var(--f-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px}
+.rail a:hover{background:var(--tint)}
+.rail a .tick{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.rail a.done .tick{background:var(--get);border-color:var(--get)}
+.progress{margin-top:16px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.bar{height:6px;background:var(--tint);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--get);width:0;transition:width .3s}
+@media (max-width:900px){
+  .rail{position:static;max-height:none;margin-bottom:24px}
+  .rail details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+}
+.rail summary{cursor:pointer;font-weight:700}
+@media (min-width:901px){.rail summary{display:none}}
+
+main{min-width:0}
+.hero{padding-block:8px 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.3em 0 .35em;text-wrap:balance}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--ink);margin:0}
+.methods-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+section{padding-block:36px;border-bottom:1px solid var(--line)}
+section > *{max-width:72ch}
+section > .wide{max-width:none}
+h2.sec{font-family:var(--f-display);font-weight:700;font-size:1.85rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2.sec .n{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);font-weight:400}
+h3{font-family:var(--f-display);font-size:1.25rem;margin:1.6em 0 .4em}
+p{margin:.6em 0}
+.done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--get-bg);border-color:var(--get);color:var(--get);font-weight:700}
+
+/* method pills */
+.m{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;letter-spacing:.02em;white-space:nowrap}
+.m.get{color:var(--get);background:var(--get-bg)} .m.post{color:var(--post);background:var(--post-bg)}
+.m.put{color:var(--put);background:var(--put-bg)} .m.patch{color:var(--patch);background:var(--patch-bg)}
+.m.del{color:var(--del);background:var(--del-bg)} .m.other{color:var(--muted);background:var(--tint)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:4px}
+
+/* callouts */
+.analogy,.tip,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.98rem}
+.analogy{background:var(--paper);border:1px solid var(--line)}
+.analogy b.lbl,.tip b.lbl,.warn b.lbl{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.analogy b.lbl{color:var(--accent)}
+.tip{background:var(--get-bg)} .tip b.lbl{color:var(--get)}
+.warn{background:var(--put-bg)} .warn b.lbl{color:var(--put)}
+
+/* code */
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.k{color:var(--code-key)} .s{color:var(--code-str)} .num{color:var(--code-num)} .c{color:var(--code-dim)}
+.codehead{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 -8px}
+
+/* tables */
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;background:var(--tint);font-size:14px}
+tr:last-child td{border-bottom:none}
+td.y{color:var(--get);font-weight:700} td.no{color:var(--del);font-weight:700}
+
+/* diagrams */
+figure{margin:20px 0}
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .mono{font-family:var(--f-mono)}
+svg .box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+svg .box-a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .box-g{fill:var(--get-bg);stroke:var(--get);stroke-width:1.5}
+svg .box-p{fill:var(--put-bg);stroke:var(--put);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+svg .ln-a{stroke:var(--accent);stroke-width:2;fill:none}
+svg .ln-g{stroke:var(--get);stroke-width:2;fill:none}
+svg .muted{fill:var(--muted)}
+svg .acc{fill:var(--accent)} svg .grn{fill:var(--get)} svg .org{fill:var(--put)} svg .red{fill:var(--del)}
+.flowdot{fill:var(--accent)}
+
+/* principle grid */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pcard h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 4px}
+.pcard p{margin:0;font-size:.95rem;color:var(--muted)}
+.pcard .opt{font-family:var(--f-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:middle}
+
+/* tabs / explorers */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.codes{display:grid;gap:8px}
+.code-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.code-row .num-b{font-family:var(--f-mono);font-weight:600;font-size:15px;padding:4px 0;text-align:center;border-radius:6px}
+.c2{background:var(--get-bg);color:var(--get)} .c3{background:var(--accent-soft);color:var(--accent)}
+.c4{background:var(--put-bg);color:var(--put)} .c5{background:var(--del-bg);color:var(--del)}
+.code-row b{font-family:var(--f-display)}
+.code-row span{display:block;font-size:.93rem;color:var(--muted)}
+
+/* simulator */
+.sim{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+.sim-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sim select,.sim input,.sim textarea{font-family:var(--f-mono);font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sim input{flex:1 1 200px;min-width:0}
+.sim textarea{width:100%;min-height:70px;resize:vertical}
+.sim .send{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer}
+.sim .presets{display:flex;flex-wrap:wrap;gap:6px}
+.sim .presets button{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--tint);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sim-out > div{min-width:0}
+.sim-out h5{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sim-out pre{margin:0;min-height:120px;white-space:pre-wrap;word-break:break-word}
+.status-pill{font-family:var(--f-mono);font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.sim label{font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+
+/* pagination visual */
+.pages{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.pages span{width:26px;height:26px;border-radius:5px;background:var(--tint);font-family:var(--f-mono);font-size:11px;display:grid;place-items:center;color:var(--muted)}
+.pages span.on{background:var(--accent);color:#fff}
+.pages span.skip{background:var(--line);color:var(--muted);text-decoration:line-through}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
+.ctrl input[type=range]{accent-color:var(--accent)}
+
+/* quiz */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.q p.qt{font-weight:700;margin:0 0 10px}
+.q .opts{display:grid;gap:6px}
+.q button{font:inherit;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button.right{border-color:var(--get);background:var(--get-bg)}
+.q button.wrong{border-color:var(--del);background:var(--del-bg)}
+.q .why{font-size:.93rem;color:var(--muted);margin-top:8px}
+
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cheat div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.95rem}
+.cheat h4{margin:0 0 6px;font-family:var(--f-display)}
+ul.clean{padding-left:1.2em} ul.clean li{margin:.3em 0}
+footer{color:var(--muted);font-size:14px;padding-top:28px}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <details open>
+      <summary>Contents</summary>
+      <h2>Contents</h2>
+      <ol id="toc"></ol>
+      <div class="progress"><div style="font-size:13px"><b id="pct">0</b>% studied</div><div class="bar"><i id="barfill"></i></div></div>
+    </details>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Study notes · Web APIs · Beginner friendly</div>
+      <h1>REST APIs, explained from the ground up</h1>
+      <p class="lede">REST is the set of conventions most web and mobile apps use to talk to servers. Learn the ideas, see how a request travels, and try every method in the live playground below.</p>
+      <div class="methods-strip"><span class="m get">GET</span><span class="m post">POST</span><span class="m put">PUT</span><span class="m patch">PATCH</span><span class="m del">DELETE</span></div>
+    </header>
+
+    <!-- 1 -->
+    <section id="what" data-title="What is REST?">
+      <h2 class="sec"><span class="n">01</span>What is REST?</h2>
+      <p><b>REST</b> stands for <b>Representational State Transfer</b>. It is an <i>architectural style</i>, a set of rules for designing web services. It is not a library, a language or a protocol you install. Roy Fielding described it in his PhD dissertation in 2000, and today it is the default way apps expose data over HTTP.</p>
+      <p>Three ideas carry most of the weight:</p>
+      <ul class="clean">
+        <li>Everything is a <b>resource</b> with an address (a URL), like <code>/users/42</code>.</li>
+        <li>You act on resources with standard <b>HTTP methods</b>: <span class="m get">GET</span> to read, <span class="m post">POST</span> to create, and so on.</li>
+        <li>Each request is <b>stateless</b>: it carries everything the server needs to answer it.</li>
+      </ul>
+      <div class="analogy"><b class="lbl">Analogy · the restaurant</b>You (the <b>client</b>) don't walk into the kitchen. You give the waiter an order from a fixed menu (the <b>API</b>). The kitchen (the <b>server</b>) prepares it and the waiter brings back a plate (the <b>response</b>) plus a note like "here you go" or "sorry, we're out" (the <b>status code</b>). The waiter doesn't need to remember your last order, because every order slip is complete. That is statelessness.</div>
+      <p>The word "representation" matters: the server never hands you the actual database row. It sends a <i>representation</i> of it, usually JSON. The same post could be sent as JSON, XML or HTML.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 2 -->
+    <section id="flow" data-title="How a request travels">
+      <h2 class="sec"><span class="n">02</span>How a request travels</h2>
+      <p>Every REST interaction is a round trip with three stages. The client prepares a request, the server processes it, and the client uses the response.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 300" role="img" aria-label="Request and response flow between client and server">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker></defs>
+            <text x="110" y="24" text-anchor="middle" font-weight="700" font-size="15">CLIENT</text>
+            <text x="110" y="42" text-anchor="middle" class="muted" font-size="12">browser, mobile app, curl</text>
+            <text x="710" y="24" text-anchor="middle" font-weight="700" font-size="15">SERVER</text>
+            <text x="710" y="42" text-anchor="middle" class="muted" font-size="12">your Express / Django API</text>
+            <rect x="20" y="62" width="180" height="84" rx="10" class="box-a"/>
+            <text x="110" y="88" text-anchor="middle" font-weight="700" font-size="13">1 · Build request</text>
+            <text x="110" y="108" text-anchor="middle" class="mono" font-size="11">GET /posts/1</text>
+            <text x="110" y="124" text-anchor="middle" class="mono" font-size="11">Accept: application/json</text>
+            <text x="110" y="138" text-anchor="middle" class="muted" font-size="11">URL · method · headers · body</text>
+            <rect x="620" y="62" width="180" height="84" rx="10" class="box"/>
+            <text x="710" y="88" text-anchor="middle" font-weight="700" font-size="13">2 · Process</text>
+            <text x="710" y="108" text-anchor="middle" font-size="11">route → check auth</text>
+            <text x="710" y="124" text-anchor="middle" font-size="11">→ query database</text>
+            <text x="710" y="138" text-anchor="middle" font-size="11">→ build response</text>
+            <path d="M200 96 L616 96" class="ln-a" marker-end="url(#ar)"/>
+            <text x="408" y="86" text-anchor="middle" class="acc" font-size="12" font-weight="700">HTTP request</text>
+            <circle r="6" class="flowdot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200 96 L616 96"/></circle>
+            <rect x="620" y="182" width="180" height="84" rx="10" class="box-g"/>
+            <text x="710" y="208" text-anchor="middle" font-weight="700" font-size="13">Send response</text>
+            <text x="710" y="228" text-anchor="middle" class="mono" font-size="11">200 OK</text>
+            <text x="710" y="244" text-anchor="middle" class="mono" font-size="11">{ "id": 1, "title": … }</text>
+            <path d="M710 146 L710 178" class="ln" marker-end="url(#ag)"/>
+            <rect x="20" y="182" width="180" height="84" rx="10" class="box-g"/>
+            <text x="110" y="208" text-anchor="middle" font-weight="700" font-size="13">3 · Use the data</text>
+            <text x="110" y="228" text-anchor="middle" font-size="11">check status code</text>
+            <text x="110" y="244" text-anchor="middle" font-size="11">render page / show error</text>
+            <path d="M620 224 L204 224" class="ln-g" marker-end="url(#ag)"/>
+            <text x="412" y="214" text-anchor="middle" class="grn" font-size="12" font-weight="700">HTTP response</text>
+          </svg>
+        </div>
+        <figcaption>A request carries a method, URL, headers and an optional body. The response carries a status code, headers and an optional body.</figcaption>
+      </figure>
+      <h3>What's inside each message</h3>
+      <div class="codehead"><span>Raw HTTP request</span></div>
+<pre><code><span class="k">POST</span> /posts HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Authorization: Bearer eyJhbGci…
+
+{<span class="s">"title"</span>: <span class="s">"Hello REST"</span>, <span class="s">"content"</span>: <span class="s">"My first post"</span>}</code></pre>
+      <div class="codehead"><span>Raw HTTP response</span></div>
+<pre><code>HTTP/1.1 <span class="num">201</span> Created
+Content-Type: application/json
+Location: /posts/7
+
+{<span class="s">"id"</span>: <span class="num">7</span>, <span class="s">"title"</span>: <span class="s">"Hello REST"</span>, <span class="s">"content"</span>: <span class="s">"My first post"</span>}</code></pre>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 3 -->
+    <section id="principles" data-title="The 6 principles">
+      <h2 class="sec"><span class="n">03</span>The six principles (constraints)</h2>
+      <p>An API is "RESTful" when it follows these constraints. You don't need to memorize the names for day-to-day work, but interviewers love asking about them.</p>
+      <div class="grid2 wide">
+        <div class="pcard"><h4>Client–server</h4><p>UI lives on the client, data lives on the server. Each side can change or scale on its own. Your React app can be rewritten without touching the API.</p></div>
+        <div class="pcard"><h4>Stateless</h4><p>Every request is self-contained. The server keeps no memory of your previous request, so you send your token every time.</p></div>
+        <div class="pcard"><h4>Cacheable</h4><p>Responses say whether they can be reused. A cached answer saves a trip to the server.</p></div>
+        <div class="pcard"><h4>Layered system</h4><p>Proxies, load balancers and CDNs can sit in between. The client can't tell and doesn't need to.</p></div>
+        <div class="pcard"><h4>Uniform interface</h4><p>Same rules everywhere: URLs name things, methods say what to do, status codes say what happened.</p></div>
+        <div class="pcard"><h4>Code on demand<span class="opt">optional</span></h4><p>The server may send runnable code (like JavaScript) to extend the client. Rarely used in APIs.</p></div>
+      </div>
+
+      <h3>Client–server: where time goes</h3>
+      <p>Because the two sides are separate, total response time splits cleanly into two parts you can optimize independently:</p>
+<pre><code>T_total = T_client + T_server
+<span class="c">e.g.  40 ms (render)  +  120 ms (DB query + network)  =  160 ms</span></code></pre>
+
+      <h3>Statelessness in practice</h3>
+      <div class="grid2 wide">
+        <div class="pcard"><h4 style="color:var(--del)">Stateful (not REST)</h4><p>Request 1: "I'm Vishnu."<br>Request 2: "Show my orders." → server must remember who "my" is, so that user is stuck to one server.</p></div>
+        <div class="pcard"><h4 style="color:var(--get)">Stateless (REST)</h4><p>Every request: "Here's my token. Show orders." → any server behind the load balancer can answer. Adding servers is easy.</p></div>
+      </div>
+
+      <h3>Caching: a worked example</h3>
+      <p>Caching removes load. If a fraction of requests is served from cache, only the rest reach the server:</p>
+<pre><code>L_final = L_initial × (1 − C_hitRate)
+<span class="c">1000 req/s × (1 − 0.80) = 200 req/s reach the server</span></code></pre>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 210" role="img" aria-label="Caching: first request goes to server, second is served from cache">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="ag2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker></defs>
+            <rect x="20" y="70" width="120" height="60" rx="10" class="box-a"/><text x="80" y="105" text-anchor="middle" font-weight="700">Client</text>
+            <rect x="320" y="70" width="120" height="60" rx="10" class="box-p"/><text x="380" y="98" text-anchor="middle" font-weight="700">Cache</text><text x="380" y="116" text-anchor="middle" font-size="11" class="muted">browser / CDN</text>
+            <rect x="620" y="70" width="120" height="60" rx="10" class="box"/><text x="680" y="105" text-anchor="middle" font-weight="700">Server</text>
+            <path d="M140 84 L316 84" class="ln-a" marker-end="url(#ar2)"/><path d="M440 84 L616 84" class="ln-a" marker-end="url(#ar2)"/>
+            <text x="228" y="74" text-anchor="middle" font-size="12" class="acc">1st GET (miss)</text><text x="528" y="74" text-anchor="middle" font-size="12" class="acc">forwarded</text>
+            <path d="M616 116 L444 116" class="ln" marker-end="url(#ag2)"/><text x="528" y="134" text-anchor="middle" font-size="11" class="muted">Cache-Control: max-age=60</text>
+            <path d="M320 160 Q 230 200 140 160" class="ln-g" marker-end="url(#ag2)"/>
+            <text x="230" y="200" text-anchor="middle" font-size="12" class="grn" font-weight="700">2nd GET within 60s → answered by cache (hit)</text>
+            <text x="80" y="40" text-anchor="middle" font-size="12" class="muted">server never sees the 2nd request</text>
+          </svg>
+        </div>
+      </figure>
+
+      <h3>Layered system</h3>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 120" role="img" aria-label="Layers: client, CDN, load balancer, API servers, database">
+            <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs>
+            <g font-size="13" text-anchor="middle">
+              <rect x="10" y="30" width="120" height="56" rx="10" class="box-a"/><text x="70" y="63" font-weight="700">Client</text>
+              <rect x="160" y="30" width="120" height="56" rx="10" class="box"/><text x="220" y="56" font-weight="700">CDN</text><text x="220" y="74" font-size="11" class="muted">caching</text>
+              <rect x="310" y="30" width="130" height="56" rx="10" class="box"/><text x="375" y="56" font-weight="700">Load balancer</text><text x="375" y="74" font-size="11" class="muted">spreads traffic</text>
+              <rect x="470" y="30" width="130" height="56" rx="10" class="box"/><text x="535" y="56" font-weight="700">API server ×3</text><text x="535" y="74" font-size="11" class="muted">business logic</text>
+              <rect x="630" y="30" width="120" height="56" rx="10" class="box-g"/><text x="690" y="63" font-weight="700">Database</text>
+            </g>
+            <path d="M130 58 L156 58 M280 58 L306 58 M440 58 L466 58 M600 58 L626 58" class="ln-a" marker-end="url(#ar3)"/>
+            <text x="380" y="112" text-anchor="middle" font-size="12" class="muted">The client only talks to the next layer; it can't tell how many sit behind it.</text>
+          </svg>
+        </div>
+      </figure>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 4 -->
+    <section id="resources" data-title="Resources & URLs">
+      <h2 class="sec"><span class="n">04</span>Resources and URLs</h2>
+      <p>A <b>resource</b> is any "thing" your app cares about: users, orders, posts, comments. Each gets a URL. Use <b>plural nouns</b>, and let the HTTP method be the verb.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>URL</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>/posts</code></td><td>The collection of all posts</td></tr>
+          <tr><td><code>/posts/42</code></td><td>One specific post, id 42</td></tr>
+          <tr><td><code>/posts/42/comments</code></td><td>Comments that belong to post 42 (nested resource)</td></tr>
+          <tr><td><code>/users/7/orders?status=paid</code></td><td>User 7's orders, filtered by a query parameter</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid2 wide">
+        <div class="pcard"><h4 style="color:var(--get)">Good</h4><p><span class="m post">POST</span> <code>/users</code><br><span class="m get">GET</span> <code>/users/42</code><br><span class="m del">DELETE</span> <code>/users/42</code></p></div>
+        <div class="pcard"><h4 style="color:var(--del)">Avoid</h4><p><span class="m post">POST</span> <code>/createUser</code><br><span class="m get">GET</span> <code>/getUserById?id=42</code><br><span class="m post">POST</span> <code>/deleteUser/42</code></p></div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 5 -->
+    <section id="methods" data-title="HTTP methods">
+      <h2 class="sec"><span class="n">05</span>HTTP methods</h2>
+      <p>Pick a method to see what it does, a real example, and the codes it usually returns.</p>
+      <div class="tabs wide" role="tablist" id="mtabs"></div>
+      <div class="panel wide" id="mpanel" role="tabpanel"></div>
+
+      <h3>Two words you'll hear: <i>safe</i> and <i>idempotent</i></h3>
+      <ul class="clean">
+        <li><b>Safe</b> means the request doesn't change anything on the server. Reading is safe.</li>
+        <li><b>Idempotent</b> means sending it once or ten times leaves the server in the same state. Deleting post 5 twice still ends with post 5 gone.</li>
+      </ul>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Method</th><th>Purpose</th><th>Safe</th><th>Idempotent</th><th>Typical codes</th></tr></thead>
+        <tbody>
+          <tr><td><span class="m get">GET</span></td><td>Read a resource</td><td class="y">Yes</td><td class="y">Yes</td><td>200, 404</td></tr>
+          <tr><td><span class="m post">POST</span></td><td>Create a resource</td><td class="no">No</td><td class="no">No</td><td>201, 400, 409</td></tr>
+          <tr><td><span class="m put">PUT</span></td><td>Replace the whole resource</td><td class="no">No</td><td class="y">Yes</td><td>200, 204, 404</td></tr>
+          <tr><td><span class="m patch">PATCH</span></td><td>Change some fields</td><td class="no">No</td><td class="no">Not guaranteed*</td><td>200, 204, 404</td></tr>
+          <tr><td><span class="m del">DELETE</span></td><td>Remove a resource</td><td class="no">No</td><td class="y">Yes</td><td>204, 404</td></tr>
+          <tr><td><span class="m other">HEAD</span></td><td>Same as GET, headers only</td><td class="y">Yes</td><td class="y">Yes</td><td>200, 404</td></tr>
+          <tr><td><span class="m other">OPTIONS</span></td><td>Which methods are allowed (used by CORS preflight)</td><td class="y">Yes</td><td class="y">Yes</td><td>200, 204</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:14px;color:var(--muted)">* <code>{"likes": 10}</code> is idempotent; "add 1 to likes" is not. It depends on how you design it.</p>
+
+      <h3>PUT vs PATCH</h3>
+      <div class="grid2 wide">
+        <div class="pcard"><h4><span class="m put">PUT</span> replaces</h4><p>Send the full object. Fields you leave out may be wiped.<br><code>{"title":"New","content":"New body"}</code></p></div>
+        <div class="pcard"><h4><span class="m patch">PATCH</span> edits</h4><p>Send only what changes. Everything else stays.<br><code>{"title":"New"}</code></p></div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 6 -->
+    <section id="codes" data-title="Status codes">
+      <h2 class="sec"><span class="n">06</span>Status codes</h2>
+      <p>The first digit tells you the story before you read the rest. A quick rule: <b>2xx</b> worked, <b>3xx</b> look elsewhere, <b>4xx</b> the client made a mistake, <b>5xx</b> the server broke.</p>
+      <div class="tabs wide" role="tablist" id="ctabs"></div>
+      <div class="panel wide" id="cpanel"><div class="codes" id="clist"></div></div>
+      <div class="warn"><b class="lbl">Common mix-up · 401 vs 403</b><b>401 Unauthorized</b> means "I don't know who you are" (no token, or an expired one). Log in again. <b>403 Forbidden</b> means "I know who you are, and you're not allowed." Logging in again won't help.</div>
+      <div class="tip"><b class="lbl">Best practice</b>Don't return <code>200</code> with <code>{"error": "not found"}</code> in the body. Return a real <code>404</code> so clients, monitoring tools and caches all understand what happened.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 7 playground -->
+    <section id="playground" data-title="Try it: CRUD playground">
+      <h2 class="sec"><span class="n">07</span>Try it: a blog API playground</h2>
+      <p>This is a small pretend API running inside the page. It stores posts in memory, so nothing leaves your browser. Use the presets or type your own request, and watch the status codes change.</p>
+      <div class="sim wide">
+        <div class="presets" id="presets"></div>
+        <div class="sim-row">
+          <select id="simMethod" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+          <input id="simPath" value="/posts" aria-label="Path">
+          <button class="send" id="simSend" type="button">Send</button>
+        </div>
+        <div><label for="simBody">Request body (JSON, for POST / PUT / PATCH)</label>
+          <textarea id="simBody">{"title":"My First Blog Post","content":"This is my first blog post."}</textarea></div>
+        <div class="sim-out">
+          <div><h5>Equivalent curl</h5><pre id="simCurl"></pre></div>
+          <div><h5>Response <span id="simStatus"></span></h5><pre id="simRes"></pre></div>
+        </div>
+      </div>
+      <div class="tip"><b class="lbl">Try this sequence</b>POST a post → GET <code>/posts</code> → PUT it → DELETE it → GET it again and see the <code>404</code>. Then POST with an empty title to see a <code>400</code>.</div>
+
+      <h3>The same CRUD flow, as code you'd write</h3>
+      <div class="codehead"><span>Express.js (Node) — the server side</span></div>
+<pre><code><span class="k">const</span> posts = []; <span class="k">let</span> nextId = <span class="num">1</span>;
+
+app.<span class="k">get</span>(<span class="s">'/posts'</span>, (req, res) =&gt; res.json(posts));
+
+app.<span class="k">get</span>(<span class="s">'/posts/:id'</span>, (req, res) =&gt; {
+  <span class="k">const</span> post = posts.find(p =&gt; p.id === +req.params.id);
+  <span class="k">if</span> (!post) <span class="k">return</span> res.status(<span class="num">404</span>).json({ error: <span class="s">'Post not found'</span> });
+  res.json(post);                                  <span class="c">// 200 OK</span>
+});
+
+app.<span class="k">post</span>(<span class="s">'/posts'</span>, (req, res) =&gt; {
+  <span class="k">if</span> (!req.body.title) <span class="k">return</span> res.status(<span class="num">400</span>).json({ error: <span class="s">'title is required'</span> });
+  <span class="k">const</span> post = { id: nextId++, ...req.body };
+  posts.push(post);
+  res.status(<span class="num">201</span>).location(<span class="s">`/posts/${post.id}`</span>).json(post);
+});
+
+app.<span class="k">delete</span>(<span class="s">'/posts/:id'</span>, (req, res) =&gt; {
+  <span class="k">const</span> i = posts.findIndex(p =&gt; p.id === +req.params.id);
+  <span class="k">if</span> (i === <span class="num">-1</span>) <span class="k">return</span> res.sendStatus(<span class="num">404</span>);
+  posts.splice(i, <span class="num">1</span>);
+  res.sendStatus(<span class="num">204</span>);                            <span class="c">// No Content</span>
+});</code></pre>
+      <div class="codehead"><span>fetch() — the client side</span></div>
+<pre><code><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">'/posts'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+  body: JSON.stringify({ title: <span class="s">'Hello'</span>, content: <span class="s">'World'</span> })
+});
+<span class="k">if</span> (res.status === <span class="num">201</span>) console.log(<span class="k">await</span> res.json());</code></pre>
+
+      <h3>curl cheat sheet</h3>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>-X METHOD</code></td><td>Sets the HTTP method (GET, POST, PUT, DELETE…)</td></tr>
+          <tr><td><code>-H</code></td><td>Adds a header, e.g. <code>-H "Content-Type: application/json"</code></td></tr>
+          <tr><td><code>-d</code></td><td>Sends data in the request body</td></tr>
+          <tr><td><code>-i</code></td><td>Shows response headers along with the body</td></tr>
+          <tr><td><code>-v</code></td><td>Verbose: shows the full request and response, great for debugging</td></tr>
+        </tbody>
+      </table></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 8 -->
+    <section id="idempotency" data-title="Idempotency keys">
+      <h2 class="sec"><span class="n">08</span>Idempotency and safe retries</h2>
+      <p>Networks fail. If your phone sends "pay ₹500" and the connection drops before the reply arrives, did the payment happen? Retrying a <span class="m post">POST</span> might charge you twice.</p>
+      <p>The fix is an <b>Idempotency-Key</b>: the client generates a unique id for the action and sends it with every retry. The server remembers the key and, if it has seen it before, returns the original result instead of doing the work again. Stripe and Razorpay use this for payments.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 190" role="img" aria-label="Retry with idempotency key returns the stored response">
+            <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="ag4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker></defs>
+            <line x1="90" y1="30" x2="90" y2="180" class="ln"/><line x1="660" y1="30" x2="660" y2="180" class="ln"/>
+            <text x="90" y="20" text-anchor="middle" font-weight="700">Client</text><text x="660" y="20" text-anchor="middle" font-weight="700">Server</text>
+            <path d="M90 50 L656 50" class="ln-a" marker-end="url(#ar4)"/><text x="375" y="44" text-anchor="middle" font-size="12" class="mono">POST /payments · Key: abc-123</text>
+            <text x="672" y="66" font-size="11" class="muted">charges ₹500, saves key</text>
+            <path d="M660 80 L400 80" class="ln" stroke-dasharray="5 4"/><text x="380" y="84" text-anchor="end" font-size="13" class="red" font-weight="700">✕ reply lost</text>
+            <path d="M90 115 L656 115" class="ln-a" marker-end="url(#ar4)"/><text x="375" y="109" text-anchor="middle" font-size="12" class="mono">retry · same Key: abc-123</text>
+            <text x="672" y="131" font-size="11" class="muted">key seen → no new charge</text>
+            <path d="M660 160 L94 160" class="ln-g" marker-end="url(#ag4)"/><text x="375" y="154" text-anchor="middle" font-size="12" class="grn" font-weight="700">201 (original response replayed)</text>
+          </svg>
+        </div>
+      </figure>
+<pre><code>curl -X POST -H <span class="s">"Content-Type: application/json"</span> \
+  -H <span class="s">"Idempotency-Key: abc-123-unique"</span> \
+  -d <span class="s">'{"title":"Retry-safe Post"}'</span> \
+  http://example.com/posts</code></pre>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 9 -->
+    <section id="negotiation" data-title="Content negotiation">
+      <h2 class="sec"><span class="n">09</span>Content negotiation</h2>
+      <p>The client and server agree on a data format using two headers:</p>
+      <ul class="clean">
+        <li><code>Accept</code> (sent by the client): "I'd like JSON, please."</li>
+        <li><code>Content-Type</code> (on whoever sends a body): "What I'm sending you is JSON."</li>
+      </ul>
+<pre><code>curl -H <span class="s">"Accept: application/json"</span> http://example.com/posts
+<span class="c"># response header → Content-Type: application/json</span></code></pre>
+      <p>Common types are <code>application/json</code>, <code>application/xml</code> and <code>text/plain</code>. Most modern APIs default to JSON. If the server can't produce any format you accept, it replies <code>406 Not Acceptable</code>.</p>
+      <div class="warn"><b class="lbl">Classic bug</b>Forgetting <code>Content-Type: application/json</code> on a POST. Express's <code>express.json()</code> then ignores the body and <code>req.body</code> comes out empty.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 10 -->
+    <section id="auth" data-title="Authentication">
+      <h2 class="sec"><span class="n">10</span>Authentication and authorization</h2>
+      <p><b>Authentication</b> answers "who are you?" <b>Authorization</b> answers "what are you allowed to do?" Since REST is stateless, proof of identity travels with every request, usually in the <code>Authorization</code> header.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Method</th><th>How it works</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td><b>API key</b></td><td>A fixed secret string in a header or query parameter. Identifies the caller, little else.</td><td>Server-to-server, public data APIs (weather, maps)</td></tr>
+          <tr><td><b>Bearer token (JWT)</b></td><td>A signed token holding claims like user id and role. The server checks the signature; no session store needed.</td><td>Your own app's login (React + Express)</td></tr>
+          <tr><td><b>OAuth 2.0</b></td><td>A separate auth server issues tokens so an app can act for a user without seeing their password.</td><td>"Sign in with Google", third-party integrations</td></tr>
+          <tr><td><b>Basic auth</b></td><td>Base64 of <code>username:password</code>. Base64 is encoding, not encryption.</td><td>Internal tools, only ever over HTTPS</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 150" role="img" aria-label="JWT login flow">
+            <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs>
+            <g font-size="12" text-anchor="middle">
+              <rect x="10" y="40" width="150" height="66" rx="10" class="box-a"/><text x="85" y="66" font-weight="700">1 · POST /login</text><text x="85" y="86" class="muted">email + password</text>
+              <rect x="200" y="40" width="160" height="66" rx="10" class="box"/><text x="280" y="66" font-weight="700">2 · Server signs JWT</text><text x="280" y="86" class="muted">{ userId: 7, role }</text>
+              <rect x="400" y="40" width="160" height="66" rx="10" class="box"/><text x="480" y="66" font-weight="700">3 · Client stores it</text><text x="480" y="86" class="muted">memory / cookie</text>
+              <rect x="600" y="40" width="150" height="66" rx="10" class="box-g"/><text x="675" y="62" font-weight="700">4 · Every request</text><text x="675" y="80" class="mono" font-size="10">Authorization:</text><text x="675" y="94" class="mono" font-size="10">Bearer eyJ…</text>
+            </g>
+            <path d="M160 73 L196 73 M360 73 L396 73 M560 73 L596 73" class="ln-a" marker-end="url(#ar5)"/>
+            <text x="380" y="136" text-anchor="middle" font-size="12" class="muted">Invalid or expired token → 401. Valid token but wrong role → 403.</text>
+          </svg>
+        </div>
+      </figure>
+<pre><code>curl -H <span class="s">"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span> \
+  http://example.com/posts</code></pre>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 11 -->
+    <section id="ratelimit" data-title="Rate limiting">
+      <h2 class="sec"><span class="n">11</span>Rate limiting</h2>
+      <p>Rate limiting caps how many requests a client can make in a time window. It protects the server from abuse, buggy loops and traffic spikes. Over the limit, you get <code>429 Too Many Requests</code>.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Header</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>X-RateLimit-Limit</code></td><td>Max requests allowed in the window</td></tr>
+          <tr><td><code>X-RateLimit-Remaining</code></td><td>How many you have left</td></tr>
+          <tr><td><code>X-RateLimit-Reset</code></td><td>When the window resets (timestamp)</td></tr>
+          <tr><td><code>Retry-After</code></td><td>Seconds to wait before trying again</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Feel it: a token bucket</h3>
+      <p>The bucket holds 5 tokens and gets 1 back every second. Each request spends a token. Click fast and watch what happens.</p>
+      <div class="panel wide">
+        <div class="ctrl"><button class="done-btn" style="margin:0" type="button" id="tbSend">Send request</button>
+          <span>Tokens: <b id="tbTok" style="font-family:var(--f-mono)">5</b> / 5</span></div>
+        <div class="pages" id="tbVis" aria-hidden="true"></div>
+        <pre id="tbLog" style="min-height:90px;margin-bottom:0">Waiting for requests…</pre>
+      </div>
+      <p>Other strategies: a <b>fixed window</b> (100 requests per minute, counter resets on the minute) and a <b>sliding window</b> (looks at the last 60 seconds at any moment, smoother but more work to compute).</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 12 -->
+    <section id="pagination" data-title="Pagination, filter, sort">
+      <h2 class="sec"><span class="n">12</span>Pagination, filtering and sorting</h2>
+      <p>Sending 50,000 posts in one response is slow for the server, the network and the phone. Pagination sends the list in pages instead.</p>
+      <h3>Offset-based: "skip N, give me M"</h3>
+      <div class="panel wide">
+        <div class="ctrl">
+          <label for="offR">offset <b id="offV" style="font-family:var(--f-mono)">20</b></label><input type="range" id="offR" min="0" max="50" step="10" value="20">
+          <label for="limR">limit <b id="limV" style="font-family:var(--f-mono)">10</b></label><input type="range" id="limR" min="5" max="20" step="5" value="10">
+        </div>
+        <div class="pages" id="offVis" aria-hidden="true"></div>
+        <code id="offUrl"></code>
+      </div>
+      <div class="codehead"><span>Response</span></div>
+<pre><code>{
+  <span class="k">"data"</span>: [ { <span class="k">"id"</span>: <span class="num">21</span>, <span class="k">"title"</span>: <span class="s">"Understanding API Pagination"</span> }, … ],
+  <span class="k">"pagination"</span>: { <span class="k">"offset"</span>: <span class="num">20</span>, <span class="k">"limit"</span>: <span class="num">10</span>, <span class="k">"total"</span>: <span class="num">52</span>, <span class="k">"next_offset"</span>: <span class="num">30</span>, <span class="k">"previous_offset"</span>: <span class="num">10</span> }
+}</code></pre>
+      <p>Simple and lets users jump to "page 5". The catch: if a new post is added while someone is browsing, everything shifts by one, so they may see a duplicate or miss an item. Large offsets also get slow, since the database still walks past every skipped row.</p>
+
+      <h3>Cursor-based: "continue after this item"</h3>
+      <p>The server hands back a bookmark (<code>next_cursor</code>), usually an encoded id or timestamp of the last item. The client sends it back to get the next page. Instagram feeds, Twitter timelines and Slack history all work this way.</p>
+<pre><code>curl <span class="s">"http://example.com/posts?cursor=eyJpZCI6MjB9&amp;limit=10"</span>
+<span class="c"># eyJpZCI6MjB9 is just base64 for {"id":20}</span>
+
+{ <span class="k">"data"</span>: [ … ], <span class="k">"pagination"</span>: { <span class="k">"limit"</span>: <span class="num">10</span>, <span class="k">"next_cursor"</span>: <span class="s">"eyJpZCI6MjJ9"</span>, <span class="k">"has_more"</span>: <span class="k">true</span> } }</code></pre>
+      <div class="tbl wide"><table>
+        <thead><tr><th></th><th>Offset</th><th>Cursor</th></tr></thead>
+        <tbody>
+          <tr><td><b>Jump to page 7</b></td><td class="y">Yes</td><td class="no">No</td></tr>
+          <tr><td><b>Stable when data changes</b></td><td class="no">No</td><td class="y">Yes</td></tr>
+          <tr><td><b>Fast on huge tables</b></td><td class="no">Slows down</td><td class="y">Yes</td></tr>
+          <tr><td><b>Best for</b></td><td>Admin tables, small lists</td><td>Feeds, logs, infinite scroll</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Filtering and sorting</h3>
+      <p>Pass conditions as query parameters so the client gets only what it needs:</p>
+<pre><code>curl <span class="s">"http://example.com/posts?author=jane&amp;sort=created_at&amp;order=desc"</span>
+<span class="c"># only Jane's posts, newest first</span></code></pre>
+      <div class="tip"><b class="lbl">Keep names consistent</b>Use the same <code>limit</code>, <code>cursor</code>, <code>sort</code> and <code>order</code> parameter names on every list endpoint. Developers learn them once.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 13 -->
+    <section id="hateoas" data-title="HATEOAS">
+      <h2 class="sec"><span class="n">13</span>HATEOAS</h2>
+      <p><b>Hypermedia As The Engine Of Application State</b> is a long name for a simple idea: responses include links telling the client what it can do next, the way a web page has links you click instead of URLs you memorize.</p>
+<pre><code>{
+  <span class="k">"id"</span>: <span class="num">1</span>,
+  <span class="k">"title"</span>: <span class="s">"My First Blog Post"</span>,
+  <span class="k">"_links"</span>: {
+    <span class="k">"self"</span>:     { <span class="k">"href"</span>: <span class="s">"/posts/1"</span> },
+    <span class="k">"author"</span>:   { <span class="k">"href"</span>: <span class="s">"/users/42"</span> },
+    <span class="k">"comments"</span>: { <span class="k">"href"</span>: <span class="s">"/posts/1/comments"</span> },
+    <span class="k">"update"</span>:   { <span class="k">"href"</span>: <span class="s">"/posts/1"</span>, <span class="k">"method"</span>: <span class="s">"PUT"</span> },
+    <span class="k">"delete"</span>:   { <span class="k">"href"</span>: <span class="s">"/posts/1"</span>, <span class="k">"method"</span>: <span class="s">"DELETE"</span> }
+  }
+}</code></pre>
+      <p>If the user lacks permission to delete, the server simply leaves out the <code>delete</code> link, and the UI hides the button. In practice few APIs go all the way with HATEOAS, but GitHub's API includes URLs like this in its responses.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 14 -->
+    <section id="soap" data-title="REST vs SOAP">
+      <h2 class="sec"><span class="n">14</span>REST vs SOAP</h2>
+      <p>SOAP is the older, stricter way to build web services. It still runs inside banks, airlines and government systems. REST won for public and app APIs because it is lighter.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Aspect</th><th>REST</th><th>SOAP</th></tr></thead>
+        <tbody>
+          <tr><td>Protocol</td><td>HTTP</td><td>HTTP, SMTP, TCP and others</td></tr>
+          <tr><td>Data format</td><td>JSON, XML, anything</td><td>XML only</td></tr>
+          <tr><td>Contract</td><td>Informal, often OpenAPI/Swagger</td><td>Formal WSDL file</td></tr>
+          <tr><td>State</td><td>Stateless by design</td><td>Can be stateful</td></tr>
+          <tr><td>Errors</td><td>HTTP status codes</td><td>SOAP fault elements in XML</td></tr>
+          <tr><td>Security</td><td>HTTPS, OAuth, JWT</td><td>WS-Security, WS-Trust</td></tr>
+          <tr><td>Speed</td><td>Usually faster, small payloads</td><td>Slower, heavy XML envelopes</td></tr>
+        </tbody>
+      </table></div>
+      <div class="analogy"><b class="lbl">Analogy</b>REST is a postcard: short, readable, cheap to send. SOAP is a registered letter in a sealed envelope with forms attached: slower, but with formal guarantees some industries require.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 15 -->
+    <section id="best" data-title="Best practices">
+      <h2 class="sec"><span class="n">15</span>Best practices checklist</h2>
+      <div class="cheat wide">
+        <div><h4>Naming</h4>Plural nouns (<code>/users</code>), no verbs in URLs. The method is the verb.</div>
+        <div><h4>Versioning</h4><code>/v1/posts</code> in the path (most common), or a header like <code>Accept-Version: v2</code>. Never break existing clients.</div>
+        <div><h4>Status codes</h4>Return the real code. No <code>200</code> with an error inside.</div>
+        <div><h4>Error shape</h4>One consistent body: <code>{"code","message","details"}</code> so clients can handle errors in code.</div>
+        <div><h4>Security</h4>HTTPS everywhere. Tokens or OAuth for access. Never secrets in URLs.</div>
+        <div><h4>Big lists</h4>Paginate, filter and sort. Cursor for feeds, offset for admin tables.</div>
+        <div><h4>Location header</h4>After <code>201 Created</code>, send <code>Location: /posts/7</code> so the client knows where the new thing lives.</div>
+        <div><h4>Safe retries</h4>Accept an <code>Idempotency-Key</code> on POSTs that move money or create orders.</div>
+        <div><h4>Docs</h4>Describe the API in OpenAPI (Swagger) and get interactive docs for free.</div>
+        <div><h4>Discoverability</h4>Consider HATEOAS links so clients follow links instead of hard-coding URLs.</div>
+      </div>
+      <div class="codehead"><span>A consistent error body</span></div>
+<pre><code>HTTP/1.1 <span class="num">422</span> Unprocessable Entity
+{ <span class="k">"code"</span>: <span class="s">"VALIDATION_FAILED"</span>, <span class="k">"message"</span>: <span class="s">"title is too long"</span>,
+  <span class="k">"details"</span>: [{ <span class="k">"field"</span>: <span class="s">"title"</span>, <span class="k">"max"</span>: <span class="num">120</span> }] }</code></pre>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <!-- 16 quiz -->
+    <section id="quiz" data-title="Quick quiz">
+      <h2 class="sec"><span class="n">16</span>Check yourself</h2>
+      <p>Six questions. Tap an answer to see why.</p>
+      <div id="quizBox" class="wide"></div>
+      <p><b>Score: <span id="score">0</span> / 6</b></p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <footer>Converted from your REST study notes, with extra examples, diagrams and interactive demos added.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  // ---------- TOC + progress ----------
+  const sections=[...document.querySelectorAll('main section')];
+  const toc=document.getElementById('toc');
+  let done={};
+  try{done=JSON.parse(localStorage.getItem('rest-done')||'{}')}catch(e){done={}}
+  sections.forEach(s=>{
+    const li=document.createElement('li');
+    li.innerHTML='<a href="#'+s.id+'"><span class="tick"></span>'+s.dataset.title+'</a>';
+    toc.appendChild(li);
+    const b=s.querySelector('.done-btn[aria-pressed]');
+    if(b){b.addEventListener('click',()=>{done[s.id]=!done[s.id];save();render()})}
+  });
+  function save(){try{localStorage.setItem('rest-done',JSON.stringify(done))}catch(e){}}
+  function render(){
+    let n=0;
+    sections.forEach(s=>{
+      const on=!!done[s.id]; if(on)n++;
+      toc.querySelector('a[href="#'+s.id+'"]').classList.toggle('done',on);
+      const b=s.querySelector('.done-btn[aria-pressed]');
+      if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Studied':'Mark as studied'}
+    });
+    const p=Math.round(n/sections.length*100);
+    document.getElementById('pct').textContent=p;
+    document.getElementById('barfill').style.width=p+'%';
+  }
+  render();
+
+  // ---------- Method explorer ----------
+  const M={
+    GET:{c:'get',what:'Reads data. Never changes anything on the server.',ex:'Open Instagram: your app sends GET /feed to load posts.',curl:'curl http://example.com/posts/1',res:'200 OK  →  { "id": 1, "title": "My First Blog Post" }\n404 Not Found  →  no post with that id'},
+    POST:{c:'post',what:'Creates a new resource inside a collection. The server picks the id.',ex:'Submitting a sign-up form: POST /users with name, email, password.',curl:'curl -X POST -H "Content-Type: application/json" \\\n  -d \'{"title":"My First Blog Post","content":"Hi"}\' \\\n  http://example.com/posts',res:'201 Created + Location: /posts/1\n400 Bad Request  →  missing title\n409 Conflict  →  e.g. email already registered'},
+    PUT:{c:'put',what:'Replaces the whole resource at a known URL with what you send.',ex:'Saving an edited profile form where every field is sent back.',curl:'curl -X PUT -H "Content-Type: application/json" \\\n  -d \'{"title":"Updated","content":"Updated content."}\' \\\n  http://example.com/posts/1',res:'200 OK  →  updated object\n204 No Content  →  updated, no body\n404 Not Found'},
+    PATCH:{c:'patch',what:'Changes only the fields you send; the rest stay as they are.',ex:'Marking a task done: PATCH /tasks/9 with {"status":"done"}.',curl:'curl -X PATCH -H "Content-Type: application/json" \\\n  -d \'{"title":"Just the title"}\' \\\n  http://example.com/posts/1',res:'200 OK  →  updated object\n204 No Content\n404 Not Found'},
+    DELETE:{c:'del',what:'Removes the resource. Deleting again changes nothing further.',ex:'Removing an item from your cart: DELETE /cart/items/3.',curl:'curl -X DELETE http://example.com/posts/1',res:'204 No Content  →  deleted\n404 Not Found  →  already gone / never existed'}
+  };
+  const mt=document.getElementById('mtabs'),mp=document.getElementById('mpanel');
+  Object.keys(M).forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=k;b.onclick=()=>showM(k);mt.appendChild(b)});
+  function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+  function showM(k){const d=M[k];
+    [...mt.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+    mp.innerHTML='<p style="margin-top:0"><span class="m '+d.c+'">'+k+'</span> '+d.what+'</p><p><b>Real life:</b> '+d.ex+'</p><pre><code>'+esc(d.curl)+'</code></pre><p style="margin-bottom:0"><b>Typical responses</b></p><pre style="margin-bottom:0"><code>'+esc(d.res)+'</code></pre>';}
+  showM('GET');
+
+  // ---------- Status codes ----------
+  const C={
+    '2xx Success':['c2',[[200,'OK','Worked. The body has the result.'],[201,'Created','A new resource was made. Look for a Location header.'],[204,'No Content','Worked, nothing to send back (typical for DELETE).']]],
+    '3xx Redirect':['c3',[[301,'Moved Permanently','This resource has a new URL; update your links.'],[304,'Not Modified','Your cached copy is still good, use it.']]],
+    '4xx Client error':['c4',[[400,'Bad Request','Malformed or missing data, e.g. invalid JSON.'],[401,'Unauthorized','Not logged in, or the token expired.'],[403,'Forbidden','Logged in, but not allowed to do this.'],[404,'Not Found','Nothing at that URL.'],[409,'Conflict','Clashes with current state, e.g. duplicate email.'],[422,'Unprocessable Entity','Valid JSON, but the values break the rules.'],[429,'Too Many Requests','Slow down, you hit the rate limit.']]],
+    '5xx Server error':['c5',[[500,'Internal Server Error','Unhandled bug or crash on the server.'],[502,'Bad Gateway','A proxy got a bad answer from the server behind it.'],[503,'Service Unavailable','Down for maintenance or overloaded. Try later.']]]
+  };
+  const ct=document.getElementById('ctabs'),cl=document.getElementById('clist');
+  Object.keys(C).forEach(k=>{const b=document.createElement('button');b.type='button';b.role='tab';b.textContent=k;b.onclick=()=>showC(k);ct.appendChild(b)});
+  function showC(k){[...ct.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+    const [cls,rows]=C[k];cl.innerHTML=rows.map(r=>'<div class="code-row"><div class="num-b '+cls+'">'+r[0]+'</div><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></div>').join('')}
+  showC('2xx Success');
+
+  // ---------- Playground ----------
+  let db=[{id:1,title:'Welcome to REST',content:'Seeded example post.'}],nid=2;
+  const $=id=>document.getElementById(id);
+  const presets=[['GET','/posts',''],['GET','/posts/1',''],['POST','/posts','{"title":"My First Blog Post","content":"This is my first blog post."}'],['PUT','/posts/1','{"title":"My Updated Blog Post","content":"Updated content."}'],['PATCH','/posts/1','{"title":"Only the title changed"}'],['DELETE','/posts/1',''],['GET','/posts/999',''],['POST','/posts','{"content":"no title here"}']];
+  presets.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p[0]+' '+p[1]+(p[0]==='POST'&&!p[2].includes('title')?' (bad)':'');b.onclick=()=>{$('simMethod').value=p[0];$('simPath').value=p[1];if(p[2])$('simBody').value=p[2];send()};$('presets').appendChild(b)});
+  const pill={2:'c2',3:'c3',4:'c4',5:'c5'};
+  const names={200:'OK',201:'Created',204:'No Content',400:'Bad Request',404:'Not Found',405:'Method Not Allowed'};
+  function api(m,path,raw){
+    const mm=path.match(/^\/posts\/?(\d+)?\/?$/);
+    if(!mm) return [404,{error:'No such endpoint. Try /posts or /posts/{id}'}];
+    const id=mm[1]?+mm[1]:null;
+    let body=null;
+    if(['POST','PUT','PATCH'].includes(m)){try{body=JSON.parse(raw||'{}')}catch(e){return [400,{error:'Body is not valid JSON'}]}}
+    if(id===null){
+      if(m==='GET')return [200,db];
+      if(m==='POST'){if(!body.title)return [400,{error:'title is required'}];const p={id:nid++,title:body.title,content:body.content||''};db.push(p);return [201,p,{'Location':'/posts/'+p.id}]}
+      return [405,{error:m+' is not allowed on a collection. Add an id: /posts/1'}];
+    }
+    const i=db.findIndex(p=>p.id===id);
+    if(m==='POST')return [405,{error:'POST goes to the collection: /posts'}];
+    if(i<0)return [404,{error:'Post '+id+' not found'}];
+    if(m==='GET')return [200,db[i]];
+    if(m==='PUT'){if(!body.title)return [400,{error:'PUT replaces the whole post, so title is required'}];db[i]={id,title:body.title,content:body.content||''};return [200,db[i]]}
+    if(m==='PATCH'){db[i]=Object.assign({},db[i],body,{id});return [200,db[i]]}
+    if(m==='DELETE'){db.splice(i,1);return [204,null]}
+  }
+  function send(){
+    const m=$('simMethod').value,path=$('simPath').value.trim()||'/',raw=$('simBody').value;
+    const hasBody=['POST','PUT','PATCH'].includes(m);
+    let curl='curl'+(m!=='GET'?' -X '+m:'');
+    if(hasBody)curl+=' -H "Content-Type: application/json" \\\n  -d \''+raw.trim()+'\'';
+    curl+=(hasBody?' \\\n  ':' ')+'http://example.com'+path;
+    $('simCurl').textContent=curl;
+    const [st,data,hdr]=api(m,path,raw);
+    $('simStatus').innerHTML='<span class="status-pill '+pill[String(st)[0]]+'">'+st+' '+(names[st]||'')+'</span>';
+    let out='HTTP/1.1 '+st+' '+(names[st]||'')+'\n';
+    if(hdr)for(const h in hdr)out+=h+': '+hdr[h]+'\n';
+    out+=data===null?'\n(no response body)':'Content-Type: application/json\n\n'+JSON.stringify(data,null,2);
+    $('simRes').textContent=out;
+  }
+  $('simSend').onclick=send;
+  $('simMethod').onchange=()=>{$('simBody').disabled=!['POST','PUT','PATCH'].includes($('simMethod').value)};
+  $('simMethod').value='GET';$('simPath').value='/posts';send();$('simBody').disabled=true;
+
+  // ---------- Token bucket ----------
+  let tok=5;const log=[];
+  function tbRender(){$('tbTok').textContent=tok;$('tbVis').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<tok?'on':'')+'">●</span>').join('')}
+  $('tbSend').onclick=()=>{
+    const t=new Date().toLocaleTimeString();
+    if(tok>0){tok--;log.unshift(t+'  200 OK                 X-RateLimit-Remaining: '+tok)}
+    else log.unshift(t+'  429 Too Many Requests  Retry-After: 1');
+    $('tbLog').textContent=log.slice(0,5).join('\n');tbRender();
+  };
+  setInterval(()=>{if(tok<5){tok++;tbRender()}},1000);tbRender();
+
+  // ---------- Offset visual ----------
+  function offRender(){
+    const o=+$('offR').value,l=+$('limR').value;$('offV').textContent=o;$('limV').textContent=l;
+    let h='';for(let i=1;i<=52;i++){h+='<span class="'+(i<=o?'skip':(i<=o+l?'on':''))+'">'+i+'</span>'}
+    $('offVis').innerHTML=h;$('offUrl').textContent='GET /posts?offset='+o+'&limit='+l+'  → returns posts '+(o+1)+'–'+Math.min(o+l,52)+' of 52';
+  }
+  $('offR').oninput=offRender;$('limR').oninput=offRender;offRender();
+
+  // ---------- Quiz ----------
+  const Q=[
+    ['You send the same DELETE /posts/5 three times. What is true?',['A new post is created each time','The end state is the same as sending it once','The server crashes','It becomes a POST'],1,'DELETE is idempotent: after the first call the post is gone; repeats leave the same state (often returning 404).'],
+    ['Which status code fits a successful POST that created a user?',['200 OK','204 No Content','201 Created','302 Found'],2,'201 Created, ideally with a Location header pointing at the new user.'],
+    ['Your token expired. The API should return…',['403 Forbidden','401 Unauthorized','404 Not Found','500 Internal Server Error'],1,'401 means "I can\'t confirm who you are". 403 is for known users without permission.'],
+    ['Which URL follows REST naming?',['POST /createOrder','GET /getOrders','GET /orders/12','POST /orders/delete/12'],2,'Nouns in the URL; the method supplies the verb.'],
+    ['You only want to change a task\'s status field. Best method?',['PATCH','PUT','GET','OPTIONS'],0,'PATCH updates just the fields you send. PUT expects the full object.'],
+    ['An infinite-scroll feed with new posts arriving constantly should use…',['Offset pagination','No pagination','Cursor pagination','A bigger limit'],2,'Cursors don\'t shift when new items are inserted, so no duplicates or gaps.']
+  ];
+  let score=0;const qb=$('quizBox');
+  Q.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p class="qt">'+(qi+1)+'. '+q[0]+'</p><div class="opts"></div><div class="why" hidden></div>';
+    const opts=d.querySelector('.opts');
+    q[1].forEach((o,oi)=>{const b=document.createElement('button');b.type='button';b.textContent=o;
+      b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;
+        if(oi===q[2]){b.classList.add('right');score++;$('score').textContent=score}
+        else{b.classList.add('wrong');opts.children[q[2]].classList.add('right')}
+        const w=d.querySelector('.why');w.textContent=q[3];w.hidden=false};
+      opts.appendChild(b)});
+    qb.appendChild(d);
+  });
+})();
+</script>
+
+</body></html>

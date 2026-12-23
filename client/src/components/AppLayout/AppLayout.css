@@ -1,0 +1,47 @@
+/* ---------- top bar ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1440px; margin: 0 auto; height: var(--topbar-h); display: flex; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 18px; white-space: nowrap; }
+.brand .mark { width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 13px; letter-spacing: .02em; }
+
+.gm-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 9px; padding: 6px 11px; cursor: pointer; flex: none; }
+.gm-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.gm-btn:hover, .gm-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+
+.tnav { display: flex; gap: 2px; margin-left: 8px; }
+.tnav a { text-decoration: none; color: var(--ink-2); font-size: 14.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.tnav a:hover { background: var(--tint); }
+.tnav a.active { background: var(--accent-soft); color: var(--accent); }
+
+.prog-chip { font-size: 13px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.prog-chip .mini { width: 70px; height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
+.prog-chip .mini i { display: block; height: 100%; background: var(--good); transition: width .4s; }
+
+.account { position: relative; flex: none; }
+.avatar-btn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; padding: 0; cursor: pointer; overflow: hidden; }
+.avatar-btn:hover, .avatar-btn[aria-expanded="true"] { border-color: var(--accent); }
+.avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+.account-pop { position: absolute; right: 0; top: calc(100% + 8px); width: 260px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(21, 32, 51, .14); padding: 14px; display: grid; gap: 2px; z-index: 45; }
+.account-pop b { font-family: var(--f-display); font-size: 1.05rem; }
+.account-pop span { font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.account-pop p { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 10px; line-height: 1.45; }
+.signin-btn { white-space: nowrap; }
+.auth-error { background: var(--bad-bg); color: var(--bad); font-size: 14px; padding-block: 6px; text-align: center; }
+
+@media (max-width: 1180px) { .tnav a:not(.keep) { display: none; } }
+@media (max-width: 700px) { .prog-chip { display: none; } .brand .txt { display: none; } }
+@media (max-width: 560px) { .tnav { display: none; } }
+@media (max-width: 760px) { .gm-btn { display: none; } .topbar-in { gap: 10px; } }
+
+/* ---------- phone bottom bar ---------- */
+.bbar { display: none; }
+@media (max-width: 760px) {
+  .bbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--paper); border-top: 1px solid var(--line); padding: 4px max(6px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); box-shadow: 0 -6px 18px rgba(21, 32, 51, .06); }
+  .bbar a, .bbar button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 700; background: none; border: none; padding: 5px 2px; border-radius: 10px; cursor: pointer; }
+  .bbar svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .bbar a.active { color: var(--accent); background: var(--accent-soft); }
+  .al-shell { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  body.gm-open .bbar { z-index: 65; }
+}
+body.gm-open { overflow: hidden; }

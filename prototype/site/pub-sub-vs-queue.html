@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pub/Sub vs Queue · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="pub-sub-vs-queue" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#16865A;--sc-bg:#E2F4EB"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details open style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue" class="cur" aria-current="page"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-06" class="sec-pill">06 · Data Processing</a><span>/</span><span>Topic 1 of 7</span></nav><h1 class="title">Pub/Sub vs Queue</h1><p class="desc">Messaging pattern comparison</p><div class="meta"><span><b>9</b> min read</span><span><b>9</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Message queues and publish-subscribe both decouple senders from receivers, but differently. In a queue, each message is handled by exactly one consumer: good for distributing work. In pub/sub, each message is delivered to every subscriber: good for broadcasting events. Delivery guarantees (at-most-once, at-least-once, exactly-once), consumer groups and dead-letter queues shape how reliable they are.</p><p class="ana"><b>Think of it like</b>A queue is a ticket counter: each customer is served by one clerk. Pub/sub is a radio broadcast: everyone tuned in hears every announcement.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Queue = work distribution (one message → one worker). Pub/sub = fan-out (one message → many subscribers).</span></li><li><span>At-least-once is the common default, so consumers must be idempotent.</span></li><li><span>Consumer groups combine both: each group gets every message, and workers within a group share it.</span></li><li><span>Dead-letter queues hold messages that keep failing so they don't block the rest.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Queue vs pub/sub</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Queue vs pub/sub", "n": [["pr", "Producer", 75, 125, "api"], ["q", "Queue", 265, 60, "queue"], ["w1", "Worker 1", 460, 30, "worker"], ["w2", "Worker 2", 460, 95, "worker"], ["t", "Topic", 265, 190, "broker"], ["a", "Billing", 460, 160, "worker"], ["b", "Email", 460, 222, "worker"]], "s": [{"c": "<b>Queue<\/b>: each job goes to exactly one worker.", "m": [["pr", "q", "job 1"], ["q", "w1", "job 1", "g"], ["pr", "q", "job 2"], ["q", "w2", "job 2", "g"]]}, {"c": "A failed job is retried (or parked in a dead-letter queue).", "m": [["q", "w1", "job 3", "w"], ["w1", "q", "nack", "b"], ["q", "w2", "job 3 retry", "g"]]}, {"c": "<b>Pub/sub<\/b>: each event goes to every subscriber.", "m": [["pr", "t", "OrderPlaced"], ["t", "a", "copy", "g"], ["t", "b", "copy", "g", "p"]]}, {"c": "Subscribers react independently and at their own pace.", "h": ["a", "b"]}], "id": "pubsubvsqueue"}</script></figure></section><details class="toc-inline"><summary>On this page (15)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#message-queue">Message Queue</a></li><li><a href="#publish-subscribe-pattern-pub-sub">Publish-Subscribe Pattern (Pub-Sub)</a></li><li><a href="#concepts-in-message-queues-and-pub-sub">Concepts in Message Queues and Pub-Sub</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#queue-vs-pub-sub-comparison">Queue vs Pub-Sub Comparison</a></li><li><a href="#delivery-semantics">Delivery Semantics</a></li><li><a href="#consumer-groups">Consumer Groups</a></li><li><a href="#dead-letter-queues">Dead-Letter Queues</a></li><li><a href="#real-world-systems">Real-World Systems</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Message queues enable asynchronous, decoupled communication in distributed systems by allowing publishers to send messages to a queue that consumers process independently, typically in first-in, first-out order. This approach reduces direct dependencies between services, enhances reliability and scalability, and supports multiple publishers and consumers. Additionally, the publish-subscribe pattern uses message brokers to distribute messages to interested subscribers without requiring publishers to manage subscriptions. The following notes include diagrams and best practices for effectively implementing message queues and pub-sub systems.</p>
+<h2 id="message-queue">Message Queue<a class="hd-anchor" href="#message-queue" aria-label="Link to this section">#</a></h2>
+<p>A message queue is a fundamental building block for asynchronous, decoupled communication in distributed systems. Publishers send messages to a queue, and one or more consumers retrieve those messages in a controlled fashion—often in first-in, first-out (FIFO) order—to process them independently. Below are expanded notes and diagrams illustrating message queues, along with the publish-subscribe pattern.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Basic Message Queue
+
+       +----------------+                         +----------------+
+       |                |                         |                |
+       |   Publisher    |                         |   Consumer     |
+       |                |                         |                |
+       +-------+--------+                         +--------+-------+
+               |                                           ^
+               |         (Send Message)                    |
+               v                                           |
+       +-------+-------------------------------------------+-------+
+       |                                                           |
+       |                     Message Queue                         |
+       |                                                           |
+       +-----------------------------------------------------------+
+                           (FIFO Retrieval)</pre></div>
+<ul>
+<li>A message queue can be <strong>essential</strong> for removing direct dependencies between services that produce data and those that process it.  </li>
+<li>It is often <strong>used</strong> in scenarios requiring reliable messaging, fault tolerance, and scaling across multiple consumers.  </li>
+<li>Each message is <strong>dequeued</strong> once by a consumer to avoid duplication in simple queue configurations.  </li>
+<li>The queue can be <strong>configured</strong> to hold messages temporarily when downstream systems are busy or offline.</li>
+</ul>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Multiple Publishers and Consumers
+
+   +----------------+                 +----------------+
+   |                |                 |                |
+   |  Publisher A   |                 |  Publisher B   |
+   |                |                 |                |
+   +-------+--------+                 +--------+-------+
+           |                                   |
+           |          (Push Msg)               |  (Push Msg)
+           v                                   v
+   +-------+-----------------------------------+-------+
+   |                                                   |
+   |                  Message Queue                    |
+   |                                                   |
+   +--------+------------------+--------------+--------+
+            ^                  ^              ^
+            |                  |              |
+   +--------+-------+  +------+-------+  +---+------------+
+   |                |  |              |  |                |
+   |   Consumer 1   |  |  Consumer 2  |  |   Consumer 3   |
+   |                |  |              |  |                |
+   +----------------+  +--------------+  +----------------+</pre></div>
+<ul>
+<li>Having multiple publishers is common when events or data originate from various system components.  </li>
+<li>Supporting multiple consumers is helpful for parallel processing, workload sharing, or specialized job handling.  </li>
+<li>FIFO ordering can be maintained in a simple queue but might need special configurations for concurrency.  </li>
+<li>Advanced queue systems often include visibility timeouts, retry policies, and dead-letter queues for unprocessable messages.</li>
+</ul>
+<h2 id="publish-subscribe-pattern-pub-sub">Publish-Subscribe Pattern (Pub-Sub)<a class="hd-anchor" href="#publish-subscribe-pattern-pub-sub" aria-label="Link to this section">#</a></h2>
+<p>In the pub-sub paradigm, publishers send messages on a topic (or channel) without needing to know who subscribes. Subscribers register interest in one or more topics, receiving all relevant messages without interfering with other subscribers.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>ASCII DIAGRAM: Basic Pub-Sub
+
+              +------------------+
+              |                  |
+              |    Publisher     |
+              |                  |
+              +--------+---------+
+                       |
+               (Publish to Topic)
+                       v
+              +--------+---------+
+              |                  |
+              |  Message Broker  |
+              |                  |
+              +--------+---------+
+                       |
+          +------------+------------+
+          |                         |
+          v                         v
+  +-------+--------+       +-------+--------+
+  |                |       |                |
+  |  Subscriber 1  |       |  Subscriber 2  |
+  |                |       |                |
+  +----------------+       +----------------+</pre></div>
+<ul>
+<li>A publish-subscribe broker is important for decoupling producers from consumers, letting them evolve independently.  </li>
+<li>Each subscriber is registered for certain topics and automatically receives all messages on those topics.  </li>
+<li>Multiple subscribers can be helped by receiving identical messages, which is beneficial for logging or analytics.  </li>
+<li>The publisher does not need to be aware of the subscription logic, simplifying scaling and modifications.</li>
+</ul>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Multiple Topics &amp; Subscribers
+
+              +------------------+
+              |                  |
+              |    Publisher     |
+              |                  |
+              +--------+---------+
+                       |
+            (Publish: TopicA, TopicB)
+                       v
+              +--------+---------+
+              |                  |
+              |   Pub-Sub        |
+              |    Broker        |
+              |                  |
+              +----+--------+----+
+                  /          \
+                /              \
+              v                  v
+    +---------+--------+   +----+--------------+
+    |                  |   |                   |
+    |    Topic A       |   |     Topic B       |
+    |   Subscribers    |   |    Subscribers    |
+    |                  |   |                   |
+    +------------------+   +-------------------+</pre></div>
+<ul>
+<li>Different topics can be targeted for different categories of events or messages.  </li>
+<li>Subscribers might be selective, subscribing to only the topics relevant to their processing logic.  </li>
+<li>Pub-sub is favored in event-driven architectures where multiple services must react to the same event.</li>
+</ul>
+<h2 id="concepts-in-message-queues-and-pub-sub">Concepts in Message Queues and Pub-Sub<a class="hd-anchor" href="#concepts-in-message-queues-and-pub-sub" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Asynchronous processing allows tasks to run independently, reducing wait times and improving responsiveness.</li>
+<li>Distributed processing helps handle scalability by assigning tasks to multiple machines or containers.</li>
+<li>FIFO (First-In, First-Out) ensures predictable ordering where necessary, which is particularly important in certain business workflows.</li>
+<li>Message integrity guarantees reliable delivery and accurate content, which is crucial for financial or critical systems.</li>
+<li>Error handling provides strategies such as retries, dead-letter queues, and alternative routing to manage failures effectively.</li>
+</ul>
+<h2 id="best-practices">Best Practices<a class="hd-anchor" href="#best-practices" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Ensuring message reliability involves setting up acknowledgments or receipts to confirm proper message delivery.</li>
+<li>Monitoring system performance requires tracking metrics like queue length, throughput, and message delays for efficient scaling.</li>
+<li>Implementing robust error handling includes deploying dead-letter queues for messages that fail repeatedly.</li>
+<li>Scalability is maintained by partitioning queues or adding more broker nodes when load increases.</li>
+<li>Securing the pipeline includes using authentication and encryption to protect messages, especially in multi-tenant or external environments.</li>
+</ul>
+<h2 id="queue-vs-pub-sub-comparison">Queue vs Pub-Sub Comparison<a class="hd-anchor" href="#queue-vs-pub-sub-comparison" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><thead><tr>
+<th>Aspect</th>
+<th>Message Queue</th>
+<th>Pub-Sub</th>
+</tr>
+</thead><tbody><tr>
+<td><strong>Delivery</strong></td>
+<td>Each message consumed by one consumer</td>
+<td>Each message delivered to all subscribers</td>
+</tr>
+<tr>
+<td><strong>Coupling</strong></td>
+<td>Producer aware of queue; consumer pulls</td>
+<td>Publisher unaware of subscribers; broker fans out</td>
+</tr>
+<tr>
+<td><strong>Ordering</strong></td>
+<td>Typically FIFO within a single queue</td>
+<td>Ordering per-topic or per-partition, varies by broker</td>
+</tr>
+<tr>
+<td><strong>Scaling</strong></td>
+<td>Add consumers to share the workload</td>
+<td>Add subscribers without affecting others</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>Task distribution, job processing</td>
+<td>Event notification, broadcasting</td>
+</tr>
+<tr>
+<td><strong>Backpressure</strong></td>
+<td>Queue depth grows; consumers throttle naturally</td>
+<td>Slow subscribers may miss messages or need buffering</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>Messages removed after consumption</td>
+<td>Messages can be retained for replay (e.g., Kafka)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Queues are best suited for <strong>workload</strong> distribution where each task should be processed exactly once by a single worker.</li>
+<li>Pub-Sub shines in <strong>event-driven</strong> architectures where many independent services must react to the same signal.</li>
+<li>Some systems like Kafka blur the <strong>boundary</strong> between the two by combining topic-based pub-sub with consumer-group queue semantics.</li>
+</ul>
+<h2 id="delivery-semantics">Delivery Semantics<a class="hd-anchor" href="#delivery-semantics" aria-label="Link to this section">#</a></h2>
+<p>Delivery guarantees define how many times a message is <strong>processed</strong> by a consumer and are critical for designing reliable distributed systems.</p>
+<ul>
+<li><strong>At-most-once</strong> – the message is delivered zero or one time; the producer fires and forgets without waiting for an acknowledgment, so messages may be lost but are never duplicated.</li>
+<li><strong>At-least-once</strong> – the broker retries until it receives an acknowledgment, guaranteeing the message <strong>arrives</strong> but potentially delivering it more than once; consumers must be idempotent.</li>
+<li><strong>Exactly-once</strong> – the hardest guarantee to achieve, requiring <strong>coordination</strong> between producer, broker, and consumer through techniques like idempotency keys, transactional outbox, or Kafka&#39;s transactional API.</li>
+</ul>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Delivery Semantics Overview
+
+  Producer                   Broker                   Consumer
+     |                         |                         |
+     |--- send (fire&amp;forget) -&gt;|                         |
+     |   (at-most-once)        |--- deliver once -------&gt;|
+     |                         |       (may be lost)     |
+     |                         |                         |
+     |--- send + wait ack ----&gt;|                         |
+     |   (at-least-once)       |--- deliver + retry ----&gt;|
+     |&lt;------ ack -------------|&lt;------ ack -------------|
+     |                         |   (may duplicate)       |
+     |                         |                         |
+     |--- send transactional -&gt;|                         |
+     |   (exactly-once)        |--- deliver + dedup ----&gt;|
+     |&lt;------ ack -------------|&lt;------ ack -------------|
+     |                         |   (no loss, no dups)    |</pre></div>
+<ul>
+<li>At-most-once is common in <strong>telemetry</strong> or logging pipelines where occasional data loss is acceptable.</li>
+<li>At-least-once is the <strong>default</strong> in most production systems because it trades potential duplicates for guaranteed delivery.</li>
+<li>Exactly-once requires careful <strong>design</strong> across the entire pipeline and often relies on idempotent writes or deduplication at the consumer.</li>
+</ul>
+<h2 id="consumer-groups">Consumer Groups<a class="hd-anchor" href="#consumer-groups" aria-label="Link to this section">#</a></h2>
+<p>A consumer group allows multiple consumers to <strong>cooperate</strong> on processing messages from the same topic or queue, with each partition or message assigned to exactly one member of the group.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Consumer Group with Partitioned Topic
+
+  +------------------+
+  |    Producer      |
+  +--------+---------+
+           |
+   (Publish to Topic)
+           v
+  +--------+---------+---------+---------+
+  |  Partition 0  |  Partition 1  |  Partition 2  |
+  +-------+-------+-------+-------+-------+-------+
+          |               |               |
+          v               v               v
+  +-------+------+ +------+-------+ +-----+--------+
+  |  Consumer A  | |  Consumer B  | |  Consumer C  |
+  |  (Group X)   | |  (Group X)   | |  (Group X)   |
+  +--------------+ +--------------+ +--------------+</pre></div>
+<ul>
+<li>Each partition is owned by <strong>one</strong> consumer within a group, preventing duplicate processing across group members.</li>
+<li>When a consumer joins or leaves, a <strong>rebalance</strong> redistributes partition ownership among the remaining members.</li>
+<li>Multiple consumer groups can read the same topic <strong>independently</strong>, each maintaining its own offset and processing at its own pace.</li>
+<li>Consumer groups effectively turn a pub-sub topic into a <strong>competing-consumers</strong> queue within each group while preserving fan-out across groups.</li>
+</ul>
+<h2 id="dead-letter-queues">Dead-Letter Queues<a class="hd-anchor" href="#dead-letter-queues" aria-label="Link to this section">#</a></h2>
+<p>A dead-letter queue (DLQ) captures messages that <strong>fail</strong> processing after a configured number of retry attempts, preventing poison messages from blocking the main queue.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Dead-Letter Queue Flow
+
+  +----------------+         +-------------------+         +----------------+
+  |                |         |                   |         |                |
+  |   Producer     +--------&gt;|   Main Queue      +--------&gt;|   Consumer     |
+  |                |         |                   |         |                |
+  +----------------+         +--------+----------+         +-------+--------+
+                                      |                            |
+                              (Max retries                  (Processing
+                               exceeded)                     fails)
+                                      |                            |
+                                      v                            |
+                             +--------+----------+                 |
+                             |                   |&lt;----------------+
+                             | Dead-Letter Queue |    (Nack / Reject)
+                             |                   |
+                             +--------+----------+
+                                      |
+                                      v
+                             +--------+----------+
+                             |                   |
+                             |  Alert / Manual   |
+                             |   Investigation   |
+                             |                   |
+                             +-------------------+</pre></div>
+<ul>
+<li>Messages landing in a DLQ usually indicate a <strong>bug</strong> in the consumer logic, a schema mismatch, or corrupt payload data.</li>
+<li>Monitoring the DLQ depth is a key <strong>operational</strong> metric that should trigger alerts when it grows beyond a threshold.</li>
+<li>Engineers should build tooling to <strong>replay</strong> DLQ messages back into the main queue after fixing the underlying issue.</li>
+<li>Some brokers support automatic DLQ routing with configurable <strong>retry</strong> counts and backoff intervals.</li>
+</ul>
+<h2 id="real-world-systems">Real-World Systems<a class="hd-anchor" href="#real-world-systems" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Apache Kafka uses an append-only <strong>log</strong> as its storage model, providing high throughput, durable retention, and replay capability across partitioned topics with consumer groups.</li>
+<li>RabbitMQ implements the AMQP protocol with flexible <strong>routing</strong> through exchanges (direct, fanout, topic, headers), making it well suited for complex message-routing patterns and RPC-style workflows.</li>
+<li>Amazon SQS is a fully managed queue service offering <strong>standard</strong> queues with at-least-once delivery and best-effort ordering, plus FIFO queues with exactly-once processing and strict ordering guarantees.</li>
+<li>Google Cloud Pub/Sub provides a serverless <strong>global</strong> messaging service with automatic scaling, at-least-once delivery, and ordering keys for per-key message ordering.</li>
+<li>Apache Pulsar combines pub-sub and queue semantics in a single <strong>unified</strong> model, offering multi-tenancy, geo-replication, and tiered storage out of the box.</li>
+<li>Redis Streams offers a lightweight <strong>in-memory</strong> message broker with consumer groups, ideal for low-latency workloads where persistence requirements are moderate.</li>
+</ul>
+<div class="tbl"><table><thead><tr>
+<th>System</th>
+<th>Model</th>
+<th>Delivery Guarantee</th>
+<th>Ordering</th>
+<th>Best For</th>
+</tr>
+</thead><tbody><tr>
+<td><strong>Kafka</strong></td>
+<td>Log-based</td>
+<td>At-least-once / Exactly-once</td>
+<td>Per-partition</td>
+<td>High-throughput event streaming</td>
+</tr>
+<tr>
+<td><strong>RabbitMQ</strong></td>
+<td>Broker-based</td>
+<td>At-least-once</td>
+<td>Per-queue FIFO</td>
+<td>Complex routing, RPC patterns</td>
+</tr>
+<tr>
+<td><strong>Amazon SQS</strong></td>
+<td>Managed queue</td>
+<td>At-least-once / Exactly-once (FIFO)</td>
+<td>Best-effort / FIFO</td>
+<td>Serverless task processing</td>
+</tr>
+<tr>
+<td><strong>Google Pub/Sub</strong></td>
+<td>Managed pub-sub</td>
+<td>At-least-once</td>
+<td>Per-ordering-key</td>
+<td>Global event distribution</td>
+</tr>
+<tr>
+<td><strong>Apache Pulsar</strong></td>
+<td>Unified</td>
+<td>At-least-once / Exactly-once</td>
+<td>Per-partition</td>
+<td>Multi-tenant, geo-replicated messaging</td>
+</tr>
+<tr>
+<td><strong>Redis Streams</strong></td>
+<td>In-memory log</td>
+<td>At-least-once</td>
+<td>Per-stream</td>
+<td>Low-latency lightweight messaging</td>
+</tr>
+</tbody></table></div>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">LinkedIn</div><h3>Kafka: a log that many teams read</h3><p>LinkedIn built <b>Apache Kafka</b> around 2010 to move activity data and logs between systems. Instead of a queue that deletes messages once consumed, Kafka keeps an append-only, partitioned log for a retention period; each consumer group tracks its own offset, so search indexing, analytics and monitoring all read the same events independently, and new consumers can replay history.</p><p class="takeaway"><b>Takeaway:</b> A retained log combines pub/sub fan-out with queue-style work sharing inside each consumer group.</p></div><div class="case"><div class="lab">Typical PERN app</div><h3>Background jobs with a queue</h3><p>Sending emails, resizing images or generating PDFs inside an Express request slows responses and loses work if the process crashes. Teams push a job onto a queue (BullMQ on Redis, or Postgres-based queues like pg-boss and Graphile Worker) and let workers process it with retries and backoff; the API returns 202 immediately.</p><p class="takeaway"><b>Takeaway:</b> Use a queue to move slow, retryable work out of the request path.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-pub-sub-vs-queue">All interview questions →</a></p><div class="iq" data-iq="pub-sub-vs-queue:i0" data-topic="pub-sub-vs-queue" data-sec="06" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Pub/Sub vs Queue</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is the difference between a message queue and pub/sub?</p>
+<textarea id="ans-pub-sub-vs-queue-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A <b>queue</b> delivers each message to <b>one</b> consumer from a pool of workers; it's for distributing work (send this email). <b>Pub/sub</b> delivers each message to <b>every</b> subscriber; it's for broadcasting events (order placed → billing, email and analytics all react). Kafka and similar logs combine both: each consumer group gets every message, while consumers within a group share partitions.</div><div class="fb" hidden></div></div><div class="iq" data-iq="pub-sub-vs-queue:i1" data-topic="pub-sub-vs-queue" data-sec="06" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Pub/Sub vs Queue</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are at-most-once, at-least-once and exactly-once delivery?</p>
+<textarea id="ans-pub-sub-vs-queue-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>At-most-once</b>: messages may be lost but never duplicated (ack before processing). <b>At-least-once</b>: never lost, but may be redelivered after failures (ack after processing), the common default. <b>Exactly-once</b>: each message affects the outcome once; in practice achieved with at-least-once plus idempotent consumers or transactional processing (Kafka transactions within Kafka).</div><div class="fb" hidden></div></div><div class="iq" data-iq="pub-sub-vs-queue:i2" data-topic="pub-sub-vs-queue" data-sec="06" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Pub/Sub vs Queue</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is a dead-letter queue and when do messages go there?</p>
+<textarea id="ans-pub-sub-vs-queue-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A separate queue for messages that keep failing: after N retries, an expired TTL, or unparseable payloads ("poison messages"). It stops one bad message from blocking the queue or being retried forever. Monitor its size, alert on growth, and build tooling to inspect, fix and replay messages from it.</div><div class="fb" hidden></div></div><div class="iq" data-iq="pub-sub-vs-queue:i3" data-topic="pub-sub-vs-queue" data-sec="06" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Pub/Sub vs Queue</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you guarantee per-customer ordering while still processing in parallel?</p>
+<textarea id="ans-pub-sub-vs-queue-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Partition by key: send all messages for one customer to the same partition (Kafka key = customer_id) or the same ordered group (SQS FIFO <code>MessageGroupId</code>). Each partition is consumed by one consumer at a time, so per-key order holds while different keys run in parallel. Retries must not reorder: block the key or move failures aside with care, and make handlers idempotent with sequence checks.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-06" data-proj="sec-06" data-steps="10" style="--sc:#16865A;--sc-bg:#E2F4EB"><div class="proj-h"><div><div class="lab">Data Processing · practice project</div><h3>Background jobs and an event pipeline for a PERN app</h3><p class="stack">Node.js · Express · PostgreSQL · Redis + BullMQ · node-cron</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Move slow work out of requests, publish domain events reliably with an outbox, and build a small incremental reporting pipeline.</p><a class="btn-s solid" href="projects.html#proj-sec-06">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="pub-sub-vs-queue"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="2"><p class="qt">1. An 'order placed' event must reach billing, email and analytics services. Which pattern?</p><div class="opts"><button type="button">Cron job</button><button type="button">Direct DB write</button><button type="button">Pub/sub</button><button type="button">Point-to-point queue</button></div><div class="why" hidden>Each subscriber gets its own copy.</div></div><div class="qq" data-a="3"><p class="qt">2. With at-least-once delivery, consumers should be…</p><div class="opts"><button type="button">Single-threaded</button><button type="button">Synchronous</button><button type="button">Stateless</button><button type="button">Idempotent</button></div><div class="why" hidden>Duplicates can arrive; processing twice must be harmless.</div></div><div class="qq" data-a="1"><p class="qt">3. What is a dead-letter queue for?</p><div class="opts"><button type="button">Deleting old messages</button><button type="button">Holding messages that repeatedly fail processing</button><button type="button">Faster delivery</button><button type="button">Encrypting messages</button></div><div class="why" hidden>You inspect and replay them later without blocking the main flow.</div></div></section><section class="mynotes" id="my-notes" data-notes="pub-sub-vs-queue">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="pub-sub-vs-queue">Add to my review deck</button><a class="btn-s" href="review.html#practice-pub-sub-vs-queue">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-pub-sub-vs-queue" class="visually-hidden">My notes for Pub/Sub vs Queue</label><textarea id="note-pub-sub-vs-queue" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="memory-map.html"><div class="dir">← Previous</div><div class="nm">Memory Map</div></a><a class="next" href="messaging-system-integration.html"><div class="dir">Next →</div><div class="nm">Messaging System Integration</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a><a class="chip" href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-06">6 Data Processing examples</a>. Ready to test yourself? <a href="test-06.html">Take the Data Processing section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#message-queue">Message Queue</a></li><li><a href="#publish-subscribe-pattern-pub-sub">Publish-Subscribe Pattern (Pub-Sub)</a></li><li><a href="#concepts-in-message-queues-and-pub-sub">Concepts in Message Queues and Pub-Sub</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#queue-vs-pub-sub-comparison">Queue vs Pub-Sub Comparison</a></li><li><a href="#delivery-semantics">Delivery Semantics</a></li><li><a href="#consumer-groups">Consumer Groups</a></li><li><a href="#dead-letter-queues">Dead-Letter Queues</a></li><li><a href="#real-world-systems">Real-World Systems</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

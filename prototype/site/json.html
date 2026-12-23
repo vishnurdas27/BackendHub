@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JSON · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="json" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details open style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json" class="cur" aria-current="page"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-07" class="sec-pill">07 · Data Formats</a><span>/</span><span>Topic 3 of 4</span></nav><h1 class="title">JSON</h1><p class="desc">JavaScript Object Notation</p><div class="meta"><span><b>20</b> min read</span><span><b>20</b> sections</span><span><b>10</b> flashcards</span></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">JSON is the most common data format for web APIs: a lightweight text syntax of objects, arrays, strings, numbers, booleans and null. It's easy to read and supported everywhere, but parsing is not validation, so use JSON Schema to define the expected shape. Watch out for number precision, binary data and missing comments.</p><p class="ana"><b>Think of it like</b>A neatly labelled lunchbox: named compartments (objects), stacks of identical items (arrays), and simple values inside.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Keys must be double-quoted strings; no trailing commas; no comments.</span></li><li><span>Large integers can lose precision in JavaScript (above 2<sup>53</sup>); send big ids as strings.</span></li><li><span>JSON Schema validates required fields, types and formats.</span></li><li><span>JSON Lines (one object per line) works well for logs and streaming records.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>JSON at an API boundary</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "JSON at an API boundary", "n": [["r", "React", 85, 125, "client"], ["a", "Express", 290, 125, "api"], ["db", "Postgres", 480, 125, "db"]], "s": [{"c": "<code>JSON.parse<\/code> only checks syntax: this body parses fine.", "m": [["r", "a", "{\"qty\":\"ten\"}"]]}, {"c": "Validate the shape with a schema and reject wrong types.", "m": [["a", "r", "400 qty must be int", "b"]]}, {"c": "Big ids travel as strings, because JavaScript numbers lose precision above 2⁵³.", "m": [["a", "db", "BIGINT id"], ["db", "a", "\"9007199254740993\"", "g"]]}, {"c": "Money as integers in paise, dates as ISO 8601 strings.", "m": [["a", "r", "{\"amount\":49900}", "g"]]}], "id": "json"}</script></figure></section><details class="toc-inline"><summary>On this page (26)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-json-value-model">The JSON value model</a></li><li><a href="#objects-and-arrays">Objects and arrays</a></li><li><a href="#objects-values-identified-by-names">Objects: values identified by names</a></li><li><a href="#json-syntax-rules">JSON syntax rules</a></li><li><a href="#strings-escaping-and-unicode">Strings, escaping, and Unicode</a></li><li><a href="#a-realistic-json-example">A realistic JSON example</a></li><li><a href="#parsing-and-serializing-json-in-python">Parsing and serializing JSON in Python</a></li><li><a href="#parsing-is-not-validation">Parsing is not validation</a></li><li><a href="#json-schema-describing-the-expected-contract">JSON Schema: describing the expected contract</a></li><li><a href="#validating-json-with-python">Validating JSON with Python</a></li><li><a href="#numbers-and-precision">Numbers and precision</a></li><li><a href="#encoding-binary-data">Encoding binary data</a></li><li><a href="#json-lines-ndjson-for-records-and-logs">JSON Lines / NDJSON for records and logs</a></li><li><a href="#json-in-apis-a-request-flow">JSON in APIs: a request flow</a></li><li><a href="#configuration-files-and-comments">Configuration files and comments</a></li><li><a href="#json-compared-with-xml-and-protocol-buffers">JSON compared with XML and Protocol Buffers</a></li><li><a href="#common-mistakes-and-better-approaches">Common mistakes and better approaches</a></li><li><a href="#practical-design-guidelines">Practical design guidelines</a></li><li><a href="#quick-recap">Quick recap</a></li><li><a href="#further-reading">Further reading</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>JSON stands for <strong>JavaScript Object Notation</strong>. It is a small, text-based format for representing values so that programs can exchange them easily.</p>
+<p>A JSON document can describe an employee, a list of orders, API settings, event logs, or almost any other structured information:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Amina Rahman&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Python&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;SQL&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;manager&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A helpful mental model is:</p>
+<blockquote>
+<p>JSON represents values using objects, arrays, strings, numbers, booleans, and <code>null</code>. It gives data a portable structure, but it does not explain what fields mean or which fields are required unless a separate contract, such as JSON Schema, is provided.</p>
+</blockquote>
+<p>JSON began as a notation related to JavaScript, but it is language-independent in everyday use. Python programs usually turn JSON objects into dictionaries, Java programs into mapped objects or tree nodes, JavaScript programs into native objects, and Go programs into structs or maps.</p>
+<h2 id="the-json-value-model">The JSON value model<a class="hd-anchor" href="#the-json-value-model" aria-label="Link to this section">#</a></h2>
+<p>JSON supports four primitive kinds of value and two structured kinds of value.</p>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart TD
+    J[&quot;JSON value&quot;] --&gt; P[&quot;Primitive values&quot;]
+    J --&gt; S[&quot;Structured values&quot;]
+
+    P --&gt; STR[&quot;string&lt;br/&gt;'Amina'&quot;]
+    P --&gt; NUM[&quot;number&lt;br/&gt;42 or 19.95&quot;]
+    P --&gt; BOOL[&quot;boolean&lt;br/&gt;true / false&quot;]
+    P --&gt; NULL[&quot;null&quot;]
+
+    S --&gt; OBJ[&quot;object&lt;br/&gt;{ name/value members }&quot;]
+    S --&gt; ARR[&quot;array&lt;br/&gt;[ ordered values ]&quot;]</pre>
+<div class="tbl"><table><thead><tr>
+<th>Value kind</th>
+<th>Example</th>
+<th>What it represents</th>
+</tr>
+</thead><tbody><tr>
+<td>String</td>
+<td><code>&quot;Berlin&quot;</code></td>
+<td>Text, enclosed in double quotation marks</td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>42</code>, <code>-3.5</code>, <code>6.02e23</code></td>
+<td>A decimal number representation</td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td><code>true</code>, <code>false</code></td>
+<td>A truth value</td>
+</tr>
+<tr>
+<td>Null</td>
+<td><code>null</code></td>
+<td>An explicitly empty or absent value</td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>{&quot;name&quot;: &quot;Amina&quot;}</code></td>
+<td>Named members, where each name is a string</td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>[&quot;Python&quot;, &quot;SQL&quot;]</code></td>
+<td>An ordered sequence of values</td>
+</tr>
+</tbody></table></div>
+<p>A complete JSON text may contain <strong>any</strong> JSON value at the top level:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-string">&quot;ready&quot;</span></code></pre></div>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-number">3</span><span class="hljs-punctuation">]</span></code></pre></div>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ready&quot;</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p>Many APIs choose an object as the top-level value because named fields are easier to extend later, but the JSON format itself does not require this.</p>
+<h2 id="objects-and-arrays">Objects and arrays<a class="hd-anchor" href="#objects-and-arrays" aria-label="Link to this section">#</a></h2>
+<h2 id="objects-values-identified-by-names">Objects: values identified by names<a class="hd-anchor" href="#objects-values-identified-by-names" aria-label="Link to this section">#</a></h2>
+<p>An object uses curly braces and contains name/value members:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Amina Rahman&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;department&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Engineering&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The name is always a JSON string. A colon separates the name from its value, and commas separate members.</p>
+<p>JSON object names <strong>should be unique</strong>. Avoid this:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;pending&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;approved&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Different parsers may handle duplicate names differently: one may keep the final value, another may report an error, and another may preserve both internally. A reliable producer never sends duplicate object names.</p>
+<p>Objects are conceptually collections of named values rather than ordered records. Many modern libraries preserve the input order when reading or writing objects, but interoperable application logic should not depend on the order of JSON object members unless an external protocol explicitly defines additional ordering rules.</p>
+<h3 id="arrays-values-identified-by-position">Arrays: values identified by position<a class="hd-anchor" href="#arrays-values-identified-by-position" aria-label="Link to this section">#</a></h3>
+<p>An array uses square brackets and contains zero or more values:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Python&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;SQL&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Docker&quot;</span><span class="hljs-punctuation">]</span></code></pre></div>
+<p>Arrays are ordered. Position matters:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;first&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;second&quot;</span><span class="hljs-punctuation">]</span></code></pre></div>
+<p>is not the same sequence as:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;second&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;first&quot;</span><span class="hljs-punctuation">]</span></code></pre></div>
+<p>Array elements can themselves be objects or arrays:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;employees&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Amina Rahman&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1002&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jonas Weber&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart TB
+    R[&quot;object&quot;] --&gt; K[&quot;employees&quot;]
+    K --&gt; A[&quot;array&quot;]
+    A --&gt; O1[&quot;object at index 0&quot;]
+    A --&gt; O2[&quot;object at index 1&quot;]
+    O1 --&gt; I1[&quot;employeeId: E1001&quot;]
+    O1 --&gt; N1[&quot;name: Amina Rahman&quot;]
+    O2 --&gt; I2[&quot;employeeId: E1002&quot;]
+    O2 --&gt; N2[&quot;name: Jonas Weber&quot;]</pre>
+<h2 id="json-syntax-rules">JSON syntax rules<a class="hd-anchor" href="#json-syntax-rules" aria-label="Link to this section">#</a></h2>
+<p>JSON is intentionally small. Most JSON mistakes come from borrowing JavaScript or Python syntax that looks similar but is not JSON.</p>
+<h3 id="correct-document">Correct document<a class="hd-anchor" href="#correct-document" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Amina&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;age&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;projects&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Atlas&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Orchid&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;manager&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="rules-to-remember">Rules to remember<a class="hd-anchor" href="#rules-to-remember" aria-label="Link to this section">#</a></h3>
+<div class="tbl"><table><thead><tr>
+<th>Rule</th>
+<th>Correct JSON</th>
+<th>Incorrect JSON</th>
+</tr>
+</thead><tbody><tr>
+<td>Names must be double-quoted strings</td>
+<td><code>{&quot;name&quot;: &quot;Amina&quot;}</code></td>
+<td><code>{name: &quot;Amina&quot;}</code></td>
+</tr>
+<tr>
+<td>Strings use double quotes</td>
+<td><code>{&quot;city&quot;: &quot;Berlin&quot;}</code></td>
+<td><code>{&quot;city&quot;: &#39;Berlin&#39;}</code></td>
+</tr>
+<tr>
+<td>No trailing comma</td>
+<td><code>{&quot;a&quot;: 1, &quot;b&quot;: 2}</code></td>
+<td><code>{&quot;a&quot;: 1, &quot;b&quot;: 2,}</code></td>
+</tr>
+<tr>
+<td>Literal names are lowercase</td>
+<td><code>{&quot;active&quot;: true}</code></td>
+<td><code>{&quot;active&quot;: True}</code></td>
+</tr>
+<tr>
+<td><code>null</code> is the JSON null value</td>
+<td><code>{&quot;manager&quot;: null}</code></td>
+<td><code>{&quot;manager&quot;: None}</code></td>
+</tr>
+<tr>
+<td>Comments are not part of JSON</td>
+<td><code>{&quot;port&quot;: 8080}</code></td>
+<td><code>{&quot;port&quot;: 8080 /* dev */}</code></td>
+</tr>
+<tr>
+<td>Numbers cannot be <code>NaN</code> or infinity in standard JSON</td>
+<td><code>{&quot;score&quot;: 1.5}</code></td>
+<td><code>{&quot;score&quot;: NaN}</code></td>
+</tr>
+<tr>
+<td>Leading zeroes are not allowed on integers</td>
+<td><code>{&quot;month&quot;: 7}</code></td>
+<td><code>{&quot;month&quot;: 07}</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="json-is-not-a-javascript-object-literal">JSON is not a JavaScript object literal<a class="hd-anchor" href="#json-is-not-a-javascript-object-literal" aria-label="Link to this section">#</a></h3>
+<p>This JavaScript-like text is <strong>not</strong> valid JSON:</p>
+<div class="blk code"><div class="blk-h"><span>javascript</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">{
+  <span class="hljs-attr">employeeId</span>: <span class="hljs-string">&#x27;E1001&#x27;</span>,
+  <span class="hljs-attr">active</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">score</span>: <span class="hljs-title class_">NaN</span>,
+}</code></pre></div>
+<p>The valid JSON equivalent is:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;score&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Whether <code>null</code> is the correct replacement for a missing score is an application decision; the key point is that <code>NaN</code> is not a standard JSON number.</p>
+<h2 id="strings-escaping-and-unicode">Strings, escaping, and Unicode<a class="hd-anchor" href="#strings-escaping-and-unicode" aria-label="Link to this section">#</a></h2>
+<p>A JSON string is wrapped in double quotation marks:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-string">&quot;Hello, world&quot;</span></code></pre></div>
+<p>Characters with a special role can be escaped with a backslash:</p>
+<div class="tbl"><table><thead><tr>
+<th>Desired character</th>
+<th>JSON form</th>
+<th>Example</th>
+</tr>
+</thead><tbody><tr>
+<td>Double quote</td>
+<td><code>\&quot;</code></td>
+<td><code>&quot;She said \&quot;hello\&quot;.&quot;</code></td>
+</tr>
+<tr>
+<td>Backslash</td>
+<td><code>\\</code></td>
+<td><code>&quot;C:\\Users\\Amina&quot;</code></td>
+</tr>
+<tr>
+<td>New line</td>
+<td><code>\n</code></td>
+<td><code>&quot;line one\nline two&quot;</code></td>
+</tr>
+<tr>
+<td>Tab</td>
+<td><code>\t</code></td>
+<td><code>&quot;name\tvalue&quot;</code></td>
+</tr>
+<tr>
+<td>Unicode escape</td>
+<td><code>\uXXXX</code></td>
+<td><code>&quot;\u20AC&quot;</code> for <code>€</code></td>
+</tr>
+</tbody></table></div>
+<p>JSON text exchanged between independent systems should be UTF-8 encoded. Unicode characters can usually be written directly in UTF-8:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;München&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;€&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;greeting&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;こんにちは&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;✅&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>They can also be escaped:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\u20AC&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For characters outside the Basic Multilingual Plane, an escaped form uses a surrogate pair, but direct UTF-8 is often clearer:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;emojiDirect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;😀&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;emojiEscaped&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;\uD83D\uDE00&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Both are intended to represent the same Unicode character.</p>
+<h2 id="a-realistic-json-example">A realistic JSON example<a class="hd-anchor" href="#a-realistic-json-example" aria-label="Link to this section">#</a></h2>
+<p>Create a file named <code>employees.json</code>:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;generatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-05-24T09:30:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;employees&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Amina Rahman&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;department&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Engineering&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Python&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;SQL&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;office&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Berlin&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;countryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DE&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1002&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jonas Weber&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;department&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Finance&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Excel&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;office&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hamburg&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;countryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DE&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Reading it in ordinary language:</p>
+<ul>
+<li>The document was generated at a particular UTC timestamp.</li>
+<li>The <code>employees</code> value is an array containing two employee objects.</li>
+<li>Each employee has an identifier, name, active state, department, skills, and office.</li>
+<li><code>managerId: null</code> means Amina has no manager value in this document.</li>
+<li>Jonas has a manager whose identifier is <code>E1001</code>.</li>
+</ul>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart TB
+    D[&quot;Root object&quot;] --&gt; G[&quot;generatedAt&lt;br/&gt;timestamp string&quot;]
+    D --&gt; ES[&quot;employees&lt;br/&gt;array&quot;]
+
+    ES --&gt; E1[&quot;employee object&lt;br/&gt;E1001&quot;]
+    ES --&gt; E2[&quot;employee object&lt;br/&gt;E1002&quot;]
+
+    E1 --&gt; SK1[&quot;skills array&lt;br/&gt;Python, SQL&quot;]
+    E1 --&gt; OF1[&quot;office object&lt;br/&gt;Berlin / DE&quot;]
+    E1 --&gt; M1[&quot;managerId&lt;br/&gt;null&quot;]
+
+    E2 --&gt; SK2[&quot;skills array&lt;br/&gt;Excel&quot;]
+    E2 --&gt; OF2[&quot;office object&lt;br/&gt;Hamburg / DE&quot;]
+    E2 --&gt; M2[&quot;managerId&lt;br/&gt;E1001&quot;]</pre>
+<h2 id="parsing-and-serializing-json-in-python">Parsing and serializing JSON in Python<a class="hd-anchor" href="#parsing-and-serializing-json-in-python" aria-label="Link to this section">#</a></h2>
+<p><strong>Parsing</strong> converts JSON text into values a program can work with. <strong>Serializing</strong> converts program values back into JSON text.</p>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+sequenceDiagram
+    participant File as employees.json
+    participant Parser as json.load(...)
+    participant App as Python dictionaries/lists
+    participant Writer as json.dump(...)
+
+    File-&gt;&gt;Parser: UTF-8 JSON text
+    Parser-&gt;&gt;App: dict, list, str, bool, None
+    App-&gt;&gt;App: Read and update values
+    App-&gt;&gt;Writer: Serialize values
+    Writer--&gt;&gt;File: JSON text output</pre>
+<p>Create <code>read_employees.py</code> in the same directory as <code>employees.json</code>:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Any</span>
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load_json_object</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>]:
+    <span class="hljs-keyword">with</span> Path(filename).<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;r&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> file:
+        value = json.load(file)
+
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-built_in">isinstance</span>(value, <span class="hljs-built_in">dict</span>):
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;Expected the top-level JSON value to be an object.&quot;</span>)
+
+    <span class="hljs-keyword">return</span> value
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">print_active_employees</span>(<span class="hljs-params">document: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>]</span>) -&gt; <span class="hljs-literal">None</span>:
+    employees = document.get(<span class="hljs-string">&quot;employees&quot;</span>, [])
+    active_employees = [
+        employee <span class="hljs-keyword">for</span> employee <span class="hljs-keyword">in</span> employees <span class="hljs-keyword">if</span> employee.get(<span class="hljs-string">&quot;active&quot;</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">True</span>
+    ]
+
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Employees total: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(employees)}</span>&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Active employees: <span class="hljs-subst">{<span class="hljs-built_in">len</span>(active_employees)}</span>&quot;</span>)
+
+    <span class="hljs-keyword">for</span> employee <span class="hljs-keyword">in</span> active_employees:
+        skills = <span class="hljs-string">&quot;, &quot;</span>.join(employee.get(<span class="hljs-string">&quot;skills&quot;</span>, []))
+        city = employee[<span class="hljs-string">&quot;office&quot;</span>][<span class="hljs-string">&quot;city&quot;</span>]
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;- <span class="hljs-subst">{employee[<span class="hljs-string">&#x27;employeeId&#x27;</span>]}</span>: <span class="hljs-subst">{employee[<span class="hljs-string">&#x27;name&#x27;</span>]}</span> (<span class="hljs-subst">{city}</span>) — <span class="hljs-subst">{skills}</span>&quot;</span>)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">write_pretty_copy</span>(<span class="hljs-params">document: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>], filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-keyword">with</span> Path(filename).<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;w&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> file:
+        json.dump(document, file, indent=<span class="hljs-number">2</span>, ensure_ascii=<span class="hljs-literal">False</span>)
+        file.write(<span class="hljs-string">&quot;\n&quot;</span>)
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    employees_document = load_json_object(<span class="hljs-string">&quot;employees.json&quot;</span>)
+    print_active_employees(employees_document)
+    write_pretty_copy(employees_document, <span class="hljs-string">&quot;employees.pretty.json&quot;</span>)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Wrote employees.pretty.json&quot;</span>)</code></pre></div>
+<p>Run it:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python read_employees.py</code></pre></div>
+<p>Expected output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Employees total: 2
+Active employees: 1
+- E1001: Amina Rahman (Berlin) — Python, SQL
+Wrote employees.pretty.json</pre></div>
+<p>Important details in this example:</p>
+<ul>
+<li><code>encoding=&quot;utf-8&quot;</code> makes text encoding explicit.</li>
+<li><code>json.load(file)</code> parses one JSON value from a file.</li>
+<li>JSON objects become Python dictionaries; arrays become lists.</li>
+<li>JSON <code>true</code>, <code>false</code>, and <code>null</code> become Python <code>True</code>, <code>False</code>, and <code>None</code>.</li>
+<li><code>ensure_ascii=False</code> lets readable Unicode characters such as <code>ü</code> remain visible when writing UTF-8 JSON.</li>
+<li><code>indent=2</code> creates human-readable output rather than the most compact output.</li>
+</ul>
+<h2 id="parsing-is-not-validation">Parsing is not validation<a class="hd-anchor" href="#parsing-is-not-validation" aria-label="Link to this section">#</a></h2>
+<p>A parser checks whether input is syntactically valid JSON. It does not automatically know whether your application permits that structure.</p>
+<p>This is syntactically valid JSON:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;employees&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;not really a list&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>It is not valid for an application that requires <code>employees</code> to be an array of employee objects.</p>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart TD
+    A[&quot;Incoming JSON text&quot;] --&gt; B{&quot;Parses successfully?&quot;}
+    B -- &quot;No&quot; --&gt; C[&quot;Syntax error&lt;br/&gt;reject malformed JSON&quot;]
+    B -- &quot;Yes&quot; --&gt; D{&quot;Matches contract?&lt;br/&gt;JSON Schema or code rules&quot;}
+    D -- &quot;No&quot; --&gt; E[&quot;Validation error&lt;br/&gt;reject wrong shape/value&quot;]
+    D -- &quot;Yes&quot; --&gt; F[&quot;Use in business logic&quot;]</pre>
+<p>A robust API typically separates these concerns:</p>
+<ol>
+<li>Decode the request using UTF-8 and parse JSON.</li>
+<li>Validate the expected shape, value types, and allowed constraints.</li>
+<li>Apply authentication, authorization, and business rules.</li>
+<li>Store data or perform actions only after those checks succeed.</li>
+</ol>
+<h2 id="json-schema-describing-the-expected-contract">JSON Schema: describing the expected contract<a class="hd-anchor" href="#json-schema-describing-the-expected-contract" aria-label="Link to this section">#</a></h2>
+<p>JSON Schema is a vocabulary for describing JSON documents and validating instances against defined rules.</p>
+<p>For the employee data, create <code>employees.schema.json</code>:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;$schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://json-schema.org/draft/2020-12/schema&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;$id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://example.com/schemas/employees.schema.json&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Employee collection&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;generatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;date-time&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;employees&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;array&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;$ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;#/$defs/employee&quot;</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;generatedAt&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;employees&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;additionalProperties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;$defs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;employee&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;pattern&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^E[0-9]{4}$&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;minLength&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;boolean&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;department&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;minLength&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;array&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;minLength&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+          <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;uniqueItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;office&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;$ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;#/$defs/office&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;null&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;pattern&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^E[0-9]{4}$&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-string">&quot;employeeId&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;name&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;active&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;department&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;skills&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;office&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-string">&quot;managerId&quot;</span>
+      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;additionalProperties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;office&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;minLength&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;countryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;pattern&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;^[A-Z]{2}$&quot;</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;city&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;countryCode&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;additionalProperties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="reading-the-schema">Reading the schema<a class="hd-anchor" href="#reading-the-schema" aria-label="Link to this section">#</a></h3>
+<div class="tbl"><table><thead><tr>
+<th>Schema keyword</th>
+<th>Meaning in this example</th>
+</tr>
+</thead><tbody><tr>
+<td><code>$schema</code></td>
+<td>Says the schema uses the Draft 2020-12 vocabulary</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Specifies the allowed JSON kind, such as object or array</td>
+</tr>
+<tr>
+<td><code>properties</code></td>
+<td>Defines known members of an object</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>Lists members that must be present</td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>Specifies what values an array may contain</td>
+</tr>
+<tr>
+<td><code>$defs</code></td>
+<td>Holds reusable schema definitions</td>
+</tr>
+<tr>
+<td><code>$ref</code></td>
+<td>Reuses a definition instead of copying it</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td>Requires a string to match a regular expression</td>
+</tr>
+<tr>
+<td><code>additionalProperties: false</code></td>
+<td>Rejects undeclared members at that object level</td>
+</tr>
+<tr>
+<td><code>uniqueItems: true</code></td>
+<td>Disallows duplicate array values according to schema equality</td>
+</tr>
+</tbody></table></div>
+<p>The <code>format: &quot;date-time&quot;</code> keyword expresses that a string is intended to be a timestamp. Validation libraries may require explicit configuration before they enforce format checking, so do not assume every validator checks formats by default.</p>
+<h2 id="validating-json-with-python">Validating JSON with Python<a class="hd-anchor" href="#validating-json-with-python" aria-label="Link to this section">#</a></h2>
+<p>Install a JSON Schema validation library:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python -m pip install jsonschema</code></pre></div>
+<p>Create an invalid file named <code>employees-invalid.json</code>:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;generatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-05-24T09:30:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;employees&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1003</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;active&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;yes&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;department&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Engineering&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Python&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Python&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;office&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Berlin&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;countryCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Now create <code>validate_employees.py</code>:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Any</span>
+
+<span class="hljs-keyword">from</span> jsonschema <span class="hljs-keyword">import</span> Draft202012Validator, FormatChecker
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">load_json</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-type">Any</span>:
+    <span class="hljs-keyword">with</span> Path(filename).<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;r&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> file:
+        <span class="hljs-keyword">return</span> json.load(file)
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">validate_file</span>(<span class="hljs-params">instance_filename: <span class="hljs-built_in">str</span>, schema: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-type">Any</span>]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    instance = load_json(instance_filename)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = <span class="hljs-built_in">sorted</span>(validator.iter_errors(instance), key=<span class="hljs-keyword">lambda</span> error: <span class="hljs-built_in">list</span>(error.path))
+
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> errors:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{instance_filename}</span>: valid&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">{instance_filename}</span>: invalid&quot;</span>)
+    <span class="hljs-keyword">for</span> error <span class="hljs-keyword">in</span> errors:
+        path = <span class="hljs-string">&quot;$&quot;</span>
+        <span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> error.path:
+            path += <span class="hljs-string">f&quot;[<span class="hljs-subst">{item}</span>]&quot;</span> <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(item, <span class="hljs-built_in">int</span>) <span class="hljs-keyword">else</span> <span class="hljs-string">f&quot;.<span class="hljs-subst">{item}</span>&quot;</span>
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;  <span class="hljs-subst">{path}</span>: <span class="hljs-subst">{error.message}</span>&quot;</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+
+
+<span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">&quot;__main__&quot;</span>:
+    employee_schema = load_json(<span class="hljs-string">&quot;employees.schema.json&quot;</span>)
+    validate_file(<span class="hljs-string">&quot;employees.json&quot;</span>, employee_schema)
+    validate_file(<span class="hljs-string">&quot;employees-invalid.json&quot;</span>, employee_schema)</code></pre></div>
+<p>Run it:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python validate_employees.py</code></pre></div>
+<p>Expected output may be phrased slightly differently between library versions, but it will identify problems similar to these:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>employees.json: valid
+employees-invalid.json: invalid
+  $.employees[0].active: 'yes' is not of type 'boolean'
+  $.employees[0].employeeId: 1003 is not of type 'string'
+  $.employees[0].name: '' should be non-empty
+  $.employees[0].office.countryCode: 'Germany' does not match '^[A-Z]{2}$'
+  $.employees[0].skills: ['Python', 'Python'] has non-unique elements</pre></div>
+<p>The valuable idea is not the exact punctuation of a validator&#39;s message. It is that malformed or incorrectly shaped input is rejected before application logic relies on it.</p>
+<h3 id="null-missing-values-and-empty-values">Null, missing values, and empty values<a class="hd-anchor" href="#null-missing-values-and-empty-values" aria-label="Link to this section">#</a></h3>
+<p>These are different states:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;middleName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;skills&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<div class="tbl"><table><thead><tr>
+<th>Situation</th>
+<th>Example</th>
+<th>Possible meaning</th>
+</tr>
+</thead><tbody><tr>
+<td>Missing member</td>
+<td>No <code>managerId</code> member at all</td>
+<td>The producer did not provide the field, or the field is not applicable</td>
+</tr>
+<tr>
+<td>Explicit null</td>
+<td><code>&quot;managerId&quot;: null</code></td>
+<td>The field is known and has no current value</td>
+</tr>
+<tr>
+<td>Empty string</td>
+<td><code>&quot;middleName&quot;: &quot;&quot;</code></td>
+<td>A text field exists but has no characters</td>
+</tr>
+<tr>
+<td>Empty array</td>
+<td><code>&quot;skills&quot;: []</code></td>
+<td>The collection is present and currently has no items</td>
+</tr>
+</tbody></table></div>
+<p>There is no universal rule that an API should always prefer <code>null</code> or always omit missing values. What matters is that the contract specifies the meaning, and producers and consumers follow it consistently.</p>
+<p>A JSON Schema can express the difference:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;managerId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;null&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;managerId&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Here, <code>managerId</code> must be present, but its value may be a string or <code>null</code>.</p>
+<h2 id="numbers-and-precision">Numbers and precision<a class="hd-anchor" href="#numbers-and-precision" aria-label="Link to this section">#</a></h2>
+<p>A JSON number is written in decimal form:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ratio&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.875</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;distance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.2e6</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The JSON grammar does not label values as <code>int32</code>, <code>int64</code>, <code>float</code>, or <code>decimal</code>. The receiving language or library chooses its own numeric representation.</p>
+<p>This can matter when values are exchanged across languages:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9007199254740993</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Some environments commonly represent numbers using IEEE 754 double-precision floating-point values. Such values cannot exactly represent every integer larger than <code>9007199254740991</code> (<code>2^53 - 1</code>). If a large identifier must survive across diverse systems exactly, representing it as a string is often safer:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;9007199254740993&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart LR
+    A[&quot;Large identifier&lt;br/&gt;9007199254740993&quot;] --&gt; B{&quot;Send as JSON number?&quot;}
+    B --&gt; C[&quot;Some consumers may&lt;br/&gt;round or lose precision&quot;]
+    A --&gt; D[&quot;Send as JSON string&quot;]
+    D --&gt; E[&quot;Exact digits preserved;&lt;br/&gt;application validates format&quot;]</pre>
+<h3 id="currency-and-decimal-quantities">Currency and decimal quantities<a class="hd-anchor" href="#currency-and-decimal-quantities" aria-label="Link to this section">#</a></h3>
+<p>For prices or financial values, binary floating-point arithmetic can also introduce surprising rounding behavior. Depending on the application contract, common designs include:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;amountMinorUnits&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1299</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>or:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;12.99&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The first uses integer minor units, such as cents. The second preserves a decimal string for explicit decimal processing. The right design depends on currency rules and the system&#39;s numeric libraries.</p>
+<h3 id="non-standard-numeric-values">Non-standard numeric values<a class="hd-anchor" href="#non-standard-numeric-values" aria-label="Link to this section">#</a></h3>
+<p><code>NaN</code>, <code>Infinity</code>, and <code>-Infinity</code> are not valid standard JSON values. Some programming libraries may allow them by default when generating or accepting JSON-like text, so strict interoperability code should configure its serializer and parser accordingly.</p>
+<p>For example, Python can be told to refuse non-standard floating-point output:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> json
+
+json.dumps({<span class="hljs-string">&quot;score&quot;</span>: <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;nan&quot;</span>)}, allow_nan=<span class="hljs-literal">False</span>)</code></pre></div>
+<p>This raises <code>ValueError</code> instead of writing a non-standard <code>NaN</code> token.</p>
+<h2 id="encoding-binary-data">Encoding binary data<a class="hd-anchor" href="#encoding-binary-data" aria-label="Link to this section">#</a></h2>
+<p>JSON is a text format. It does not provide a native byte-array literal for arbitrary binary bytes such as a PDF fragment, an image, or an encryption nonce.</p>
+<p>A common approach is to encode the bytes as Base64 text and clearly document that field:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;filename&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;icon.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contentType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;image/png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contentBase64&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iVBORw0KGgoAAAANSUhEUg...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For large files, sending the file separately and putting only metadata or a link in JSON is frequently more efficient than embedding an expanded Base64 value inside a large JSON payload.</p>
+<h2 id="json-lines-ndjson-for-records-and-logs">JSON Lines / NDJSON for records and logs<a class="hd-anchor" href="#json-lines-ndjson-for-records-and-logs" aria-label="Link to this section">#</a></h2>
+<p>A normal JSON array is a perfectly valid way to carry many records:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;login&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;logout&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>For logs, imports, and data pipelines, it is often useful to process one record at a time without surrounding the whole collection in one array. <strong>JSON Lines</strong>, also called <strong>newline-delimited JSON</strong> or <strong>NDJSON</strong>, writes one complete JSON value on each line:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;login&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;2026-05-24T09:30:00Z&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;view_report&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;2026-05-24T09:32:01Z&quot;</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;logout&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;employeeId&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;E1001&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;at&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;2026-05-24T10:10:12Z&quot;</span><span class="hljs-punctuation">}</span></code></pre></div>
+<p>The typical file extension is <code>.jsonl</code>.</p>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+flowchart LR
+    F[&quot;events.jsonl&quot;] --&gt; L1[&quot;Read line 1&lt;br/&gt;parse event&quot;]
+    F --&gt; L2[&quot;Read line 2&lt;br/&gt;parse event&quot;]
+    F --&gt; L3[&quot;Read line 3&lt;br/&gt;parse event&quot;]
+    L1 --&gt; P[&quot;Process or store&lt;br/&gt;without retaining every line&quot;]
+    L2 --&gt; P
+    L3 --&gt; P</pre>
+<p>Three practical rules for JSON Lines:</p>
+<ol>
+<li>Use UTF-8 encoding.</li>
+<li>Each nonblank line must be a complete valid JSON value.</li>
+<li>End records with a newline; including a newline after the final record is convenient for concatenation and pipeline tools.</li>
+</ol>
+<p>JSON Lines is not required for all large-data use cases. Streaming parsers can process certain ordinary JSON structures incrementally as well. JSON Lines is popular because record boundaries are simple and appending another event is straightforward.</p>
+<h3 id="python-json-lines-reading-example">Python JSON Lines reading example<a class="hd-anchor" href="#python-json-lines-reading-example" aria-label="Link to this section">#</a></h3>
+<p>Given <code>events.jsonl</code>, a program can process line by line:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+
+<span class="hljs-keyword">with</span> Path(<span class="hljs-string">&quot;events.jsonl&quot;</span>).<span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;r&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> file:
+    <span class="hljs-keyword">for</span> line_number, line <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(file, start=<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> line.strip():
+            <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f&quot;Blank line at <span class="hljs-subst">{line_number}</span> is not a JSON record.&quot;</span>)
+
+        event = json.loads(line)
+        <span class="hljs-built_in">print</span>(event[<span class="hljs-string">&quot;event&quot;</span>], event[<span class="hljs-string">&quot;employeeId&quot;</span>])</code></pre></div>
+<p>Expected output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>login E1001
+view_report E1001
+logout E1001</pre></div>
+<h2 id="json-in-apis-a-request-flow">JSON in APIs: a request flow<a class="hd-anchor" href="#json-in-apis-a-request-flow" aria-label="Link to this section">#</a></h2>
+<p>JSON is common in HTTP APIs because it is straightforward to send, inspect, parse, and map into application data.</p>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+sequenceDiagram
+    participant Client
+    participant API as Web API
+    participant Parser as JSON parser
+    participant Schema as Validator
+    participant Service as Business logic
+    participant DB as Data store
+
+    Client-&gt;&gt;API: POST /employees&lt;br/&gt;Content-Type: application/json
+    API-&gt;&gt;API: Apply request-size and access controls
+    API-&gt;&gt;Parser: Decode UTF-8 and parse JSON
+    Parser--&gt;&gt;API: Structured value
+    API-&gt;&gt;Schema: Validate expected fields and values
+    Schema--&gt;&gt;API: Valid
+    API-&gt;&gt;Service: Apply business rules
+    Service-&gt;&gt;DB: Store approved data
+    Service--&gt;&gt;Client: JSON response</pre>
+<p>For input coming from users, browsers, partners, or mobile clients, consider JSON an untrusted boundary:</p>
+<ul>
+<li>set appropriate request-size limits;</li>
+<li>reject malformed JSON;</li>
+<li>validate the expected field types and permitted ranges;</li>
+<li>reject unexpected fields where your contract requires a closed shape;</li>
+<li>apply authentication and authorization independently of validation;</li>
+<li>avoid writing sensitive JSON values into logs without review;</li>
+<li>enforce output escaping when JSON values are later placed into HTML, SQL, shell commands, or other contexts.</li>
+</ul>
+<p>Parsing JSON does not make its content safe to use in another language or system.</p>
+<h2 id="configuration-files-and-comments">Configuration files and comments<a class="hd-anchor" href="#configuration-files-and-comments" aria-label="Link to this section">#</a></h2>
+<p>JSON is simple, but standard JSON deliberately has no comments:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;port&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8080</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is invalid standard JSON:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-comment">// Local development port</span>
+  <span class="hljs-attr">&quot;port&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8080</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For machine-to-machine interchange, not having comments avoids uncertainty about whether comments must be retained or discarded. For human-maintained configuration, this limitation can be inconvenient.</p>
+<p>Common choices are:</p>
+<ul>
+<li>use standard JSON when strict interoperability matters;</li>
+<li>use a documented JSON-compatible configuration format such as JSON5 only when every reader supports it;</li>
+<li>choose another configuration format if comments and human editing are important;</li>
+<li>include description fields only when they are real application data, not as an accidental substitute for a supported configuration format.</li>
+</ul>
+<p>Do not silently send JSON5 features such as comments or trailing commas to a service expecting standard <code>application/json</code>.</p>
+<h2 id="json-compared-with-xml-and-protocol-buffers">JSON compared with XML and Protocol Buffers<a class="hd-anchor" href="#json-compared-with-xml-and-protocol-buffers" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><thead><tr>
+<th>Question</th>
+<th>JSON</th>
+<th>XML</th>
+<th>Protobuf binary</th>
+</tr>
+</thead><tbody><tr>
+<td>Is it human-readable text?</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Usually no</td>
+</tr>
+<tr>
+<td>Does it have objects and arrays as direct value types?</td>
+<td>Yes</td>
+<td>Structure is represented with elements/attributes</td>
+<td>Repeated and message fields through schema</td>
+</tr>
+<tr>
+<td>Does it have a built-in namespace mechanism?</td>
+<td>No</td>
+<td>Yes</td>
+<td>Names are organized through schema/package design</td>
+</tr>
+<tr>
+<td>Is a schema required to parse the format?</td>
+<td>No</td>
+<td>No for well-formed parsing</td>
+<td>Normally yes</td>
+</tr>
+<tr>
+<td>Common validation approach</td>
+<td>JSON Schema or application validation</td>
+<td>XSD, DTD, or application validation</td>
+<td><code>.proto</code> schema plus application rules</td>
+</tr>
+<tr>
+<td>Convenient for typical web APIs</td>
+<td>Very common</td>
+<td>Possible, less common for new simple APIs</td>
+<td>Common when clients use generated code or gRPC</td>
+</tr>
+<tr>
+<td>Compact for network transfer</td>
+<td>Moderate; compressible text</td>
+<td>Often verbose text</td>
+<td>Usually compact binary</td>
+</tr>
+<tr>
+<td>Strong fit</td>
+<td>Readable API payloads and configuration-like data</td>
+<td>Documents, namespaces, validation-heavy interchange</td>
+<td>Typed compact service messages</td>
+</tr>
+</tbody></table></div>
+<p>Choose JSON when straightforward, readable structured exchange matters. Choose XML when document markup, namespaces, or established XML ecosystems are central. Choose Protobuf when compact binary messages and schema-based generated code are valuable.</p>
+<h2 id="common-mistakes-and-better-approaches">Common mistakes and better approaches<a class="hd-anchor" href="#common-mistakes-and-better-approaches" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><thead><tr>
+<th>Mistake</th>
+<th>Why it causes trouble</th>
+<th>Better approach</th>
+</tr>
+</thead><tbody><tr>
+<td>Sending duplicate object names</td>
+<td>Parsers may disagree about the retained value</td>
+<td>Ensure each object name is unique</td>
+</tr>
+<tr>
+<td>Depending on object member order</td>
+<td>JSON object order is not a portable semantic contract</td>
+<td>Use arrays when order carries meaning</td>
+</tr>
+<tr>
+<td>Sending large identifiers as numbers</td>
+<td>Some consumers may lose integer precision</td>
+<td>Use validated strings for exact large IDs</td>
+</tr>
+<tr>
+<td>Using <code>NaN</code> or <code>Infinity</code></td>
+<td>They are not standard JSON values</td>
+<td>Use a documented alternative such as <code>null</code> or an explicit state</td>
+</tr>
+<tr>
+<td>Treating parse success as business validation</td>
+<td>Wrong types and unexpected values may still parse</td>
+<td>Validate against a contract and business rules</td>
+</tr>
+<tr>
+<td>Assuming <code>null</code>, missing, and empty mean the same thing</td>
+<td>Consumers may behave differently</td>
+<td>Define their semantics in the API contract</td>
+</tr>
+<tr>
+<td>Allowing unlimited request bodies</td>
+<td>Large payloads can consume resources</td>
+<td>Enforce appropriate size limits</td>
+</tr>
+<tr>
+<td>Putting binary content directly into strings without encoding rules</td>
+<td>Consumers cannot reliably decode it</td>
+<td>Use Base64 with explicit documentation or separate binary transfer</td>
+</tr>
+<tr>
+<td>Hashing pretty-printed JSON directly for signatures</td>
+<td>Whitespace and member serialization may differ</td>
+<td>Use an agreed canonicalization/signing procedure</td>
+</tr>
+</tbody></table></div>
+<h2 id="practical-design-guidelines">Practical design guidelines<a class="hd-anchor" href="#practical-design-guidelines" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Use descriptive member names.</strong> Prefer <code>&quot;createdAt&quot;</code> to ambiguous abbreviations such as <code>&quot;ca&quot;</code>.</li>
+<li><strong>Keep member names consistent.</strong> Select a naming convention such as <code>camelCase</code> or <code>snake_case</code> for a given API.</li>
+<li><strong>Define a contract for published data.</strong> JSON Schema and API documentation make required fields and constraints explicit.</li>
+<li><strong>Model ordered data as arrays.</strong> Do not use object member order to carry business meaning.</li>
+<li><strong>Specify missing-versus-null behavior.</strong> This is especially important for patch/update APIs and optional fields.</li>
+<li><strong>Handle numbers intentionally.</strong> Use strings or fixed-scale representations when exact cross-platform precision matters.</li>
+<li><strong>Use UTF-8 for exchanged JSON.</strong> It is the interoperable encoding required for JSON text exchanged outside a closed ecosystem.</li>
+<li><strong>Apply limits and validation at trust boundaries.</strong> A JSON parser is not a security policy.</li>
+<li><strong>Avoid non-standard extensions unless explicitly agreed.</strong> Comments, trailing commas, and special numeric tokens break strict JSON consumers.</li>
+<li><strong>Use JSON Lines when record-by-record processing is the design goal.</strong> It is especially convenient for event streams and logs.</li>
+</ol>
+<h2 id="quick-recap">Quick recap<a class="hd-anchor" href="#quick-recap" aria-label="Link to this section">#</a></h2>
+<pre class="mermaid">%%{init: {&quot;theme&quot;:&quot;base&quot;,&quot;themeVariables&quot;:{&quot;primaryColor&quot;:&quot;#F5ECE2&quot;,&quot;primaryBorderColor&quot;:&quot;#8A5A2B&quot;,&quot;primaryTextColor&quot;:&quot;#152033&quot;,&quot;lineColor&quot;:&quot;#5A6678&quot;,&quot;secondaryColor&quot;:&quot;#F5F7FB&quot;,&quot;tertiaryColor&quot;:&quot;#FFFFFF&quot;,&quot;fontFamily&quot;:&quot;Atkinson Hyperlegible, Segoe UI, sans-serif&quot;,&quot;fontSize&quot;:&quot;14px&quot;}}}%%
+mindmap
+  root((JSON))
+    Values
+      string
+      number
+      boolean
+      null
+      object
+      array
+    Syntax
+      Double quotes
+      No comments
+      No trailing commas
+      UTF-8 exchange
+    Contracts
+      JSON Schema
+      Required members
+      Constraints
+    Practical concerns
+      Number precision
+      Null vs missing
+      Duplicate names
+      Request limits
+    Uses
+      APIs
+      Config-like data
+      JSON Lines logs
+      Data exchange</pre>
+<p>The essential ideas are:</p>
+<ul>
+<li>JSON is a text format for serializing values.</li>
+<li>It has four primitive value types and two structured value types.</li>
+<li>Objects carry named members; arrays carry ordered values.</li>
+<li>JSON syntax is stricter than a JavaScript object literal.</li>
+<li>Parsing checks syntax; validation checks whether data fits the application&#39;s contract.</li>
+<li>JSON Schema can describe and validate expected structure and constraints.</li>
+<li>Exact large numbers, <code>null</code> semantics, Unicode, and untrusted-input limits all deserve deliberate design.</li>
+<li>JSON Lines is a convenient record-by-record format for streams and logs.</li>
+</ul>
+<h2 id="further-reading">Further reading<a class="hd-anchor" href="#further-reading" aria-label="Link to this section">#</a></h2>
+<p>These notes are aligned with the following primary and security-oriented references:</p>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8259" target="_blank" rel="noopener">RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format</a></li>
+<li><a href="https://json-schema.org/specification" target="_blank" rel="noopener">JSON Schema: Specification and Draft 2020-12</a></li>
+<li><a href="https://json-schema.org/learn/getting-started-step-by-step" target="_blank" rel="noopener">JSON Schema: Getting Started Guide</a></li>
+<li><a href="https://docs.python.org/3/library/json.html" target="_blank" rel="noopener">Python Documentation: <code>json</code> Encoder and Decoder</a></li>
+<li><a href="https://jsonlines.org/" target="_blank" rel="noopener">JSON Lines Documentation</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP REST Security Cheat Sheet</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8785" target="_blank" rel="noopener">RFC 8785: JSON Canonicalization Scheme</a></li>
+</ul>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Twitter</div><h3>Big integers in JavaScript</h3><p>JavaScript numbers are 64-bit floats and can only represent integers exactly up to 2<sup>53</sup> − 1. When Twitter's 64-bit Snowflake ids exceeded that, JavaScript clients parsing them as numbers got wrong ids, so the API added <code>id_str</code> string fields. Many APIs now send large ids as strings.</p><p class="takeaway"><b>Takeaway:</b> Send large integers (ids, money in minor units) as strings in JSON if JavaScript clients will parse them.</p></div><div class="case"><div class="lab">Stripe</div><h3>Money as integers</h3><p>Stripe's API represents amounts as integers in the smallest currency unit (e.g. <code>amount: 49900</code> for ₹499.00) instead of decimals, which avoids floating-point rounding errors when JSON numbers are parsed into floats.</p><p class="takeaway"><b>Takeaway:</b> Never send money as floating-point JSON numbers.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-json">All interview questions →</a></p><div class="iq" data-iq="json:i0" data-topic="json" data-sec="07" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">JSON</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What data types does JSON support?</p>
+<textarea id="ans-json-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Objects (string keys to values), arrays, strings (UTF-8, double-quoted), numbers, <code>true</code>/<code>false</code> and <code>null</code>. No dates, no undefined, no comments, no trailing commas, and no distinction between integers and floats; dates are usually ISO 8601 strings.</div><div class="fb" hidden></div></div><div class="iq" data-iq="json:i1" data-topic="json" data-sec="07" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">JSON</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why is "parsing is not validation" important?</p>
+<textarea id="ans-json-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><code>JSON.parse</code> only checks syntax. A body that parses fine can still have missing fields, wrong types (<code>"age": "ten"</code>), extra fields, huge strings or prototype-pollution keys like <code>__proto__</code>. Validate the shape at your API boundary with a schema (zod, Joi, Ajv with JSON Schema) and reject or strip unknown fields.</div><div class="fb" hidden></div></div><div class="iq" data-iq="json:i2" data-topic="json" data-sec="07" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">JSON</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How should an API represent dates, money and big ids in JSON?</p>
+<textarea id="ans-json-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Dates</b>: ISO 8601 strings in UTC with a <code>Z</code> or offset (<code>2026-12-23T14:30:00Z</code>). <b>Money</b>: integers in the minor unit (paise) or decimal strings, plus a currency code. <b>Big ids</b>: strings, because JavaScript loses precision above 2<sup>53</sup>. Note that Postgres <code>BIGINT</code> comes back from node-postgres as a string by default for this reason.</div><div class="fb" hidden></div></div><div class="iq" data-iq="json:i3" data-topic="json" data-sec="07" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">JSON</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">A 200 MB JSON file must be imported in Node without running out of memory. How?</p>
+<textarea id="ans-json-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Don't <code>JSON.parse</code> the whole thing. Stream it: if you control the format, use NDJSON (one object per line) and read line by line; otherwise use a streaming parser (<code>stream-json</code>) to emit items from the big array one at a time. Validate and insert in batches (COPY or multi-row INSERT) with backpressure, and track progress so the import can resume.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-07" data-proj="sec-07" data-steps="10" style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><div class="proj-h"><div><div class="lab">Data Formats · practice project</div><h3>One API, three formats: JSON, Protobuf and XML with validation</h3><p class="stack">Node.js · Express · zod · protobufjs · fast-xml-parser · js-yaml</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Serve the same product data as JSON, Protobuf and XML through content negotiation, validate everything at the boundary, and measure the size differences.</p><a class="btn-s solid" href="projects.html#proj-sec-07">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="json"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="1"><p class="qt">1. Which is valid JSON?</p><div class="opts"><button type="button">{name: 'Asha'}</button><button type="button">{"name": "Asha"}</button><button type="button">{"name": "Asha",}</button><button type="button">{'name': 'Asha'}</button></div><div class="why" hidden>Double-quoted keys and strings, no trailing comma.</div></div><div class="qq" data-a="1"><p class="qt">2. Why send a 64-bit database id as a string?</p><div class="opts"><button type="button">For compression</button><button type="button">JavaScript numbers can't represent all large integers exactly</button><button type="button">JSON forbids numbers</button><button type="button">Strings are faster</button></div><div class="why" hidden>Values above 2^53 get rounded.</div></div><div class="qq" data-a="3"><p class="qt">3. What does JSON Schema add?</p><div class="opts"><button type="button">Compression</button><button type="button">Encryption</button><button type="button">Comments</button><button type="button">Rules for the expected structure and types</button></div><div class="why" hidden>Parsing only checks syntax; a schema checks meaning.</div></div></section><section class="mynotes" id="my-notes" data-notes="json">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="json">Add to my review deck</button><a class="btn-s" href="review.html#practice-json">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-json" class="visually-hidden">My notes for JSON</label><textarea id="note-json" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="xml.html"><div class="dir">← Previous</div><div class="nm">XML</div></a><a class="next" href="yaml.html"><div class="dir">Next →</div><div class="nm">YAML</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a><a class="chip" href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a><a class="chip" href="rest.html" data-slug-link="rest"><span class="tick"></span>REST</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-07">2 Data Formats examples</a>. Ready to test yourself? <a href="test-07.html">Take the Data Formats section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-json-value-model">The JSON value model</a></li><li><a href="#objects-and-arrays">Objects and arrays</a></li><li><a href="#objects-values-identified-by-names">Objects: values identified by names</a></li><li><a href="#json-syntax-rules">JSON syntax rules</a></li><li><a href="#strings-escaping-and-unicode">Strings, escaping, and Unicode</a></li><li><a href="#a-realistic-json-example">A realistic JSON example</a></li><li><a href="#parsing-and-serializing-json-in-python">Parsing and serializing JSON in Python</a></li><li><a href="#parsing-is-not-validation">Parsing is not validation</a></li><li><a href="#json-schema-describing-the-expected-contract">JSON Schema: describing the expected contract</a></li><li><a href="#validating-json-with-python">Validating JSON with Python</a></li><li><a href="#numbers-and-precision">Numbers and precision</a></li><li><a href="#encoding-binary-data">Encoding binary data</a></li><li><a href="#json-lines-ndjson-for-records-and-logs">JSON Lines / NDJSON for records and logs</a></li><li><a href="#json-in-apis-a-request-flow">JSON in APIs: a request flow</a></li><li><a href="#configuration-files-and-comments">Configuration files and comments</a></li><li><a href="#json-compared-with-xml-and-protocol-buffers">JSON compared with XML and Protocol Buffers</a></li><li><a href="#common-mistakes-and-better-approaches">Common mistakes and better approaches</a></li><li><a href="#practical-design-guidelines">Practical design guidelines</a></li><li><a href="#quick-recap">Quick recap</a></li><li><a href="#further-reading">Further reading</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

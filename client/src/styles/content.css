@@ -1,0 +1,114 @@
+/* Styles for study content that arrives as HTML from the API (notes, primer,
+   real-world cases, model answers, flashcard backs). Class names match the
+   original site, because the HTML still uses them. */
+
+/* ---------- notes body ---------- */
+.notes { margin-top: 30px; }
+.notes > * { max-width: 72ch; }
+.notes > .blk, .notes > .tbl, .notes > pre.mermaid, .notes > .mm, .notes > .svgfig { max-width: none; }
+.notes h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.7rem; line-height: 1.2; letter-spacing: -.01em; margin: 2.2em 0 .5em; padding-top: 1em; border-top: 1px solid var(--line); text-wrap: balance; }
+.notes > h2:first-child { margin-top: .6em; }
+.notes h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.28rem; margin: 1.7em 0 .4em; text-wrap: balance; }
+.notes h4, .notes h5 { font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; margin: 1.4em 0 .3em; }
+.notes p { margin: .7em 0; }
+.notes ul, .notes ol { padding-left: 1.3em; }
+.notes li { margin: .35em 0; }
+.notes li::marker { color: var(--sc, var(--accent)); }
+.notes strong { color: var(--ink); }
+.notes hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+.notes blockquote { margin: 1.2em 0; padding: 12px 16px; border-radius: 12px; background: var(--sc-bg, var(--accent-soft)); color: var(--ink-2); }
+.notes blockquote p { margin: .3em 0; }
+.notes img { max-width: 100%; }
+.hd-anchor { opacity: 0; margin-left: 8px; text-decoration: none; color: var(--muted); font-weight: 400; font-size: .8em; }
+h2:hover .hd-anchor, h3:hover .hd-anchor { opacity: 1; }
+
+/* ---------- code + diagram blocks ---------- */
+.blk { margin: 16px 0; border-radius: 12px; overflow: hidden; min-width: 0; }
+.blk-h { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; }
+.blk pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--f-mono); font-size: 13.2px; line-height: 1.6; tab-size: 4; }
+.blk pre code { background: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+.blk.code { background: var(--code-bg); color: var(--code-ink); }
+.blk.code .blk-h { background: #141B27; color: #8794A8; }
+.blk.diagram { background: var(--diag-bg); border: 1px solid var(--diag-line); background-image: linear-gradient(var(--tint) 1px, transparent 1px), linear-gradient(90deg, var(--tint) 1px, transparent 1px); background-size: 20px 20px; }
+.blk.diagram .blk-h { background: var(--paper); color: var(--sc, var(--accent)); border-bottom: 1px solid var(--diag-line); font-weight: 600; }
+.blk.diagram pre { color: var(--ink); font-size: 12.6px; line-height: 1.45; }
+.blk.plain { background: var(--paper); border: 1px solid var(--line); }
+.blk.plain .blk-h { background: var(--tint); color: var(--muted); }
+.blk.plain pre { color: var(--ink-2); }
+.copy { background: none; border: 1px solid #33405A; color: #AEB9CC; border-radius: 6px; padding: 2px 8px; font-size: 11px; cursor: pointer; text-transform: none; letter-spacing: 0; font-family: var(--f-body); }
+.copy:hover { color: #fff; border-color: #5A6A88; }
+.blk.plain .copy, .blk.diagram .copy { border-color: var(--line); color: var(--muted); }
+
+/* highlight.js tokens on dark */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-doctag { color: #8FB4FF; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag { color: #9DDCB0; }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #FFC27A; }
+.hljs-comment, .hljs-quote, .hljs-meta { color: #7E8BA1; font-style: italic; }
+.hljs-meta .hljs-keyword, .hljs-meta .hljs-string { font-style: normal; }
+.hljs-title, .hljs-section, .hljs-title.function_ { color: #F3D58A; }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-name, .hljs-selector-class, .hljs-selector-id { color: #F39AD3; }
+.hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: #7FD8E6; }
+.hljs-variable, .hljs-template-variable, .hljs-params { color: #E6ECF5; }
+.hljs-tag { color: #AEB9CC; }
+.hljs-deletion { color: #FF9A9A; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* ---------- tables ---------- */
+.tbl { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
+.tbl th, .tbl td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-family: var(--f-display); font-weight: 700; background: var(--tint); font-size: 14px; white-space: nowrap; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tbody tr:nth-child(even) td { background: #FAFBFD; }
+
+/* ---------- mermaid (shown as text until rendered) ---------- */
+pre.mermaid { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; text-align: left; font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: pre; }
+
+/* ---------- SVG diagrams inside notes ---------- */
+.svgfig { margin: 18px 0; }
+.svgfig .diagram, .notes .diagram:not(.blk) { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 540px; height: auto; }
+.diagram svg text { font-family: var(--f-body); fill: var(--ink); }
+.diagram svg .mono { font-family: var(--f-mono); }
+.diagram svg .box { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.diagram svg .box-a { fill: var(--sc-bg, var(--accent-soft)); stroke: var(--sc, var(--accent)); stroke-width: 1.5; }
+.diagram svg .box-g { fill: var(--good-bg); stroke: var(--good); stroke-width: 1.5; }
+.diagram svg .box-p, .diagram svg .box-o { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
+.diagram svg .box-b { fill: #E3E9FB; stroke: #2347C9; stroke-width: 1.5; }
+.diagram svg .ln { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.diagram svg .ln-a { stroke: var(--sc, var(--accent)); stroke-width: 2; fill: none; }
+.diagram svg .ln-g { stroke: var(--good); stroke-width: 2; fill: none; }
+.diagram svg .ln-b { stroke: #2347C9; stroke-width: 2; fill: none; }
+.diagram svg .muted { fill: var(--muted); }
+.diagram svg .acc, .diagram svg .flowdot { fill: var(--sc, var(--accent)); }
+.diagram svg .grn { fill: var(--good); }
+.diagram svg .org { fill: var(--warn); }
+.diagram svg .red { fill: var(--bad); }
+.diagram svg .blu { fill: #2347C9; }
+.orig { margin-top: 6px; font-size: 13.5px; }
+.orig summary { cursor: pointer; color: var(--muted); }
+.orig pre { background: var(--diag-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font-family: var(--f-mono); font-size: 12px; line-height: 1.45; }
+
+/* ---------- primer ---------- */
+.primer-b { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; }
+.primer-b > div { padding: 16px 18px; min-width: 0; }
+.primer-b > div + div { border-left: 1px solid var(--line); }
+.primer-b .sum { font-size: 1.04rem; margin: 0 0 12px; }
+.primer-b .ana { margin: 0; font-size: .97rem; color: var(--ink-2); background: var(--bg); border-radius: 10px; padding: 10px 14px; }
+.primer-b .ana b { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.primer-b ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.primer-b li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; font-size: .96rem; line-height: 1.5; }
+.primer-b li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--sc); margin-top: 8px; margin-left: 4px; }
+@media (max-width: 760px) {
+  .primer-b { grid-template-columns: minmax(0, 1fr); }
+  .primer-b > div + div { border-left: none; border-top: 1px solid var(--line); }
+}
+
+/* ---------- real-world cases ---------- */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.case { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; font-size: 15px; }
+.case .lab { color: var(--sc, var(--accent)); margin-bottom: 2px; }
+.case h3 { font-family: var(--f-display); font-size: 1.12rem; margin: 0 0 6px; line-height: 1.3; }
+.case p { margin: .5em 0; }
+.case .takeaway { background: var(--sc-bg, var(--tint)); border-radius: 8px; padding: 8px 10px; font-size: 14px; }

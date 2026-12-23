@@ -1,0 +1,45 @@
+.viz-wrap { margin: 28px 0 8px; }
+.viz { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.viz:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.viz-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 16px 6px; }
+.viz-h .lab { color: var(--accent); margin: 0; }
+.viz-h b { font-family: var(--f-display); font-size: 1.05rem; }
+.viz-n { margin-left: auto; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.viz-stage { background: var(--diag-bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 4px; }
+.viz-stage svg { display: block; width: 100%; height: auto; max-height: 340px; font-family: var(--f-body); }
+.vz-edge { stroke: var(--diag-line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.vz-node .vz-body { fill: var(--paper); stroke: var(--diag-line); stroke-width: 1.6; transition: stroke .25s, fill .25s; }
+.vz-node .vz-line { stroke: var(--diag-line); stroke-width: 1.4; }
+.vz-db .vz-body { fill: #F4F7FC; }
+.vz-cache .vz-body { fill: #FFF4F4; }
+.vz-queue .vz-body, .vz-broker .vz-body { fill: #F2FAF6; }
+.vz-lb .vz-body, .vz-proxy .vz-body, .vz-cdn .vz-body { fill: #F3F0FD; }
+.vz-client .vz-body, .vz-user .vz-body { fill: #EEF6FD; }
+.vz-kind { font-family: var(--f-mono); font-size: 9px; letter-spacing: .08em; fill: var(--muted); }
+.vz-lab { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
+.vz-st { font-family: var(--f-mono); font-size: 11px; fill: var(--accent); font-weight: 600; }
+.vz-node.on .vz-body { stroke: var(--accent); stroke-width: 2.6; fill: var(--accent-soft); }
+.vz-node.down .vz-body { stroke: var(--bad); stroke-width: 2.4; fill: var(--bad-bg); stroke-dasharray: 5 3; }
+.vz-node.down .vz-lab { fill: var(--bad); }
+.vz-node.dim { opacity: .35; }
+.vz-arrow { stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.vz-pill text, .vz-pl { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: #fff; }
+.vz-lost { font-family: var(--f-mono); font-size: 11px; font-weight: 700; fill: var(--bad); }
+.viz-cap { padding: 12px 16px 4px; min-height: 3.4em; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.viz-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 16px 14px; }
+.vbtn { width: 36px; height: 34px; border: 1.5px solid var(--line); background: var(--paper); border-radius: 9px; cursor: pointer; color: var(--ink); font-size: 16px; display: grid; place-items: center; }
+.vbtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.vbtn:disabled { opacity: .4; cursor: default; }
+.vplay { min-width: 78px; }
+.viz-dots { display: flex; gap: 5px; margin-left: 6px; flex-wrap: wrap; }
+.viz-dots button { width: 22px; height: 8px; border-radius: 99px; border: none; background: var(--line); cursor: pointer; padding: 0; }
+.viz-dots button.past { background: #A9B7D8; }
+.viz-dots button.on { background: var(--accent); }
+@media (max-width: 560px) {
+  .viz-cap { font-size: 15px; }
+  .viz-stage { padding: 2px 0; }
+  .vz-kind { display: none; }
+  .vz-lab { font-size: 17px; }
+  .vz-st { font-size: 14px; }
+  .vz-pill text, .vz-pl, .vz-lost { font-size: 13.5px; }
+}

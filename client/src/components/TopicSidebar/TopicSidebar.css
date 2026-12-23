@@ -1,0 +1,17 @@
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 20px); align-self: start; max-height: calc(100vh - var(--topbar-h) - 40px); overflow: auto; font-size: 14px; padding-right: 4px; }
+.side .quick { display: grid; gap: 2px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.side .quick a { text-decoration: none; color: var(--ink); padding: 6px 8px; border-radius: 7px; font-weight: 700; }
+.side .quick a:hover { background: var(--tint); }
+.side details { margin-bottom: 4px; }
+.side summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; font-family: var(--f-display); font-weight: 700; font-size: 14.5px; }
+.side summary::-webkit-details-marker { display: none; }
+.side summary:hover { background: var(--tint); }
+.side summary .num { font-family: var(--f-mono); font-size: 11px; color: var(--sc); font-weight: 600; }
+.side summary .cnt { margin-left: auto; font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+.side ol { list-style: none; margin: 2px 0 8px 14px; padding: 0 0 0 10px; border-left: 2px solid var(--line); }
+.side ol a { display: flex; gap: 8px; align-items: flex-start; text-decoration: none; color: var(--ink-2); padding: 4px 8px; border-radius: 6px; line-height: 1.35; }
+.side ol a:hover { background: var(--tint); }
+.side ol a.cur { background: var(--sc-bg); color: var(--ink); font-weight: 700; }
+.side ol .tick { margin-top: 3px; }
+.side .lsn { margin-left: auto; color: var(--sc); font-size: 12px; }
+@media (max-width: 920px) { .side { display: none; } }

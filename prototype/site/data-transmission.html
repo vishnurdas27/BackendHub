@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Transmission · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="data-transmission" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#2347C9;--sc-bg:#E6ECFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details open style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission" class="cur" aria-current="page"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-01" class="sec-pill">01 · API Design</a><span>/</span><span>Topic 6 of 6</span></nav><h1 class="title">Data Transmission</h1><p class="desc">Methods and protocols for data exchange</p><div class="meta"><span><b>17</b> min read</span><span><b>13</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Data transmission covers how bytes actually travel between client and server: which protocol carries them, how they're serialized (JSON, Protobuf…), compressed, chunked, cached, secured with TLS, paginated and rate-limited. These choices decide payload size, speed and reliability.</p><p class="ana"><b>Think of it like</b>Shipping goods: choose the courier (protocol), the packing (format and compression), whether to split into parcels (chunking), and whether the customer already has it in stock (caching).</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Binary formats are smaller and faster; text formats are easier to debug.</span></li><li><span>Compression (gzip, Brotli) shrinks text payloads a lot; chunking streams large ones.</span></li><li><span>ETags with <code>If-None-Match</code> let the server answer <code>304 Not Modified</code> instead of resending data.</span></li><li><span>Webhooks push data asynchronously instead of making clients poll.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Sending data efficiently</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Sending data efficiently", "n": [["c", "Client", 90, 125, "client"], ["s", "API", 450, 125, "server"]], "s": [{"c": "The client says what it accepts, including compression.", "m": [["c", "s", "Accept-Encoding: br"]]}, {"c": "The server compresses the body and labels it.", "m": [["s", "c", "Content-Encoding: br", "g"]], "st": {"s": "240 KB → 38 KB"}}, {"c": "It also sends an <b>ETag<\/b>: a fingerprint of this version.", "m": [["s", "c", "ETag \"v7\"", "g"]], "st": {"c": "cached v7"}}, {"c": "Next time, the client asks conditionally…", "m": [["c", "s", "If-None-Match \"v7\""]]}, {"c": "…and gets <b>304 Not Modified<\/b> with no body.", "m": [["s", "c", "304", "g"]]}, {"c": "Large results stream in chunks instead of one giant body.", "m": [["s", "c", "chunk 1", "g"], ["s", "c", "chunk 2", "g"], ["s", "c", "chunk 3", "g"]]}], "id": "datatransmission"}</script></figure></section><details class="toc-inline"><summary>On this page (19)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#factors-in-data-transmission">Factors in Data Transmission</a></li><li><a href="#transmission-protocols">Transmission Protocols</a></li><li><a href="#serialization-formats">Serialization Formats</a></li><li><a href="#stateless-vs-stateful-transmission-patterns">Stateless vs Stateful Transmission Patterns</a></li><li><a href="#security-in-transit">Security in Transit</a></li><li><a href="#compression-and-chunking">Compression and Chunking</a></li><li><a href="#caching-layers">Caching Layers</a></li><li><a href="#conditional-requests-and-etags">Conditional Requests and ETags</a></li><li><a href="#content-negotiation-in-detail">Content Negotiation in Detail</a></li><li><a href="#pagination-in-data-transmission">Pagination in Data Transmission</a></li><li><a href="#rate-limiting-and-throttling">Rate Limiting and Throttling</a></li><li><a href="#webhooks-for-asynchronous-data-delivery">Webhooks for Asynchronous Data Delivery</a></li><li><a href="#example-requests-in-different-formats">Example Requests in Different Formats</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Data transmission in API design describes how information moves between a client and a server. It includes the request format, response format, protocol, headers, authentication details, compression behavior, caching rules, and error-handling signals. Good transmission design helps APIs remain fast, secure, predictable, and easy for clients to consume.</p>
+<p>Whether an application is stateful or stateless can change what gets transmitted. In a stateless design, each request usually carries more context because the server does not remember previous interactions. In a stateful design, requests may be smaller because the server stores session context, but the infrastructure may become more complex because session data has to be stored, replicated, or synchronized.</p>
+<h2 id="factors-in-data-transmission">Factors in Data Transmission<a class="hd-anchor" href="#factors-in-data-transmission" aria-label="Link to this section">#</a></h2>
+<p>API design typically revolves around sending requests and receiving responses. A client sends structured data to the server, and the server returns structured data back to the client. This data is usually accompanied by headers that describe content type, authentication credentials, caching rules, compression support, and other metadata.</p>
+<p>A few critical considerations come into play when deciding how to transmit data:</p>
+<ul>
+<li><strong>Transport Protocol</strong>: HTTP, HTTP/2, and HTTP/3 are common for web-based APIs.</li>
+<li><strong>Serialization Format</strong>: JSON, XML, Protocol Buffers, or other structured encodings.</li>
+<li><strong>Security and Encryption</strong>: TLS/SSL protects data while it travels over the network.</li>
+<li><strong>Compression</strong>: Gzip or Brotli can reduce payload sizes.</li>
+<li><strong>Caching</strong>: Temporary storage of responses can reduce repeated requests.</li>
+</ul>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/posts/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...
+<span class="hljs-attribute">Accept-Encoding</span><span class="hljs-punctuation">: </span>gzip, br</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=60
+<span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>gzip
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding API Data Transmission&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>This example shows a client requesting JSON data, sending an authorization token, and indicating that it supports compressed responses. The server responds with JSON, includes caching instructions, and may compress the response body to reduce the amount of data sent over the network.</p>
+<p>In a stateless system, each request must include everything needed to process it. In a stateful system, the server may already know some context from a session, so the request can sometimes be smaller. However, stateful systems often require additional infrastructure work, such as storing sessions in Redis or replicating session data across nodes.</p>
+<h2 id="transmission-protocols">Transmission Protocols<a class="hd-anchor" href="#transmission-protocols" aria-label="Link to this section">#</a></h2>
+<p>Different protocols come with their own rules for data framing, security, performance, and connection management. The best protocol depends on the type of API, the clients consuming it, and whether the application needs request-response communication, streaming, or real-time updates.</p>
+<h3 id="http-1-1">HTTP/1.1<a class="hd-anchor" href="#http-1-1" aria-label="Link to this section">#</a></h3>
+<p>HTTP/1.1 is still widely used for web APIs. It follows a simple request-response model where the client sends a request and the server returns a response. It is easy to understand, widely supported, and works well for many REST APIs.</p>
+<p>However, HTTP/1.1 generally handles one request-response exchange at a time per TCP connection. To achieve concurrency, clients often open multiple connections. This can create overhead when many requests are made at once.</p>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/books/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;API Design Basics&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>In this example, the client requests one book, and the server returns one JSON response. This style is simple and works well for many public APIs, but it may be less efficient when a page requires many separate API requests.</p>
+<h3 id="http-2">HTTP/2<a class="hd-anchor" href="#http-2" aria-label="Link to this section">#</a></h3>
+<p>HTTP/2 improves performance by allowing multiple requests and responses to be multiplexed over a single TCP connection. This means several streams of data can share one connection without waiting for each request to finish before starting the next one.</p>
+<p>HTTP/2 also uses binary framing, which allows more efficient flow control and stream management. This is one reason gRPC uses HTTP/2 as its transport layer.</p>
+<p>Example conceptual flow:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Single HTTP/2 connection
+├── Stream 1: GET /books/1
+├── Stream 2: GET /authors/10
+└── Stream 3: GET /reviews?bookId=1</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;connection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;single HTTP/2 connection&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;streams&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/books/1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/authors/10&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/reviews?bookId=1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This example shows how multiple requests can be handled over the same connection. HTTP/2 can reduce connection overhead and improve performance, especially for APIs that make several related calls.</p>
+<h3 id="http-3">HTTP/3<a class="hd-anchor" href="#http-3" aria-label="Link to this section">#</a></h3>
+<p>HTTP/3 operates over QUIC, which is built on UDP rather than TCP. It is designed to improve performance, especially when packet loss occurs. With TCP, packet loss can delay multiple streams because all data shares the same ordered connection. QUIC can handle independent streams more efficiently.</p>
+<p>HTTP/3 can be helpful for mobile networks, unreliable connections, or latency-sensitive applications. It is still used through familiar HTTP semantics, but the underlying transport behaves differently from HTTP/1.1 and HTTP/2.</p>
+<p>Example conceptual flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client uses HTTP/3 over QUIC
+Packet loss occurs on one stream
+Other streams continue without waiting for the lost packet</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTP/3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUIC&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Independent streams can reduce delays caused by packet loss.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This means HTTP/3 can improve responsiveness in some network conditions. The API design may look similar from a developer’s point of view, but the transport layer can perform better under packet loss or unstable connectivity.</p>
+<h3 id="websockets">WebSockets<a class="hd-anchor" href="#websockets" aria-label="Link to this section">#</a></h3>
+<p>WebSockets provide a persistent, two-way communication channel between client and server. Unlike normal HTTP requests, where the client sends a request and waits for a response, WebSockets allow both sides to send messages whenever needed.</p>
+<p>This is useful for real-time applications such as chat, live notifications, multiplayer games, collaborative editing, and dashboards. However, WebSockets can introduce complexity because the server may need to track open connections, user identity, subscriptions, and reconnect behavior.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                               Server
+   |                                   |
+   |    1. Connect over WebSocket      |
+   | ---------------------------------&gt;|
+   |                                   |
+   |    2. Server keeps an open        |
+   |       channel for messages        |
+   |&lt;----------------------------------|
+   |                                   |
+   |    3. Messages flow freely        |
+   |&lt;---------------&gt;                  |
+   |                                   |</pre></div>
+<p>Example WebSocket message from client:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;subscribe&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJhbGciOiJIUzI1NiIs...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output from server:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;event&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;completed&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In a stateful setting, the server might maintain a list of active connections and user contexts. In a stateless-style message design, each message can carry enough context, such as an authentication token or subscription ID, so the server can process it without relying heavily on stored session data.</p>
+<h2 id="serialization-formats">Serialization Formats<a class="hd-anchor" href="#serialization-formats" aria-label="Link to this section">#</a></h2>
+<p>APIs must transmit data in a format that both client and server understand. Serialization is the process of converting structured data into a format that can be sent over the network. Deserialization is the reverse process, where the receiver converts transmitted data back into usable objects or structures.</p>
+<p>Different serialization formats have different trade-offs. Some are easy for humans to read, while others are optimized for speed and compact size.</p>
+<h3 id="json">JSON<a class="hd-anchor" href="#json" aria-label="Link to this section">#</a></h3>
+<p>JSON, or JavaScript Object Notation, is one of the most common formats for REST and GraphQL APIs. It is human-readable, easy to parse, and supported by almost every programming language.</p>
+<p>Example JSON response:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Example&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;attributes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;fast&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;secure&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example interpretation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>The response represents one item with an ID, a name, and a list of attributes.</pre></div>
+<p>JSON is popular because developers can easily inspect it in logs, browsers, terminals, and API testing tools. Its main drawback is that it is text-based, so it can be larger and slower to parse than compact binary formats.</p>
+<h3 id="xml">XML<a class="hd-anchor" href="#xml" aria-label="Link to this section">#</a></h3>
+<p>XML, or Extensible Markup Language, was more common in older enterprise systems and SOAP-based services. It is flexible and supports attributes, namespaces, and structured documents, but it is usually more verbose than JSON.</p>
+<p>Example XML response:</p>
+<div class="blk code"><div class="blk-h"><span>xml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">Item</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Id</span>&gt;</span>123<span class="hljs-tag">&lt;/<span class="hljs-name">Id</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Name</span>&gt;</span>Example<span class="hljs-tag">&lt;/<span class="hljs-name">Name</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Attributes</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Attribute</span>&gt;</span>fast<span class="hljs-tag">&lt;/<span class="hljs-name">Attribute</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Attribute</span>&gt;</span>secure<span class="hljs-tag">&lt;/<span class="hljs-name">Attribute</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Attributes</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Item</span>&gt;</span></code></pre></div>
+<p>Example interpretation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>The XML response describes the same item as the JSON example, but with more markup.</pre></div>
+<p>XML can still be useful in systems that rely on schemas, strict document structure, or legacy integrations. However, for modern public APIs, JSON is generally more common because it is lighter and easier for web clients to use.</p>
+<h3 id="protocol-buffers">Protocol Buffers<a class="hd-anchor" href="#protocol-buffers" aria-label="Link to this section">#</a></h3>
+<p>Protocol Buffers, often called Protobuf, is a compact binary serialization format commonly used with gRPC. Data structures are defined in <code>.proto</code> files, and code generation tools create language-specific classes or structs.</p>
+<p>Example <code>.proto</code> message:</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">message </span><span class="hljs-title class_">Item</span> {
+  <span class="hljs-type">int32</span> id = <span class="hljs-number">1</span>;
+  <span class="hljs-type">string</span> name = <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">repeated</span> <span class="hljs-type">string</span> attributes = <span class="hljs-number">3</span>;
+}</code></pre></div>
+<p>Example logical data:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Example&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;attributes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;fast&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;secure&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example interpretation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>The logical data is similar to JSON, but on the wire it is encoded as compact binary Protobuf data.</pre></div>
+<p>Protobuf is efficient and strongly typed, making it useful for internal microservices, high-throughput systems, and services where performance matters. The trade-off is that binary payloads are not as easy for humans to read without tools.</p>
+<h3 id="messagepack-avro-and-others">MessagePack, Avro, and Others<a class="hd-anchor" href="#messagepack-avro-and-others" aria-label="Link to this section">#</a></h3>
+<p>Other serialization formats are also used depending on the system’s requirements. MessagePack is similar to JSON in structure but uses a compact binary encoding. Avro is common in data pipelines and event streaming systems because it supports schemas and schema evolution.</p>
+<p>Example MessagePack-style logical data:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user.login&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;success&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output description:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>The data may look like JSON conceptually, but it is transmitted in a compact binary format.</pre></div>
+<p>These formats are less common than JSON for public APIs, but they can be valuable inside large systems where payload size, parsing speed, and schema control matter.</p>
+<h2 id="stateless-vs-stateful-transmission-patterns">Stateless vs Stateful Transmission Patterns<a class="hd-anchor" href="#stateless-vs-stateful-transmission-patterns" aria-label="Link to this section">#</a></h2>
+<p>A stateless application requires each request to carry the necessary context. This may include authentication tokens, user identifiers, request metadata, pagination cursors, filters, or other details needed to complete the request.</p>
+<p>A typical formula for additional payload size in a stateless design might be:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Extra_payload = N_contextFields * S_perField</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>N_contextFields = 5
+S_perField = 80 bytes
+
+Extra_payload = 5 * 80
+Extra_payload = 400 bytes</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Additional stateless payload size: 400 bytes per request</pre></div>
+<p>This formula shows that stateless requests may become larger if the client has to repeatedly send context. Over many requests, that extra payload can increase network usage.</p>
+<p>By contrast, a stateful design might keep user or session data on the server, reducing the request payload:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Request_payload_stateful &lt; Request_payload_stateless</pre></div>
+<p>Example stateful request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /profile
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123</code></pre></div>
+<p>Example stateless request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /profile
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...
+<span class="hljs-attribute">X-User-Context</span><span class="hljs-punctuation">: </span>region=EU;plan=premium;locale=en-US</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;plan&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;premium&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;locale&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;en-US&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The stateful request may be smaller because it sends only a session ID. The stateless request may carry a larger token and additional context. However, stateless systems are often easier to scale because any server instance can process the request without needing access to local session memory.</p>
+<h2 id="security-in-transit">Security in Transit<a class="hd-anchor" href="#security-in-transit" aria-label="Link to this section">#</a></h2>
+<p>Encryption is helpful for protecting sensitive data while it travels between client and server. HTTPS uses TLS to provide confidentiality, integrity, and server authentication. This helps prevent attackers from reading or modifying data in transit.</p>
+<p>API keys, OAuth tokens, session cookies, and JWTs should always be sent over HTTPS. Without encryption, credentials can be intercepted and reused by attackers.</p>
+<h3 id="example-passing-a-bearer-token">Example: Passing a Bearer Token<a class="hd-anchor" href="#example-passing-a-bearer-token" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET \
+  -H <span class="hljs-string">&quot;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;</span> \
+  https://api.example.com/data</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;active&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;owner&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client includes a bearer token in the <code>Authorization</code> header. The server validates the token before returning protected data.</p>
+<p>In a stateless design, the server may verify the token signature without storing session information. In a stateful design, the server might use a token or cookie to look up session claims in memory, Redis, or a database.</p>
+<p>Example unauthorized output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Invalid or expired token&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UNAUTHORIZED&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This response means the server rejected the request because the authentication credential was missing, invalid, or expired.</p>
+<h2 id="compression-and-chunking">Compression and Chunking<a class="hd-anchor" href="#compression-and-chunking" aria-label="Link to this section">#</a></h2>
+<p>Compression reduces payload size before data is sent over the network. This can improve response times, especially for large JSON, XML, HTML, or text-based responses. Common compression algorithms include gzip, deflate, and Brotli.</p>
+<p>The client can tell the server which compression formats it supports using the <code>Accept-Encoding</code> header:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Accept-Encoding: gzip, deflate, br</pre></div>
+<p>Example response headers:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>br</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Item One&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Item Two&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The client receives the compressed response and decompresses it before using the data. Compression is helpful for large payloads, but it also adds CPU work for compression and decompression.</p>
+<p>Chunked transfer encoding allows a server to send a large response in smaller pieces. This lets the client begin processing before the full response has arrived.</p>
+<p>Example chunked-style output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Chunk 1: {&quot;items&quot;:[
+Chunk 2: {&quot;id&quot;:1,&quot;name&quot;:&quot;Item One&quot;},
+Chunk 3: {&quot;id&quot;:2,&quot;name&quot;:&quot;Item Two&quot;}
+Chunk 4: ]}</pre></div>
+<p>Chunking is useful for streaming large files, logs, search results, or long-running responses. However, it can complicate application logic if partial updates must be tracked carefully.</p>
+<h2 id="caching-layers">Caching Layers<a class="hd-anchor" href="#caching-layers" aria-label="Link to this section">#</a></h2>
+<p>Caching reduces data transmission by serving stored responses instead of repeatedly fetching the same data from the origin server. A cache may exist in the browser, a proxy, a CDN, or an application layer.</p>
+<p>Caching works best for data that does not change often or can tolerate short periods of staleness. Static resources, product catalogs, public posts, documentation pages, and read-heavy endpoints are common candidates.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>        Client
+          |
+          v
+    +-------------+
+    |   Cache     |
+    |   (Proxy)   |
+    +-------------+
+          |
+          v
++-----------------------+
+|      API Server       |
+|  (Stateless or not)   |
++-----------------------+</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts/1
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json</code></pre></div>
+<p>Example cached output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=300
+<span class="hljs-attribute">X-Cache</span><span class="hljs-punctuation">: </span>HIT
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cached API Responses&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>The <code>X-Cache: HIT</code> header indicates that the response came from a cache rather than the origin server. This reduces latency and decreases load on the API server.</p>
+<p>Even in a stateful application, some resources may be cacheable if they do not depend on user-specific session state. For example, public product details may be cached, while a user’s private shopping cart should not be cached publicly.</p>
+<h2 id="conditional-requests-and-etags">Conditional Requests and ETags<a class="hd-anchor" href="#conditional-requests-and-etags" aria-label="Link to this section">#</a></h2>
+<p>Conditional requests help clients avoid downloading data that has not changed. The server sends an <code>ETag</code>, which acts like a version identifier for a resource. On a later request, the client sends that ETag back using <code>If-None-Match</code>.</p>
+<p>If the resource has not changed, the server returns <code>304 Not Modified</code> and does not send the full response body. This saves bandwidth and processing time.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                                 Server
+  |   GET /posts/1                      |
+  | ----------------------------------&gt; |
+  |   200 OK                            |
+  |   ETag: &quot;abc123&quot;                    |
+  |   {id: 1, title: &quot;Hello&quot;}           |
+  | &lt;---------------------------------- |
+  |                                     |
+  |   GET /posts/1                      |
+  |   If-None-Match: &quot;abc123&quot;           |
+  | ----------------------------------&gt; |
+  |   304 Not Modified                  |
+  | &lt;---------------------------------- |</pre></div>
+<p>Example first response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;abc123&quot;
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example second request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts/1
+<span class="hljs-attribute">If-None-Match</span><span class="hljs-punctuation">: </span>&quot;abc123&quot;</code></pre></div>
+<p>Example second output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">304</span> Not Modified
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;abc123&quot;</code></pre></div>
+<p>In the second response, the server does not return the full JSON body because the client already has the latest version. The client can reuse its cached copy.</p>
+<div class="tbl"><table><thead><tr>
+<th>Header</th>
+<th>Direction</th>
+<th>Purpose</th>
+</tr>
+</thead><tbody><tr>
+<td><code>ETag</code></td>
+<td>Response</td>
+<td>Unique identifier for a specific version of a resource</td>
+</tr>
+<tr>
+<td><code>If-None-Match</code></td>
+<td>Request</td>
+<td>Return the resource only if the ETag has changed</td>
+</tr>
+<tr>
+<td><code>Last-Modified</code></td>
+<td>Response</td>
+<td>Timestamp of the last modification</td>
+</tr>
+<tr>
+<td><code>If-Modified-Since</code></td>
+<td>Request</td>
+<td>Return the resource only if modified after this date</td>
+</tr>
+<tr>
+<td><code>Cache-Control</code></td>
+<td>Both</td>
+<td>Directives for caching behavior, such as <code>max-age</code> or <code>no-cache</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="content-negotiation-in-detail">Content Negotiation in Detail<a class="hd-anchor" href="#content-negotiation-in-detail" aria-label="Link to this section">#</a></h2>
+<p>Content negotiation allows a client to tell the server what kind of response it prefers. This can include media type, language, compression format, and character encoding.</p>
+<p>The server chooses the best available representation based on what the client requests and what the server supports.</p>
+<p>Example request headers:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json; q=1.0, application/xml; q=0.5
+<span class="hljs-attribute">Accept-Language</span><span class="hljs-punctuation">: </span>en-US, fr; q=0.8
+<span class="hljs-attribute">Accept-Encoding</span><span class="hljs-punctuation">: </span>gzip, br
+<span class="hljs-attribute">Accept-Charset</span><span class="hljs-punctuation">: </span>utf-8</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json; charset=utf-8
+<span class="hljs-attribute">Content-Language</span><span class="hljs-punctuation">: </span>en-US
+<span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>br
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Welcome back&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>The <code>q</code> value indicates preference. A value of <code>1.0</code> is the highest preference. In this example, the client prefers JSON over XML and English over French. The server responds with JSON in English and uses Brotli compression.</p>
+<p>Content negotiation helps APIs support different clients without requiring separate endpoints for every format or language.</p>
+<h2 id="pagination-in-data-transmission">Pagination in Data Transmission<a class="hd-anchor" href="#pagination-in-data-transmission" aria-label="Link to this section">#</a></h2>
+<p>Transmitting large datasets in a single response wastes bandwidth and increases latency. Pagination splits large result sets into smaller pages so clients can request only the amount of data they need.</p>
+<p>Common pagination strategies include:</p>
+<ul>
+<li><strong>Offset-based pagination</strong>, which uses <code>offset</code> and <code>limit</code>.</li>
+<li><strong>Cursor-based pagination</strong>, which uses an opaque cursor to mark position.</li>
+<li><strong>Keyset-based pagination</strong>, which uses the last seen value of a sorted column.</li>
+</ul>
+<p>Example offset-based request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts?offset=20&amp;limit=10</code></pre></div>
+<p>Example cursor-based request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts?cursor=eyJpZCI6MTAwfQ==&amp;limit=10</code></pre></div>
+<p>Example keyset-based request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts?created_after=2024-01-15T00:00:00Z&amp;limit=10</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">101</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Efficient API Pagination&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">102</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Reducing Payload Size&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pagination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;next_cursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJpZCI6MTAyfQ==&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;has_more&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;total_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5432</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The response includes both the data and pagination metadata. The <code>next_cursor</code> value tells the client how to request the next page. The <code>has_more</code> field tells the client whether additional results are available.</p>
+<p>Cursor-based and keyset-based pagination are often better for large or frequently changing datasets because they avoid some of the consistency problems caused by offset-based pagination.</p>
+<h2 id="rate-limiting-and-throttling">Rate Limiting and Throttling<a class="hd-anchor" href="#rate-limiting-and-throttling" aria-label="Link to this section">#</a></h2>
+<p>Rate limiting controls how many requests a client can make within a certain time period. Throttling slows or rejects requests when clients exceed allowed limits. These techniques protect the server from overload and help ensure fair usage.</p>
+<p>APIs often send rate limit information in response headers so clients can adjust their behavior.</p>
+<p>Example successful response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">X-RateLimit-Limit</span><span class="hljs-punctuation">: </span>1000
+<span class="hljs-attribute">X-RateLimit-Remaining</span><span class="hljs-punctuation">: </span>847
+<span class="hljs-attribute">X-RateLimit-Reset</span><span class="hljs-punctuation">: </span>1713465600
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>This response tells the client that the limit is <code>1000</code> requests, <code>847</code> requests remain, and the limit resets at the provided timestamp.</p>
+<p>Example exceeded-limit response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">429</span> Too Many Requests
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Retry-After</span><span class="hljs-punctuation">: </span>60
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Rate limit exceeded&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TOO_MANY_REQUESTS&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>The <code>429 Too Many Requests</code> status tells the client that it has exceeded the allowed rate. The <code>Retry-After</code> header tells the client how long to wait before trying again.</p>
+<h2 id="webhooks-for-asynchronous-data-delivery">Webhooks for Asynchronous Data Delivery<a class="hd-anchor" href="#webhooks-for-asynchronous-data-delivery" aria-label="Link to this section">#</a></h2>
+<p>Webhooks allow a provider to push data to a consumer when an event occurs. Instead of the consumer repeatedly polling the provider for updates, the provider sends an HTTP request to a callback URL.</p>
+<p>This reduces unnecessary network traffic and delivers information closer to real time. Webhooks are commonly used for payment events, order updates, build notifications, repository events, and messaging integrations.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Provider                              Consumer
+  |   Event occurs                     |
+  |   POST https://consumer.com/hook   |
+  |   {event: &quot;order.completed&quot;, ...}  |
+  | ---------------------------------&gt; |
+  |   200 OK acknowledgement           |
+  | &lt;--------------------------------- |</pre></div>
+<p>Example webhook request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /hook
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">X-Signature</span><span class="hljs-punctuation">: </span>sha256=abc123
+
+{
+  &quot;event&quot;: &quot;order.completed&quot;,
+  &quot;orderId&quot;: &quot;order-789&quot;,
+  &quot;amount&quot;: 49.99
+}</code></pre></div>
+<p>Example output from consumer:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;received&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>The provider typically signs the webhook payload with a shared secret. The consumer verifies the signature to confirm that the webhook really came from the trusted provider and was not modified in transit.</p>
+<p>If the consumer is temporarily unavailable, the provider may retry delivery according to a retry policy.</p>
+<p>Example retry output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;deliveryId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;evt_123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;retry_scheduled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;nextAttemptInSeconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">300</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This means the provider will try again later because the webhook was not successfully delivered.</p>
+<h2 id="example-requests-in-different-formats">Example Requests in Different Formats<a class="hd-anchor" href="#example-requests-in-different-formats" aria-label="Link to this section">#</a></h2>
+<p>Different API styles transmit data in different ways. REST commonly uses JSON over HTTP. GraphQL sends query documents inside JSON request bodies. gRPC uses Protobuf messages over HTTP/2, usually in binary form.</p>
+<h3 id="json-based-rest">JSON-based REST<a class="hd-anchor" href="#json-based-rest" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;userId&quot;:123,&quot;action&quot;:&quot;login&quot;}&#x27;</span> \
+  https://example.com/api/login</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Login recorded&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client sends JSON data to a REST endpoint. The server returns a JSON response with the login status. Depending on the authentication design, session tokens might be returned in a cookie or in an authorization response body.</p>
+<h3 id="graphql">GraphQL<a class="hd-anchor" href="#graphql" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{
+        &quot;query&quot;: &quot;query { user(id: 123) { name, status } }&quot;
+      }&#x27;</span> \
+  https://example.com/graphql</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;active&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The request includes the GraphQL query in JSON form. The response includes only the fields requested by the client: <code>name</code> and <code>status</code>. This can reduce data transfer when the client needs only a small part of a larger object.</p>
+<h3 id="grpc-with-protobuf">gRPC with Protobuf<a class="hd-anchor" href="#grpc-with-protobuf" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">grpcurl \
+  -d <span class="hljs-string">&#x27;{&quot;id&quot;:&quot;123&quot;}&#x27;</span> \
+  -plaintext \
+  localhost:50051 bookstore.Bookstore/GetBook</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The client sends a request that corresponds to a Protobuf message. Although <code>grpcurl</code> displays the request and response as JSON for readability, the actual gRPC communication normally uses compact binary Protobuf data over HTTP/2.</p>
+<p>This makes gRPC efficient for internal service-to-service communication, while REST and GraphQL are often easier to inspect and use directly from web clients.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Google</div><h3>Brotli compression on the web</h3><p>Google created the <b>Brotli</b> compression format, now supported by all major browsers and CDNs. For text assets like HTML, CSS and JavaScript it usually produces smaller files than gzip at comparable decompression speed. Servers pick the encoding from the request's <code>Accept-Encoding</code> header and answer with <code>Content-Encoding: br</code> or <code>gzip</code>.</p><p class="takeaway"><b>Takeaway:</b> Negotiate compression per request: it&#x27;s one header pair and often the cheapest bandwidth win you have.</p></div><div class="case"><div class="lab">Video streaming services</div><h3>Sending media in small chunks</h3><p>Streaming platforms use adaptive formats such as <b>HLS</b> and <b>MPEG-DASH</b>: the video is cut into chunks a few seconds long at several bitrates, listed in a manifest. The player downloads chunk by chunk and switches quality as bandwidth changes, and every chunk is a plain cacheable HTTP file that CDNs can serve.</p><p class="takeaway"><b>Takeaway:</b> Chunking large payloads into cacheable pieces makes them resumable, adaptable and CDN-friendly.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-data-transmission">All interview questions →</a></p><div class="iq" data-iq="data-transmission:i0" data-topic="data-transmission" data-sec="01" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Data Transmission</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do ETags and conditional requests save bandwidth?</p>
+<textarea id="ans-data-transmission-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The server sends an <code>ETag</code> (a version fingerprint) with the response. On the next request the client sends <code>If-None-Match: &lt;etag&gt;</code>. If nothing changed, the server answers <b>304 Not Modified</b> with no body, and the client reuses its cached copy. You still pay a round trip, but not the payload.</div><div class="fb" hidden></div></div><div class="iq" data-iq="data-transmission:i1" data-topic="data-transmission" data-sec="01" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Data Transmission</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is content negotiation?</p>
+<textarea id="ans-data-transmission-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The client states what it can accept with headers such as <code>Accept</code> (media type), <code>Accept-Encoding</code> (gzip, br) and <code>Accept-Language</code>, and the server picks the best representation, reporting its choice in <code>Content-Type</code>, <code>Content-Encoding</code> and <code>Content-Language</code>. It should add <code>Vary</code> so caches keep separate copies per variant.</div><div class="fb" hidden></div></div><div class="iq" data-iq="data-transmission:i2" data-topic="data-transmission" data-sec="01" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Data Transmission</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">An endpoint returns a 40 MB JSON export and times out. How would you redesign it?</p>
+<textarea id="ans-data-transmission-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Options, often combined: <b>paginate</b> (cursor-based) so clients fetch in pages; <b>stream</b> the response (chunked transfer, NDJSON line by line) instead of building it in memory; <b>compress</b> with gzip or Brotli; or make it <b>asynchronous</b>: POST creates an export job, return 202 with a job URL, and deliver a link to a file in object storage when done. Also check whether clients need all the fields.</div><div class="fb" hidden></div></div><div class="iq" data-iq="data-transmission:i3" data-topic="data-transmission" data-sec="01" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Data Transmission</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">JSON vs Protobuf for a high-traffic internal API: how do you decide, and how would you prove it?</p>
+<textarea id="ans-data-transmission-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Protobuf is binary, schema-driven and usually smaller and faster to parse; JSON is human-readable, schema-optional and supported everywhere. For internal, high-volume, latency-sensitive calls Protobuf often wins; for public or debuggable APIs JSON does. Prove it with a benchmark on <b>your</b> payloads: measure size before and after compression (gzip narrows the gap), serialisation CPU, and p99 latency under load, then weigh against tooling cost (schemas, codegen, debugging).</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-rest" data-proj="rest" data-steps="10" style="--sc:#2347C9;--sc-bg:#E6ECFC"><div class="proj-h"><div><div class="lab">API Design · practice project</div><h3>Build a Tasks REST API with Express and PostgreSQL</h3><p class="stack">Node.js · Express · PostgreSQL (pg) · Jest + Supertest</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A production-shaped REST API that puts this section&#x27;s ideas into practice.</p><a class="btn-s solid" href="projects.html#proj-rest">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="data-transmission"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="3"><p class="qt">1. What does a 304 Not Modified response save?</p><div class="opts"><button type="button">DNS time</button><button type="button">Authentication</button><button type="button">TLS handshake</button><button type="button">Re-sending the response body</button></div><div class="why" hidden>The client's cached copy is still valid, so no body is sent.</div></div><div class="qq" data-a="2"><p class="qt">2. Which header asks the server for a compressed response?</p><div class="opts"><button type="button">Location</button><button type="button">Content-Language</button><button type="button">Accept-Encoding</button><button type="button">Authorization</button></div><div class="why" hidden>The client lists encodings it understands, like <code>gzip, br</code>.</div></div><div class="qq" data-a="0"><p class="qt">3. Why paginate API responses?</p><div class="opts"><button type="button">To keep each response small and fast</button><button type="button">To bypass TLS</button><button type="button">To avoid status codes</button><button type="button">To use more memory</button></div><div class="why" hidden>Smaller pages mean faster responses and less memory on both sides.</div></div></section><section class="mynotes" id="my-notes" data-notes="data-transmission">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="data-transmission">Add to my review deck</button><a class="btn-s" href="review.html#practice-data-transmission">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-data-transmission" class="visually-hidden">My notes for Data Transmission</label><textarea id="note-data-transmission" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="state-management.html"><div class="dir">← Previous</div><div class="nm">Stateful vs Stateless</div></a><a class="next" href="network-communications.html"><div class="dir">Next →</div><div class="nm">Network Communications</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a><a class="chip" href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-01">6 API Design examples</a>. Ready to test yourself? <a href="test-01.html">Take the API Design section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#factors-in-data-transmission">Factors in Data Transmission</a></li><li><a href="#transmission-protocols">Transmission Protocols</a></li><li><a href="#serialization-formats">Serialization Formats</a></li><li><a href="#stateless-vs-stateful-transmission-patterns">Stateless vs Stateful Transmission Patterns</a></li><li><a href="#security-in-transit">Security in Transit</a></li><li><a href="#compression-and-chunking">Compression and Chunking</a></li><li><a href="#caching-layers">Caching Layers</a></li><li><a href="#conditional-requests-and-etags">Conditional Requests and ETags</a></li><li><a href="#content-negotiation-in-detail">Content Negotiation in Detail</a></li><li><a href="#pagination-in-data-transmission">Pagination in Data Transmission</a></li><li><a href="#rate-limiting-and-throttling">Rate Limiting and Throttling</a></li><li><a href="#webhooks-for-asynchronous-data-delivery">Webhooks for Asynchronous Data Delivery</a></li><li><a href="#example-requests-in-different-formats">Example Requests in Different Formats</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flashcard review · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="" data-page="review">
+<header class="topbar"><div class="topbar-in wrap">
+
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" aria-current="page" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="page wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Flashcard review</span></nav>
+<h1>Flashcard review</h1>
+<p class="desc">Spaced repetition: cards you know come back less often, cards you miss come back soon. A few minutes a day beats a long session once a week.</p>
+<div class="rv-stats" data-rv-stats></div>
+<div class="rv" data-review>
+  <div class="rv-card" data-card hidden>
+    <div class="rv-top"><a class="chip" data-card-topic href="#"></a><span class="rv-count" data-card-count></span></div>
+    <div class="rv-front" data-front></div>
+    <div class="rv-back" data-back hidden></div>
+    <div class="rv-actions"><button type="button" class="btn-s solid" data-flip>Show answer <kbd>Space</kbd></button>
+      <div class="grades" data-grades hidden><button type="button" data-g="0" class="g0">Again <kbd>1</kbd><small>10 min</small></button><button type="button" data-g="1" class="g1">Hard <kbd>2</kbd><small data-iv="1"></small></button><button type="button" data-g="2" class="g2">Good <kbd>3</kbd><small data-iv="2"></small></button><button type="button" data-g="3" class="g3">Easy <kbd>4</kbd><small data-iv="3"></small></button></div>
+    </div>
+  </div>
+  <div class="rv-empty" data-empty hidden></div>
+</div>
+<h2 class="grp-h">Your deck</h2>
+<p class="desc" style="font-size:1rem">Topics in your deck feed the daily review. Marking a topic as studied adds it automatically. Practising a topic doesn't change its schedule.</p>
+<div class="deck-list" data-deck-list></div></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

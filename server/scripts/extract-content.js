@@ -1,0 +1,252 @@
+// npm run content:extract
+//
+// Turns the original static site (prototype/site) into the JSON the API serves:
+//   content/hub.json            sections, topic list, roadmap, lessons, tools,
+//                               glossary, tests, projects, lab list, search
+//   content/topics/<slug>.json  one topic page: primer, animation, notes,
+//                               real-world cases, interview questions, quiz,
+//                               flashcards
+// Links between pages are rewritten to the React app's routes. Re-run it after
+// changing the prototype; the output is committed so the API needs no build.
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { parse } = require('node-html-parser');
+
+const SITE = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'prototype', 'site'));
+const OUT = path.join(__dirname, '..', 'content');
+
+// ── Data from hub-data.js (window.HUB, window.HUB_LAB) and hub.js (roadmap) ──
+
+function loadWindowData(file) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, file), 'utf8'), sandbox, { filename: file });
+  return sandbox.window;
+}
+
+const { HUB, HUB_LAB } = loadWindowData('hub-data.js');
+const TOPIC_SLUGS = new Set(HUB.topics.map((t) => t.s));
+
+// The roadmap is a literal array in hub.js ("var RM=[ ... ];" on the home page part).
+function loadRoadmap() {
+  const js = fs.readFileSync(path.join(SITE, 'hub.js'), 'utf8');
+  const start = js.indexOf('var RM=[', js.indexOf('roadmap (home page)'));
+  if (start < 0) throw new Error('Could not find the roadmap (var RM=[) in hub.js');
+  const end = js.indexOf('];', start);
+  return vm.runInNewContext(`(${js.slice(start + 'var RM='.length, end + 1)})`);
+}
+
+// ── Links ─────────────────────────────────────────────────────────────────────
+
+const PAGES = {
+  'index.html': '/',
+  'review.html': '/review',
+  'dashboard.html': '/dashboard',
+  'interview.html': '/interview',
+  'glossary.html': '/glossary',
+  'projects.html': '/projects',
+  'code.html': '/code',
+  'labs.html': '/labs',
+  'lab.html': '/lab',
+  'lab-sandbox.html': '/lab/sandbox',
+};
+const unknownLinks = new Set();
+
+function route(href) {
+  if (!href || /^(https?:|mailto:|tel:|#|\/)/i.test(href)) return href;
+  const [file, hash] = href.split('#');
+  const tail = hash ? `#${hash}` : '';
+  let m;
+  if (PAGES[file]) return PAGES[file] + tail;
+  if ((m = /^([a-z0-9-]+)\.html$/.exec(file)) && TOPIC_SLUGS.has(m[1])) return `/topics/${m[1]}${tail}`;
+  if ((m = /^([a-z0-9-]+)-lesson\.html$/.exec(file))) return `/lessons/${m[1]}${tail}`;
+  if ((m = /^test-(\d\d)\.html$/.exec(file))) return `/tests/${m[1]}${tail}`;
+  if ((m = /^lab-([a-z0-9-]+)\.html$/.exec(file))) return `/lab/${m[1]}${tail}`;
+  unknownLinks.add(href);
+  return href;
+}
+
+// Rewrites every href inside an HTML fragment.
+function rewriteLinks(el) {
+  for (const a of el.querySelectorAll('[href]')) a.setAttribute('href', route(a.getAttribute('href')));
+  return el;
+}
+
+const html = (el) => (el ? rewriteLinks(el).innerHTML.trim() : null);
+const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+// ── One topic page ──────────────────────────────────────────────────────────
+
+function chipSlugs(prereq) {
+  return prereq ? prereq.querySelectorAll('a[data-slug-link]').map((a) => a.getAttribute('data-slug-link')).filter((s) => TOPIC_SLUGS.has(s)) : [];
+}
+
+function extractTopic(topic, index) {
+  const file = path.join(SITE, `${topic.s}.html`);
+  const main = parse(fs.readFileSync(file, 'utf8')).querySelector('main.main');
+  if (!main) throw new Error(`${topic.s}.html has no <main class="main">`);
+
+  const prereqs = main.querySelectorAll('div.prereq');
+  const builds = prereqs.find((p) => /builds on/i.test(text(p.querySelector('.lab'))));
+  const related = prereqs.find((p) => /related/i.test(text(p.querySelector('.lab'))));
+
+  const banner = main.querySelector('div.lesson-banner');
+  const lesson = banner
+    ? {
+        title: text(banner.querySelector('b')).replace(/^Interactive lesson:\s*/i, ''),
+        text: text(banner.querySelector('p')).replace(text(banner.querySelector('b')), '').trim(),
+        href: route(banner.querySelector('a').getAttribute('href')),
+      }
+    : null;
+
+  const primer = main.querySelector('section.primer');
+  const figure = main.querySelector('figure.viz');
+  const sceneJson = figure && figure.querySelector('script[type="application/json"]');
+  const viz = sceneJson ? JSON.parse(sceneJson.textContent) : null;
+
+  // Notes: drop the per-block "Copy" buttons; the React page adds its own.
+  const notes = main.querySelector('article.notes');
+  for (const b of notes.querySelectorAll('button.copy')) b.remove();
+
+  const realWorld = main.querySelector('section#real-world');
+  if (realWorld) realWorld.querySelector('h2')?.remove();
+
+  const interview = main.querySelectorAll('section#interview div.iq').map((q) => {
+    const model = q.querySelector('.model');
+    model?.querySelector('.lab')?.remove();
+    return {
+      id: q.getAttribute('data-iq'),
+      level: q.getAttribute('data-level'),
+      question: html(q.querySelector('.iq-q')),
+      model: html(model),
+    };
+  });
+
+  const projEl = main.querySelector('section#project article.proj');
+  const project = projEl
+    ? {
+        key: projEl.getAttribute('data-proj'),
+        steps: Number(projEl.getAttribute('data-steps')),
+        label: text(projEl.querySelector('.proj-h .lab')),
+        title: text(projEl.querySelector('h3')),
+        stack: text(projEl.querySelector('.stack')),
+        summary: text(projEl.querySelector(':scope > p')),
+      }
+    : null;
+
+  const quiz = main.querySelectorAll('section.quiz div.qq').map((q) => ({
+    question: text(q.querySelector('.qt')).replace(/^\d+\.\s*/, ''),
+    options: q.querySelectorAll('.opts button').map((b) => b.innerHTML.trim()),
+    answer: Number(q.getAttribute('data-a')),
+    why: html(q.querySelector('.why')),
+  }));
+
+  const readMinutes = Number(text(main.querySelector('div.meta b'))) || null;
+  const prev = HUB.topics[index - 1];
+  const next = HUB.topics[index + 1];
+
+  return {
+    slug: topic.s,
+    title: topic.t,
+    summary: topic.d,
+    section: topic.sec,
+    readMinutes,
+    buildsOn: chipSlugs(builds),
+    related: chipSlugs(related),
+    lesson,
+    primer: primer ? html(primer.querySelector('.primer-b')) : null,
+    viz,
+    toc: topic.h.map(([title, id]) => ({ title, id })),
+    notes: html(notes),
+    realWorld: realWorld ? html(realWorld) : null,
+    interview,
+    project,
+    quiz,
+    cards: (HUB.cards[topic.s] || []).map(([id, front, back]) => ({ id, front, back })),
+    prev: prev ? { slug: prev.s, title: prev.t } : null,
+    next: next ? { slug: next.s, title: next.t } : null,
+  };
+}
+
+// ── Home page pieces that are written in index.html ────────────────────────────
+
+function extractHome() {
+  const root = parse(fs.readFileSync(path.join(SITE, 'index.html'), 'utf8'));
+  const lessons = root.querySelectorAll('.lessons a.lesson').map((a) => ({
+    href: route(a.getAttribute('href')),
+    kicker: text(a.querySelector('.k')),
+    title: text(a.querySelector('b')),
+    text: text(a.querySelector('p')),
+    icon: a.querySelector('svg')?.innerHTML.trim() || '',
+  }));
+  const tools = root.querySelectorAll('.tools a.tool').map((a) => ({
+    href: route(a.getAttribute('href')),
+    title: text(a.querySelector('b')),
+    text: text(a.querySelector('p')),
+  }));
+  // One-line description of each section, from its card under "All topics".
+  const blurbs = Object.fromEntries(root.querySelectorAll('.station').map((st) => [
+    st.getAttribute('id').replace('sec-', ''),
+    text(st.querySelector('.st-card > p')),
+  ]));
+  return { lessons, tools, blurbs };
+}
+
+// ── Write everything ────────────────────────────────────────────────────────────
+
+function main() {
+  fs.mkdirSync(path.join(OUT, 'topics'), { recursive: true });
+
+  const topics = HUB.topics.map((t, i) => {
+    const full = extractTopic(t, i);
+    fs.writeFileSync(path.join(OUT, 'topics', `${t.s}.json`), JSON.stringify(full));
+    return {
+      slug: t.s,
+      title: t.t,
+      summary: t.d,
+      section: t.sec,
+      readMinutes: full.readMinutes,
+      quizCount: full.quiz.length,
+      cardCount: full.cards.length,
+      hasLesson: Boolean(full.lesson),
+    };
+  });
+
+  const { lessons, tools, blurbs } = extractHome();
+  const roadmap = loadRoadmap().map((p) => ({
+    title: p.t,
+    weeks: p.w,
+    goal: p.g,
+    core: p.core,
+    optional: p.opt,
+    labs: p.lab,
+    checks: p.chk.map(([href, label]) => ({ href: route(href), label })),
+  }));
+
+  const hub = {
+    sections: HUB.sections.map((sec) => ({ ...sec, blurb: blurbs[sec.id] || '' })),
+    topics,
+    roadmap,
+    lessons,
+    tools,
+    glossary: HUB.glossary.map(([term, definition, slug]) => ({ term, definition, slug })),
+    tests: Object.entries(HUB.tests)
+      .map(([id, t]) => ({ id, title: t.title, questions: t.n }))
+      .sort((a, b) => a.id.localeCompare(b.id)),
+    projects: HUB.projects.map((p) => ({ key: p.key, title: p.proj, steps: p.steps })),
+    interviewCounts: Object.fromEntries(HUB.iv.map((x) => [x.s, x.n])),
+    lab: {
+      tracks: HUB_LAB.tracks.map(([id, name]) => ({ id, name })),
+      exercises: HUB_LAB.ex.map((e) => ({ id: e.id, title: e.t, track: e.tr, level: e.lv, tests: e.n, companies: e.co })),
+    },
+    search: HUB.extra.map((e) => ({ href: route(e.href), title: e.t, sub: e.sub })),
+  };
+  fs.writeFileSync(path.join(OUT, 'hub.json'), JSON.stringify(hub));
+
+  const size = (f) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
+  console.log(`Wrote content/hub.json (${size('hub.json')}) and ${topics.length} topics to content/topics/.`);
+  console.log(`Cards: ${topics.reduce((n, t) => n + t.cardCount, 0)} · quiz questions: ${topics.reduce((n, t) => n + t.quizCount, 0)} · lessons: ${lessons.length} · roadmap phases: ${roadmap.length}`);
+  if (unknownLinks.size) console.warn(`Links left as they were (no matching route): ${[...unknownLinks].join(', ')}`);
+}
+
+main();

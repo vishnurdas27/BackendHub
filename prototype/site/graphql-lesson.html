@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<div style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #DCE2EC;font:600 14px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:10px max(16px, env(safe-area-inset-left, 0px));display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)))"><a href="index.html" style="color:#152033;text-decoration:none;font-weight:800">← Backend Hub</a><span style="color:#5A6678">Interactive lesson</span><a href="graphql.html" style="margin-left:auto;color:#2347C9">Full GraphQL notes, interview questions &amp; project</a></div>
+<title>GraphQL Field Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: same study-notebook system as the REST guide — sticky contents rail, one readable column; operation types (query / mutation / subscription) carry their own colors */
+:root{
+  color-scheme: light;
+  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
+  --accent:#B0127A; --accent-soft:#FBE3F1;
+  --q:#16865A; --q-bg:#E2F4EB;
+  --mu:#B46A00; --mu-bg:#FBEFD9;
+  --sub:#7A3FC4; --sub-bg:#F0E7FB;
+  --blue:#2347C9; --blue-bg:#E3E9FB;
+  --bad:#C2373B; --bad-bg:#FBE4E4;
+  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#F39AD3; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:32px 80px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+.rail h2{font-family:var(--f-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px}
+.rail a:hover{background:var(--tint)}
+.rail a .tick{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.rail a.done .tick{background:var(--q);border-color:var(--q)}
+.progress{margin-top:16px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.bar{height:6px;background:var(--tint);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--q);width:0;transition:width .3s}
+@media (max-width:900px){.rail{position:static;max-height:none;margin-bottom:24px}.rail details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}}
+.rail summary{cursor:pointer;font-weight:700}
+@media (min-width:901px){.rail summary{display:none}}
+main{min-width:0}
+.hero{padding-block:8px 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.3em 0 .35em;text-wrap:balance}
+.lede{font-size:1.15rem;max-width:62ch;margin:0}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+section{padding-block:36px;border-bottom:1px solid var(--line)}
+section > *{max-width:72ch}
+section > .wide{max-width:none}
+h2.sec{font-family:var(--f-display);font-weight:700;font-size:1.85rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2.sec .n{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);font-weight:400}
+h3{font-family:var(--f-display);font-size:1.25rem;margin:1.6em 0 .4em}
+p{margin:.6em 0}
+.done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--q-bg);border-color:var(--q);color:var(--q);font-weight:700}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.op{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.op.q{color:var(--q);background:var(--q-bg)} .op.mu{color:var(--mu);background:var(--mu-bg)} .op.sub{color:var(--sub);background:var(--sub-bg)}
+.op.rest{color:var(--blue);background:var(--blue-bg)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.analogy,.tip,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.98rem}
+.analogy{background:var(--paper);border:1px solid var(--line)}
+b.lbl{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.analogy b.lbl{color:var(--accent)}
+.tip{background:var(--q-bg)} .tip b.lbl{color:var(--q)}
+.warn{background:var(--mu-bg)} .warn b.lbl{color:var(--mu)}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.k{color:var(--code-key)} .s{color:var(--code-str)} .num{color:var(--code-num)} .c{color:var(--code-dim)}
+.codehead{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 -8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pair > div{min-width:0}
+.pair pre{margin:14px 0 0}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;background:var(--tint);font-size:14px}
+tr:last-child td{border-bottom:none}
+figure{margin:20px 0}
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .mono{font-family:var(--f-mono)}
+svg .box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+svg .box-a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .box-g{fill:var(--q-bg);stroke:var(--q);stroke-width:1.5}
+svg .box-o{fill:var(--mu-bg);stroke:var(--mu);stroke-width:1.5}
+svg .box-v{fill:var(--sub-bg);stroke:var(--sub);stroke-width:1.5}
+svg .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+svg .ln-a{stroke:var(--accent);stroke-width:2;fill:none}
+svg .ln-g{stroke:var(--q);stroke-width:2;fill:none}
+svg .ln-b{stroke:var(--blue);stroke-width:2;fill:none}
+svg .muted{fill:var(--muted)} svg .acc{fill:var(--accent)} svg .grn{fill:var(--q)} svg .blu{fill:var(--blue)} svg .red{fill:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.pcard h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 4px}
+.pcard p{margin:0;font-size:.95rem;color:var(--muted)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+/* field picker */
+.picker{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:16px}
+@media (max-width:700px){.picker{grid-template-columns:minmax(0,1fr)}}
+.tree{font-family:var(--f-mono);font-size:14px;display:grid;gap:2px}
+.tree label{display:flex;gap:8px;align-items:center;cursor:pointer;padding:2px 4px;border-radius:5px}
+.tree label:hover{background:var(--tint)}
+.tree .grp{font-weight:600;color:var(--accent);margin-top:8px}
+.tree .ind{padding-left:20px}
+.tree input{accent-color:var(--accent)}
+.tree select{font-family:var(--f-mono);font-size:13px;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;min-width:0}
+.outs > div{min-width:0}
+.outs h5,.lab{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.outs pre{margin:0;min-height:200px}
+.meter{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px}
+.meter div{background:var(--tint);border-radius:8px;padding:8px 12px}
+.meter b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+/* query squares */
+.sq{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.sq i{width:12px;height:12px;border-radius:2px;background:var(--bad)}
+.sq i.b{background:var(--blue)} .sq i.g{background:var(--q)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
+.ctrl input[type=range]{accent-color:var(--accent)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.vs > div{background:var(--bg);border-radius:10px;padding:12px;min-width:0}
+.big{font-family:var(--f-display);font-weight:800;font-size:2rem;font-variant-numeric:tabular-nums}
+.pill{font-family:var(--f-mono);font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.ok{background:var(--q-bg);color:var(--q)} .no{background:var(--bad-bg);color:var(--bad)}
+.feed{display:grid;gap:6px;margin-top:10px}
+.feed div{font-family:var(--f-mono);font-size:13px;background:var(--sub-bg);color:var(--ink);padding:8px 10px;border-radius:8px;border-left:3px solid var(--sub);animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(-4px)}to{transform:none}}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.q p.qt{font-weight:700;margin:0 0 10px}
+.q .opts{display:grid;gap:6px}
+.q button{font:inherit;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button.right{border-color:var(--q);background:var(--q-bg)} .q button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.q .why{font-size:.93rem;color:var(--muted);margin-top:8px}
+ul.clean{padding-left:1.2em} ul.clean li{margin:.3em 0}
+footer{color:var(--muted);font-size:14px;padding-top:28px}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <details open>
+      <summary>Contents</summary>
+      <h2>Contents</h2>
+      <ol id="toc"></ol>
+      <div class="progress"><div style="font-size:13px"><b id="pct">0</b>% studied</div><div class="bar"><i id="barfill"></i></div></div>
+    </details>
+  </aside>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Study notes · Web APIs · Beginner friendly</div>
+      <h1>GraphQL: ask for exactly what you need</h1>
+      <p class="lede">GraphQL is a query language for APIs. The client describes the shape of the data it wants, and the server returns that exact shape in one response. Build queries by ticking fields, watch resolvers run, and see why DataLoader matters.</p>
+      <div class="strip"><span class="op q">query</span><span class="op mu">mutation</span><span class="op sub">subscription</span></div>
+    </header>
+
+    <section id="what" data-title="What is GraphQL?">
+      <h2 class="sec"><span class="n">01</span>What is GraphQL?</h2>
+      <p>GraphQL is a <b>specification</b> plus tools that let the client say "give me these fields, nested like this", and get back exactly that. Facebook built it in 2012 because its mobile app was making many REST calls per screen over slow networks, and open-sourced it in 2015. Today GitHub, Shopify, Netflix and Airbnb use it.</p>
+      <div class="analogy"><b class="lbl">Analogy · thali vs à la carte</b>A REST endpoint is like a fixed thali: you get the whole plate whether you want the papad or not, and if you want dessert you place a second order. GraphQL is à la carte on one order slip: "dal, two rotis, and the gulab jamun", and the waiter brings exactly that, in one trip.</div>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 250" role="img" aria-label="GraphQL client sends a query to one endpoint; server resolves fields from several data sources and returns one shaped response">
+            <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker>
+            <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <rect x="10" y="60" width="170" height="120" rx="12" class="box-a"/>
+            <text x="95" y="86" text-anchor="middle" font-weight="700">Client</text>
+            <text x="30" y="112" class="mono" font-size="11">{ book(id:"1") {</text>
+            <text x="44" y="128" class="mono" font-size="11">title</text>
+            <text x="44" y="144" class="mono" font-size="11">author { name }</text>
+            <text x="30" y="160" class="mono" font-size="11">} }</text>
+            <path d="M180 95 L326 95" class="ln-a" marker-end="url(#a1)"/>
+            <text x="253" y="85" text-anchor="middle" font-size="12" class="acc" font-weight="700">POST /graphql</text>
+            <rect x="330" y="40" width="200" height="160" rx="12" class="box"/>
+            <text x="430" y="64" text-anchor="middle" font-weight="700">GraphQL server</text>
+            <g font-size="12"><text x="350" y="92">1 · Parse</text><text x="350" y="114">2 · Validate vs schema</text><text x="350" y="136">3 · Run resolvers</text><text x="350" y="158">4 · Shape the result</text></g>
+            <text x="430" y="186" text-anchor="middle" font-size="11" class="muted">one endpoint, many fields</text>
+            <rect x="640" y="20" width="170" height="50" rx="10" class="box-b"/><text x="725" y="50" text-anchor="middle" font-size="13">PostgreSQL</text>
+            <rect x="640" y="95" width="170" height="50" rx="10" class="box-b"/><text x="725" y="125" text-anchor="middle" font-size="13">Reviews microservice</text>
+            <rect x="640" y="170" width="170" height="50" rx="10" class="box-b"/><text x="725" y="200" text-anchor="middle" font-size="13">Redis cache</text>
+            <path d="M530 90 L636 45 M530 120 L636 120 M530 150 L636 195" class="ln" marker-end="url(#m1)"/>
+            <path d="M326 165 L184 165" class="ln-g" marker-end="url(#g1)"/>
+            <text x="255" y="185" text-anchor="middle" font-size="12" class="grn" font-weight="700">{ "data": { … } }</text>
+            <text x="255" y="202" text-anchor="middle" font-size="11" class="muted">same shape as the query</text>
+          </svg>
+        </div>
+        <figcaption>The client never talks to the databases. It talks to one schema, and the server's resolvers fetch from wherever the data lives.</figcaption>
+      </figure>
+      <p>Two problems it targets:</p>
+      <ul class="clean">
+        <li><b>Over-fetching</b>: the API sends fields you don't use (you wanted a name; you got the whole user with address and bio).</li>
+        <li><b>Under-fetching</b>: one endpoint doesn't have enough, so you make more requests (<code>/books/1</code>, then <code>/authors/10</code>, then <code>/books/1/reviews</code>).</li>
+      </ul>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="schema" data-title="Schema & types (SDL)">
+      <h2 class="sec"><span class="n">02</span>The schema: your API's contract</h2>
+      <p>GraphQL rests on three pieces: the <b>schema</b> (what exists), the <b>query language</b> (how clients ask), and <b>resolvers</b> (how the server fetches). The schema is written in <b>SDL</b>, the Schema Definition Language.</p>
+<pre data-lang="g"><code>type Book {
+  id: ID!            # ! = required, never null
+  title: String!
+  author: Author!    # a relationship to another type
+}
+
+type Author {
+  id: ID!
+  name: String!
+  books: [Book!]!    # a list of books
+}
+
+type Query {         # entry points for reading
+  book(id: ID!): Book
+  books: [Book!]!
+  author(id: ID!): Author
+}
+
+type Mutation {      # entry points for changing data
+  addBook(title: String!, authorId: ID!): Book!
+}</code></pre>
+      <h3>Reading the type symbols</h3>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Written as</th><th>Means</th><th>Can be</th></tr></thead>
+        <tbody>
+          <tr><td><code>String</code></td><td>Optional string</td><td><code>"hi"</code> or <code>null</code></td></tr>
+          <tr><td><code>String!</code></td><td>Required string</td><td><code>"hi"</code> only</td></tr>
+          <tr><td><code>[Book]</code></td><td>Optional list, items may be null</td><td><code>null</code>, <code>[]</code>, <code>[book, null]</code></td></tr>
+          <tr><td><code>[Book!]!</code></td><td>Required list of required books</td><td><code>[]</code> or <code>[book, book]</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Built-in scalar types are <code>Int</code>, <code>Float</code>, <code>String</code>, <code>Boolean</code> and <code>ID</code> (a unique identifier, sent as a string). <code>Query</code>, <code>Mutation</code> and <code>Subscription</code> are special root types: their fields are where every operation starts.</p>
+      <div class="tip"><b class="lbl">Why a typed contract helps</b>Because the server knows every type, it rejects a misspelled field before running anything, and tools can autocomplete your queries and generate TypeScript types for your frontend.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="picker" data-title="Try it: build a query">
+      <h2 class="sec"><span class="n">03</span>Try it: build a query by ticking fields</h2>
+      <p>Tick the fields you want. The query writes itself, and the response contains those fields and nothing else. Switch the id to <code>"999"</code> to see an error response.</p>
+      <div class="panel wide">
+        <div class="picker">
+          <div class="tree" id="tree"></div>
+          <div class="outs">
+            <div><h5>Your query</h5><pre id="pq"></pre></div>
+            <div><h5>Server response</h5><pre id="pr"></pre></div>
+          </div>
+        </div>
+        <div class="meter" id="meter"></div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="ops" data-title="Query, mutation, subscription">
+      <h2 class="sec"><span class="n">04</span>Three operation types</h2>
+      <div class="grid2 wide">
+        <div class="pcard"><h4><span class="op q">query</span></h4><p>Reads data. Like <span class="op rest">GET</span> in REST. Loading a profile page, a product list.</p></div>
+        <div class="pcard"><h4><span class="op mu">mutation</span></h4><p>Creates, updates or deletes. Like <span class="op rest">POST</span> / <span class="op rest">PUT</span> / <span class="op rest">DELETE</span>. Submitting a form.</p></div>
+        <div class="pcard"><h4><span class="op sub">subscription</span></h4><p>Keeps a connection open and pushes new data when something happens. Chat, live scores, notifications.</p></div>
+      </div>
+      <h3><span class="op q">query</span> List books with their authors</h3>
+      <div class="pair wide">
+<pre data-lang="g"><code>query {
+  books {
+    id
+    title
+    author { name }
+  }
+}</code></pre>
+<pre data-lang="j"><code>{ "data": { "books": [
+  { "id": "1", "title": "GraphQL Basics",
+    "author": { "name": "Jane Smith" } },
+  { "id": "2", "title": "API Design Patterns",
+    "author": { "name": "Alex Johnson" } }
+] } }</code></pre>
+      </div>
+      <p>Look at both sides: the response mirrors the query line for line. That predictability is a big part of why frontend developers like GraphQL.</p>
+
+      <h3><span class="op mu">mutation</span> Add a book</h3>
+      <div class="pair wide">
+<pre data-lang="g"><code>mutation {
+  addBook(title: "Learning GraphQL",
+          authorId: "1") {
+    id
+    title
+    author { name }
+  }
+}</code></pre>
+<pre data-lang="j"><code>{ "data": { "addBook": {
+  "id": "3",
+  "title": "Learning GraphQL",
+  "author": { "name": "Jane Smith" }
+} } }</code></pre>
+      </div>
+      <p>A mutation takes arguments and then, like a query, lets you pick which fields of the result come back. You can get the new id and the author's name in the same trip.</p>
+
+      <h3><span class="op sub">subscription</span> Get told when a book is added</h3>
+<pre data-lang="g"><code>subscription {
+  bookAdded { id title author { name } }
+}</code></pre>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 200" role="img" aria-label="Subscription over WebSocket: client subscribes once, server pushes events">
+            <defs><marker id="v2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--sub)"/></marker>
+            <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs>
+            <line x1="90" y1="30" x2="90" y2="190" class="ln"/><line x1="670" y1="30" x2="670" y2="190" class="ln"/>
+            <text x="90" y="20" text-anchor="middle" font-weight="700">Client</text><text x="670" y="20" text-anchor="middle" font-weight="700">Server</text>
+            <path d="M90 50 L666 50" class="ln-a" marker-end="url(#a2)"/><text x="380" y="44" text-anchor="middle" font-size="12">open WebSocket + subscription { bookAdded }</text>
+            <rect x="96" y="62" width="568" height="120" rx="8" fill="var(--sub-bg)" opacity=".5"/>
+            <text x="380" y="80" text-anchor="middle" font-size="11" class="muted">connection stays open</text>
+            <path d="M670 100 L94 100" stroke="var(--sub)" stroke-width="2" marker-end="url(#v2)"/><text x="380" y="94" text-anchor="middle" font-size="12" class="mono">push · bookAdded #4</text>
+            <path d="M670 135 L94 135" stroke="var(--sub)" stroke-width="2" marker-end="url(#v2)"/><text x="380" y="129" text-anchor="middle" font-size="12" class="mono">push · bookAdded #5</text>
+            <path d="M670 170 L94 170" stroke="var(--sub)" stroke-width="2" marker-end="url(#v2)"/><text x="380" y="164" text-anchor="middle" font-size="12" class="mono">push · bookAdded #6</text>
+          </svg>
+        </div>
+        <figcaption>Queries and mutations are one request, one response. A subscription is one request, then many responses over time.</figcaption>
+      </figure>
+      <div class="panel wide">
+        <div class="ctrl"><button class="btn" type="button" id="pub">Someone adds a book</button><span style="color:var(--muted)">Events your subscribed client receives:</span></div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <p>Subscriptions need a long-lived transport such as <b>WebSockets</b> (the <code>graphql-ws</code> protocol) or <b>server-sent events</b>. That's why you test them with a GraphQL client or app code, not a one-shot <code>curl</code>.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="resolvers" data-title="Resolvers">
+      <h2 class="sec"><span class="n">05</span>Resolvers: where the data comes from</h2>
+      <p>A <b>resolver</b> is a function that returns the value for one field. When a query arrives, GraphQL walks the query tree and calls a resolver for each field it meets. The result of a parent resolver is passed down to its children as <code>parent</code>.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 780 260" role="img" aria-label="Resolver tree: Query.book returns a book, then Book.title and Book.author run, then Author.name">
+            <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <rect x="290" y="14" width="200" height="56" rx="10" class="box-a"/>
+            <text x="390" y="38" text-anchor="middle" font-weight="700" class="mono" font-size="13">Query.book(id:"1")</text>
+            <text x="390" y="58" text-anchor="middle" font-size="11" class="muted">db.getBookById("1") → {id, title, authorId:10}</text>
+            <rect x="40" y="110" width="170" height="50" rx="10" class="box"/><text x="125" y="132" text-anchor="middle" class="mono" font-size="12">Book.id</text><text x="125" y="150" text-anchor="middle" font-size="11" class="muted">default: parent.id</text>
+            <rect x="305" y="110" width="170" height="50" rx="10" class="box"/><text x="390" y="132" text-anchor="middle" class="mono" font-size="12">Book.title</text><text x="390" y="150" text-anchor="middle" font-size="11" class="muted">default: parent.title</text>
+            <rect x="570" y="110" width="190" height="50" rx="10" class="box-o"/><text x="665" y="132" text-anchor="middle" class="mono" font-size="12" font-weight="700">Book.author</text><text x="665" y="150" text-anchor="middle" font-size="11">db.getAuthorById(parent.authorId)</text>
+            <rect x="490" y="200" width="130" height="46" rx="10" class="box"/><text x="555" y="221" text-anchor="middle" class="mono" font-size="12">Author.id</text><text x="555" y="238" text-anchor="middle" font-size="11" class="muted">default</text>
+            <rect x="640" y="200" width="130" height="46" rx="10" class="box"/><text x="705" y="221" text-anchor="middle" class="mono" font-size="12">Author.name</text><text x="705" y="238" text-anchor="middle" font-size="11" class="muted">default</text>
+            <path d="M330 70 L140 106 M390 70 L390 106 M450 70 L650 106 M640 160 L565 196 M690 160 L700 196" class="ln" marker-end="url(#m3)"/>
+          </svg>
+        </div>
+        <figcaption>Only <code>Query.book</code> and <code>Book.author</code> need custom code. Simple fields use the default resolver, which reads the property with the same name from <code>parent</code>.</figcaption>
+      </figure>
+<pre data-lang="js"><code>const resolvers = {
+  Query: {
+    book: (parent, args, context, info) => {
+      // args    → { id: "1" }  (from the query)
+      // context → shared per request: db, logged-in user
+      // info    → details about the query (rarely needed)
+      return context.db.getBookById(args.id);
+    },
+    books: (parent, args, context) => context.db.getAllBooks(),
+  },
+  Mutation: {
+    addBook: (parent, args, context) =>
+      context.db.createBook(args.title, args.authorId),
+  },
+  Book: {
+    // parent is the book returned by Query.book
+    author: (parent, args, context) =>
+      context.db.getAuthorById(parent.authorId),
+  },
+};</code></pre>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Argument</th><th>What's in it</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><code>parent</code></td><td>Result of the resolver one level up</td><td>The book object, inside <code>Book.author</code></td></tr>
+          <tr><td><code>args</code></td><td>Arguments written in the query</td><td><code>{ id: "1" }</code></td></tr>
+          <tr><td><code>context</code></td><td>Shared by every resolver in this request</td><td>DB pool, current user from the JWT, DataLoaders</td></tr>
+          <tr><td><code>info</code></td><td>The query's AST and path</td><td>Advanced use: look-ahead optimizations</td></tr>
+        </tbody>
+      </table></div>
+      <p>Resolvers are also where you put authorization ("is this user allowed to see this field?"), validation and formatting, such as turning a timestamp into a readable date.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="vsrest" data-title="GraphQL vs REST">
+      <h2 class="sec"><span class="n">06</span>GraphQL vs REST</h2>
+      <p>Say a screen needs a user, their posts, and each post's comments. With REST the requests often depend on each other, so they run one after another. With GraphQL it's one round trip.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 780 250" role="img" aria-label="REST makes three sequential round trips; GraphQL makes one">
+            <defs><marker id="b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="blu"/></marker>
+            <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs>
+            <text x="190" y="20" text-anchor="middle" font-weight="700" class="blu">REST · 3 round trips</text>
+            <line x1="40" y1="34" x2="40" y2="240" class="ln"/><line x1="340" y1="34" x2="340" y2="240" class="ln"/>
+            <text x="40" y="246" text-anchor="middle" font-size="11" class="muted"> </text>
+            <g font-size="11" class="mono">
+              <path d="M40 50 L336 70" class="ln-b" marker-end="url(#b4)"/><text x="190" y="52" text-anchor="middle">GET /users/1</text>
+              <path d="M340 80 L44 100" class="ln" marker-end="url(#b4)"/>
+              <path d="M40 112 L336 132" class="ln-b" marker-end="url(#b4)"/><text x="190" y="114" text-anchor="middle">GET /users/1/posts</text>
+              <path d="M340 142 L44 162" class="ln" marker-end="url(#b4)"/>
+              <path d="M40 174 L336 194" class="ln-b" marker-end="url(#b4)"/><text x="190" y="176" text-anchor="middle">GET /posts/5/comments</text>
+              <path d="M340 204 L44 224" class="ln" marker-end="url(#b4)"/>
+            </g>
+            <text x="590" y="20" text-anchor="middle" font-weight="700" class="acc">GraphQL · 1 round trip</text>
+            <line x1="440" y1="34" x2="440" y2="240" class="ln"/><line x1="740" y1="34" x2="740" y2="240" class="ln"/>
+            <path d="M440 50 L736 70" class="ln-a" marker-end="url(#a4)"/><text x="590" y="52" text-anchor="middle" font-size="11" class="mono">POST /graphql  user→posts→comments</text>
+            <path d="M740 80 L444 100" class="ln-g" marker-end="url(#a4)"/><text x="590" y="112" text-anchor="middle" font-size="11" class="grn">everything, nested</text>
+            <text x="590" y="170" text-anchor="middle" font-size="12" class="muted">time saved = 2 × network latency</text>
+            <text x="590" y="188" text-anchor="middle" font-size="12" class="muted">(matters most on slow mobile networks)</text>
+          </svg>
+        </div>
+      </figure>
+<pre data-lang="t"><code>T_rest  = request_1 + request_2 + … + request_N     (when each waits for the last)
+T_graph = one request
+
+On 4G with ~150 ms latency:  REST ≈ 3 × 150 = 450 ms   GraphQL ≈ 150 ms + server work</code></pre>
+      <div class="warn"><b class="lbl">Not automatically faster</b>The server still does the work. A deep query can trigger hundreds of database calls (see the N+1 problem below). GraphQL saves network trips; your resolvers decide server speed.</div>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Aspect</th><th>REST</th><th>GraphQL</th></tr></thead>
+        <tbody>
+          <tr><td>Endpoints</td><td>Many: <code>/books</code>, <code>/authors</code>…</td><td>Usually one: <code>/graphql</code></td></tr>
+          <tr><td>Response shape</td><td>Server decides</td><td>Client decides</td></tr>
+          <tr><td>Related data</td><td>Often several requests</td><td>One nested query</td></tr>
+          <tr><td>HTTP caching</td><td>Easy (GET + URL)</td><td>Harder (mostly POST); use client caches like Apollo</td></tr>
+          <tr><td>Errors</td><td>HTTP status codes</td><td>Usually 200 with an <code>errors</code> array</td></tr>
+          <tr><td>Versioning</td><td><code>/v1</code>, <code>/v2</code></td><td>Evolve one schema; deprecate fields</td></tr>
+          <tr><td>File uploads</td><td>Simple multipart</td><td>Needs extra conventions</td></tr>
+          <tr><td>Good fit</td><td>Simple CRUD, public APIs, caching-heavy</td><td>Complex UIs, mobile, many related entities</td></tr>
+        </tbody>
+      </table></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="nplus1" data-title="N+1 problem & DataLoader">
+      <h2 class="sec"><span class="n">07</span>The N+1 problem and DataLoader</h2>
+      <p>This is the most common GraphQL performance trap, and a favorite interview question. Ask for a list of books with each book's author:</p>
+<pre data-lang="g"><code>query { books { id title author { id name } } }</code></pre>
+      <p>The <code>books</code> resolver runs <b>1</b> query. Then <code>Book.author</code> runs once <b>per book</b>. 50 books means 50 more queries. Total: <b>N + 1</b>.</p>
+      <div class="panel wide">
+        <div class="ctrl"><label for="nR">Number of books: <b id="nV" style="font-family:var(--f-mono)">50</b></label><input type="range" id="nR" min="1" max="120" value="50"></div>
+        <div class="vs">
+          <div><div class="lab">Without DataLoader</div><div class="big" id="nA" style="color:var(--bad)">51</div><div style="font-size:13px;color:var(--muted)">database queries · ~<b id="nAt">255</b> ms at 5 ms each</div><div class="sq" id="sqA"></div></div>
+          <div><div class="lab">With DataLoader</div><div class="big" style="color:var(--q)">2</div><div style="font-size:13px;color:var(--muted)">database queries · ~10 ms</div><div class="sq"><i class="b"></i><i class="g"></i></div></div>
+        </div>
+      </div>
+      <h3>Before: one lookup per book</h3>
+<pre data-lang="js"><code>Book: {
+  author: (parent, args, context) =>
+    context.db.getAuthorById(parent.authorId),   // runs N times
+}</code></pre>
+      <h3>After: DataLoader batches them</h3>
+      <p><b>DataLoader</b> (a small library from Facebook) waits until every resolver in the current tick has asked for its author, collects all the ids, and runs one query. It also caches by id within the request, so the same author is fetched only once.</p>
+<pre data-lang="js"><code>const DataLoader = require('dataloader');
+
+// create a NEW loader per request (put it in context)
+const authorLoader = new DataLoader(async (authorIds) => {
+  const authors = await db.getAuthorsByIds(authorIds);   // WHERE id IN (...)
+  // must return results in the SAME order as authorIds
+  return authorIds.map(id => authors.find(a => a.id === id));
+});
+
+const resolvers = {
+  Book: { author: (parent) => authorLoader.load(parent.authorId) },
+};</code></pre>
+<pre data-lang="t"><code>Requested author IDs:   [10, 11, 12, 13]
+Single database query:  SELECT * FROM authors WHERE id IN (10, 11, 12, 13)</code></pre>
+      <div class="tip"><b class="lbl">Two rules people miss</b>Return results in the same order as the keys you received. And create loaders per request, not globally, or one user's cached data can leak into another user's response.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="fragments" data-title="Fragments & variables">
+      <h2 class="sec"><span class="n">08</span>Fragments, aliases and variables</h2>
+      <h3>Fragments: reusable field sets</h3>
+      <p>If a book card, a featured panel and a "recent" list all show the same book fields, define them once as a <b>fragment</b> and spread it with <code>...</code>.</p>
+      <div class="pair wide">
+<pre data-lang="g"><code>fragment BookFields on Book {
+  id
+  title
+  author { name }
+}
+
+query {
+  recentBooks: books(limit: 5) {
+    ...BookFields
+  }
+  featuredBook: book(id: "1") {
+    ...BookFields
+    description      # extra field here only
+  }
+}</code></pre>
+<pre data-lang="j"><code>{ "data": {
+  "recentBooks": [
+    { "id": "1", "title": "GraphQL Basics",
+      "author": { "name": "Jane Smith" } },
+    { "id": "2", "title": "API Design Patterns",
+      "author": { "name": "Alex Johnson" } }
+  ],
+  "featuredBook": {
+    "id": "1", "title": "GraphQL Basics",
+    "author": { "name": "Jane Smith" },
+    "description": "A beginner-friendly intro."
+  }
+} }</code></pre>
+      </div>
+      <p>Notice <code>recentBooks:</code> and <code>featuredBook:</code>. Those are <b>aliases</b>: they rename a field in the response, which lets you call the same field twice with different arguments in one query.</p>
+      <h3>Variables: don't glue values into strings</h3>
+      <p>Instead of building a query string with the id pasted in, declare a variable and send its value separately. The query text stays fixed and reusable, and values can't break the syntax.</p>
+      <div class="pair wide">
+<pre data-lang="g"><code>query GetBook($id: ID!) {
+  book(id: $id) { id title }
+}</code></pre>
+<pre data-lang="j"><code>{ "id": "1" }</code></pre>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="errors" data-title="Error handling">
+      <h2 class="sec"><span class="n">09</span>Error handling</h2>
+      <p>REST signals failure with status codes. GraphQL usually returns HTTP <code>200</code> and puts problems in an <code>errors</code> array next to <code>data</code>. One query can ask for many fields, so some can succeed while others fail. That's a <b>partial response</b>.</p>
+      <div class="pair wide">
+<pre data-lang="g"><code>query {
+  book(id: "999") {
+    id
+    title
+  }
+}</code></pre>
+<pre data-lang="j"><code>{
+  "data": { "book": null },
+  "errors": [{
+    "message": "Book not found",
+    "locations": [{ "line": 2, "column": 3 }],
+    "path": ["book"],
+    "extensions": { "code": "NOT_FOUND" }
+  }]
+}</code></pre>
+      </div>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Field</th><th>Tells you</th></tr></thead>
+        <tbody>
+          <tr><td><code>message</code></td><td>Human-readable description</td></tr>
+          <tr><td><code>locations</code></td><td>Line and column in your query</td></tr>
+          <tr><td><code>path</code></td><td>Which field in the response failed, e.g. <code>["user","posts",0,"title"]</code></td></tr>
+          <tr><td><code>extensions.code</code></td><td>Machine-readable code to branch on: <code>NOT_FOUND</code>, <code>UNAUTHENTICATED</code>, <code>FORBIDDEN</code>, <code>BAD_USER_INPUT</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="warn"><b class="lbl">Client rule</b>Always check <code>errors</code>, even when <code>data</code> is present. A <code>200</code> doesn't mean everything worked. Decide whether the partial data is good enough to show or whether to show an error.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="pagination" data-title="Pagination (Relay)">
+      <h2 class="sec"><span class="n">10</span>Pagination: the Relay connection pattern</h2>
+      <p>GraphQL APIs usually paginate with cursors, using a standard shape called a <b>connection</b>. It looks verbose at first, but every list in the API then works the same way.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 220" role="img" aria-label="Connection contains edges and pageInfo; each edge has a cursor and a node">
+            <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <rect x="280" y="10" width="200" height="46" rx="10" class="box-a"/><text x="380" y="30" text-anchor="middle" class="mono" font-weight="700" font-size="13">books(first:10, after:…)</text><text x="380" y="47" text-anchor="middle" font-size="11" class="muted">the connection</text>
+            <rect x="80" y="90" width="190" height="44" rx="10" class="box"/><text x="175" y="117" text-anchor="middle" class="mono" font-size="13">edges [ ]</text>
+            <rect x="490" y="90" width="230" height="60" rx="10" class="box-o"/><text x="605" y="112" text-anchor="middle" class="mono" font-size="13" font-weight="700">pageInfo</text><text x="605" y="132" text-anchor="middle" class="mono" font-size="11">hasNextPage · endCursor</text>
+            <rect x="20" y="168" width="150" height="44" rx="10" class="box"/><text x="95" y="188" text-anchor="middle" class="mono" font-size="12">cursor</text><text x="95" y="204" text-anchor="middle" font-size="11" class="muted">"cursor_011"</text>
+            <rect x="190" y="168" width="170" height="44" rx="10" class="box-g"/><text x="275" y="188" text-anchor="middle" class="mono" font-size="12">node</text><text x="275" y="204" text-anchor="middle" font-size="11">the actual Book</text>
+            <path d="M330 56 L190 86 M430 56 L590 86 M150 134 L100 164 M200 134 L265 164" class="ln" marker-end="url(#m5)"/>
+            <text x="605" y="185" text-anchor="middle" font-size="12" class="muted">next page → books(first:10,</text>
+            <text x="605" y="202" text-anchor="middle" font-size="12" class="muted">after: endCursor)</text>
+          </svg>
+        </div>
+      </figure>
+      <div class="pair wide">
+<pre data-lang="g"><code>query {
+  books(first: 10, after: "cursor_abc") {
+    edges {
+      node { id title }
+      cursor
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}</code></pre>
+<pre data-lang="j"><code>{ "data": { "books": {
+  "edges": [
+    { "node": { "id": "11", "title": "Advanced GraphQL Patterns" },
+      "cursor": "cursor_011" },
+    { "node": { "id": "12", "title": "Building APIs with GraphQL" },
+      "cursor": "cursor_012" }
+  ],
+  "pageInfo": { "hasNextPage": true,
+                "endCursor": "cursor_012" }
+} } }</code></pre>
+      </div>
+      <p>Loop: send <code>after: endCursor</code> while <code>hasNextPage</code> is <code>true</code>. Because a cursor points at a specific item, new rows inserted while scrolling don't shift your page. Why <code>edges</code> instead of a plain list? The edge can carry data about the relationship itself, like <code>addedAt</code> on a "friends" edge.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="security" data-title="Security">
+      <h2 class="sec"><span class="n">11</span>Security: stopping expensive queries</h2>
+      <p>Clients can nest as deep as the schema allows. <code>Author → books → reviews → user → reviews → book → author → …</code> loops forever. One malicious query could flatten your database.</p>
+      <div class="panel wide">
+        <div class="ctrl"><label for="dR">Nesting depth: <b id="dV" style="font-family:var(--f-mono)">3</b></label><input type="range" id="dR" min="1" max="9" value="3"><span>server limit: <b>5</b></span><span id="dS"></span></div>
+        <div class="pair"><div><pre data-raw id="dQ"></pre></div><div><pre data-raw id="dO"></pre></div></div>
+      </div>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Protection</th><th>How it works</th></tr></thead>
+        <tbody>
+          <tr><td><b>Depth limiting</b></td><td>Reject queries nested deeper than N levels (like the demo above).</td></tr>
+          <tr><td><b>Complexity analysis</b></td><td>Give each field a cost (a list of 100 costs more than a string) and reject queries over a budget.</td></tr>
+          <tr><td><b>Persisted queries</b></td><td>The client sends a hash of a pre-approved query instead of free text. The server runs only queries it knows.</td></tr>
+          <tr><td><b>Rate limiting</b></td><td>Cap requests per client, or cap total complexity points per minute.</td></tr>
+          <tr><td><b>Introspection off in prod</b></td><td>Don't hand attackers a full map of your API (next section).</td></tr>
+          <tr><td><b>Auth in resolvers</b></td><td>Check permissions per field, since one query can touch many types.</td></tr>
+        </tbody>
+      </table></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="introspection" data-title="Introspection">
+      <h2 class="sec"><span class="n">12</span>Introspection: the API describes itself</h2>
+      <p>You can query the schema itself through special fields starting with <code>__</code>. This is how GraphiQL and Apollo Sandbox show autocomplete and docs without anyone writing them by hand.</p>
+      <div class="pair wide">
+<pre data-lang="g"><code>{
+  __schema {
+    types {
+      name
+      fields {
+        name
+        type { name }
+      }
+    }
+  }
+}</code></pre>
+<pre data-lang="j"><code>{ "data": { "__schema": { "types": [
+  { "name": "Book", "fields": [
+    { "name": "id",     "type": { "name": "ID" } },
+    { "name": "title",  "type": { "name": "String" } },
+    { "name": "author", "type": { "name": "Author" } }
+  ] },
+  { "name": "Author", "fields": [ … ] }
+] } } }</code></pre>
+      </div>
+      <p>Handy shortcut: <code>{ __typename }</code> on any object returns its type name, useful when a field can return different types.</p>
+      <div class="warn"><b class="lbl">Production</b>Great in development, risky in public. Disable introspection in production, or put it behind authentication, so attackers can't list every type and field.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="client" data-title="Client side & curl">
+      <h2 class="sec"><span class="n">13</span>Calling GraphQL from the client</h2>
+      <p>Under the hood it's just an HTTP <span class="op rest">POST</span> to one URL with a JSON body. The operation inside the body, not the URL or method, decides what happens.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Body field</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>query</code></td><td>The query or mutation text</td></tr>
+          <tr><td><code>variables</code></td><td>JSON object with values for <code>$variables</code></td></tr>
+          <tr><td><code>operationName</code></td><td>Which named operation to run, if the text has several</td></tr>
+        </tbody>
+      </table></div>
+      <h3>1 · Query one book (with a variable)</h3>
+<pre data-lang="sh"><code>curl -X POST -H "Content-Type: application/json" \
+  -d '{"query":"query GetBook($id: ID!) { book(id: $id) { id title author { name } } }","variables":{"id":"1"}}' \
+  http://example.com/graphql</code></pre>
+<pre data-lang="j"><code>{ "data": { "book": { "id": "1", "title": "GraphQL Handbook", "author": { "name": "Jane Doe" } } } }</code></pre>
+      <h3>2 · Query a list</h3>
+<pre data-lang="sh"><code>curl -X POST -H "Content-Type: application/json" \
+  -d '{"query":"{ books { id title } }"}' \
+  http://example.com/graphql</code></pre>
+<pre data-lang="j"><code>{ "data": { "books": [ { "id": "1", "title": "GraphQL Handbook" }, { "id": "2", "title": "Learning GraphQL" } ] } }</code></pre>
+      <h3>3 · Mutation: add a book</h3>
+<pre data-lang="sh"><code>curl -X POST -H "Content-Type: application/json" \
+  -d '{"query":"mutation AddBook($title: String!, $authorId: ID!) { addBook(title: $title, authorId: $authorId) { id title author { name } } }","variables":{"title":"New Book","authorId":"123"}}' \
+  http://example.com/graphql</code></pre>
+<pre data-lang="j"><code>{ "data": { "addBook": { "id": "3", "title": "New Book", "author": { "name": "Author Name" } } } }</code></pre>
+      <h3>Same thing with fetch()</h3>
+<pre data-lang="js"><code>const res = await fetch('/graphql', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    query: `query GetBook($id: ID!) { book(id: $id) { id title } }`,
+    variables: { id: '1' },
+  }),
+});
+const { data, errors } = await res.json();
+if (errors) console.warn(errors);   // remember: check errors even on 200</code></pre>
+      <p>In real React apps you'd usually use a client library like <b>Apollo Client</b> or <b>urql</b>, which add caching, loading states and subscriptions on top of this.</p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="best" data-title="Best practices">
+      <h2 class="sec"><span class="n">14</span>Best practices</h2>
+      <div class="grid2 wide">
+        <div class="pcard"><h4>Deprecate, don't version</h4><p>Keep one evolving schema. Mark old fields with <code>@deprecated</code> so clients can migrate without breaking.</p></div>
+        <div class="pcard"><h4>Batch and cache</h4><p>Use DataLoader for every relationship field. Cache hot data in resolvers or Redis.</p></div>
+        <div class="pcard"><h4>Federation for big teams</h4><p>Users team, books team and reviews team each own a subgraph; a gateway joins them into one graph.</p></div>
+        <div class="pcard"><h4>Guard the server</h4><p>Depth and complexity limits, auth in resolvers, no open GraphiQL or introspection in production.</p></div>
+        <div class="pcard"><h4>Focused queries</h4><p>Ask for what the screen shows. Use fragments to keep field lists consistent across components.</p></div>
+        <div class="pcard"><h4>Use variables</h4><p>Never string-concatenate user input into query text.</p></div>
+      </div>
+      <h3>Deprecating a field</h3>
+      <div class="pair wide">
+<pre data-lang="g"><code>type Book {
+  id: ID!
+  title: String!
+  summary: String
+  description: String @deprecated(reason: "Use summary instead.")
+}</code></pre>
+<pre data-lang="g"><code>query {
+  book(id: "1") {
+    id
+    title
+    summary     # new clients use this
+  }
+}</code></pre>
+      </div>
+      <p>Old apps that still ask for <code>description</code> keep working. Tools show it crossed out, and once your logs show no one uses it, you remove it.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 760 170" role="img" aria-label="Federation: a gateway combines users, books and reviews subgraphs">
+            <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <rect x="20" y="58" width="120" height="50" rx="10" class="box-a"/><text x="80" y="88" text-anchor="middle" font-weight="700">Client</text>
+            <rect x="210" y="50" width="170" height="66" rx="10" class="box"/><text x="295" y="78" text-anchor="middle" font-weight="700">Gateway</text><text x="295" y="98" text-anchor="middle" font-size="11" class="muted">one combined schema</text>
+            <rect x="470" y="8" width="270" height="42" rx="10" class="box-b"/><text x="605" y="34" text-anchor="middle" font-size="13">Users subgraph · Team A</text>
+            <rect x="470" y="62" width="270" height="42" rx="10" class="box-g"/><text x="605" y="88" text-anchor="middle" font-size="13">Books subgraph · Team B</text>
+            <rect x="470" y="116" width="270" height="42" rx="10" class="box-o"/><text x="605" y="142" text-anchor="middle" font-size="13">Reviews subgraph · Team C</text>
+            <path d="M140 83 L206 83 M380 70 L466 30 M380 83 L466 83 M380 96 L466 136" class="ln" marker-end="url(#m6)"/>
+          </svg>
+        </div>
+      </figure>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="quiz" data-title="Quick quiz">
+      <h2 class="sec"><span class="n">15</span>Check yourself</h2>
+      <div id="quizBox" class="wide"></div>
+      <p><b>Score: <span id="score">0</span> / 7</b></p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <footer>Converted from your GraphQL study notes, with extra examples, diagrams and interactive demos added.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  // ---------- highlighter ----------
+  const RX=/(\/\/[^\n]*|#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\]|\\.)*'|`[^`]*`)|(\b(?:query|mutation|subscription|fragment|type|on|const|let|return|async|await|new|require|if)\b)|(\$\w+|@\w+|\b\d+\b|\btrue\b|\bfalse\b|\bnull\b)/g;
+  function hl(src){let out='',last=0;src.replace(RX,(m,c,s,k,n,i)=>{out+=esc(src.slice(last,i));out+='<span class="'+(c?'c':s?'s':k?'k':'num')+'">'+esc(m)+'</span>';last=i+m.length;return m});return out+esc(src.slice(last))}
+  document.querySelectorAll('pre[data-lang] code').forEach(c=>{if(c.closest('pre').dataset.lang!=='t')c.innerHTML=hl(c.textContent)});
+
+  // ---------- TOC + progress ----------
+  const sections=[...document.querySelectorAll('main section')],toc=$('toc');
+  let done={};try{done=JSON.parse(localStorage.getItem('gql-done')||'{}')}catch(e){}
+  sections.forEach(s=>{const li=document.createElement('li');li.innerHTML='<a href="#'+s.id+'"><span class="tick"></span>'+s.dataset.title+'</a>';toc.appendChild(li);
+    const b=s.querySelector('.done-btn');if(b)b.onclick=()=>{done[s.id]=!done[s.id];try{localStorage.setItem('gql-done',JSON.stringify(done))}catch(e){}render()}});
+  function render(){let n=0;sections.forEach(s=>{const on=!!done[s.id];if(on)n++;toc.querySelector('a[href="#'+s.id+'"]').classList.toggle('done',on);const b=s.querySelector('.done-btn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Studied':'Mark as studied'}});
+    const p=Math.round(n/sections.length*100);$('pct').textContent=p;$('barfill').style.width=p+'%'}
+  render();
+
+  // ---------- field picker ----------
+  const BOOK={id:"1",title:"GraphQL Basics",description:"A beginner-friendly introduction to GraphQL.",publishedYear:2025,isbn:"978-1234567890",
+    author:{id:"10",name:"Jane Smith",bio:"Jane writes about APIs and backend systems."},
+    reviews:[{id:"100",rating:5,comment:"Clear and practical."},{id:"101",rating:4,comment:"Good examples."}]};
+  const F={book:['id','title','description','publishedYear','isbn'],author:['id','name','bio'],reviews:['id','rating','comment']};
+  const on={book:{title:1},author:{name:1},reviews:{rating:1}};
+  const tree=$('tree');
+  let h='<label>book(id: <select id="bid"><option value="1">"1"</option><option value="999">"999"</option></select>)</label>';
+  F.book.forEach(f=>h+='<label class="ind"><input type="checkbox" data-g="book" data-f="'+f+'"'+(on.book[f]?' checked':'')+'> '+f+'</label>');
+  ['author','reviews'].forEach(g=>{h+='<div class="grp ind">'+g+(g==='reviews'?' [ ]':'')+' {</div>';F[g].forEach(f=>h+='<label class="ind" style="padding-left:40px"><input type="checkbox" data-g="'+g+'" data-f="'+f+'"'+(on[g][f]?' checked':'')+'> '+f+'</label>');h+='<div class="ind" style="color:var(--muted)">}</div>'});
+  tree.innerHTML=h;
+  tree.addEventListener('change',e=>{const t=e.target;if(t.dataset.g){on[t.dataset.g][t.dataset.f]=t.checked?1:0}buildQ()});
+  const restSize=JSON.stringify({book:{id:BOOK.id,title:BOOK.title,description:BOOK.description,publishedYear:BOOK.publishedYear,isbn:BOOK.isbn},author:BOOK.author,reviews:BOOK.reviews}).length;
+  function pick(o,g){const r={};F[g].forEach(f=>{if(on[g][f])r[f]=o[f]});return r}
+  function buildQ(){
+    const id=$('bid').value;
+    let q='query {\n  book(id: "'+id+'") {\n';
+    F.book.forEach(f=>{if(on.book[f])q+='    '+f+'\n'});
+    ['author','reviews'].forEach(g=>{const fs=F[g].filter(f=>on[g][f]);if(fs.length)q+='    '+g+' { '+fs.join(' ')+' }\n'});
+    q+='  }\n}';
+    const any=Object.values(on).some(o=>Object.values(o).some(Boolean));
+    $('pq').innerHTML=hl(q);
+    let res,ok=true;
+    if(!any){res={errors:[{message:'Field "book" of type "Book" must have a selection of subfields.',extensions:{code:'GRAPHQL_VALIDATION_FAILED'}}]};ok=false}
+    else if(id==='999'){res={data:{book:null},errors:[{message:'Book not found',locations:[{line:2,column:3}],path:['book'],extensions:{code:'NOT_FOUND'}}]};ok=false}
+    else{const b=pick(BOOK,'book');if(F.author.some(f=>on.author[f]))b.author=pick(BOOK.author,'author');if(F.reviews.some(f=>on.reviews[f]))b.reviews=BOOK.reviews.map(r=>pick(r,'reviews'));res={data:{book:b}}}
+    const txt=JSON.stringify(res,null,2);$('pr').innerHTML=hl(txt);
+    const gsize=JSON.stringify(res).length;
+    const needs=['author','reviews'].filter(g=>F[g].some(f=>on[g][f])).length;
+    $('meter').innerHTML=ok?'<div>GraphQL: <b>1</b> request, <b>'+gsize+'</b> bytes</div><div>Equivalent REST: <b>'+(1+needs)+'</b> request'+(needs?'s':'')+', ~<b>'+(needs===2?restSize:needs===1?Math.round(restSize*.72):Math.round(restSize*.45))+'</b> bytes (all fields)</div>':'<div>Status: HTTP <b>200</b>, but the body carries an <b>errors</b> array</div>';
+  }
+  $('bid').onchange=buildQ;buildQ();
+
+  // ---------- subscription feed ----------
+  const titles=[['Real-Time GraphQL','Mia Chen'],['Schema Design in Practice','Ravi Menon'],['Federation at Scale','Aisha Khan'],['Resolvers Deep Dive','Tom Varghese'],['Subscriptions with WebSockets','Lena Park']];
+  let bid=4;
+  $('pub').onclick=()=>{const t=titles[(bid-4)%titles.length];const d=document.createElement('div');d.textContent='{"data":{"bookAdded":{"id":"'+bid+'","title":"'+t[0]+'","author":{"name":"'+t[1]+'"}}}}';$('feed').prepend(d);bid++;while($('feed').children.length>4)$('feed').lastChild.remove()};
+
+  // ---------- N+1 ----------
+  function nR(){const n=+$('nR').value;$('nV').textContent=n;$('nA').textContent=n+1;$('nAt').textContent=(n+1)*5;
+    $('sqA').innerHTML='<i class="b"></i>'+'<i></i>'.repeat(n)}
+  $('nR').oninput=nR;nR();
+
+  // ---------- depth ----------
+  const chain=['authors','books','reviews','user','reviews','book','author','books','reviews'];
+  function dR(){const d=+$('dR').value;$('dV').textContent=d;let q='query {\n',close='';
+    for(let i=0;i<d;i++){q+='  '.repeat(i+1)+chain[i]+' {\n';close='  '.repeat(i+1)+'}\n'+close}
+    q+='  '.repeat(d+1)+'id\n'+close+'}';$('dQ').innerHTML=hl(q);
+    const okd=d<=5;$('dS').innerHTML='<span class="pill '+(okd?'ok':'no')+'">'+(okd?'Allowed':'Rejected')+'</span>';
+    $('dO').innerHTML=hl(JSON.stringify(okd?{data:{authors:['… runs normally …']}}:{data:null,errors:[{message:'Query depth limit exceeded',extensions:{code:'QUERY_DEPTH_LIMIT_EXCEEDED',maxDepth:5,depth:d}}]},null,2))}
+  $('dR').oninput=dR;dR();
+
+  // ---------- quiz ----------
+  const Q=[
+    ['What does the ! in String! mean?',['The field is deprecated','The field can never be null','The field is a list','The field is private'],1,'! marks a non-null type: the server promises a value.'],
+    ['Which operation type would a live chat use to receive new messages?',['query','mutation','subscription','fragment'],2,'Subscriptions keep a connection open and push events, usually over WebSockets.'],
+    ['A query fetches 30 posts and each post\'s author with a naive resolver. How many DB queries?',['1','2','30','31'],3,'1 for posts + 30 for authors = N + 1 = 31. DataLoader brings it down to 2.'],
+    ['In a resolver, where does Book.author find the authorId?',['args','parent','info','context'],1,'parent is the object returned one level up, here the book.'],
+    ['A GraphQL response comes back with HTTP 200. What should the client still check?',['The Location header','The errors array','The cookie','Nothing'],1,'GraphQL often returns 200 with errors inside the body, sometimes alongside partial data.'],
+    ['Why disable introspection in production?',['It slows queries','It exposes the whole schema to attackers','It breaks mutations','It disables caching'],1,'Introspection maps every type and field; useful in dev, a gift to attackers in public.'],
+    ['In the Relay pattern, which value do you pass as after to get the next page?',['pageInfo.endCursor','edges.length','node.id','hasNextPage'],0,'Send after: endCursor while hasNextPage is true.']
+  ];
+  let score=0;
+  Q.forEach((q,qi)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p class="qt">'+(qi+1)+'. '+esc(q[0])+'</p><div class="opts"></div><div class="why" hidden></div>';const o=d.querySelector('.opts');
+    q[1].forEach((t,oi)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;if(oi===q[2]){b.classList.add('right');score++;$('score').textContent=score}else{b.classList.add('wrong');o.children[q[2]].classList.add('right')}const w=d.querySelector('.why');w.textContent=q[3];w.hidden=false};o.appendChild(b)});
+    $('quizBox').appendChild(d)});
+})();
+</script>
+
+</body></html>

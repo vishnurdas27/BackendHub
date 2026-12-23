@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hands-on labs · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="" data-page="labs">
+<header class="topbar"><div class="topbar-in wrap">
+
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="page wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Hands-on labs</span></nav><h1>Hands-on labs</h1><p class="desc">13 guided mini-projects. Each one strings several code examples into a walkthrough you run on your own machine with Python 3 and Bash (the Grafana lab also uses Docker).</p><div class="blk code"><div class="blk-h"><span>bash · run any lab</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">git clone https://github.com/djeada/Backend-Engineers-Guide.git
+cd Backend-Engineers-Guide/projects/&lt;lab_name&gt;
+./run.sh</code></pre></div><details class="item" id="lab-apireliabilitylab"><summary><span class="it-t prose">API Reliability Lab</span><span class="it-d">API versioning, idempotency, and webhook trust · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-apidesign-versioningexample-py"><code>versioning_example.py</code></a> <a href="code.html#x-apidesign-idempotencyexample-py"><code>idempotency_example.py</code></a> <a href="code.html#x-apidesign-webhooksignatureexample-py"><code>webhook_signature_example.py</code></a></p><div class="notes"><p>This mini-project groups a few API-design demos into a short lab for studying <strong>backward compatibility</strong>, <strong>safe retries</strong>, and <strong>trusted event delivery</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How versioning strategies let APIs evolve without breaking existing clients</li>
+<li>How idempotency keys prevent duplicate side effects during retries</li>
+<li>How webhook signatures protect receivers from tampered payloads</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/api_reliability_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/api_design/versioning_example.py
+python scripts/api_design/idempotency_example.py
+python scripts/api_design/webhook_signature_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-version-api-responses-safely">1. Version API responses safely<a class="hd-anchor" href="#1-version-api-responses-safely" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/api_design/versioning_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how URL, header, and query-parameter versioning differ</li>
+<li>how older and newer response shapes can coexist</li>
+<li>why choosing one versioning strategy consistently reduces client confusion</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/api_design/versioning_example.py"><code>scripts/api_design/versioning_example.py</code></a></li>
+<li><a href="../../notes/01_api_design/"><code>notes/01_api_design/</code></a></li>
+</ul>
+<h3 id="2-make-retries-safe">2. Make retries safe<a class="hd-anchor" href="#2-make-retries-safe" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/api_design/idempotency_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how retries can create duplicate payments without an idempotency key</li>
+<li>why servers should store and reuse the first successful response</li>
+<li>where idempotency keys are most useful in real payment and order APIs</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/api_design/idempotency_example.py"><code>scripts/api_design/idempotency_example.py</code></a></li>
+</ul>
+<h3 id="3-verify-inbound-webhooks">3. Verify inbound webhooks<a class="hd-anchor" href="#3-verify-inbound-webhooks" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/api_design/webhook_signature_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how HMAC signing proves payload integrity</li>
+<li>why receivers should reject tampered webhook bodies</li>
+<li>why signature verification should happen before any business logic</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/api_design/webhook_signature_example.py"><code>scripts/api_design/webhook_signature_example.py</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add an expiration window to the idempotency-key store</li>
+<li>Extend the versioning demo with a deprecation notice for old clients</li>
+<li>Include a timestamp header in the webhook signature to reduce replay risk</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all API Reliability Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== API Reliability Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. API Versioning ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/api_design/versioning_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Idempotency Keys ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/api_design/idempotency_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Webhook Signatures ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/api_design/webhook_signature_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-networkresiliencelab"><summary><span class="it-t prose">Network Resilience Lab</span><span class="it-d">TCP/UDP trade-offs, HTTP flow, DNS, and circuit breakers · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-networkcommunications-tcpudpexample-py"><code>tcp_udp_example.py</code></a> <a href="code.html#x-networkcommunications-httprequestexample-py"><code>http_request_example.py</code></a> <a href="code.html#x-networkcommunications-dnsresolverexample-py"><code>dns_resolver_example.py</code></a> <a href="code.html#x-networkcommunications-circuitbreakerexample-py"><code>circuit_breaker_example.py</code></a></p><div class="notes"><p>This mini-project groups networking demos into a short lab for studying <strong>transport choices</strong>, <strong>HTTP behavior</strong>, <strong>name resolution</strong>, and <strong>downstream failure protection</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How TCP and UDP differ in delivery guarantees and overhead</li>
+<li>How HTTP requests combine methods, headers, bodies, and status codes</li>
+<li>How DNS resolution walks the hierarchy and benefits from caching</li>
+<li>How circuit breakers fail fast during downstream outages</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/network_resilience_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/network_communications/tcp_udp_example.py
+python scripts/network_communications/http_request_example.py
+python scripts/network_communications/dns_resolver_example.py
+python scripts/network_communications/circuit_breaker_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-compare-tcp-and-udp">1. Compare TCP and UDP<a class="hd-anchor" href="#1-compare-tcp-and-udp" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/network_communications/tcp_udp_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>why TCP performs a connection handshake before sending data</li>
+<li>why UDP has lower overhead but weaker delivery guarantees</li>
+<li>which protocol is a better fit for APIs, streaming, and telemetry</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/network_communications/tcp_udp_example.py"><code>scripts/network_communications/tcp_udp_example.py</code></a></li>
+<li><a href="../../notes/02_network_communications/02_tcp_and_udp.md"><code>notes/02_network_communications/02_tcp_and_udp.md</code></a></li>
+</ul>
+<h3 id="2-inspect-http-request-response-flow">2. Inspect HTTP request/response flow<a class="hd-anchor" href="#2-inspect-http-request-response-flow" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/network_communications/http_request_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how GET and POST differ in semantics</li>
+<li>where custom headers and content types show up in requests</li>
+<li>how servers communicate success and failure with status codes</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/network_communications/http_request_example.py"><code>scripts/network_communications/http_request_example.py</code></a></li>
+<li><a href="../../notes/02_network_communications/03_http_protocol.md"><code>notes/02_network_communications/03_http_protocol.md</code></a></li>
+</ul>
+<h3 id="3-trace-dns-lookups">3. Trace DNS lookups<a class="hd-anchor" href="#3-trace-dns-lookups" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/network_communications/dns_resolver_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how recursive resolution moves from root to TLD to authoritative servers</li>
+<li>why TTL-based caching reduces repeated lookups</li>
+<li>what kinds of failures lead to NXDOMAIN or missing answers</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/network_communications/dns_resolver_example.py"><code>scripts/network_communications/dns_resolver_example.py</code></a></li>
+<li><a href="../../notes/02_network_communications/"><code>notes/02_network_communications/</code></a></li>
+</ul>
+<h3 id="4-protect-callers-with-a-circuit-breaker">4. Protect callers with a circuit breaker<a class="hd-anchor" href="#4-protect-callers-with-a-circuit-breaker" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/network_communications/circuit_breaker_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>when the breaker transitions from CLOSED to OPEN</li>
+<li>why OPEN state blocks calls instead of letting failures pile up</li>
+<li>how HALF_OPEN probes a dependency before normal traffic resumes</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/network_communications/circuit_breaker_example.py"><code>scripts/network_communications/circuit_breaker_example.py</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add retries with backoff ahead of the circuit breaker</li>
+<li>Simulate packet loss in the UDP example</li>
+<li>Reduce DNS TTLs and compare cache-hit behavior</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Network Resilience Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Network Resilience Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. TCP vs UDP ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/network_communications/tcp_udp_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. HTTP Request/Response ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/network_communications/http_request_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. DNS Resolution ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/network_communications/dns_resolver_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 4. Circuit Breaker ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/network_communications/circuit_breaker_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-securitycontrolslab"><summary><span class="it-t prose">Security Controls Lab</span><span class="it-d">Hashing, tokens, encryption, and rate limiting · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-security-hashingexample-py"><code>hashing_example.py</code></a> <a href="code.html#x-security-jwtexample-py"><code>jwt_example.py</code></a> <a href="code.html#x-security-encryptionexample-py"><code>encryption_example.py</code></a> <a href="code.html#x-security-ratelimiterexample-py"><code>rate_limiter_example.py</code></a></p><div class="notes"><p>This mini-project groups core security demos into a lab on <strong>credential safety</strong>, <strong>token verification</strong>, <strong>confidentiality</strong>, and <strong>abuse prevention</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How password hashing and constant-time comparison protect credentials</li>
+<li>How JWT-like tokens are signed, verified, and expired</li>
+<li>How symmetric encryption uses derived keys, IVs, and integrity checks</li>
+<li>How rate limiting reduces abuse while still allowing short bursts</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/security_controls_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/security/hashing_example.py
+python scripts/security/jwt_example.py
+python scripts/security/encryption_example.py
+python scripts/security/rate_limiter_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-hash-passwords-safely">1. Hash passwords safely<a class="hd-anchor" href="#1-hash-passwords-safely" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/security/hashing_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>why salts and slow KDFs make brute-force attacks harder</li>
+<li>why constant-time comparison matters for secret validation</li>
+<li>why secure random tokens should come from dedicated APIs</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/security/hashing_example.py"><code>scripts/security/hashing_example.py</code></a></li>
+<li><a href="../../notes/08_security/"><code>notes/08_security/</code></a></li>
+</ul>
+<h3 id="2-verify-signed-tokens">2. Verify signed tokens<a class="hd-anchor" href="#2-verify-signed-tokens" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/security/jwt_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how a header, payload, and signature form a token</li>
+<li>why tampering breaks signature verification</li>
+<li>why expiration is part of token validation, not an optional check</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/security/jwt_example.py"><code>scripts/security/jwt_example.py</code></a></li>
+<li><a href="../../notes/08_security/01_auth.md"><code>notes/08_security/01_auth.md</code></a></li>
+</ul>
+<h3 id="3-encrypt-and-authenticate-data">3. Encrypt and authenticate data<a class="hd-anchor" href="#3-encrypt-and-authenticate-data" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/security/encryption_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how key derivation turns a password into a stable encryption key</li>
+<li>why a unique IV prevents repeated ciphertext for the same plaintext</li>
+<li>why integrity checks are required in addition to encryption</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/security/encryption_example.py"><code>scripts/security/encryption_example.py</code></a></li>
+<li><a href="../../notes/08_security/04_security_best_practices_and_measures.md"><code>notes/08_security/04_security_best_practices_and_measures.md</code></a></li>
+</ul>
+<h3 id="4-throttle-abusive-traffic">4. Throttle abusive traffic<a class="hd-anchor" href="#4-throttle-abusive-traffic" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/security/rate_limiter_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how token buckets allow bursts but enforce a steady average rate</li>
+<li>how cooldown periods refill capacity</li>
+<li>where per-user or per-IP limits fit in backend systems</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/security/rate_limiter_example.py"><code>scripts/security/rate_limiter_example.py</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add refresh-token logic to the JWT demo</li>
+<li>Compare token-bucket and fixed-window limiting strategies</li>
+<li>Replace the toy encryption routine with an authenticated-encryption library in a real service</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Security Controls Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Security Controls Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Password Hashing ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/security/hashing_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. JWT Tokens ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/security/jwt_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Encryption ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/security/encryption_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 4. Rate Limiting ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/security/rate_limiter_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-datainterchangelab"><summary><span class="it-t prose">Data Interchange Lab</span><span class="it-d">Text vs binary serialization formats · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-dataformats-formatconversion-py"><code>format_conversion.py</code></a> <a href="code.html#x-dataformats-protocolbufferexample-py"><code>protocol_buffer_example.py</code></a></p><div class="notes"><p>This mini-project groups the format demos into a short lab on <strong>serialization trade-offs</strong> and <strong>binary efficiency</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How the same data looks in JSON, XML, and YAML</li>
+<li>Why binary encodings often use less space than text formats</li>
+<li>How varints, field tags, and wire types shape compact protocols</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/data_interchange_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_formats/format_conversion.py
+python scripts/data_formats/protocol_buffer_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-compare-text-based-formats">1. Compare text-based formats<a class="hd-anchor" href="#1-compare-text-based-formats" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_formats/format_conversion.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how JSON balances readability with broad ecosystem support</li>
+<li>why XML is more verbose but explicitly structured</li>
+<li>why YAML is friendly for configs but sensitive to indentation</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_formats/format_conversion.py"><code>scripts/data_formats/format_conversion.py</code></a></li>
+<li><a href="../../notes/07_data_formats/03_json.md"><code>notes/07_data_formats/03_json.md</code></a></li>
+<li><a href="../../notes/07_data_formats/02_xml.md"><code>notes/07_data_formats/02_xml.md</code></a></li>
+<li><a href="../../notes/07_data_formats/04_yaml.md"><code>notes/07_data_formats/04_yaml.md</code></a></li>
+</ul>
+<h3 id="2-compare-binary-serialization">2. Compare binary serialization<a class="hd-anchor" href="#2-compare-binary-serialization" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_formats/protocol_buffer_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how field numbers and wire types become compact binary tags</li>
+<li>why varints shrink small integers</li>
+<li>how binary payload size and speed compare with JSON</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_formats/protocol_buffer_example.py"><code>scripts/data_formats/protocol_buffer_example.py</code></a></li>
+<li><a href="../../notes/07_data_formats/01_protocol_buffers.md"><code>notes/07_data_formats/01_protocol_buffers.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add a repeated nested field to the binary format example</li>
+<li>Measure how format size changes as payloads grow</li>
+<li>Convert the same object graph into more complex XML attributes and nested nodes</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Data Interchange Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Data Interchange Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Format Conversion (JSON / XML / YAML) ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_formats/format_conversion.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Binary Serialization (Protocol Buffers) ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_formats/protocol_buffer_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-requestpipelinelab"><summary><span class="it-t prose">Request Pipeline Lab</span><span class="it-d">Middleware layering for logging, auth, tracing, and CORS · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-servertechnologies-middlewarechainexample-py"><code>middleware_chain_example.py</code></a></p><div class="notes"><p>This mini-project focuses on the <strong>middleware pipeline</strong> that sits between an incoming request and your application handler.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How middleware layers compose around a core handler</li>
+<li>How logging, tracing, CORS, and auth fit into the same request path</li>
+<li>Why cross-cutting concerns belong in reusable wrappers instead of business logic</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run the demo:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/request_pipeline_lab
+./run.sh</code></pre></div>
+<p>Or run directly from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/server_technologies/middleware_chain_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-follow-a-request-through-the-chain">1. Follow a request through the chain<a class="hd-anchor" href="#1-follow-a-request-through-the-chain" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/server_technologies/middleware_chain_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how request IDs are added before the response is returned</li>
+<li>why auth can short-circuit a request before it reaches the route handler</li>
+<li>how response headers are enriched on the way back out</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/server_technologies/middleware_chain_example.py"><code>scripts/server_technologies/middleware_chain_example.py</code></a></li>
+<li><a href="../../notes/03_server_technologies/"><code>notes/03_server_technologies/</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add a metrics middleware that tracks status-code counts</li>
+<li>Insert a rate-limiting middleware before auth and compare behavior</li>
+<li>Add request timing to the response body for debugging</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run the Request Pipeline Lab demo</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Request Pipeline Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- Middleware Chain ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/server_technologies/middleware_chain_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-clustermembershiplab"><summary><span class="it-t prose">Cluster Membership Lab</span><span class="it-d">Gossip-based cluster membership and propagation · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-distributedsystems-gossipprotocolexample-py"><code>gossip_protocol_example.py</code></a></p><div class="notes"><p>This mini-project uses a gossip simulation to study <strong>membership propagation</strong> and <strong>eventual consistency</strong> inside a distributed cluster.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How gossip spreads state across a cluster without a central coordinator</li>
+<li>Why fanout influences propagation speed</li>
+<li>How versioned updates keep newer information from being overwritten</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run the demo:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/cluster_membership_lab
+./run.sh</code></pre></div>
+<p>Or run directly from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/gossip_protocol_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-watch-information-spread-round-by-round">1. Watch information spread round by round<a class="hd-anchor" href="#1-watch-information-spread-round-by-round" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/gossip_protocol_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how one seeded update reaches the rest of the cluster</li>
+<li>why random peer selection still converges quickly</li>
+<li>how eventual consistency differs from immediate coordination</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/distributed_systems/gossip_protocol_example.py"><code>scripts/distributed_systems/gossip_protocol_example.py</code></a></li>
+<li><a href="../../notes/10_distributed_systems/02_gossip_protocol.md"><code>notes/10_distributed_systems/02_gossip_protocol.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Increase cluster size and compare how many rounds convergence takes</li>
+<li>Reduce gossip fanout and measure the trade-off between network cost and propagation speed</li>
+<li>Add a second, newer update mid-simulation and verify the higher version wins</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run the Cluster Membership Lab demo</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Cluster Membership Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- Gossip Protocol ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/distributed_systems/gossip_protocol_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-databasereliabilitylab"><summary><span class="it-t prose">Database Reliability Lab</span><span class="it-d">Transactions, migrations, indexes, and pooling · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-databases-transactionexample-py"><code>transaction_example.py</code></a> <a href="code.html#x-databases-migrationexample-py"><code>migration_example.py</code></a> <a href="code.html#x-databases-indexexample-py"><code>index_example.py</code></a> <a href="code.html#x-databases-connectionpoolexample-py"><code>connection_pool_example.py</code></a></p><div class="notes"><p>This mini-project packages the database demos into a learning path for <strong>consistency</strong>, <strong>schema evolution</strong>, and <strong>query performance</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How transactions preserve correctness when multiple statements must succeed together</li>
+<li>How schema migrations evolve a database predictably across environments</li>
+<li>How indexes trade write overhead for faster reads</li>
+<li>Why connection pooling protects a database from unbounded concurrency</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/database_reliability_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/databases/transaction_example.py
+python scripts/databases/migration_example.py
+python scripts/databases/index_example.py
+python scripts/databases/connection_pool_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-transactions-and-rollback">1. Transactions and rollback<a class="hd-anchor" href="#1-transactions-and-rollback" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/databases/transaction_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how a successful money transfer commits as one unit</li>
+<li>how a failed transfer rolls back to preserve consistency</li>
+<li>why uncommitted writes stay invisible to other readers</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/databases/transaction_example.py"><code>scripts/databases/transaction_example.py</code></a></li>
+<li><a href="../../notes/04_databases/02_transactions.md"><code>notes/04_databases/02_transactions.md</code></a></li>
+</ul>
+<h3 id="2-schema-migrations">2. Schema migrations<a class="hd-anchor" href="#2-schema-migrations" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/databases/migration_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how a schema version table tracks applied changes</li>
+<li>why migrations should be ordered and repeatable</li>
+<li>how applications avoid drift between development and production schemas</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/databases/migration_example.py"><code>scripts/databases/migration_example.py</code></a></li>
+</ul>
+<h3 id="3-index-performance">3. Index performance<a class="hd-anchor" href="#3-index-performance" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/databases/index_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how query plans change before and after index creation</li>
+<li>why composite and covering indexes speed up specific access patterns</li>
+<li>when extra index maintenance cost is worth paying</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/databases/index_example.py"><code>scripts/databases/index_example.py</code></a></li>
+<li><a href="../../notes/04_databases/03_indexes.md"><code>notes/04_databases/03_indexes.md</code></a></li>
+</ul>
+<h3 id="4-connection-pooling">4. Connection pooling<a class="hd-anchor" href="#4-connection-pooling" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/databases/connection_pool_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>what happens when all pooled connections are busy</li>
+<li>why applications must release connections promptly</li>
+<li>how pool limits protect databases under load</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/databases/connection_pool_example.py"><code>scripts/databases/connection_pool_example.py</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add a migration that backfills data as well as changing schema</li>
+<li>Compare two different index definitions for the same workload</li>
+<li>Simulate a pool timeout instead of immediate exhaustion</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Database Reliability Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Database Reliability Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Transactions ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/databases/transaction_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Schema Migrations ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/databases/migration_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Index Performance ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/databases/index_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 4. Connection Pooling ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/databases/connection_pool_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-cachepatternslab"><summary><span class="it-t prose">Cache Patterns Lab</span><span class="it-d">Cache eviction, TTLs, and write strategies · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-caching-lrucacheexample-py"><code>lru_cache_example.py</code></a> <a href="code.html#x-caching-ttlcacheexample-py"><code>ttl_cache_example.py</code></a> <a href="code.html#x-caching-cachestrategiesexample-py"><code>cache_strategies_example.py</code></a></p><div class="notes"><p>This mini-project groups the caching demos into a focused lab on <strong>latency reduction</strong>, <strong>eviction</strong>, and <strong>staleness control</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How LRU eviction keeps a cache bounded</li>
+<li>How TTL expiration prevents stale data from living forever</li>
+<li>How write-through, write-back, and cache-aside strategies differ</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/cache_patterns_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/caching/lru_cache_example.py
+python scripts/caching/ttl_cache_example.py
+python scripts/caching/cache_strategies_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-lru-eviction">1. LRU eviction<a class="hd-anchor" href="#1-lru-eviction" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/caching/lru_cache_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>which entries get evicted when the cache is full</li>
+<li>how hit rate changes when hot keys are reused</li>
+<li>why bounded caches need an eviction policy</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/caching/lru_cache_example.py"><code>scripts/caching/lru_cache_example.py</code></a></li>
+<li><a href="../../notes/05_caching/01_caching_strategies.md"><code>notes/05_caching/01_caching_strategies.md</code></a></li>
+</ul>
+<h3 id="2-ttl-expiration">2. TTL expiration<a class="hd-anchor" href="#2-ttl-expiration" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/caching/ttl_cache_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how entries expire lazily on access</li>
+<li>why different keys may need different TTLs</li>
+<li>when an eager purge helps control memory usage</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/caching/ttl_cache_example.py"><code>scripts/caching/ttl_cache_example.py</code></a></li>
+</ul>
+<h3 id="3-compare-write-strategies">3. Compare write strategies<a class="hd-anchor" href="#3-compare-write-strategies" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/caching/cache_strategies_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>which strategy gives the fastest writes</li>
+<li>where consistency risk appears in write-back caching</li>
+<li>why cache-aside is common in application code</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/caching/cache_strategies_example.py"><code>scripts/caching/cache_strategies_example.py</code></a></li>
+<li><a href="../../notes/05_caching/04_database_caching.md"><code>notes/05_caching/04_database_caching.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add cache-hit metrics to each strategy</li>
+<li>Simulate a cache crash before write-back flush completes</li>
+<li>Compare small and large cache capacities on the same workload</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Cache Patterns Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Cache Patterns Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. LRU Eviction ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/caching/lru_cache_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. TTL Expiration ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/caching/ttl_cache_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Write Strategies ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/caching/cache_strategies_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-messagingreliabilitylab"><summary><span class="it-t prose">Messaging Reliability Lab</span><span class="it-d">Pub/sub, batching, streaming, and DLQs · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-dataprocessing-pubsubexample-py"><code>pub_sub_example.py</code></a> <a href="code.html#x-dataprocessing-batchprocessingexample-py"><code>batch_processing_example.py</code></a> <a href="code.html#x-dataprocessing-streamprocessingexample-py"><code>stream_processing_example.py</code></a> <a href="code.html#x-dataprocessing-deadletterqueueexample-py"><code>dead_letter_queue_example.py</code></a> <a href="code.html#x-dataprocessing-etlpipelineexample-py"><code>etl_pipeline_example.py</code></a> <a href="code.html#x-dataprocessing-workfloworchestrationexample-py"><code>workflow_orchestration_example.py</code></a></p><div class="notes"><p>This mini-project groups the data-processing demos into a lab on <strong>event delivery</strong>, <strong>batch throughput</strong>, <strong>failure handling</strong>, <strong>ETL pipelines</strong>, and <strong>workflow orchestration</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How pub/sub decouples producers from consumers</li>
+<li>How batching improves throughput for large workloads</li>
+<li>How stream processing applies near-real-time transforms and windows</li>
+<li>How dead-letter queues isolate poison messages</li>
+<li>How ETL pipelines extract, clean, and load data incrementally</li>
+<li>How a DAG-based orchestrator schedules tasks, handles failures, and supports backfill</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/messaging_reliability_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/pub_sub_example.py
+python scripts/data_processing/batch_processing_example.py
+python scripts/data_processing/stream_processing_example.py
+python scripts/data_processing/dead_letter_queue_example.py
+python scripts/data_processing/etl_pipeline_example.py
+python scripts/data_processing/workflow_orchestration_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-publish-subscribe-fan-out">1. Publish/subscribe fan-out<a class="hd-anchor" href="#1-publish-subscribe-fan-out" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/pub_sub_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how one published event reaches multiple subscribers</li>
+<li>why publishers do not need direct knowledge of consumers</li>
+<li>where topic-based routing fits in event-driven systems</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/pub_sub_example.py"><code>scripts/data_processing/pub_sub_example.py</code></a></li>
+<li><a href="../../notes/06_data_processing/01_pub_sub_vs_queue.md"><code>notes/06_data_processing/01_pub_sub_vs_queue.md</code></a></li>
+</ul>
+<h3 id="2-batch-processing">2. Batch processing<a class="hd-anchor" href="#2-batch-processing" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/batch_processing_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how batch size affects throughput and overhead</li>
+<li>why batching helps with memory efficiency and back-pressure</li>
+<li>how multi-stage pipelines transform and aggregate records</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/batch_processing_example.py"><code>scripts/data_processing/batch_processing_example.py</code></a></li>
+<li><a href="../../notes/06_data_processing/03_batch_processing.md"><code>notes/06_data_processing/03_batch_processing.md</code></a></li>
+</ul>
+<h3 id="3-stream-processing">3. Stream processing<a class="hd-anchor" href="#3-stream-processing" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/stream_processing_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how tumbling and sliding windows summarize event streams</li>
+<li>why streaming systems attach timestamps to events</li>
+<li>how alert-style logic can be layered into a processing pipeline</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/stream_processing_example.py"><code>scripts/data_processing/stream_processing_example.py</code></a></li>
+<li><a href="../../notes/06_data_processing/04_stream_processing.md"><code>notes/06_data_processing/04_stream_processing.md</code></a></li>
+</ul>
+<h3 id="4-dead-letter-queues">4. Dead-letter queues<a class="hd-anchor" href="#4-dead-letter-queues" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/dead_letter_queue_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>why retries should have a limit</li>
+<li>how poison jobs are removed from the hot path</li>
+<li>what operators can inspect after a job lands in the DLQ</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/dead_letter_queue_example.py"><code>scripts/data_processing/dead_letter_queue_example.py</code></a></li>
+</ul>
+<h3 id="5-etl-pipeline">5. ETL pipeline<a class="hd-anchor" href="#5-etl-pipeline" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/etl_pipeline_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how incremental extraction with a watermark avoids full re-reads</li>
+<li>how the transform stage cleans messy data and routes invalid records to a quarantine table</li>
+<li>why upsert (merge) semantics make the load phase idempotent and safe to retry</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/etl_pipeline_example.py"><code>scripts/data_processing/etl_pipeline_example.py</code></a></li>
+<li><a href="../../notes/06_data_processing/05_etl_and_pipelines.md"><code>notes/06_data_processing/05_etl_and_pipelines.md</code></a></li>
+</ul>
+<h3 id="6-workflow-orchestration">6. Workflow orchestration<a class="hd-anchor" href="#6-workflow-orchestration" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/data_processing/workflow_orchestration_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how a DAG&#39;s topological sort determines the execution order</li>
+<li>how independent tasks are grouped into parallel waves</li>
+<li>how failures propagate to downstream tasks and prevent partial results</li>
+<li>how exponential backoff limits the blast radius of transient errors</li>
+<li>how backfill runs re-process historical date partitions</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/data_processing/workflow_orchestration_example.py"><code>scripts/data_processing/workflow_orchestration_example.py</code></a></li>
+<li><a href="../../notes/06_data_processing/07_workflow_orchestration.md"><code>notes/06_data_processing/07_workflow_orchestration.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add exponential backoff to the DLQ retry loop</li>
+<li>Track per-topic lag or throughput in the pub/sub demo</li>
+<li>Compare tumbling and sliding windows on the same stream with different sizes</li>
+<li>Extend the ETL pipeline to write a schema-validation report alongside the quarantine table</li>
+<li>Add a sensor task to the orchestration demo that blocks execution until a mock API becomes available</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Messaging Reliability Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Messaging Reliability Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Pub/Sub ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/pub_sub_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Batch Processing ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/batch_processing_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Stream Processing ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/stream_processing_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 4. Dead-Letter Queue ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/dead_letter_queue_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 5. ETL Pipeline ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/etl_pipeline_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 6. Workflow Orchestration ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/data_processing/workflow_orchestration_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-distributedcoordinationlab"><summary><span class="it-t prose">Distributed Coordination Lab</span><span class="it-d">Elections, vector clocks, quorums, and hashing · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-distributedsystems-leaderelectionexample-py"><code>leader_election_example.py</code></a> <a href="code.html#x-distributedsystems-vectorclockexample-py"><code>vector_clock_example.py</code></a> <a href="code.html#x-distributedsystems-quorumexample-py"><code>quorum_example.py</code></a> <a href="code.html#x-distributedsystems-consistenthashingexample-py"><code>consistent_hashing_example.py</code></a></p><div class="notes"><p>This mini-project groups the distributed-systems demos into a lab for <strong>leadership</strong>, <strong>causality</strong>, <strong>replica overlap</strong>, and <strong>partitioning</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How a cluster elects a leader after failures and recoveries</li>
+<li>How vector clocks capture causal ordering between distributed events</li>
+<li>How read/write quorums improve consistency guarantees</li>
+<li>How consistent hashing minimizes key movement when nodes change</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/distributed_coordination_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/leader_election_example.py
+python scripts/distributed_systems/vector_clock_example.py
+python scripts/distributed_systems/quorum_example.py
+python scripts/distributed_systems/consistent_hashing_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-leader-election">1. Leader election<a class="hd-anchor" href="#1-leader-election" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/leader_election_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how the highest live process becomes leader</li>
+<li>how the cluster reacts when a leader crashes</li>
+<li>why recovered nodes may reclaim leadership</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/distributed_systems/leader_election_example.py"><code>scripts/distributed_systems/leader_election_example.py</code></a></li>
+<li><a href="../../notes/10_distributed_systems/01_coordination_services.md"><code>notes/10_distributed_systems/01_coordination_services.md</code></a></li>
+</ul>
+<h3 id="2-vector-clocks-and-causality">2. Vector clocks and causality<a class="hd-anchor" href="#2-vector-clocks-and-causality" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/vector_clock_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how send and receive events update logical clocks</li>
+<li>when two events are concurrent instead of causally ordered</li>
+<li>why causal metadata is useful in collaborative or replicated systems</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/distributed_systems/vector_clock_example.py"><code>scripts/distributed_systems/vector_clock_example.py</code></a></li>
+<li><a href="../../notes/10_distributed_systems/04_concurrent_writes.md"><code>notes/10_distributed_systems/04_concurrent_writes.md</code></a></li>
+</ul>
+<h3 id="3-quorum-overlap">3. Quorum overlap<a class="hd-anchor" href="#3-quorum-overlap" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/quorum_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>why <code>R + W &gt; N</code> matters</li>
+<li>how overlapping replicas improve read freshness</li>
+<li>where quorum trades stronger consistency for extra latency</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/distributed_systems/quorum_example.py"><code>scripts/distributed_systems/quorum_example.py</code></a></li>
+<li><a href="../../notes/10_distributed_systems/03_linearizability.md"><code>notes/10_distributed_systems/03_linearizability.md</code></a></li>
+</ul>
+<h3 id="4-consistent-hashing">4. Consistent hashing<a class="hd-anchor" href="#4-consistent-hashing" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/distributed_systems/consistent_hashing_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how keys map to a ring of nodes</li>
+<li>why adding a node remaps only part of the keyspace</li>
+<li>where this pattern appears in caches and partitioned databases</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/distributed_systems/consistent_hashing_example.py"><code>scripts/distributed_systems/consistent_hashing_example.py</code></a></li>
+<li><a href="../../notes/10_distributed_systems/06_algorithms_summary.md"><code>notes/10_distributed_systems/06_algorithms_summary.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add a split-brain scenario to the leader-election demo</li>
+<li>Compare multiple quorum settings for the same replica count</li>
+<li>Reduce the number of virtual nodes and see how consistent-hash balance changes</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Distributed Coordination Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Distributed Coordination Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Leader Election ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/distributed_systems/leader_election_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Vector Clocks ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/distributed_systems/vector_clock_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Quorum Overlap ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/distributed_systems/quorum_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 4. Consistent Hashing ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/distributed_systems/consistent_hashing_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-grafanatestsetup"><summary><span class="it-t prose">Grafana Alert Test Environment</span><span class="it-d">Grafana alerting, Prometheus metrics, and notification policies · Docker Compose or local binaries</span><span class="it-x">Open lab</span></summary><div class="item-b"><div class="notes"><p>A hands-on learning environment for <strong>Grafana alerting, Prometheus metrics, and alert suppression</strong>. Run a complete alerting stack locally, trigger simulated failures, and observe how alert rules, notification policies, and PromQL suppression work together.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="hd-anchor" href="#what-you-will-learn" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Prometheus metrics</strong> — how Gauges work, what the <code>/metrics</code> endpoint looks like, how labels create dimensions</li>
+<li><strong>Grafana alert rules</strong> — how rules query Prometheus, apply thresholds, and transition through Pending → Firing → Resolved states</li>
+<li><strong>PromQL suppression</strong> — using <code>unless on(...)</code> to suppress a child alert when the parent (root cause) is already firing</li>
+<li><strong>Notification policies</strong> — how <code>group_by</code>, <code>group_wait</code>, and <code>group_interval</code> reduce alert spam</li>
+<li><strong>Provisioning as code</strong> — managing data sources, alert rules, contact points, and policies from YAML files (not the UI)</li>
+</ol>
+<h2 id="architecture">Architecture<a class="hd-anchor" href="#architecture" aria-label="Link to this section">#</a></h2>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>┌──────────────┐    scrape /metrics     ┌──────────────┐
+│  metricgen   │◄───────────────────────│  Prometheus  │
+│  (Python)    │   every 15 seconds     │  :9090       │
+│  :8000       │                        └──────┬───────┘
+└──────────────┘                               │ PromQL queries
+       ▲                                       ▼
+       │ /set?parent=1&amp;child=0          ┌──────────────┐
+       │ (you trigger failures)         │   Grafana    │
+       │                                │   :3000      │
+       │                                │  evaluates   │
+       │                                │  alert rules │
+       │                                └──────┬───────┘
+       │                                       │ webhook POST
+       │                                       ▼
+       │                                ┌──────────────┐
+       │                                │  webhook     │
+       └────────────────────────────────│  receiver    │
+                                        │  :8080       │
+                                        └──────────────┘</pre></div>
+<p><strong>Data flow:</strong> You call <code>/set</code> on metricgen → Prometheus scrapes the new values → Grafana evaluates alert rules against Prometheus → alert fires → notification policy groups and routes → webhook contact point delivers → webhook receiver logs the payload.</p>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<h3 id="option-a-docker-compose-recommended">Option A: Docker Compose (recommended)<a class="hd-anchor" href="#option-a-docker-compose-recommended" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/grafana_test_setup
+docker compose up -d</code></pre></div>
+<p>This pulls Prometheus and Grafana images and builds the Python services automatically.</p>
+<h3 id="option-b-local-binaries">Option B: Local binaries<a class="hd-anchor" href="#option-b-local-binaries" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/grafana_test_setup
+
+<span class="hljs-comment"># 1. Install Grafana, Prometheus, and Python dependencies</span>
+./scripts/install.sh
+
+<span class="hljs-comment"># 2. Start all four services</span>
+./scripts/start.sh
+
+<span class="hljs-comment"># 3. Verify everything is running</span>
+./scripts/status.sh</code></pre></div>
+<p>Grafana UI: <a href="http://127.0.0.1:3000" target="_blank" rel="noopener">http://127.0.0.1:3000</a> — login with <code>admin</code> / <code>admin</code></p>
+<h2 id="guided-walkthrough">Guided walkthrough<a class="hd-anchor" href="#guided-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="experiment-1-both-parent-and-child-fail-suppression-in-actio">Experiment 1: Both parent and child fail (suppression in action)<a class="hd-anchor" href="#experiment-1-both-parent-and-child-fail-suppression-in-actio" aria-label="Link to this section">#</a></h3>
+<p>This demonstrates the core concept — when the root cause fires, the symptom alert is suppressed.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment"># Open a second terminal to watch live notifications:</span>
+./scripts/watch-alerts.sh
+
+<span class="hljs-comment"># Trigger both parent and child failures:</span>
+./scripts/trigger-alert.sh --parent 1 --child 1</code></pre></div>
+<p><strong>What to observe:</strong></p>
+<ul>
+<li>In Grafana UI → Alerting → Alert rules: both rules go to <strong>Pending</strong>, then <strong>Firing</strong> within ~30s</li>
+<li>In the webhook log: you should see <strong>only the parent alert</strong> (<code>tier=parent</code>, <code>severity=critical</code>)</li>
+<li>The child alert fires in Grafana but its PromQL query returns empty thanks to <code>unless on(...)</code>, so it does NOT fire</li>
+</ul>
+<p><strong>Why:</strong> The child alert query is:</p>
+<div class="blk code"><div class="blk-h"><span>promql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">demo_child_failure unless on(env, service, dependency_group) (demo_parent_failure &gt; 0)</code></pre></div>
+<p>When <code>demo_parent_failure &gt; 0</code> with matching labels, the <code>unless</code> removes those series from the result — the child threshold sees nothing, so it stays OK.</p>
+<h3 id="experiment-2-only-child-fails-no-suppression">Experiment 2: Only child fails (no suppression)<a class="hd-anchor" href="#experiment-2-only-child-fails-no-suppression" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">./scripts/trigger-alert.sh --parent 0 --child 1</code></pre></div>
+<p><strong>What to observe:</strong></p>
+<ul>
+<li>Only the child alert fires (<code>tier=child</code>, <code>severity=warning</code>)</li>
+<li>The parent stays OK because <code>demo_parent_failure</code> is 0</li>
+<li>The <code>unless</code> has no effect because there&#39;s nothing to suppress</li>
+</ul>
+<h3 id="experiment-3-reset-and-observe-resolution">Experiment 3: Reset and observe resolution<a class="hd-anchor" href="#experiment-3-reset-and-observe-resolution" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">./scripts/reset-alerts.sh</code></pre></div>
+<p><strong>What to observe:</strong></p>
+<ul>
+<li>Within ~30s, firing alerts transition to <strong>Resolved</strong></li>
+<li>The webhook receives a <code>&quot;status&quot;: &quot;resolved&quot;</code> payload</li>
+<li>This shows the full alert lifecycle: Normal → Pending → Firing → Resolved</li>
+</ul>
+<h2 id="key-files-to-study">Key files to study<a class="hd-anchor" href="#key-files-to-study" aria-label="Link to this section">#</a></h2>
+<p>Read these files in order for the best learning experience:</p>
+<div class="tbl"><table><thead><tr>
+<th>File</th>
+<th>What it teaches</th>
+</tr>
+</thead><tbody><tr>
+<td><code>metricgen/app.py</code></td>
+<td>Prometheus Gauges, labels, <code>/metrics</code> endpoint, simulating failures</td>
+</tr>
+<tr>
+<td><code>prometheus/prometheus.yml</code></td>
+<td>Scrape configuration, pull-based monitoring model</td>
+</tr>
+<tr>
+<td><code>grafana/provisioning/datasources/datasource.yml</code></td>
+<td>How Grafana finds Prometheus</td>
+</tr>
+<tr>
+<td><code>grafana/provisioning/alerting/alerts.yml</code></td>
+<td><strong>⭐ The most important file</strong> — alert rules, PromQL queries, <code>unless on()</code> suppression, threshold expressions</td>
+</tr>
+<tr>
+<td><code>grafana/provisioning/alerting/policies.yml</code></td>
+<td>Notification grouping and timing</td>
+</tr>
+<tr>
+<td><code>grafana/provisioning/alerting/contactpoints.yml</code></td>
+<td>Webhook delivery configuration</td>
+</tr>
+<tr>
+<td><code>webhook_receiver/app.py</code></td>
+<td>Grafana webhook payload structure</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>💡 <strong>Tip:</strong> Every config file has inline comments explaining what each field does and why.</p>
+</blockquote>
+<h2 id="concept-glossary">Concept glossary<a class="hd-anchor" href="#concept-glossary" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><thead><tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead><tbody><tr>
+<td><strong>Gauge</strong></td>
+<td>A Prometheus metric that can go up or down (e.g., 0 = healthy, 1 = failing)</td>
+</tr>
+<tr>
+<td><strong>Labels</strong></td>
+<td>Key-value pairs on a metric (e.g., <code>env=&quot;uat&quot;</code>) that create separate time series</td>
+</tr>
+<tr>
+<td><strong>PromQL</strong></td>
+<td>Prometheus Query Language — used in alert rule expressions</td>
+</tr>
+<tr>
+<td><strong><code>unless on(...)</code></strong></td>
+<td>PromQL set operator: returns the left side EXCEPT where the right side has matching labels</td>
+</tr>
+<tr>
+<td><strong><code>__expr__</code></strong></td>
+<td>Grafana&#39;s built-in expression engine for thresholds and math (not Prometheus)</td>
+</tr>
+<tr>
+<td><strong><code>for</code> duration</strong></td>
+<td>How long a condition must be true before the alert fires (prevents flapping)</td>
+</tr>
+<tr>
+<td><strong>Contact point</strong></td>
+<td>Where alert notifications go (webhook, Slack, PagerDuty, email, etc.)</td>
+</tr>
+<tr>
+<td><strong>Notification policy</strong></td>
+<td>Rules for grouping, routing, and timing alert notifications</td>
+</tr>
+<tr>
+<td><strong><code>group_by</code></strong></td>
+<td>Labels used to bundle multiple alerts into a single notification</td>
+</tr>
+<tr>
+<td><strong>Provisioning</strong></td>
+<td>Loading Grafana config from files (YAML) instead of the UI — enables version control</td>
+</tr>
+</tbody></table></div>
+<h2 id="useful-scripts">Useful scripts<a class="hd-anchor" href="#useful-scripts" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><thead><tr>
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead><tbody><tr>
+<td><code>./scripts/install.sh</code></td>
+<td>Download Grafana and Prometheus, create Python virtualenv</td>
+</tr>
+<tr>
+<td><code>./scripts/start.sh</code></td>
+<td>Start all four services</td>
+</tr>
+<tr>
+<td><code>./scripts/stop.sh</code></td>
+<td>Stop all services</td>
+</tr>
+<tr>
+<td><code>./scripts/status.sh</code></td>
+<td>Show process and endpoint health</td>
+</tr>
+<tr>
+<td><code>./scripts/trigger-alert.sh</code></td>
+<td>Simulate failures with <code>--parent 1 --child 1</code> flags</td>
+</tr>
+<tr>
+<td><code>./scripts/reset-alerts.sh</code></td>
+<td>Set all metrics back to 0</td>
+</tr>
+<tr>
+<td><code>./scripts/watch-alerts.sh</code></td>
+<td>Live-stream webhook alert notifications</td>
+</tr>
+<tr>
+<td><code>./scripts/tail-logs.sh</code></td>
+<td>Tail all service logs at once</td>
+</tr>
+</tbody></table></div>
+<h2 id="directory-layout">Directory layout<a class="hd-anchor" href="#directory-layout" aria-label="Link to this section">#</a></h2>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>grafana_test_setup/
+├── grafana/provisioning/       # Grafana config-as-code (data sources, alert rules, etc.)
+│   ├── datasources/            #   How Grafana connects to Prometheus
+│   └── alerting/               #   Alert rules, policies, contact points
+├── prometheus/prometheus.yml   # What Prometheus scrapes and how often
+├── metricgen/app.py            # Fake metrics service (the thing being &quot;monitored&quot;)
+├── webhook_receiver/app.py     # Catches and displays alert notifications
+├── scripts/                    # Lifecycle scripts (install, start, stop, trigger, etc.)
+├── bin/                        # Downloaded Grafana + Prometheus binaries (gitignored)
+└── runtime/                    # Logs, PID files, data (gitignored)</pre></div>
+<h2 id="notes">Notes<a class="hd-anchor" href="#notes" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The install script pins explicit versions (Grafana 10.4.3, Prometheus 2.52.0) for reproducibility. Override with <code>GRAFANA_VERSION</code> and <code>PROMETHEUS_VERSION</code> environment variables.</li>
+<li>The child alert uses PromQL suppression (<code>unless on(...)</code>) which works on any Grafana version. For Grafana 13+, you could alternatively use native inhibition rules.</li>
+<li>All services bind to <code>127.0.0.1</code> by default. Override with the <code>HOST</code> environment variable.</li>
+</ul>
+<h2 id="reference">Reference<a class="hd-anchor" href="#reference" aria-label="Link to this section">#</a></h2>
+<p>This document covers advanced concepts for students who want to go deeper after working through the hands-on demo in <a href="README.md">README.md</a>.</p>
+<hr>
+<h2 id="how-alert-evaluation-works-step-by-step">How alert evaluation works (step by step)<a class="hd-anchor" href="#how-alert-evaluation-works-step-by-step" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Metricgen</strong> exposes <code>demo_parent_failure</code> and <code>demo_child_failure</code> Gauges on <code>/metrics</code></li>
+<li><strong>Prometheus</strong> scrapes these every 15 seconds and stores them as time series</li>
+<li><strong>Grafana</strong> evaluates alert rules every 10 seconds (configured in <code>alerts.yml</code> → <code>interval: 10s</code>)</li>
+<li>Each rule has a <strong>PromQL query</strong> (step A) and a <strong>threshold expression</strong> (step C)</li>
+<li>If the threshold is exceeded, the alert enters <strong>Pending</strong> state</li>
+<li>After the <strong><code>for</code> duration</strong> (30s in our setup), if still true, it transitions to <strong>Firing</strong></li>
+<li>Grafana&#39;s <strong>notification policy</strong> groups the firing alert with others sharing the same <code>group_by</code> labels</li>
+<li>After <strong><code>group_wait</code></strong> (10s), the grouped notification is sent to the <strong>contact point</strong> (our webhook)</li>
+<li>When the metric drops back to 0, the alert transitions to <strong>Resolved</strong> and a resolution notification is sent</li>
+</ol>
+<h3 id="alert-state-machine">Alert state machine<a class="hd-anchor" href="#alert-state-machine" aria-label="Link to this section">#</a></h3>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>              condition true          for duration elapsed
+  Normal ────────────────► Pending ────────────────────────► Firing
+    ▲                         │                                │
+    │     condition false      │         condition false        │
+    └─────────────────────────┘                                │
+    ▲                                                          │
+    │              resolved notification sent                   │
+    └──────────────────────────────────────────────────────────┘</pre></div>
+<hr>
+<h2 id="the-unless-on-suppression-pattern">The <code>unless on(...)</code> suppression pattern<a class="hd-anchor" href="#the-unless-on-suppression-pattern" aria-label="Link to this section">#</a></h2>
+<p>This is the core teaching concept of the demo. The child alert query is:</p>
+<div class="blk code"><div class="blk-h"><span>promql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">demo_child_failure unless on(env, service, dependency_group) (demo_parent_failure &gt; 0)</code></pre></div>
+<h3 id="how-it-works">How it works<a class="hd-anchor" href="#how-it-works" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>unless</code> is a PromQL <strong>set difference</strong> operator</li>
+<li>It takes two sets of time series (left and right)</li>
+<li>For each series on the left, if there&#39;s a matching series on the right (matched by the labels in <code>on(...)</code>), it&#39;s <strong>removed</strong> from the result</li>
+<li><code>on(env, service, dependency_group)</code> means matching happens on these three labels</li>
+</ul>
+<h3 id="truth-table">Truth table<a class="hd-anchor" href="#truth-table" aria-label="Link to this section">#</a></h3>
+<div class="tbl"><table><thead><tr>
+<th align="center"><code>demo_parent_failure</code></th>
+<th align="center"><code>demo_child_failure</code></th>
+<th align="center">Query result</th>
+<th align="center">Child alert fires?</th>
+</tr>
+</thead><tbody><tr>
+<td align="center">0</td>
+<td align="center">0</td>
+<td align="center">empty</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">0</td>
+<td align="center">1</td>
+<td align="center"><code>demo_child_failure</code></td>
+<td align="center"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">0</td>
+<td align="center">empty</td>
+<td align="center">No</td>
+</tr>
+<tr>
+<td align="center">1</td>
+<td align="center">1</td>
+<td align="center">empty (suppressed)</td>
+<td align="center"><strong>No</strong> ← this is the key case</td>
+</tr>
+</tbody></table></div>
+<h3 id="why-this-matters">Why this matters<a class="hd-anchor" href="#why-this-matters" aria-label="Link to this section">#</a></h3>
+<p>In real systems, a database going down (parent) causes many downstream services to fail (children). Without suppression, you&#39;d get N+1 alerts. With suppression, you get exactly one: the root cause.</p>
+<hr>
+<h2 id="alternative-approaches-to-alert-suppression">Alternative approaches to alert suppression<a class="hd-anchor" href="#alternative-approaches-to-alert-suppression" aria-label="Link to this section">#</a></h2>
+<h3 id="1-grafana-inhibition-rules-grafana-13">1. Grafana inhibition rules (Grafana 13+)<a class="hd-anchor" href="#1-grafana-inhibition-rules-grafana-13" aria-label="Link to this section">#</a></h3>
+<p>Native feature that suppresses alerts based on label matching without changing PromQL:</p>
+<div class="blk code"><div class="blk-h"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attr">inhibitRules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">sourceMatchers:</span>
+      <span class="hljs-bullet">-</span> [<span class="hljs-string">&quot;tier&quot;</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;parent&quot;</span>]
+    <span class="hljs-attr">targetMatchers:</span>
+      <span class="hljs-bullet">-</span> [<span class="hljs-string">&quot;tier&quot;</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;child&quot;</span>]
+    <span class="hljs-attr">equal:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">service</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">dependency_group</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">env</span></code></pre></div>
+<p><strong>Pros:</strong> Cleaner separation of concerns — alert queries stay simple.
+<strong>Cons:</strong> Only available in Grafana 13+.</p>
+<h3 id="2-routing-to-different-contact-points">2. Routing to different contact points<a class="hd-anchor" href="#2-routing-to-different-contact-points" aria-label="Link to this section">#</a></h3>
+<p>Route child alerts to a low-noise channel (e.g., email) while parent alerts go to PagerDuty:</p>
+<div class="blk code"><div class="blk-h"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attr">policies:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">orgId:</span> <span class="hljs-number">1</span>
+    <span class="hljs-attr">receiver:</span> <span class="hljs-string">pagerduty</span>
+    <span class="hljs-attr">routes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">receiver:</span> <span class="hljs-string">email-only</span>
+        <span class="hljs-attr">object_matchers:</span>
+          <span class="hljs-bullet">-</span> [<span class="hljs-string">&quot;tier&quot;</span>, <span class="hljs-string">&quot;=&quot;</span>, <span class="hljs-string">&quot;child&quot;</span>]</code></pre></div>
+<h3 id="3-informational-child-alerts">3. Informational child alerts<a class="hd-anchor" href="#3-informational-child-alerts" aria-label="Link to this section">#</a></h3>
+<p>Keep child alerts but make them less urgent:</p>
+<ul>
+<li>Set <code>severity: info</code> instead of <code>severity: warning</code></li>
+<li>Increase <code>for</code> duration to 5m</li>
+<li>Increase <code>repeat_interval</code> to 24h</li>
+</ul>
+<hr>
+<h2 id="notification-policy-timing-explained">Notification policy timing explained<a class="hd-anchor" href="#notification-policy-timing-explained" aria-label="Link to this section">#</a></h2>
+<div class="blk code"><div class="blk-h"><span>yaml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attr">group_wait:</span> <span class="hljs-string">10s</span>        <span class="hljs-comment"># Collect alerts for 10s before first notification</span>
+<span class="hljs-attr">group_interval:</span> <span class="hljs-string">1m</span>     <span class="hljs-comment"># Wait 1m between updates to the same group</span>
+<span class="hljs-attr">repeat_interval:</span> <span class="hljs-string">4h</span>    <span class="hljs-comment"># Re-notify every 4h for a still-firing alert</span></code></pre></div>
+<p><strong>Example timeline:</strong></p>
+<ul>
+<li><code>T+0s</code> — Alert A fires (checkout/payments/uat)</li>
+<li><code>T+5s</code> — Alert B fires (same group labels)</li>
+<li><code>T+10s</code> — <code>group_wait</code> expires → ONE notification with alerts A+B</li>
+<li><code>T+70s</code> — <code>group_interval</code> expires → next update can be sent if group changed</li>
+<li><code>T+4h</code> — <code>repeat_interval</code> expires → re-notify even if nothing changed</li>
+</ul>
+<hr>
+<h2 id="scaling-this-approach">Scaling this approach<a class="hd-anchor" href="#scaling-this-approach" aria-label="Link to this section">#</a></h2>
+<p>To add a new environment or service, you don&#39;t copy alert rules. Instead:</p>
+<ol>
+<li><strong>Add new metric labels</strong> in metricgen (e.g., <code>env=staging</code>, <code>service=inventory</code>)</li>
+<li><strong>Seed them</strong> in <code>seed_defaults()</code> so Prometheus sees them immediately</li>
+<li><strong>The alert rules automatically create new instances</strong> — Grafana&#39;s multi-dimensional alerting creates one alert instance per unique label combination</li>
+</ol>
+<p>This is why the PromQL queries don&#39;t hardcode <code>env=&quot;uat&quot;</code> — they match ALL environments, and labels carry the context.</p>
+<hr>
+<h2 id="further-reading">Further reading<a class="hd-anchor" href="#further-reading" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://grafana.com/docs/grafana/latest/alerting/" target="_blank" rel="noopener">Grafana alerting documentation</a></li>
+<li><a href="https://grafana.com/docs/grafana/latest/alerting/set-up/provision-alerting-resources/file-provisioning/" target="_blank" rel="noopener">Provisioning alerting resources from files</a></li>
+<li><a href="https://grafana.com/docs/grafana/latest/alerting/fundamentals/notifications/notification-policies/" target="_blank" rel="noopener">Notification policies</a></li>
+<li><a href="https://prometheus.io/docs/prometheus/latest/querying/operators/" target="_blank" rel="noopener">PromQL operators (including <code>unless</code>)</a></li>
+<li><a href="https://prometheus.io/docs/concepts/metric_types/" target="_blank" rel="noopener">Prometheus metric types</a></li>
+</ul>
+</div></div></details><details class="item" id="lab-reverseproxylab"><summary><span class="it-t prose">Reverse Proxy Lab</span><span class="it-d">Reverse proxy routing and load-balancing strategies · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-servertechnologies-reverseproxyexample-py"><code>reverse_proxy_example.py</code></a> <a href="code.html#x-servertechnologies-loadbalancerexample-py"><code>load_balancer_example.py</code></a></p><div class="notes"><p>This mini-project packages two existing server-technology demos into a short learning path for <strong>request routing</strong> and <strong>traffic distribution</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How a reverse proxy exposes one public entry point while forwarding traffic to different backends</li>
+<li>How path-based routing works for <code>/api/*</code> and <code>/static/*</code> style requests</li>
+<li>How load-balancing strategies change request distribution across upstream servers</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/reverse_proxy_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/server_technologies/reverse_proxy_example.py
+python scripts/server_technologies/load_balancer_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-follow-the-proxy-flow">1. Follow the proxy flow<a class="hd-anchor" href="#1-follow-the-proxy-flow" aria-label="Link to this section">#</a></h3>
+<p>Start with:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/server_technologies/reverse_proxy_example.py</code></pre></div>
+<p>Observe:</p>
+<ul>
+<li>requests to <code>/api/users</code> are forwarded to Backend A</li>
+<li>requests to <code>/static/index.html</code> are forwarded to Backend B</li>
+<li>unmatched paths return a <code>502</code> response</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/server_technologies/reverse_proxy_example.py"><code>scripts/server_technologies/reverse_proxy_example.py</code></a></li>
+<li><a href="../../notes/03_server_technologies/07_reverse_proxies.md"><code>notes/03_server_technologies/07_reverse_proxies.md</code></a></li>
+</ul>
+<h3 id="2-compare-balancing-strategies">2. Compare balancing strategies<a class="hd-anchor" href="#2-compare-balancing-strategies" aria-label="Link to this section">#</a></h3>
+<p>Then run:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/server_technologies/load_balancer_example.py</code></pre></div>
+<p>Compare the output for:</p>
+<ul>
+<li>round robin</li>
+<li>weighted round robin</li>
+<li>least connections</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/server_technologies/load_balancer_example.py"><code>scripts/server_technologies/load_balancer_example.py</code></a></li>
+<li><a href="../../notes/03_server_technologies/08_load_balancing.md"><code>notes/03_server_technologies/08_load_balancing.md</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Add a third backend route and verify how the proxy resolves it</li>
+<li>Change backend weights and compare how the weighted strategy shifts traffic</li>
+<li>Introduce a health flag in the load balancer so unhealthy backends stop receiving requests</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Reverse Proxy Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Reverse Proxy Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Reverse Proxy Routing ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/server_technologies/reverse_proxy_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Load Balancing Strategies ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/server_technologies/load_balancer_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details><details class="item" id="lab-deploymentrolloutlab"><summary><span class="it-t prose">Deployment Rollout Lab</span><span class="it-d">Rolling deploys, canary releases, and readiness checks · Python standard library scripts</span><span class="it-x">Open lab</span></summary><div class="item-b"><p style="font-size:14.5px;margin:12px 0 0"><b>Uses:</b> <a href="code.html#x-deployment-rollingdeployexample-py"><code>rolling_deploy_example.py</code></a> <a href="code.html#x-deployment-canarydeployexample-py"><code>canary_deploy_example.py</code></a> <a href="code.html#x-deployment-healthcheckexample-py"><code>health_check_example.py</code></a></p><div class="notes"><p>This mini-project groups the deployment demos into a single lab for studying <strong>safe production rollouts</strong>.</p>
+<h2 id="what-you-will-practice">What you will practice<a class="hd-anchor" href="#what-you-will-practice" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>How rolling updates preserve availability while versions overlap</li>
+<li>How canary releases reduce blast radius with gradual traffic shifts</li>
+<li>Why health and readiness checks matter during cutovers</li>
+</ol>
+<h2 id="quick-start">Quick start<a class="hd-anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<p>Run all demos at once:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">cd</span> projects/deployment_rollout_lab
+./run.sh</code></pre></div>
+<p>Or run individual demos from the repository root:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/deployment/rolling_deploy_example.py
+python scripts/deployment/canary_deploy_example.py
+python scripts/deployment/health_check_example.py</code></pre></div>
+<h2 id="suggested-walkthrough">Suggested walkthrough<a class="hd-anchor" href="#suggested-walkthrough" aria-label="Link to this section">#</a></h2>
+<h3 id="1-rolling-deployment">1. Rolling deployment<a class="hd-anchor" href="#1-rolling-deployment" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/deployment/rolling_deploy_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how many instances stay healthy during the update</li>
+<li>the trade-off between one-at-a-time and two-at-a-time rollout batches</li>
+<li>why backward compatibility matters when old and new versions coexist</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/deployment/rolling_deploy_example.py"><code>scripts/deployment/rolling_deploy_example.py</code></a></li>
+<li><a href="../../notes/09_deployment/"><code>notes/09_deployment/</code></a></li>
+</ul>
+<h3 id="2-canary-deployment">2. Canary deployment<a class="hd-anchor" href="#2-canary-deployment" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/deployment/canary_deploy_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>how the canary percentage increases over time</li>
+<li>how observed error rate drives promotion or rollback</li>
+<li>why automatic rollback is safer than waiting for a full outage</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/deployment/canary_deploy_example.py"><code>scripts/deployment/canary_deploy_example.py</code></a></li>
+</ul>
+<h3 id="3-readiness-checks">3. Readiness checks<a class="hd-anchor" href="#3-readiness-checks" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">python scripts/deployment/health_check_example.py</code></pre></div>
+<p>Focus on:</p>
+<ul>
+<li>the difference between liveness and readiness</li>
+<li>why a process can be alive but still not ready to serve traffic</li>
+<li>how orchestrators use readiness gates during rollout</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="../../scripts/deployment/health_check_example.py"><code>scripts/deployment/health_check_example.py</code></a></li>
+</ul>
+<h2 id="extension-ideas">Extension ideas<a class="hd-anchor" href="#extension-ideas" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Change the canary error threshold and see how rollout decisions shift</li>
+<li>Increase <code>max_unavailable</code> in the rolling deployment example and compare availability</li>
+<li>Add a simulated dependency failure to the readiness example to model a bad deploy</li>
+</ul>
+</div><div class="lab" style="margin-top:14px">run.sh</div><div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">#!/usr/bin/env bash</span>
+<span class="hljs-comment"># run.sh — run all Deployment Rollout Lab demos in sequence</span>
+<span class="hljs-built_in">set</span> -euo pipefail
+
+REPO_ROOT=<span class="hljs-string">&quot;<span class="hljs-subst">$(cd <span class="hljs-string">&quot;<span class="hljs-subst">$(dirname <span class="hljs-string">&quot;<span class="hljs-variable">$0</span>&quot;</span>)</span>/../..&quot;</span> &amp;&amp; pwd)</span>&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== Deployment Rollout Lab ===&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 1. Rolling Deployment ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/deployment/rolling_deploy_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 2. Canary Deployment ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/deployment/canary_deploy_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;--- 3. Health Checks ---&quot;</span>
+python3 <span class="hljs-string">&quot;<span class="hljs-variable">$REPO_ROOT</span>/scripts/deployment/health_check_example.py&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== All demos complete ===&quot;</span>
+</code></pre></div>
+</div></details></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

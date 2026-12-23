@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redis · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="redis" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#C2373B;--sc-bg:#FBE6E6"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details open style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis" class="cur" aria-current="page"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-05" class="sec-pill">05 · Caching</a><span>/</span><span>Topic 2 of 8</span></nav><h1 class="title">Redis</h1><p class="desc">In-memory data store for caching</p><div class="meta"><span><b>17</b> min read</span><span><b>11</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Redis is an in-memory data store used as a cache, message broker and lightweight database. Beyond simple keys it offers rich data structures (strings, hashes, lists, sets, sorted sets, streams), optional persistence (RDB snapshots, AOF logs), replication and clustering, and pub/sub messaging. Most operations are single-threaded and atomic.</p><p class="ana"><b>Think of it like</b>A super-fast whiteboard next to your desk that also comes with ready-made tools: to-do lists, leaderboards, counters and a noticeboard.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Pick the structure for the job: sorted sets for leaderboards, hashes for objects, lists or streams for queues.</span></li><li><span><code>EXPIRE</code> / TTLs make it a natural cache.</span></li><li><span>Persistence: RDB snapshots (compact) and AOF (append-only log, more durable).</span></li><li><span>Never expose Redis to the internet without auth and network restrictions.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Redis data structures in use</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Redis data structures in use", "n": [["app", "App", 90, 125, "api"], ["r", "Redis", 430, 125, "cache", 140]], "s": [{"c": "Strings: cache a value with an expiry.", "m": [["app", "r", "SET k v EX 60"], ["r", "app", "OK", "g"]]}, {"c": "Counters are atomic.", "m": [["app", "r", "INCR views"], ["r", "app", "1042", "g"]]}, {"c": "Sorted sets keep a leaderboard in order.", "m": [["app", "r", "ZADD lb 980 asha"], ["app", "r", "ZREVRANGE 0 2"], ["r", "app", "top 3", "g"]], "st": {"r": "zset lb"}}, {"c": "Rate limiting: count requests per user per minute.", "m": [["app", "r", "INCR rl:42:1402"], ["r", "app", "101 → 429", "b"]]}, {"c": "Commands run one at a time on the event loop, so each one is atomic.", "st": {"r": "single-threaded"}}], "id": "redis"}</script></figure></section><details class="toc-inline"><summary>On this page (17)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#redis-data-structures">Redis Data Structures</a></li><li><a href="#redis-persistence">Redis Persistence</a></li><li><a href="#redis-replication-and-clustering">Redis Replication and Clustering</a></li><li><a href="#pub-sub-capabilities">Pub/Sub Capabilities</a></li><li><a href="#using-redis-as-a-database-cache">Using Redis as a Database Cache</a></li><li><a href="#common-usage-patterns">Common Usage Patterns</a></li><li><a href="#redis-vs-memcached">Redis vs Memcached</a></li><li><a href="#redis-clients">Redis Clients</a></li><li><a href="#monitoring-and-maintenance">Monitoring and Maintenance</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Redis is a high-performance, in-memory data store commonly used as a cache, message broker, session store, rate limiter, leaderboard engine, and fast key-value database. It is often described as a <strong>data structure server</strong> because it supports rich built-in data types such as strings, lists, sets, sorted sets, hashes, streams, and more.</p>
+<p>Redis is extremely fast because most operations happen in memory. This makes it useful when an application needs very low-latency reads and writes. In typical backend architectures, Redis often sits between the application and slower systems such as relational databases, external APIs, or disk-based storage.</p>
+<p>One wording note: Redis used to be commonly described as open source under BSD licensing. Redis changed its licensing model in 2024, and Redis 8 later added AGPLv3 as an OSI-approved open-source option alongside Redis’s other licenses. Valkey was also created in 2024 as a Linux Foundation-backed BSD-licensed fork of Redis 7.2.4. So in modern notes, it is safest to describe Redis as a widely used in-memory data store, and mention licensing separately if needed. ([Redis][1])</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  +-----------+        +-----------+        +-----------+
+  | Client A  |        | Client B  |        | Client C  |
+  | Web App   |        | Worker    |        | CLI       |
+  +-----+-----+        +-----+-----+        +-----+-----+
+        |                     |                     |
+        | SET/GET             | LPUSH/BRPOP         | PUBLISH
+        |                     |                     |
+        +----------+----------+----------+----------+
+                   |                     |
+                   v                     v
+        +-------------------------------------------+
+        |            Redis Server                   |
+        |-------------------------------------------|
+        |  Engine: Event-loop based command handling |
+        |  Storage: In-memory key-value store        |
+        |  Features:                                |
+        |   - Strings, Lists, Sets, Hashes           |
+        |   - Sorted Sets and Streams                |
+        |   - Pub/Sub messaging                      |
+        |   - Lua scripting                          |
+        |   - Transactions with MULTI/EXEC           |
+        |   - TTL-based key expiration               |
+        +---------------------+---------------------+
+                              |
+                   Optional persistence
+                              |
+              +---------------+---------------+
+              |                               |
+              v                               v
+        +-----------+                   +-----------+
+        | RDB Dump  |                   | AOF Log   |
+        | Snapshot  |                   | Append    |
+        +-----------+                   +-----------+</pre></div>
+<h2 id="concepts">Concepts<a class="hd-anchor" href="#concepts" aria-label="Link to this section">#</a></h2>
+<p>Redis is best understood as a fast in-memory key-value system with specialized data structures and optional durability. It is not just a cache, although caching is one of its most common uses.</p>
+<h3 id="in-memory-data-store">In-Memory Data Store<a class="hd-anchor" href="#in-memory-data-store" aria-label="Link to this section">#</a></h3>
+<p>Redis stores data primarily in RAM. This avoids disk seek latency and allows very fast reads and writes. For many simple operations, Redis can serve responses in sub-millisecond time under the right conditions.</p>
+<p>Example command:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET user:1001:name <span class="hljs-string">&quot;Alice&quot;</span>
+GET user:1001:name</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>&quot;Alice&quot;</pre></div>
+<p>Because Redis is memory-based, memory sizing matters. If the dataset grows beyond available RAM, Redis may reject writes or evict keys depending on configuration.</p>
+<p>Example memory policy:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>maxmemory 4gb
+maxmemory-policy allkeys-lru</pre></div>
+<p>Example meaning:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;maxMemory&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4gb&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evictionPolicy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;allkeys-lru&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;behavior&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;evict least recently used keys when memory is full&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Redis uses efficient event-driven networking and processes commands in a way that avoids much of the locking complexity found in heavily threaded systems. Newer Redis versions also include improvements around I/O threading and modules, but the core mental model remains: keep hot data in memory and make operations fast.</p>
+<h3 id="key-value-store">Key-Value Store<a class="hd-anchor" href="#key-value-store" aria-label="Link to this section">#</a></h3>
+<p>Every Redis value is accessed through a key. The key is a binary-safe string, meaning it can represent many kinds of identifiers. In practice, teams usually use readable key naming conventions.</p>
+<p>Example keys:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>user:1001:profile
+product:8842:details
+session:abc123
+rate_limit:ip:203.0.113.10
+leaderboard:weekly</pre></div>
+<p>Good key naming is important because Redis does not impose a schema like a relational database. The application is responsible for naming, grouping, and expiring keys consistently.</p>
+<p>Example profile value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;plan&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;premium&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example Redis string command:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET user:1001:profile <span class="hljs-string">&#x27;{&quot;id&quot;:1001,&quot;name&quot;:&quot;Alice&quot;,&quot;plan&quot;:&quot;premium&quot;}&#x27;</span>
+GET user:1001:profile</code></pre></div>
+<p>Key design should include enough information to avoid collisions and make debugging easier. For multi-tenant systems, include the tenant ID or organization ID when necessary.</p>
+<p>Example tenant-aware key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>tenant:42:user:1001:profile</pre></div>
+<h3 id="data-expiration">Data Expiration<a class="hd-anchor" href="#data-expiration" aria-label="Link to this section">#</a></h3>
+<p>Redis allows keys to expire automatically using TTLs, or time-to-live values. This is one reason Redis is popular for sessions, temporary tokens, rate limits, and cached database results.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET session:abc123 <span class="hljs-string">&#x27;{&quot;user_id&quot;:1001}&#x27;</span> EX 3600
+TTL session:abc123</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>(integer) 3597</pre></div>
+<p>This means the session key will expire after about one hour.</p>
+<p>Expiration is handled through lazy deletion and active cleanup. Lazy deletion means Redis checks whether a key is expired when it is accessed. Active cleanup means Redis also periodically samples and removes expired keys.</p>
+<p>Example use cases:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;session:abc123&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;expires after 1 hour&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;password_reset:user:1001&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;expires after 15 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache:product:8842&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;expires after 5 minutes&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>TTL design should reflect business correctness. A product description may tolerate a longer TTL, while a password reset token needs a short TTL.</p>
+<h2 id="redis-data-structures">Redis Data Structures<a class="hd-anchor" href="#redis-data-structures" aria-label="Link to this section">#</a></h2>
+<p>Redis supports several first-class data structures. Choosing the right structure is important because each one is optimized for different access patterns.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  +--------------------------------------------------------------+
+  |                    Redis Data Structures                      |
+  +--------------------------------------------------------------+
+  |                                                              |
+  |  STRING        LIST             SET           SORTED SET     |
+  |  +------+     +---+---+---+   +---+---+---+  +-----+-----+  |
+  |  | &quot;Hi&quot; |     | A | B | C |   | X | Y | Z |  |a:1.0|b:2.5|  |
+  |  +------+     +---+---+---+   +---+---+---+  +-----+-----+  |
+  |                                                              |
+  |  HASH                           STREAM                       |
+  |  +--------+---------+          +-----+-----+-----+           |
+  |  | field1 | value1  |          | ID1 | ID2 | ID3 |           |
+  |  | field2 | value2  |          +-----+-----+-----+           |
+  |  +--------+---------+                                        |
+  +--------------------------------------------------------------+</pre></div>
+<h3 id="strings">Strings<a class="hd-anchor" href="#strings" aria-label="Link to this section">#</a></h3>
+<p>A Redis string is the simplest data type. It can store text, numbers, JSON, serialized objects, or binary data.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET page:view_count 100
+INCR page:view_count
+GET page:view_count</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>&quot;101&quot;</pre></div>
+<p>Strings are useful for simple cache entries, counters, feature flags, JSON blobs, tokens, and rate limiter counters.</p>
+<p>Example cached database result:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET product:8842:details <span class="hljs-string">&#x27;{&quot;id&quot;:8842,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:29.99}&#x27;</span> EX 300</code></pre></div>
+<p>Example value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8842</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Commands such as <code>MGET</code> and <code>MSET</code> reduce network overhead by reading or writing multiple keys in one round trip.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">MGET product:1:details product:2:details product:3:details</code></pre></div>
+<h3 id="lists">Lists<a class="hd-anchor" href="#lists" aria-label="Link to this section">#</a></h3>
+<p>A Redis list is an ordered collection of strings. Lists support fast pushes and pops from both ends.</p>
+<p>Example queue:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">LPUSH email_queue <span class="hljs-string">&#x27;{&quot;to&quot;:&quot;alice@example.com&quot;,&quot;template&quot;:&quot;welcome&quot;}&#x27;</span>
+BRPOP email_queue 0</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1) &quot;email_queue&quot;
+2) &quot;{\&quot;to\&quot;:\&quot;alice@example.com\&quot;,\&quot;template\&quot;:\&quot;welcome\&quot;}&quot;</pre></div>
+<p>Lists are useful for simple queues, task pipelines, recent activity feeds, and ordered buffers.</p>
+<p>Blocking commands such as <code>BRPOP</code> allow workers to wait for jobs without repeatedly polling Redis.</p>
+<p>Example worker behavior:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;worker&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;email-worker-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;command&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;BRPOP email_queue 0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;waiting_for_job&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For more reliable queues with acknowledgments and consumer groups, Redis Streams are usually a better fit than lists.</p>
+<h3 id="sets">Sets<a class="hd-anchor" href="#sets" aria-label="Link to this section">#</a></h3>
+<p>A Redis set stores unique unordered strings. Sets are useful when uniqueness matters and ordering does not.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SADD article:55:viewers user:1 user:2 user:1
+SCARD article:55:viewers</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>(integer) 2</pre></div>
+<p>Even though <code>user:1</code> was added twice, it is stored once.</p>
+<p>Sets support useful operations such as intersections, unions, and differences.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SINTER <span class="hljs-built_in">users</span>:premium <span class="hljs-built_in">users</span>:active</code></pre></div>
+<p>Example use:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;question&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Which users are both premium and active?&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;operation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SINTER users:premium users:active&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Sets are commonly used for unique visitors, tags, permissions, group membership, feature rollout cohorts, and relationship graphs.</p>
+<h3 id="sorted-sets">Sorted Sets<a class="hd-anchor" href="#sorted-sets" aria-label="Link to this section">#</a></h3>
+<p>A Redis sorted set stores unique members with numeric scores. Redis keeps the members ordered by score.</p>
+<p>Example leaderboard:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">ZADD leaderboard:weekly 1200 alice
+ZADD leaderboard:weekly 950 bob
+ZADD leaderboard:weekly 1500 carol
+
+ZREVRANGE leaderboard:weekly 0 2 WITHSCORES</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1) &quot;carol&quot;
+2) &quot;1500&quot;
+3) &quot;alice&quot;
+4) &quot;1200&quot;
+5) &quot;bob&quot;
+6) &quot;950&quot;</pre></div>
+<p>Sorted sets are useful for leaderboards, rankings, priority queues, scheduled jobs, time-windowed indexes, and feeds ordered by timestamp or score.</p>
+<p>Example priority queue:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">ZADD <span class="hljs-built_in">jobs</span>:scheduled 1714050000 job:123
+ZRANGEBYSCORE <span class="hljs-built_in">jobs</span>:scheduled -inf 1714050000</code></pre></div>
+<p>This retrieves jobs whose scheduled timestamp is due.</p>
+<p>Sorted sets are powerful because they combine uniqueness, ordering, and range queries.</p>
+<h3 id="hashes">Hashes<a class="hd-anchor" href="#hashes" aria-label="Link to this section">#</a></h3>
+<p>A Redis hash stores field-value pairs inside one Redis key. It is commonly used to represent objects.</p>
+<p>Example user profile:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">HSET user:1001 name <span class="hljs-string">&quot;Alice&quot;</span> plan <span class="hljs-string">&quot;premium&quot;</span> region <span class="hljs-string">&quot;EU&quot;</span>
+HGET user:1001 plan</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>&quot;premium&quot;</pre></div>
+<p>Hashes are useful when an object has several fields and you want to read or update individual fields without rewriting the whole object.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">HSET product:8842 price <span class="hljs-string">&quot;34.99&quot;</span>
+HGETALL product:8842</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;34.99&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;stock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;42&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Hashes can be more memory-efficient than storing many tiny string keys, but they are still stored within Redis memory and should be sized carefully.</p>
+<h3 id="streams">Streams<a class="hd-anchor" href="#streams" aria-label="Link to this section">#</a></h3>
+<p>Redis Streams are append-only log-like data structures introduced for durable event-style messaging. They support message IDs, consumer groups, acknowledgments, and replay.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">XADD orders:events * order_id 123 status created amount 79.99</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>&quot;1714050000000-0&quot;</pre></div>
+<p>Consumer group example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">XGROUP CREATE orders:events billing-group $ MKSTREAM
+XREADGROUP GROUP billing-group worker-1 COUNT 10 STREAMS orders:events &gt;</code></pre></div>
+<p>Example use:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;stream&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders:events&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;consumerGroup&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;billing-group&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;worker&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;worker-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;purpose&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;process order events reliably&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Streams are better than Pub/Sub when messages must survive consumer disconnections or when multiple workers need coordinated consumption.</p>
+<h2 id="redis-persistence">Redis Persistence<a class="hd-anchor" href="#redis-persistence" aria-label="Link to this section">#</a></h2>
+<p>Redis is primarily in-memory, but it provides persistence options so data can survive restarts or crashes. The two main mechanisms are <strong>RDB snapshots</strong> and <strong>AOF logs</strong>.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>                       Redis Server
+                    +----------------+
+                    |   In-Memory    |
+                    |   Dataset      |
+                    +-------+--------+
+                            |
+           +----------------+----------------+
+           |                                 |
+     Point-in-time                     Every write
+       snapshot                         appended
+           |                                 |
+           v                                 v
+   +---------------+                +----------------+
+   |   RDB File    |                |   AOF File     |
+   | binary dump   |                | command log    |
+   +---------------+                +----------------+</pre></div>
+<h3 id="rdb-snapshots">RDB Snapshots<a class="hd-anchor" href="#rdb-snapshots" aria-label="Link to this section">#</a></h3>
+<p>RDB persistence writes a point-in-time snapshot of the Redis dataset to disk. The snapshot is compact and usually fast to load.</p>
+<p>Example configuration:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>save 900 1
+save 300 10
+save 60 10000</pre></div>
+<p>Meaning:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;saveAfter900SecondsIfAtLeast&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1 key changed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;saveAfter300SecondsIfAtLeast&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10 keys changed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;saveAfter60SecondsIfAtLeast&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10000 keys changed&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>RDB is good for backups and fast restarts, but writes made after the latest snapshot may be lost if Redis crashes before the next snapshot.</p>
+<p>Example risk:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;lastSnapshot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;12:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;crashTime&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;12:04:30&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;possibleDataLoss&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;writes after 12:00:00&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="aof-append-only-file">AOF Append-Only File<a class="hd-anchor" href="#aof-append-only-file" aria-label="Link to this section">#</a></h3>
+<p>AOF persistence logs write commands to disk. On restart, Redis replays the log to rebuild the dataset.</p>
+<p>Example configuration:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>appendonly yes
+appendfsync everysec</pre></div>
+<p>Common <code>appendfsync</code> choices:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;always&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fsync every write, safest but slowest&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;everysec&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fsync about once per second, common balance&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;no&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;let OS decide, fastest but less durable&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>AOF gives stronger durability than periodic snapshots. With <code>appendfsync everysec</code>, Redis may lose up to about one second of writes in a crash.</p>
+<p>Over time, AOF files can grow. Redis can rewrite them using <code>BGREWRITEAOF</code>.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">BGREWRITEAOF</code></pre></div>
+<p>This compacts the log by writing the minimal commands needed to reconstruct the current state.</p>
+<h3 id="combining-rdb-and-aof">Combining RDB and AOF<a class="hd-anchor" href="#combining-rdb-and-aof" aria-label="Link to this section">#</a></h3>
+<p>Redis can use both RDB and AOF. RDB provides compact snapshots that are useful for backups, while AOF provides more complete recent write history.</p>
+<p>Example setup:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;rdb&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled for backups&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;aof&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled for durability&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;startupPreference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AOF usually preferred when present&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For pure caching, persistence may not be necessary. For session storage, queues, or Redis-as-primary-database use cases, persistence becomes more important.</p>
+<h2 id="redis-replication-and-clustering">Redis Replication and Clustering<a class="hd-anchor" href="#redis-replication-and-clustering" aria-label="Link to this section">#</a></h2>
+<p>Redis can scale and improve availability through replication, Sentinel, and Redis Cluster.</p>
+<h3 id="replication">Replication<a class="hd-anchor" href="#replication" aria-label="Link to this section">#</a></h3>
+<p>Redis replication uses a primary-replica model. The primary accepts writes and streams changes asynchronously to replicas. Replicas can serve reads if the application can tolerate replication lag.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>                  +-----------------+
+                  |    Primary      |
+                  | Read + Write    |
+                  +--------+--------+
+                           |
+            +--------------+--------------+
+            | async replication           | async replication
+            v                             v
+   +-----------------+           +-----------------+
+   |   Replica 1     |           |   Replica 2     |
+   |   Read Only     |           |   Read Only     |
+   +-----------------+           +-----------------+</pre></div>
+<p>Example status:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;primary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;redis-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replicas&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;redis-2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;redis-3&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replication&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;asynchronous&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Because replication is asynchronous, a primary can acknowledge a write before replicas have received it. If the primary fails immediately afterward, a recently acknowledged write may be lost.</p>
+<p>Example risk:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;writeAcknowledgedByPrimary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replicaReceivedWrite&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;primaryFailed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;possibleDataLoss&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is important when using Redis for more than disposable cache data.</p>
+<h3 id="sentinel">Sentinel<a class="hd-anchor" href="#sentinel" aria-label="Link to this section">#</a></h3>
+<p>Redis Sentinel monitors primary and replica nodes and can perform automatic failover. If the primary becomes unavailable, Sentinel can promote a replica.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Primary fails.
+Sentinel detects failure.
+Sentinel promotes Replica 1.
+Clients reconnect to new primary.</pre></div>
+<p>Example failover output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;oldPrimary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;redis-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;newPrimary&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;redis-2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;failover&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;completed&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Sentinel is useful for high availability when Redis is deployed as a primary-replica setup without sharding.</p>
+<h3 id="redis-cluster">Redis Cluster<a class="hd-anchor" href="#redis-cluster" aria-label="Link to this section">#</a></h3>
+<p>Redis Cluster shards data across multiple primary nodes. It divides the keyspace into 16,384 hash slots. Each key maps to one slot, and each primary owns a subset of slots.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  +-------------------+    +-------------------+    +-------------------+
+  | Node A Primary    |    | Node B Primary    |    | Node C Primary    |
+  | Slots 0-5460      |    | Slots 5461-10922  |    | Slots 10923-16383 |
+  +---------+---------+    +---------+---------+    +---------+---------+
+            |                        |                        |
+            v                        v                        v
+  +-------------------+    +-------------------+    +-------------------+
+  | Node A' Replica   |    | Node B' Replica   |    | Node C' Replica   |
+  +-------------------+    +-------------------+    +-------------------+</pre></div>
+<p>Example slot ownership:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;slots_0_5460&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node-a&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;slots_5461_10922&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node-b&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;slots_10923_16383&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node-c&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If a client sends a command to the wrong node, Redis Cluster may respond with <code>MOVED</code> or <code>ASK</code>. Cluster-aware clients handle these redirects automatically.</p>
+<p>Example redirect:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>MOVED 3999 10.0.0.2:6379</pre></div>
+<p>Redis Cluster is useful when a single Redis primary cannot hold all data or handle all throughput.</p>
+<h3 id="hash-tags-in-redis-cluster">Hash Tags in Redis Cluster<a class="hd-anchor" href="#hash-tags-in-redis-cluster" aria-label="Link to this section">#</a></h3>
+<p>In Redis Cluster, multi-key operations work only when all keys are in the same hash slot. Hash tags allow related keys to be placed in the same slot by wrapping part of the key in <code>{}</code>.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>user:{1001}:profile
+user:{1001}:settings
+user:{1001}:sessions</pre></div>
+<p>All three keys hash using <code>1001</code>, so they land in the same slot.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;keys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;user:{1001}:profile&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;user:{1001}:settings&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sameSlot&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;multiKeyOperationAllowed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Hash tags are important for transactions, Lua scripts, or multi-key commands in Redis Cluster.</p>
+<h2 id="pub-sub-capabilities">Pub/Sub Capabilities<a class="hd-anchor" href="#pub-sub-capabilities" aria-label="Link to this section">#</a></h2>
+<p>Redis Pub/Sub lets publishers send messages to channels, and subscribers receive messages in real time.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  +-----------+           +------------------+          +--------------+
+  | Publisher | PUBLISH   |  Redis Channel   | message  | Subscriber A |
+  | Service   +----------&gt;| &quot;notifications&quot;  +---------&gt;| WebSocket    |
+  +-----------+           +--------+---------+          +--------------+
+                                   |
+                                   | message
+                                   v
+                          +--------------+
+                          | Subscriber B |
+                          | Worker       |
+                          +--------------+</pre></div>
+<p>Example publisher:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">PUBLISH notifications <span class="hljs-string">&#x27;{&quot;user_id&quot;:1001,&quot;message&quot;:&quot;Order shipped&quot;}&#x27;</span></code></pre></div>
+<p>Example subscriber:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SUBSCRIBE notifications</code></pre></div>
+<p>Example received message:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Order shipped&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Pub/Sub is fast and simple, but it is not durable. If a subscriber is offline when a message is published, that subscriber misses the message.</p>
+<p>Example limitation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;subscriberOnline&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;messagePublished&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;messageDeliveredLater&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For durable messaging, use Redis Streams instead of Pub/Sub.</p>
+<h2 id="using-redis-as-a-database-cache">Using Redis as a Database Cache<a class="hd-anchor" href="#using-redis-as-a-database-cache" aria-label="Link to this section">#</a></h2>
+<p>Redis is commonly used to cache database query results, rows, aggregates, and computed objects. The goal is to reduce load on the primary database and improve response times.</p>
+<h3 id="cache-aside">Cache-Aside<a class="hd-anchor" href="#cache-aside" aria-label="Link to this section">#</a></h3>
+<p>Cache-aside is the most common Redis caching pattern. The application checks Redis first. If the value is missing, it queries the database, stores the result in Redis, and returns it.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_product</span>(<span class="hljs-params">product_id</span>):
+    key = <span class="hljs-string">f&quot;product:<span class="hljs-subst">{product_id}</span>:details&quot;</span>
+
+    cached = redis.get(key)
+    <span class="hljs-keyword">if</span> cached:
+        <span class="hljs-keyword">return</span> json.loads(cached)
+
+    product = db.query_one(
+        <span class="hljs-string">&quot;SELECT id, name, price FROM products WHERE id = %s&quot;</span>,
+        [product_id]
+    )
+
+    redis.<span class="hljs-built_in">set</span>(key, json.dumps(product), ex=<span class="hljs-number">300</span>)
+    <span class="hljs-keyword">return</span> product</code></pre></div>
+<p>Example first request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">80</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example second request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Cache-aside is flexible because only requested data enters the cache.</p>
+<h3 id="write-through">Write-Through<a class="hd-anchor" href="#write-through" aria-label="Link to this section">#</a></h3>
+<p>Write-through updates Redis whenever the database is updated. This keeps the cache warm and fresh.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">8842</span>;</code></pre></div>
+<p>Then:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET product:8842:details <span class="hljs-string">&#x27;{&quot;id&quot;:8842,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:34.99}&#x27;</span> EX 300</code></pre></div>
+<p>Example result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;databaseUpdated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;redisUpdated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheFresh&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Write-through improves read freshness but makes writes more complex.</p>
+<h3 id="cache-invalidation">Cache Invalidation<a class="hd-anchor" href="#cache-invalidation" aria-label="Link to this section">#</a></h3>
+<p>Cache invalidation removes stale Redis keys when the underlying database changes.</p>
+<p>Example update:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">8842</span>;</code></pre></div>
+<p>Example invalidation:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">DEL product:8842:details
+DEL product:category:7:popular</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;updatedRow&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;products.id=8842&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;invalidatedKeys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;product:category:7:popular&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Invalidation is difficult because one database row may affect many cached query results.</p>
+<h3 id="cache-key-design">Cache Key Design<a class="hd-anchor" href="#cache-key-design" aria-label="Link to this section">#</a></h3>
+<p>Good cache keys are predictable, specific, and versioned when the shape of cached data changes.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>v1:product:8842:details
+v1:product:category:7:sort:popular:limit:20
+v1:user:1001:permissions</pre></div>
+<p>If the cached JSON format changes, increment the version:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>v2:product:8842:details</pre></div>
+<p>Example benefit:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;oldKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1:product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;newKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v2:product:8842:details&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;avoid deserializing old format as new schema&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="common-usage-patterns">Common Usage Patterns<a class="hd-anchor" href="#common-usage-patterns" aria-label="Link to this section">#</a></h2>
+<p>Redis is useful for many backend patterns beyond simple database caching.</p>
+<h3 id="session-storage">Session Storage<a class="hd-anchor" href="#session-storage" aria-label="Link to this section">#</a></h3>
+<p>Redis can store user sessions so any application server can validate a session without sticky routing.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET session:abc123 <span class="hljs-string">&#x27;{&quot;user_id&quot;:1001,&quot;role&quot;:&quot;admin&quot;}&#x27;</span> EX 3600</code></pre></div>
+<p>Example lookup:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;sessionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;abc123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;admin&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is useful when multiple stateless web servers sit behind a load balancer.</p>
+<h3 id="rate-limiting">Rate Limiting<a class="hd-anchor" href="#rate-limiting" aria-label="Link to this section">#</a></h3>
+<p>Redis can implement counters with TTLs for rate limiting.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">INCR rate_limit:ip:203.0.113.10
+EXPIRE rate_limit:ip:203.0.113.10 60</code></pre></div>
+<p>Example decision:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.10&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestsThisMinute&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">82</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;limit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">100</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;allowed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For production rate limiters, use atomic Lua scripts or Redis functions to avoid race conditions between <code>INCR</code> and <code>EXPIRE</code>.</p>
+<h3 id="leaderboards">Leaderboards<a class="hd-anchor" href="#leaderboards" aria-label="Link to this section">#</a></h3>
+<p>Sorted sets are ideal for leaderboards.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">ZADD game:leaderboard 2500 alice
+ZADD game:leaderboard 1800 bob
+ZADD game:leaderboard 3100 carol
+
+ZREVRANGE game:leaderboard 0 2 WITHSCORES</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>carol 3100
+alice 2500
+bob 1800</pre></div>
+<p>The score controls ranking, and Redis can return top players efficiently.</p>
+<h3 id="distributed-locking">Distributed Locking<a class="hd-anchor" href="#distributed-locking" aria-label="Link to this section">#</a></h3>
+<p>Redis is sometimes used for distributed locks. A basic lock uses <code>SET key value NX PX</code>.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET lock:daily-report worker-1 NX PX 30000</code></pre></div>
+<p>Meaning:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;lock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;daily-report&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;owner&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;worker-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttlMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;onlySetIfNotExists&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Locks must be used carefully. The lock value should be unique, and release should check ownership before deleting. For critical correctness, consider whether a consensus system such as etcd, ZooKeeper, or a database transaction is more appropriate.</p>
+<h3 id="full-page-or-fragment-caching">Full-Page or Fragment Caching<a class="hd-anchor" href="#full-page-or-fragment-caching" aria-label="Link to this section">#</a></h3>
+<p>Redis can store rendered HTML or page fragments.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">SET page:/products/8842 <span class="hljs-string">&quot;&lt;html&gt;...&lt;/html&gt;&quot;</span> EX 60</code></pre></div>
+<p>Example result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;page&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/products/8842&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;servedFromRedis&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseQueried&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;templateRendered&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is useful for read-heavy pages that are expensive to render.</p>
+<h2 id="redis-vs-memcached">Redis vs Memcached<a class="hd-anchor" href="#redis-vs-memcached" aria-label="Link to this section">#</a></h2>
+<p>Redis and Memcached are both used for caching, but Redis offers more data structures and features.</p>
+<div class="tbl"><table><thead><tr>
+<th>Feature</th>
+<th>Redis</th>
+<th>Memcached</th>
+</tr>
+</thead><tbody><tr>
+<td>Data structures</td>
+<td>Strings, lists, sets, hashes, sorted sets, streams</td>
+<td>Strings / blobs</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>RDB snapshots, AOF log</td>
+<td>None by default</td>
+</tr>
+<tr>
+<td>Replication</td>
+<td>Built-in primary-replica</td>
+<td>Not built-in in the same way</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Redis Cluster hash slots</td>
+<td>Usually client-side hashing</td>
+</tr>
+<tr>
+<td>Pub/Sub</td>
+<td>Supported</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Streams</td>
+<td>Supported</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Scripting</td>
+<td>Lua / server-side execution</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Typical model</td>
+<td>Cache, broker, data structure store</td>
+<td>Simple high-throughput cache</td>
+</tr>
+<tr>
+<td>Operational complexity</td>
+<td>Higher</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Rich data structures and advanced patterns</td>
+<td>Simple key-value caching</td>
+</tr>
+</tbody></table></div>
+<p>Example choice:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;useRedisWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;you need sorted sets&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need counters and TTLs&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need streams or pub/sub&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you need persistence&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;useMemcachedWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;you need a simple disposable cache&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you only store blobs or strings&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;you want minimal operational complexity&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="redis-clients">Redis Clients<a class="hd-anchor" href="#redis-clients" aria-label="Link to this section">#</a></h2>
+<p>Backend applications usually talk to Redis through a language-specific client library.</p>
+<p>Common clients include:</p>
+<ul>
+<li><strong>ioredis</strong> for Node.js.</li>
+<li><strong>node-redis</strong> for Node.js.</li>
+<li><strong>StackExchange.Redis</strong> for .NET.</li>
+<li><strong>Jedis</strong> for Java.</li>
+<li><strong>Lettuce</strong> for Java and reactive frameworks.</li>
+<li><strong>redis-py</strong> for Python.</li>
+<li><strong>go-redis</strong> for Go.</li>
+</ul>
+<p>Choose a client that supports your deployment mode. If you use Redis Cluster, the client should understand cluster redirects. If you use Sentinel, the client should support Sentinel discovery and failover.</p>
+<p>Example client requirements:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;deployment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Redis Cluster&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;clientMustSupport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;cluster slot discovery&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;MOVED redirects&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;ASK redirects&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;connection pooling&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="monitoring-and-maintenance">Monitoring and Maintenance<a class="hd-anchor" href="#monitoring-and-maintenance" aria-label="Link to this section">#</a></h2>
+<p>Redis should be monitored carefully because it often sits on a critical request path.</p>
+<p>Useful commands:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">INFO
+SLOWLOG GET
+MEMORY STATS
+CLIENT LIST</code></pre></div>
+<p>Example <code>INFO</code> metrics to watch:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;used_memory&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;memory currently used&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;connected_clients&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;active client connections&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;keyspace_hits&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cache hits&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;keyspace_misses&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cache misses&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evicted_keys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;keys removed due to memory pressure&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;expired_keys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;keys removed due to TTL&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;instantaneous_ops_per_sec&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;current command rate&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Important metrics include:</p>
+<ul>
+<li>Memory usage.</li>
+<li>Evictions.</li>
+<li>Hit ratio.</li>
+<li>Command latency.</li>
+<li>Slowlog entries.</li>
+<li>Replication lag.</li>
+<li>Connected clients.</li>
+<li>CPU usage.</li>
+<li>Persistence rewrite duration.</li>
+<li>Cluster slot health.</li>
+</ul>
+<p>Example monitoring output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheHitRatio&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;91%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;usedMemory&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3.2GB&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;maxMemory&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4GB&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evictedKeysLastHour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1200</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;replicationLagMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">18</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;healthy&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Persistence tasks such as <code>BGSAVE</code> and <code>BGREWRITEAOF</code> should be monitored because they can increase disk and CPU load.</p>
+<h2 id="security-considerations">Security Considerations<a class="hd-anchor" href="#security-considerations" aria-label="Link to this section">#</a></h2>
+<p>Redis should never be exposed directly to the public internet. It should run on a private network and accept connections only from trusted applications.</p>
+<p>Important security controls include:</p>
+<ul>
+<li>Use authentication.</li>
+<li>Use ACLs for fine-grained permissions.</li>
+<li>Bind Redis to private interfaces.</li>
+<li>Restrict access with firewall rules or security groups.</li>
+<li>Enable TLS where sensitive data crosses networks.</li>
+<li>Disable or rename dangerous commands when appropriate.</li>
+<li>Avoid storing highly sensitive data unless encrypted or strictly controlled.</li>
+<li>Monitor access and command usage.</li>
+</ul>
+<p>Example ACL:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">ACL SETUSER appuser on &gt;strong-password ~app:* +get +<span class="hljs-built_in">set</span> +del +expire</code></pre></div>
+<p>Example meaning:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;appuser&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;keyPattern&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;app:*&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;allowedCommands&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;GET&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;SET&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;DEL&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;EXPIRE&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example dangerous exposure:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;redisPort&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6379</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;publicInternetAccessible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;critical&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Redis is powerful and fast, but because it often contains sessions, tokens, cached private data, or operational state, access must be tightly controlled.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Twitter</div><h3>Timelines kept in Redis</h3><p>Twitter engineers have described keeping users' home timelines as lists of tweet ids in a large Redis deployment: when someone tweets, a fan-out service pushes the id into followers' cached timelines, so reading a timeline is a fast list read instead of a heavy query. Accounts with huge follower counts are merged at read time instead.</p><p class="takeaway"><b>Takeaway:</b> Precompute what users read most, store it in fast structures, and treat celebrity fan-out as a special case.</p></div><div class="case"><div class="lab">Redis licensing (2024–2025)</div><h3>Forks after a licence change</h3><p>In 2024 Redis Ltd moved Redis from the BSD licence to source-available licences, and the Linux Foundation launched <b>Valkey</b>, a fork of Redis 7.2, backed by AWS, Google and others. In 2025 Redis 8 added AGPLv3 as an option. Most client libraries work with both.</p><p class="takeaway"><b>Takeaway:</b> Infrastructure choices have licence and governance risk as well as technical trade-offs.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-redis">All interview questions →</a></p><div class="iq" data-iq="redis:i0" data-topic="redis" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Redis</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why is Redis fast?</p>
+<textarea id="ans-redis-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Data lives in <b>memory</b>, it uses efficient data structures, and commands execute on a mostly single-threaded event loop, so there are no locks between commands and each command is atomic. Network I/O can use extra threads in recent versions. The cost: data size is limited by RAM, and one slow command (like <code>KEYS *</code>) blocks everyone.</div><div class="fb" hidden></div></div><div class="iq" data-iq="redis:i1" data-topic="redis" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Redis</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Name Redis data structures and a use case for each.</p>
+<textarea id="ans-redis-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Strings</b>: cached values, counters (INCR). <b>Hashes</b>: objects like a user session. <b>Lists</b>: queues, recent items. <b>Sets</b>: unique visitors, tags. <b>Sorted sets</b>: leaderboards, rate-limit windows, delayed jobs. <b>Streams</b>: append-only event logs with consumer groups. Also bitmaps, HyperLogLog and geospatial indexes.</div><div class="fb" hidden></div></div><div class="iq" data-iq="redis:i2" data-topic="redis" data-sec="05" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Redis</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How would you implement a rate limiter with Redis?</p>
+<textarea id="ans-redis-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Fixed window: <code>INCR rate:{user}:{minute}</code> plus <code>EXPIRE</code> on first use; reject if over the limit. Sliding window: a sorted set per user with timestamps as scores; remove entries older than the window (<code>ZREMRANGEBYSCORE</code>), count with <code>ZCARD</code>, add the new one, all in a <code>MULTI</code> or a Lua script so it's atomic. Token bucket is also common in a Lua script.</div><div class="fb" hidden></div></div><div class="iq" data-iq="redis:i3" data-topic="redis" data-sec="05" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Redis</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">RDB vs AOF persistence: what are the trade-offs, and when is Redis safe as a primary database?</p>
+<textarea id="ans-redis-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>RDB</b> snapshots the dataset periodically: compact and fast to restart, but you lose writes since the last snapshot. <b>AOF</b> logs every write and replays it; with <code>appendfsync everysec</code> you lose at most about a second, at more disk I/O. Many run both. Redis as a primary store is reasonable for data that fits in memory and tolerates its durability limits; replication is asynchronous, so failover can drop recent writes. For money or orders, keep the source of truth in Postgres.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-05" data-proj="sec-05" data-steps="10" style="--sc:#C2373B;--sc-bg:#FBE6E6"><div class="proj-h"><div><div class="lab">Caching · practice project</div><h3>Make a slow API fast with Redis: cache-aside, stampede protection and HTTP caching</h3><p class="stack">Node.js · Express · PostgreSQL · Redis (ioredis) · autocannon</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Measure a deliberately slow product API, then layer caching on it the right way and prove each gain.</p><a class="btn-s solid" href="projects.html#proj-sec-05">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="redis"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. Best Redis structure for a game leaderboard?</p><div class="opts"><button type="button">Sorted set</button><button type="button">Bitmap</button><button type="button">List</button><button type="button">String</button></div><div class="why" hidden>ZADD/ZRANGE keep members ordered by score.</div></div><div class="qq" data-a="0"><p class="qt">2. Why are Redis INCR operations safe under concurrency?</p><div class="opts"><button type="button">Commands execute one at a time, atomically</button><button type="button">They use transactions on disk</button><button type="button">They're eventually consistent</button><button type="button">They lock the OS</button></div><div class="why" hidden>The single-threaded command loop makes each command atomic.</div></div><div class="qq" data-a="2"><p class="qt">3. Which persistence mode logs every write?</p><div class="opts"><button type="button">Pub/Sub</button><button type="button">TTL</button><button type="button">AOF</button><button type="button">RDB</button></div><div class="why" hidden>The append-only file replays writes on restart.</div></div></section><section class="mynotes" id="my-notes" data-notes="redis">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="redis">Add to my review deck</button><a class="btn-s" href="review.html#practice-redis">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-redis" class="visually-hidden">My notes for Redis</label><textarea id="note-redis" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="caching-strategies.html"><div class="dir">← Previous</div><div class="nm">Caching Strategies</div></a><a class="next" href="content-delivery-networks.html"><div class="dir">Next →</div><div class="nm">Content Delivery Networks</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a><a class="chip" href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-05">4 Caching examples</a>. Ready to test yourself? <a href="test-05.html">Take the Caching section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#concepts">Concepts</a></li><li><a href="#redis-data-structures">Redis Data Structures</a></li><li><a href="#redis-persistence">Redis Persistence</a></li><li><a href="#redis-replication-and-clustering">Redis Replication and Clustering</a></li><li><a href="#pub-sub-capabilities">Pub/Sub Capabilities</a></li><li><a href="#using-redis-as-a-database-cache">Using Redis as a Database Cache</a></li><li><a href="#common-usage-patterns">Common Usage Patterns</a></li><li><a href="#redis-vs-memcached">Redis vs Memcached</a></li><li><a href="#redis-clients">Redis Clients</a></li><li><a href="#monitoring-and-maintenance">Monitoring and Maintenance</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

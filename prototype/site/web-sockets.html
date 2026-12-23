@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebSockets · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="web-sockets" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details open style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets" class="cur" aria-current="page"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-02" class="sec-pill">02 · Network Communications</a><span>/</span><span>Topic 4 of 5</span></nav><h1 class="title">WebSockets</h1><p class="desc">Real-time bidirectional communication</p><div class="meta"><span><b>14</b> min read</span><span><b>11</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">WebSockets turn an HTTP connection into a long-lived, full-duplex channel. The client sends an HTTP Upgrade request, the server agrees with 101 Switching Protocols, and from then on either side can send small framed messages at any time, without new requests.</p><p class="ana"><b>Think of it like</b>A phone call instead of exchanging letters: once connected, both people can talk whenever they like.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Starts as HTTP (<code>Upgrade: websocket</code>), then switches protocol.</span></li><li><span>Both sides send messages any time; great for chat, live dashboards, multiplayer and collaboration.</span></li><li><span>Use ping/pong heartbeats to detect dead connections, and reconnect with backoff.</span></li><li><span>Scaling needs sticky sessions or a pub/sub backbone (e.g. Redis) so servers can share messages.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Chat over WebSockets on two servers</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Chat over WebSockets on two servers", "n": [["al", "Alice", 75, 55, "client"], ["bo", "Bob", 75, 195, "client"], ["w1", "WS server 1", 285, 55, "server"], ["w2", "WS server 2", 285, 195, "server"], ["r", "Redis pub/sub", 480, 125, "cache"]], "s": [{"c": "Alice's browser asks to upgrade an HTTP connection.", "m": [["al", "w1", "Upgrade: websocket"]]}, {"c": "The server agrees with <b>101 Switching Protocols<\/b>, and the connection stays open.", "m": [["w1", "al", "101", "g"]], "st": {"al": "connected"}}, {"c": "Bob is connected to a different server instance.", "m": [["bo", "w2", "Upgrade"], ["w2", "bo", "101", "g"]], "st": {"bo": "connected"}}, {"c": "Alice sends a message; server 1 publishes it to the room's channel.", "m": [["al", "w1", "\"hi\""], ["w1", "r", "PUBLISH room:7"]]}, {"c": "Every subscribed server gets it and pushes it to its own clients.", "m": [["r", "w2", "room:7 \"hi\"", "g"], ["w2", "bo", "\"hi\"", "g"]]}, {"c": "Ping/pong heartbeats detect dead connections.", "m": [["w1", "al", "ping", "k"], ["al", "w1", "pong", "k"]]}], "id": "websockets"}</script></figure></section><details class="toc-inline"><summary>On this page (17)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-websocket-protocol-and-handshake">The WebSocket Protocol and Handshake</a></li><li><a href="#frame-based-communication">Frame-Based Communication</a></li><li><a href="#full-duplex-communication">Full-Duplex Communication</a></li><li><a href="#example-simple-websocket-in-javascript-and-node-js">Example: Simple WebSocket in JavaScript and Node.js</a></li><li><a href="#subprotocols-and-extensions">Subprotocols and Extensions</a></li><li><a href="#load-balancing-and-horizontal-scaling">Load Balancing and Horizontal Scaling</a></li><li><a href="#common-use-cases">Common Use Cases</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#heartbeats-ping-pong-and-connection-stability">Heartbeats, Ping/Pong, and Connection Stability</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#comparison-with-other-real-time-techniques">Comparison with Other Real-Time Techniques</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>WebSockets introduce an event-driven, two-way communication channel between clients and servers over a single TCP connection. Unlike traditional HTTP request-response systems, where the client sends a request and waits for the server to reply, WebSockets allow both sides to send messages whenever they need to.</p>
+<p>This makes WebSockets useful for real-time applications. Instead of repeatedly asking the server, “Has anything changed?” the client can keep one connection open and receive updates immediately when something happens. This reduces the need for polling or long-polling and can lower network overhead in applications with frequent updates.</p>
+<p>WebSockets are widely used in chat applications, collaborative editing tools, live dashboards, multiplayer games, financial tickers, notifications, and IoT monitoring systems. Any application that benefits from fast, continuous, bidirectional updates may be a good candidate for WebSockets.</p>
+<p>A WebSocket connection begins as an HTTP request. The client asks the server to upgrade the connection from HTTP to WebSocket. If the server accepts, the connection switches protocols. After that, the connection remains open, and both client and server can exchange messages freely until one side closes it.</p>
+<h2 id="the-websocket-protocol-and-handshake">The WebSocket Protocol and Handshake<a class="hd-anchor" href="#the-websocket-protocol-and-handshake" aria-label="Link to this section">#</a></h2>
+<p>WebSockets rely on an HTTP-based handshake to begin communication. This handshake is important because it allows WebSockets to start through the same infrastructure used by normal web traffic, such as browsers, proxies, and servers.</p>
+<p>The connection starts as a normal HTTP request, but the client includes special headers asking the server to upgrade the protocol. If the server supports WebSockets and accepts the request, it responds with <code>101 Switching Protocols</code>. After this response, the connection is no longer treated as a normal HTTP request-response exchange.</p>
+<h3 id="http-upgrade-flow">HTTP Upgrade Flow<a class="hd-anchor" href="#http-upgrade-flow" aria-label="Link to this section">#</a></h3>
+<p>The upgrade flow moves a connection from HTTP into the WebSocket protocol.</p>
+<ol>
+<li>A client initiates an HTTP request containing headers that request an upgrade to WebSockets.</li>
+<li>The server verifies these headers, including a <code>Sec-WebSocket-Key</code> that helps confirm a legitimate request.</li>
+<li>The server responds with an HTTP <code>101 Switching Protocols</code> status code and includes a <code>Sec-WebSocket-Accept</code> header.</li>
+<li>Once the handshake completes, communication transitions into WebSocket messages.</li>
+</ol>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client (Browser/App)                              Server
+       |                                             |
+       |   1. GET /chat HTTP/1.1                     |
+       |   Host: example.com                         |
+       |   Upgrade: websocket                        |
+       |   Connection: Upgrade                       |
+       |   Sec-WebSocket-Key: &lt;key&gt;                  |
+       |--------------------------------------------&gt;|
+       |                                             |
+       |       2. HTTP/1.1 101 Switching Protocols   |
+       |          Upgrade: websocket                 |
+       |          Connection: Upgrade                |
+       |          Sec-WebSocket-Accept: &lt;serverKey&gt;  |
+       |&lt;--------------------------------------------|
+       |                                             |
+       | 3. WebSocket Connection Established         |
+       |&lt;=================  Messages  ==============&gt;|</pre></div>
+<p>Example handshake request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/chat</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>example.com
+<span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Key</span><span class="hljs-punctuation">: </span>dGhlIHNhbXBsZSBub25jZQ==
+<span class="hljs-attribute">Sec-WebSocket-Version</span><span class="hljs-punctuation">: </span>13</code></pre></div>
+<p>Example handshake response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">101</span> Switching Protocols
+<span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Accept</span><span class="hljs-punctuation">: </span>s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>WebSocket connection established.
+Client and server can now exchange messages in both directions.</pre></div>
+<p>Once the <code>101 Switching Protocols</code> response arrives, the protocol moves from HTTP to WebSockets. Communication then continues as WebSocket frames rather than normal HTTP requests and responses.</p>
+<h3 id="handshake-headers">Handshake Headers<a class="hd-anchor" href="#handshake-headers" aria-label="Link to this section">#</a></h3>
+<p>The WebSocket handshake depends on specific HTTP headers. These headers tell the server that the client wants to upgrade the connection and help verify that the request is valid.</p>
+<ul>
+<li><strong>Upgrade</strong>: Must include <code>websocket</code>.</li>
+<li><strong>Connection</strong>: Usually set to <code>Upgrade</code>.</li>
+<li><strong>Sec-WebSocket-Key</strong>: A random base64-encoded key sent by the client.</li>
+<li><strong>Sec-WebSocket-Accept</strong>: A server-generated value based on the client key and a standard GUID.</li>
+</ul>
+<p>Example request headers:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Key</span><span class="hljs-punctuation">: </span>dGhlIHNhbXBsZSBub25jZQ==
+<span class="hljs-attribute">Sec-WebSocket-Version</span><span class="hljs-punctuation">: </span>13</code></pre></div>
+<p>Example response headers:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Accept</span><span class="hljs-punctuation">: </span>s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre></div>
+<p>Example interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;upgradeRequested&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;websocket&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;accepted&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The <code>Sec-WebSocket-Key</code> and <code>Sec-WebSocket-Accept</code> headers help prove that the server understood the WebSocket handshake. They are not used as authentication credentials. Real authentication still needs cookies, tokens, sessions, or another authorization mechanism.</p>
+<h2 id="frame-based-communication">Frame-Based Communication<a class="hd-anchor" href="#frame-based-communication" aria-label="Link to this section">#</a></h2>
+<p>After the handshake completes, WebSocket communication uses frames. A frame is a structured unit of data that carries part or all of a WebSocket message. This is different from HTTP, which is organized around full requests and responses.</p>
+<p>Frames allow WebSockets to send text, binary data, and control messages efficiently. A single message may fit in one frame, or it may be split across multiple frames. This makes WebSockets flexible for both small messages and larger payloads.</p>
+<p>Client-to-server frames are masked for security reasons. Server-to-client frames are usually not masked. WebSocket frames also include metadata such as whether the frame is final, what type of data it contains, and how long the payload is.</p>
+<h3 id="types-of-frames">Types of Frames<a class="hd-anchor" href="#types-of-frames" aria-label="Link to this section">#</a></h3>
+<p>WebSocket frames can carry different kinds of data.</p>
+<ul>
+<li><strong>Text frames</strong> carry UTF-8 encoded string data. These are common for JSON messages.</li>
+<li><strong>Binary frames</strong> carry raw bytes. These are useful for images, audio, video, or compact custom formats.</li>
+<li><strong>Control frames</strong> manage the connection. Common control frames include <code>ping</code>, <code>pong</code>, and <code>close</code>.</li>
+</ul>
+<p>Example text message:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat.message&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;room&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;general&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello everyone!&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example server output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat.message&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;room&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;general&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello everyone!&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client sends a chat message as structured JSON text. The server can then broadcast the message to other connected clients in the same chat room.</p>
+<p>Example binary use case:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Binary frame contains compressed audio data for a live voice stream.</pre></div>
+<p>Example control output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Ping sent by server.
+Pong received from client.
+Connection is still healthy.</pre></div>
+<p>Control frames help keep the connection stable and allow both sides to detect when the other side has disconnected or stopped responding.</p>
+<h3 id="example-frame-layout">Example Frame Layout<a class="hd-anchor" href="#example-frame-layout" aria-label="Link to this section">#</a></h3>
+<p>A WebSocket frame contains fields that describe the payload and how it should be interpreted.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  0               1               2               3  
+  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7
+ +-+-+-+-+-------+-------------------------------+------------+
+ |F|R|R|R| Opcode|   Payload Length  | Mask Bit   |  Mask/Key |
+ |I|S|S|S|  (4)  |      (7+)         | (1 bit)    |   (0/4B)  |
+ +-+-+-+-+-------+-------------------------------+------------+
+ |                  Extended Payload Length (if needed)       |
+ +------------------------------------------------------------+
+ |                     Payload Data (if masked, XORed)        |
+ +------------------------------------------------------------+</pre></div>
+<p>Example frame interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;finalFrame&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;opcode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;masked&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello server&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In the diagram, <code>FIN</code> indicates whether this is the final frame in a message. The <code>Opcode</code> identifies the frame type, such as text, binary, close, ping, or pong. The <code>Mask Bit</code> indicates whether the payload is masked.</p>
+<p>This structure allows WebSockets to support fragmented messages, compact control signals, and efficient transmission of different data types.</p>
+<h2 id="full-duplex-communication">Full-Duplex Communication<a class="hd-anchor" href="#full-duplex-communication" aria-label="Link to this section">#</a></h2>
+<p>One of the biggest advantages of WebSockets is full-duplex communication. Full-duplex means both the client and server can send messages independently over the same connection.</p>
+<p>In traditional HTTP, the client usually initiates every exchange. The server responds only after receiving a request. With WebSockets, the server can push updates whenever something changes, without waiting for the client to ask.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+------------------+
+| Client           |  
+| (WebSocket)      |  
+| (Browser/App)    | &lt;--------------------\
++------------------+                      \
+        ^                                  \
+        |  Bi-Directional,                 \
+        |  Full-Duplex Channel             \
+        v                                  /
++------------------+                       /
+| Server           | &lt;--------------------/
+| (WebSocket Host) |
++------------------+</pre></div>
+<p>Example client message:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;typing.started&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;room&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;general&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example server message sent immediately to other clients:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user.typing&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;room&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;general&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This event-driven approach improves real-time functionality. A chat room can broadcast messages immediately. A collaborative editor can push document changes to all connected users. A dashboard can update charts as new data arrives.</p>
+<p>Because the connection stays open, WebSockets avoid the overhead of repeatedly creating new HTTP requests for every small update.</p>
+<h2 id="example-simple-websocket-in-javascript-and-node-js">Example: Simple WebSocket in JavaScript and Node.js<a class="hd-anchor" href="#example-simple-websocket-in-javascript-and-node-js" aria-label="Link to this section">#</a></h2>
+<p>The following example shows a simple WebSocket echo server. The client sends a message, and the server sends a response containing that same message.</p>
+<p>This kind of example is useful for understanding the basic WebSocket lifecycle: connect, send a message, receive a message, and close.</p>
+<h3 id="server-side-node-js">Server-Side — Node.js<a class="hd-anchor" href="#server-side-node-js" aria-label="Link to this section">#</a></h3>
+<p>Using the <code>ws</code> library, developers can create a basic WebSocket server.</p>
+<div class="blk code"><div class="blk-h"><span>js</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment">// server.js</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">WebSocket</span> = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;ws&#x27;</span>);
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>.<span class="hljs-title class_">Server</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">ws</span>) =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Client connected.&#x27;</span>);
+  
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">message</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Received:&#x27;</span>, message);
+    <span class="hljs-comment">// Echo the message back to the client</span>
+    ws.<span class="hljs-title function_">send</span>(<span class="hljs-string">`Server received: <span class="hljs-subst">${message}</span>`</span>);
+  });
+  
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Client disconnected.&#x27;</span>);
+  });
+});
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;WebSocket server running on ws://localhost:8080&#x27;</span>);</code></pre></div>
+<p>Example server startup output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>WebSocket server running on ws://localhost:8080</pre></div>
+<p>Example output when a client connects:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client connected.</pre></div>
+<p>Example output when the client sends a message:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Received: Hello WebSocket server</pre></div>
+<p>In this example, a WebSocket server is created on port <code>8080</code>. When a new client connects, the <code>connection</code> event fires. When the server receives a message, it logs the message and sends an echo response back to the same client.</p>
+<p>If the client disconnects, the <code>close</code> event fires. This lets the server clean up connection-specific resources if needed.</p>
+<h3 id="client-side-browser">Client-Side — Browser<a class="hd-anchor" href="#client-side-browser" aria-label="Link to this section">#</a></h3>
+<p>In a browser-based application, the built-in <code>WebSocket</code> object can be used to connect to the server.</p>
+<div class="blk code"><div class="blk-h"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>WebSocket Example<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;log&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;10&quot;</span> <span class="hljs-attr">cols</span>=<span class="hljs-string">&quot;50&quot;</span> <span class="hljs-attr">readonly</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;msg&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;sendBtn&quot;</span>&gt;</span>Send<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">const</span> socket = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;ws://localhost:8080&#x27;</span>);
+    <span class="hljs-keyword">const</span> logArea = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;log&#x27;</span>);
+    <span class="hljs-keyword">const</span> input = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;msg&#x27;</span>);
+    <span class="hljs-keyword">const</span> sendBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;sendBtn&#x27;</span>);
+
+    socket.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;open&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+      logArea.<span class="hljs-property">value</span> += <span class="hljs-string">&#x27;Connected to server\n&#x27;</span>;
+    });
+
+    socket.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+      logArea.<span class="hljs-property">value</span> += <span class="hljs-string">&#x27;Server says: &#x27;</span> + event.<span class="hljs-property">data</span> + <span class="hljs-string">&#x27;\n&#x27;</span>;
+    });
+
+    sendBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+      socket.<span class="hljs-title function_">send</span>(input.<span class="hljs-property">value</span>);
+      logArea.<span class="hljs-property">value</span> += <span class="hljs-string">&#x27;You sent: &#x27;</span> + input.<span class="hljs-property">value</span> + <span class="hljs-string">&#x27;\n&#x27;</span>;
+      input.<span class="hljs-property">value</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+    });
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>Example browser log after connecting:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Connected to server</pre></div>
+<p>Example browser log after sending a message:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>You sent: Hello WebSocket server
+Server says: Server received: Hello WebSocket server</pre></div>
+<p>The client establishes a connection to <code>ws://localhost:8080</code>. The <code>open</code> event runs when the connection is ready. The <code>message</code> event runs whenever the server sends data. The button sends the text input to the server using <code>socket.send()</code>.</p>
+<p>This example uses <code>ws://</code>, which is unencrypted. In production, WebSockets should generally use <code>wss://</code>, which runs over TLS.</p>
+<h2 id="subprotocols-and-extensions">Subprotocols and Extensions<a class="hd-anchor" href="#subprotocols-and-extensions" aria-label="Link to this section">#</a></h2>
+<p>The WebSocket specification allows clients and servers to agree on subprotocols during the handshake. A subprotocol defines the message format or application-level rules used over the WebSocket connection.</p>
+<p>For example, a WebSocket connection might use STOMP for messaging, GraphQL subscriptions, or a custom protocol designed for a specific application. This helps both sides understand how messages should be structured and interpreted.</p>
+<p>Example client request with subprotocols:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/socket</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>example.com
+<span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Key</span><span class="hljs-punctuation">: </span>abc123==
+<span class="hljs-attribute">Sec-WebSocket-Protocol</span><span class="hljs-punctuation">: </span>chat.v1, chat.v2</code></pre></div>
+<p>Example server response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">101</span> Switching Protocols
+<span class="hljs-attribute">Upgrade</span><span class="hljs-punctuation">: </span>websocket
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>Upgrade
+<span class="hljs-attribute">Sec-WebSocket-Protocol</span><span class="hljs-punctuation">: </span>chat.v2</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;selectedSubprotocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat.v2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;connection upgraded&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Extensions can also modify WebSocket behavior. A common extension is <code>permessage-deflate</code>, which compresses messages to reduce bandwidth usage.</p>
+<p>Example extension header:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Sec-WebSocket-Extensions</span><span class="hljs-punctuation">: </span>permessage-deflate</code></pre></div>
+<p>Compression can help when messages are large or frequent, but it also adds CPU overhead. Teams should test whether compression improves performance for their specific workload.</p>
+<h2 id="load-balancing-and-horizontal-scaling">Load Balancing and Horizontal Scaling<a class="hd-anchor" href="#load-balancing-and-horizontal-scaling" aria-label="Link to this section">#</a></h2>
+<p>Large-scale WebSocket deployments often place a load balancer or reverse proxy in front of multiple WebSocket server instances. This allows traffic to be distributed across several servers instead of relying on one machine.</p>
+<p>However, WebSockets are different from short HTTP requests because connections stay open for a long time. A server may need to remember which users are connected and which rooms or topics they have subscribed to. This can complicate scaling.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>        Clients
+           |
+           v
++---------------------+
+|   Load Balancer     |
++----------+----------+
+           |
+  +--------+--------+
+  |        |        |
+  v        v        v
+Server 1 Server 2 Server 3</pre></div>
+<p>Example connection distribution:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;server1Connections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;server2Connections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">11850</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;server3Connections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12110</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Sticky sessions or consistent hashing may be needed so messages from the same client continue reaching the correct server. Another approach is to use a shared message broker, such as Redis Pub/Sub, Kafka, or NATS, so any server can publish events to clients connected elsewhere.</p>
+<p>One simple concurrency formula is:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Max_Connections = (Memory_Per_Server / Connection_Overhead) * Number_of_Servers</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Memory_Per_Server = 8 GB
+Connection_Overhead = 64 KB
+Number_of_Servers = 4
+
+Max_Connections = (8 GB / 64 KB) * 4
+Max_Connections ≈ 524,288 connections</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated maximum connections: about 524,288 across 4 servers</pre></div>
+<p>This is only a simplified estimate. Real limits also depend on CPU usage, network bandwidth, operating system limits, TLS overhead, message frequency, garbage collection, and application memory usage.</p>
+<h2 id="common-use-cases">Common Use Cases<a class="hd-anchor" href="#common-use-cases" aria-label="Link to this section">#</a></h2>
+<p>WebSockets are useful when applications need low-latency updates or continuous communication. They are especially helpful when both the client and server need to send messages independently.</p>
+<p>Common use cases include:</p>
+<ul>
+<li>Collaborative editing, such as live documents or shared code editors.</li>
+<li>Gaming dashboards and multiplayer game updates.</li>
+<li>Financial tickers and dashboards with rapidly changing data.</li>
+<li>Chat and messaging applications that need immediate message delivery.</li>
+<li>IoT monitoring or remote control systems where devices push events to a central console.</li>
+</ul>
+<p>Example chat event:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat.message&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;roomId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;room-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;from&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Are we ready to start?&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example dashboard event:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;metric.update&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metric&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cpu_usage&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">72.4</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;unit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;%&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example IoT event:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sensor.reading&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;deviceId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sensor-9&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;temperature&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">21.8</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;humidity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">44</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>These examples show why WebSockets are useful for real-time systems. The server can push the latest data as soon as it becomes available.</p>
+<h2 id="security-considerations">Security Considerations<a class="hd-anchor" href="#security-considerations" aria-label="Link to this section">#</a></h2>
+<p>WebSockets should generally use <code>wss://</code> in production. <code>wss://</code> means WebSocket Secure, which uses TLS in the same way HTTPS protects HTTP traffic. This protects messages from being read or modified in transit.</p>
+<p>Authentication and authorization are also important. The server should verify who is connecting and what that client is allowed to access. This can be done with cookies, session IDs, bearer tokens, or signed connection parameters.</p>
+<p>Important security practices include:</p>
+<ul>
+<li>Authenticating the handshake with existing cookies or tokens.</li>
+<li>Validating the <code>Origin</code> header to reduce cross-site abuse.</li>
+<li>Checking authorization before subscribing users to rooms or channels.</li>
+<li>Handling abrupt disconnections and cleaning up connection state.</li>
+<li>Limiting message size and message rate to prevent abuse.</li>
+</ul>
+<p>Example authenticated connection message:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;authenticate&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJhbGciOiJIUzI1NiIs...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example success output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;auth.success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user-123&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example failed authentication output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;auth.error&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Invalid or expired token&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Authentication should happen before the server allows access to private channels or sensitive data. A connected socket should not automatically mean the user is authorized to receive all messages.</p>
+<h2 id="heartbeats-ping-pong-and-connection-stability">Heartbeats, Ping/Pong, and Connection Stability<a class="hd-anchor" href="#heartbeats-ping-pong-and-connection-stability" aria-label="Link to this section">#</a></h2>
+<p>WebSocket connections can remain open for long periods, but networks are not always stable. A user might close a laptop, lose mobile connectivity, move between networks, or disconnect unexpectedly. Servers need a way to detect stale or dead connections.</p>
+<p>The WebSocket protocol includes <code>ping</code> and <code>pong</code> control frames. One endpoint can send a ping, and the other endpoint should reply with a pong. If no pong is received within a configured time, the connection may be considered unhealthy and closed.</p>
+<p>Example heartbeat flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Server → Client: ping
+Client → Server: pong
+Server: connection is healthy</pre></div>
+<p>Example failed heartbeat:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Server → Client: ping
+No pong received within timeout
+Server closes connection</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;connectionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;conn-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;heartbeat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;failed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;connection_closed&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Heartbeats help servers avoid keeping dead connections in memory. They also help clients detect when they need to reconnect.</p>
+<p>Client applications should usually handle reconnects gracefully. For example, a chat app might reconnect automatically and resubscribe to the current room after the connection is restored.</p>
+<h2 id="best-practices">Best Practices<a class="hd-anchor" href="#best-practices" aria-label="Link to this section">#</a></h2>
+<p>WebSockets can scale well, but they require careful operational design because each connection consumes server resources. Unlike short HTTP requests, WebSocket connections may stay open for minutes, hours, or longer.</p>
+<p>Useful practices include:</p>
+<ul>
+<li>Gracefully handle dropped connections by listening for the <code>close</code> event and reconnecting when appropriate.</li>
+<li>Use subprotocols or custom message formats so both sides clearly understand message structure.</li>
+<li>Implement rate limiting and message-size limits to reduce flooding attacks.</li>
+<li>Monitor connection counts, memory usage, CPU usage, message throughput, and disconnect rates.</li>
+<li>Ensure load balancers and reverse proxies support the <code>Upgrade</code> header correctly.</li>
+<li>Use <code>wss://</code> in production to protect traffic with TLS.</li>
+</ul>
+<p>Example structured message format:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order.updated&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;req-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;shipped&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example monitoring output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;activeConnections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">48250</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;messagesPerSecond&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9200</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;averageMessageSizeBytes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">340</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;disconnectRatePerMinute&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">120</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;memoryUsage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;68%&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Structured messages make client and server code easier to maintain. Monitoring helps teams detect overload, connection leaks, message floods, or unstable network behavior.</p>
+<h2 id="comparison-with-other-real-time-techniques">Comparison with Other Real-Time Techniques<a class="hd-anchor" href="#comparison-with-other-real-time-techniques" aria-label="Link to this section">#</a></h2>
+<p>Before WebSockets became common, developers often used short-polling or long-polling to simulate real-time behavior. These techniques still work, but they can create extra overhead because they rely on repeated HTTP requests.</p>
+<p>Server-Sent Events, or SSE, provide another option. SSE allows the server to push updates to the browser over a long-lived HTTP connection. However, SSE is one-way: the server can send data to the client, but the client must use normal HTTP requests to send data back.</p>
+<div class="tbl"><table><thead><tr>
+<th>Technique</th>
+<th>Direction</th>
+<th>Connection Style</th>
+<th>Typical Use Case</th>
+</tr>
+</thead><tbody><tr>
+<td>Short polling</td>
+<td>Client repeatedly asks server</td>
+<td>Many HTTP requests</td>
+<td>Simple periodic updates</td>
+</tr>
+<tr>
+<td>Long polling</td>
+<td>Client waits for server response</td>
+<td>Repeated long HTTP requests</td>
+<td>Basic near-real-time updates</td>
+</tr>
+<tr>
+<td>Server-Sent Events</td>
+<td>Server to client</td>
+<td>Long-lived HTTP connection</td>
+<td>Notifications, feeds, dashboards</td>
+</tr>
+<tr>
+<td>WebSockets</td>
+<td>Client and server both directions</td>
+<td>Long-lived TCP connection</td>
+<td>Chat, games, collaboration, live systems</td>
+</tr>
+</tbody></table></div>
+<p>Example short-polling flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client: Any updates?
+Server: No
+Client: Any updates?
+Server: Yes, here is one update</pre></div>
+<p>Example WebSocket flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Connection stays open
+Server sends update immediately when it happens
+Client can also send messages at any time</pre></div>
+<p>WebSockets stand out because they provide bidirectional, full-duplex communication. This makes them flexible and efficient for real-time interactions where both client and server need to send messages frequently.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Discord</div><h3>Gateway connections for real-time chat</h3><p>Discord clients keep a persistent WebSocket to Discord's <b>Gateway</b>, which pushes messages, typing indicators and presence updates. The protocol includes heartbeats so both sides detect dead connections, and the ability to <b>resume</b> a session after a brief disconnect and replay missed events instead of reloading everything.</p><p class="takeaway"><b>Takeaway:</b> Long-lived connections need heartbeats and a resume protocol, because networks drop connections constantly.</p></div><div class="case"><div class="lab">Figma</div><h3>Multiplayer editing over WebSockets</h3><p>Figma's multiplayer editing sends small property changes over WebSockets to a server that holds the authoritative copy of each document and rebroadcasts changes to every collaborator. Their engineering blog describes a design where the server resolves conflicts per property, so last-writer-wins at a fine granularity works without heavier algorithms.</p><p class="takeaway"><b>Takeaway:</b> A central authority plus small, granular updates keeps real-time collaboration simple.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-web-sockets">All interview questions →</a></p><div class="iq" data-iq="web-sockets:i0" data-topic="web-sockets" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">WebSockets</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How does a WebSocket connection start?</p>
+<textarea id="ans-web-sockets-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The client sends a normal HTTP/1.1 request with <code>Upgrade: websocket</code>, <code>Connection: Upgrade</code> and a random <code>Sec-WebSocket-Key</code>. The server replies <b>101 Switching Protocols</b> with <code>Sec-WebSocket-Accept</code> (a hash of the key). From then on the same TCP connection carries WebSocket frames in both directions.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-sockets:i1" data-topic="web-sockets" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">WebSockets</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">When would you not use WebSockets?</p>
+<textarea id="ans-web-sockets-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>When updates are rare (polling or webhooks are simpler), when data only flows server → client (SSE is lighter and reconnects automatically), when responses should be cacheable or go through standard HTTP tooling, or for plain request-response APIs. WebSockets add stateful connections that complicate load balancing, deploys and scaling.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-sockets:i2" data-topic="web-sockets" data-sec="02" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">WebSockets</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you authenticate WebSocket connections?</p>
+<textarea id="ans-web-sockets-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Authenticate during the handshake: send a session cookie (same-site) or a short-lived token in a query parameter or the first message, since browsers can't set custom headers on the WebSocket constructor. Validate the <code>Origin</code> header to stop cross-site WebSocket hijacking, use <code>wss://</code>, re-check authorisation per action (joining a room), and close connections when tokens expire.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-sockets:i3" data-topic="web-sockets" data-sec="02" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">WebSockets</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Design the backend for a live sports-score feed pushed to a million browsers.</p>
+<textarea id="ans-web-sockets-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Edge connection servers (or a managed service) terminate WebSockets/SSE on many nodes tuned for high connection counts. Score updates are published once into a fan-out layer (Kafka or Redis pub/sub) partitioned by match; each connection server subscribes to the matches its clients watch and pushes locally. Make messages small and idempotent with sequence numbers so clients can detect gaps and refetch a snapshot over HTTP. Use backoff with jitter for reconnects to avoid stampedes after an outage, and consider SSE since the flow is one-way.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-02" data-proj="sec-02" data-steps="10" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><div class="proj-h"><div><div class="lab">Network Communications · practice project</div><h3>Observe a real-time API: WebSockets, health checks and Prometheus metrics</h3><p class="stack">Node.js · Express · ws · prom-client · Prometheus · Grafana (Docker Compose)</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A small live-chat service you instrument properly: request metrics, connection gauges, latency histograms, a dashboard and one useful alert.</p><a class="btn-s solid" href="projects.html#proj-sec-02">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="web-sockets"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="1"><p class="qt">1. Which status code completes the WebSocket handshake?</p><div class="opts"><button type="button">204 No Content</button><button type="button">101 Switching Protocols</button><button type="button">302 Found</button><button type="button">200 OK</button></div><div class="why" hidden>The server agrees to switch from HTTP to the WebSocket protocol.</div></div><div class="qq" data-a="3"><p class="qt">2. Why do horizontally scaled WebSocket servers need something like Redis pub/sub?</p><div class="opts"><button type="button">To compress frames</button><button type="button">To store passwords</button><button type="button">To do TLS</button><button type="button">So a message received on one server reaches clients connected to others</button></div><div class="why" hidden>Each client is tied to one server; a shared bus fans messages out.</div></div><div class="qq" data-a="2"><p class="qt">3. Which tool only streams server → client?</p><div class="opts"><button type="button">WebSockets</button><button type="button">TCP</button><button type="button">Server-Sent Events</button><button type="button">gRPC bidirectional</button></div><div class="why" hidden>SSE is one-way, simpler, and runs over plain HTTP.</div></div></section><section class="mynotes" id="my-notes" data-notes="web-sockets">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="web-sockets">Add to my review deck</button><a class="btn-s" href="review.html#practice-web-sockets">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-web-sockets" class="visually-hidden">My notes for WebSockets</label><textarea id="note-web-sockets" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="http-protocol.html"><div class="dir">← Previous</div><div class="nm">HTTP Protocol</div></a><a class="next" href="metrics-and-analysis.html"><div class="dir">Next →</div><div class="nm">Metrics and Analysis</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a><a class="chip" href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-02">5 Network Communications examples</a>. Ready to test yourself? <a href="test-02.html">Take the Network Communications section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-websocket-protocol-and-handshake">The WebSocket Protocol and Handshake</a></li><li><a href="#frame-based-communication">Frame-Based Communication</a></li><li><a href="#full-duplex-communication">Full-Duplex Communication</a></li><li><a href="#example-simple-websocket-in-javascript-and-node-js">Example: Simple WebSocket in JavaScript and Node.js</a></li><li><a href="#subprotocols-and-extensions">Subprotocols and Extensions</a></li><li><a href="#load-balancing-and-horizontal-scaling">Load Balancing and Horizontal Scaling</a></li><li><a href="#common-use-cases">Common Use Cases</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#heartbeats-ping-pong-and-connection-stability">Heartbeats, Ping/Pong, and Connection Stability</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#comparison-with-other-real-time-techniques">Comparison with Other Real-Time Techniques</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

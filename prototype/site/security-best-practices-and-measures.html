@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Best Practices · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="security-best-practices-and-measures" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#B0127A;--sc-bg:#FBE4F2"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details open style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures" class="cur" aria-current="page"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-08" class="sec-pill">08 · Security</a><span>/</span><span>Topic 4 of 8</span></nav><h1 class="title">Security Best Practices</h1><p class="desc">Industry security standards and measures</p><div class="meta"><span><b>14</b> min read</span><span><b>8</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Security works in layers: network (firewalls, private subnets, SSH hardening), application (input validation, secure headers, dependency updates), data (encryption at rest and in transit, backups), access control (least privilege, MFA), plus monitoring, patching and a rehearsed incident response plan. No single control is enough; each layer catches what others miss.</p><p class="ana"><b>Think of it like</b>A castle: moat, walls, gates, guards and a vault. An attacker has to beat all of them, not just one.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Defense in depth: assume any one layer can fail.</span></li><li><span>Least privilege for users, services and API keys.</span></li><li><span>Encrypt in transit (TLS) and at rest; test backup restores, not just backups.</span></li><li><span>Log security events centrally and have an incident response playbook.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Defence in depth</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Defence in depth", "n": [["u", "Request", 62, 185, "user", 100], ["w", "TLS + WAF", 170, 60, "proxy", 100], ["au", "AuthN/Z", 280, 185, "api", 100], ["v", "Validation", 390, 60, "api", 100], ["db", "DB · least priv.", 492, 185, "db", 110]], "s": [{"c": "A request passes several independent layers.", "m": [["u", "w", "request"]]}, {"c": "TLS and a web application firewall filter obvious attacks.", "m": [["w", "au", "clean", "g"]]}, {"c": "Authentication and authorization on every request.", "m": [["au", "v", "user 42, role=user", "g"]]}, {"c": "Input validation, then a database user with only the rights it needs.", "m": [["v", "db", "parameterised", "g"]]}, {"c": "If one layer fails, the next still stops the attack, and logs record it.", "x": ["w"], "m": [["u", "au", "exploit", "b"], ["au", "u", "403", "w"]]}], "id": "securitybestpracticesand"}</script></figure></section><details class="toc-inline"><summary>On this page (14)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#network-security">Network Security</a></li><li><a href="#application-security">Application Security</a></li><li><a href="#data-security">Data Security</a></li><li><a href="#access-control">Access Control</a></li><li><a href="#monitoring-and-logging">Monitoring and Logging</a></li><li><a href="#patch-management-and-hardening">Patch Management and Hardening</a></li><li><a href="#incident-response-and-recovery">Incident Response and Recovery</a></li><li><a href="#additional-best-practices">Additional Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Security is a multi-layered concern involving networks, systems, applications, data, users, and operational processes. A single misconfiguration, weak password, missing patch, exposed secret, or insecure dependency can give attackers a path into a system.</p>
+<p>Good security is built through <strong>defense in depth</strong>. This means using multiple layers of protection so that if one control fails, another control can still reduce the damage. Firewalls, secure coding, encryption, access control, monitoring, patching, backups, and incident response all work together.</p>
+<p>Security should also be treated as an ongoing process. Systems change, dependencies age, attackers adapt, and new vulnerabilities are discovered. Best practices must be reviewed, tested, and improved over time.</p>
+<h2 id="network-security">Network Security<a class="hd-anchor" href="#network-security" aria-label="Link to this section">#</a></h2>
+<p>Network security protects communication paths, servers, databases, and internal systems from unauthorized access. It controls which systems can talk to each other and which traffic is allowed into or out of the environment.</p>
+<p>A secure network design reduces the attack surface. Public-facing systems should be separated from sensitive internal systems, and access should be restricted by default.</p>
+<h3 id="segregate-and-secure-network-zones">Segregate and Secure Network Zones<a class="hd-anchor" href="#segregate-and-secure-network-zones" aria-label="Link to this section">#</a></h3>
+<p>An important principle is to separate public-facing services from sensitive backend systems. For example, web servers may sit in a DMZ, while databases remain in a private internal network.</p>
+<p>A DMZ, or demilitarized zone, is a network area exposed to controlled inbound traffic. It allows public services to be reachable without exposing the entire internal network.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>      Internet
+          |
+          | Inbound Traffic
+          v
+   +---------------+       +------------------+
+   |    Firewall   |------&gt;|   DMZ Network    |
+   | Edge Device   |       |   Web Servers    |
+   +---------------+       +--------+---------+
+                                    |
+                                    | Restricted
+                                    v
+                           +--------------------+
+                           | Internal Network   |
+                           | DB Servers, etc.   |
+                           +--------------------+</pre></div>
+<p>Example firewall policy:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Allow Internet → Web Servers on TCP 443
+Allow Web Servers → Database on TCP 5432
+Deny Internet → Database
+Deny all other inbound traffic by default</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;internetToWeb&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;allowed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;internetToDatabase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;webToDatabase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;allowed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;defaultPolicy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;deny&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Firewalls should allow only necessary ports and protocols. A web server may need HTTPS from the internet, but the database should usually accept connections only from application servers.</p>
+<p>Zero Trust and micro-segmentation extend this idea further. Instead of assuming internal traffic is safe, every connection is authenticated, authorized, and monitored.</p>
+<h3 id="use-secure-protocols">Use Secure Protocols<a class="hd-anchor" href="#use-secure-protocols" aria-label="Link to this section">#</a></h3>
+<p>Insecure protocols should be disabled. Older protocols may send credentials or data in plaintext, making them vulnerable to interception.</p>
+<p>Avoid protocols such as Telnet, plain FTP, and old SSL versions. Prefer SSH, SFTP, HTTPS, and modern TLS.</p>
+<p>Example SSH hardening configuration:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment"># /etc/ssh/sshd_config</span>
+
+Protocol 2
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication <span class="hljs-built_in">yes</span>
+AllowUsers user1 user2</code></pre></div>
+<p>Example command to apply changes:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">sudo systemctl restart sshd</code></pre></div>
+<p>Example expected result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;rootLogin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;disabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;passwordLogin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;disabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;publicKeyLogin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;allowedUsers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;user1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;user2&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Disabling password-based SSH reduces the risk of brute-force login attacks. Restricting allowed users reduces the number of accounts attackers can target.</p>
+<h3 id="intrusion-detection-and-prevention-systems">Intrusion Detection and Prevention Systems<a class="hd-anchor" href="#intrusion-detection-and-prevention-systems" aria-label="Link to this section">#</a></h3>
+<p>Intrusion Detection Systems, or IDS, monitor traffic and alert on suspicious patterns. Intrusion Prevention Systems, or IPS, can actively block or drop traffic that appears malicious.</p>
+<p>Tools such as Snort and Suricata can inspect packets, detect known attack signatures, and identify unusual network behavior.</p>
+<p>Example IDS alert:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;alert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Possible SQL injection attempt&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sourceIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.50&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;destination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;web-server-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>IDS and IPS tools are not replacements for secure application design, but they provide another detection layer. They are useful for spotting attacks that bypass basic firewall rules.</p>
+<h2 id="application-security">Application Security<a class="hd-anchor" href="#application-security" aria-label="Link to this section">#</a></h2>
+<p>Application security focuses on preventing vulnerabilities in the software itself. Since applications process user input, enforce business rules, and access databases, insecure code can create serious risks.</p>
+<p>Common application vulnerabilities include injection attacks, cross-site scripting, broken access control, insecure session handling, unsafe file uploads, and insecure deserialization.</p>
+<h3 id="secure-coding-practices">Secure Coding Practices<a class="hd-anchor" href="#secure-coding-practices" aria-label="Link to this section">#</a></h3>
+<p>Secure coding starts with treating all external input as untrusted. User input, headers, cookies, uploaded files, API payloads, query parameters, and third-party webhook data should all be validated before use.</p>
+<p>Important practices include:</p>
+<ul>
+<li><strong>Input Validation</strong>: Check type, length, format, and allowed values.</li>
+<li><strong>Parameterized Queries</strong>: Prevent SQL injection by separating query logic from user input.</li>
+<li><strong>Output Encoding</strong>: Prevent XSS by safely encoding data before rendering it into HTML, JavaScript, or URLs.</li>
+<li><strong>Safe Error Handling</strong>: Return generic errors to users while logging detailed errors internally.</li>
+</ul>
+<p>Example safe SQL query in Python:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">cursor.execute(
+    <span class="hljs-string">&quot;SELECT * FROM users WHERE username = %s&quot;</span>,
+    (user_input,)
+)</code></pre></div>
+<p>Unsafe string concatenation:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">cursor.execute(
+    <span class="hljs-string">&quot;SELECT * FROM users WHERE username = &#x27;&quot;</span> + user_input + <span class="hljs-string">&quot;&#x27;&quot;</span>
+)</code></pre></div>
+<p>Example malicious input:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>' OR '1'='1</pre></div>
+<p>Example safe output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rejected&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;input treated as data, not executable SQL&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Parameterized queries prevent user input from changing the structure of the SQL command.</p>
+<h3 id="secure-session-management">Secure Session Management<a class="hd-anchor" href="#secure-session-management" aria-label="Link to this section">#</a></h3>
+<p>Sessions identify users across requests. If session handling is weak, attackers may hijack accounts or impersonate users.</p>
+<p>Session cookies should be protected with secure attributes:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Set-Cookie</span><span class="hljs-punctuation">: </span>SESSION_ID=abc123456; HttpOnly; Secure; SameSite=Strict</code></pre></div>
+<p>These attributes help protect the cookie:</p>
+<ul>
+<li><code>HttpOnly</code> prevents JavaScript from reading the cookie.</li>
+<li><code>Secure</code> sends the cookie only over HTTPS.</li>
+<li><code>SameSite=Strict</code> reduces cross-site request risks.</li>
+</ul>
+<p>Example session security output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;httpOnly&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;secure&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sameSite&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Strict&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sessionRotation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Session tokens should be random, long enough, and rotated after login or privilege changes. Sensitive applications should use short idle timeouts and require re-authentication for high-risk actions.</p>
+<h3 id="content-security-policies">Content Security Policies<a class="hd-anchor" href="#content-security-policies" aria-label="Link to this section">#</a></h3>
+<p>Content Security Policy, or CSP, restricts which sources can load scripts, images, frames, styles, and other resources. It is especially useful for reducing the impact of cross-site scripting attacks.</p>
+<p>Example Nginx CSP header:</p>
+<div class="blk code"><div class="blk-h"><span>nginx</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">add_header</span> Content-Security-Policy <span class="hljs-string">&quot;default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;;&quot;</span>;</code></pre></div>
+<p>Example policy effect:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;defaultSource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;self&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;externalScripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;plugins&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If an attacker injects a script from an unapproved domain, the browser can block it. CSP should be tested carefully because strict policies can break legitimate resources if they are not included.</p>
+<h2 id="data-security">Data Security<a class="hd-anchor" href="#data-security" aria-label="Link to this section">#</a></h2>
+<p>Data security protects information from unauthorized access, modification, or disclosure. It includes encryption, access control, retention policies, backups, masking, and safe handling of sensitive records.</p>
+<p>Sensitive data may include passwords, personal information, payment details, health information, business secrets, private messages, tokens, and credentials.</p>
+<h3 id="encryption-at-rest">Encryption at Rest<a class="hd-anchor" href="#encryption-at-rest" aria-label="Link to this section">#</a></h3>
+<p>Encryption at rest protects stored data. This includes databases, disk volumes, backups, object storage, and file systems.</p>
+<p>If an attacker gains access to raw storage, encryption helps prevent them from reading the data without the key.</p>
+<p>Examples include:</p>
+<ul>
+<li>Database-level encryption.</li>
+<li>Disk encryption such as LUKS.</li>
+<li>Cloud-managed storage encryption.</li>
+<li>Application-level encryption for especially sensitive fields.</li>
+</ul>
+<p>Example encrypted storage status:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;databaseEncryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;backupEncryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;diskEncryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Passwords should not be encrypted for later recovery. They should be hashed with a strong password-hashing algorithm such as Argon2, bcrypt, or PBKDF2.</p>
+<h3 id="encryption-in-transit">Encryption in Transit<a class="hd-anchor" href="#encryption-in-transit" aria-label="Link to this section">#</a></h3>
+<p>Encryption in transit protects data while it moves over a network. TLS should be used for client-server communication and, where possible, internal service-to-service communication.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+------------------+     TLS/HTTPS     +---------------------+
+|  Client Browser  | &lt;---------------&gt; |  Web Server HTTPS   |
++------------------+                   +---------------------+</pre></div>
+<p>Example HTTPS response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Strict-Transport-Security</span><span class="hljs-punctuation">: </span>max-age=31536000; includeSubDomains</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;tls&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;hsts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;weakProtocols&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;disabled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Servers should prefer TLS 1.2 or TLS 1.3 and disable SSLv2, SSLv3, TLS 1.0, and TLS 1.1 unless there is a strict legacy requirement.</p>
+<h3 id="key-management">Key Management<a class="hd-anchor" href="#key-management" aria-label="Link to this section">#</a></h3>
+<p>Encryption is only as secure as the keys protecting it. Private keys, signing keys, database encryption keys, and API secrets should be stored and managed carefully.</p>
+<p>Good key management includes:</p>
+<ul>
+<li>Storing keys in secure systems such as KMS, HSMs, or secrets managers.</li>
+<li>Restricting access to keys.</li>
+<li>Rotating keys periodically.</li>
+<li>Revoking keys if compromised.</li>
+<li>Auditing key usage.</li>
+</ul>
+<p>Example key access log:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;principal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;payment-service&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;prod/payment-encryption-key&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;decrypt&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;result&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;allowed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Keys should not be hardcoded in source code, stored in public repositories, printed in logs, or embedded into container images.</p>
+<h2 id="access-control">Access Control<a class="hd-anchor" href="#access-control" aria-label="Link to this section">#</a></h2>
+<p>Access control determines who or what is allowed to access resources. This includes users, services, applications, administrators, CI/CD systems, and third-party integrations.</p>
+<p>Access control should be enforced on the server side. Frontend checks can improve user experience, but they cannot protect data by themselves.</p>
+<h3 id="principle-of-least-privilege">Principle of Least Privilege<a class="hd-anchor" href="#principle-of-least-privilege" aria-label="Link to this section">#</a></h3>
+<p>The Principle of Least Privilege means every user, service, or process should receive only the permissions needed to perform its job.</p>
+<p>Examples:</p>
+<ul>
+<li>A reporting database user gets read-only access.</li>
+<li>A web application account can access only the required schema.</li>
+<li>A service account can read only the secrets it needs.</li>
+<li>An administrator uses elevated privileges only when needed.</li>
+</ul>
+<p>Example permission model:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reporting-service&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databasePermissions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;SELECT&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;writeAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;adminAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Least privilege limits damage if an account, token, or service is compromised.</p>
+<h3 id="role-based-access-control">Role-Based Access Control<a class="hd-anchor" href="#role-based-access-control" aria-label="Link to this section">#</a></h3>
+<p>Role-Based Access Control, or RBAC, assigns permissions to roles and then assigns users to those roles. This makes access easier to manage as people join, change teams, or leave.</p>
+<p>Example PostgreSQL RBAC:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment">-- Create a read-only role</span>
+<span class="hljs-keyword">CREATE</span> ROLE read_only;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> <span class="hljs-keyword">ALL</span> TABLES <span class="hljs-keyword">IN</span> SCHEMA public <span class="hljs-keyword">TO</span> read_only;
+
+<span class="hljs-comment">-- Assign user to read_only role</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> reporter <span class="hljs-keyword">WITH</span> PASSWORD <span class="hljs-string">&#x27;secret&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> read_only <span class="hljs-keyword">TO</span> reporter;</code></pre></div>
+<p>Example access result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reporter&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;read_only&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;canSelect&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;canUpdate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;canDelete&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>RBAC reduces the need to manage permissions one user at a time. For more complex systems, attribute-based access control may also be used.</p>
+<h3 id="multi-factor-authentication">Multi-Factor Authentication<a class="hd-anchor" href="#multi-factor-authentication" aria-label="Link to this section">#</a></h3>
+<p>Multi-factor authentication, or MFA, requires users to provide more than one proof of identity. For example, a password plus a TOTP code, push approval, or hardware security key.</p>
+<p>MFA reduces the risk of account takeover if a password is stolen.</p>
+<p>Example login flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>User enters password.
+System verifies password.
+System requests second factor.
+User provides TOTP or hardware key confirmation.
+Access is granted.</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;passwordValid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mfaRequired&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mfaVerified&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;loginStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>MFA should be required for administrators, production access, cloud consoles, CI/CD systems, and sensitive business applications.</p>
+<h2 id="monitoring-and-logging">Monitoring and Logging<a class="hd-anchor" href="#monitoring-and-logging" aria-label="Link to this section">#</a></h2>
+<p>Monitoring and logging help teams detect attacks, investigate incidents, and understand system behavior. Without logs, it is difficult to know what happened during a security event.</p>
+<p>Good logging should capture important events without exposing sensitive data. Logs should be centralized, protected, searchable, and retained according to policy.</p>
+<h3 id="centralized-log-collection">Centralized Log Collection<a class="hd-anchor" href="#centralized-log-collection" aria-label="Link to this section">#</a></h3>
+<p>Centralized log collection aggregates logs from many systems into one platform. This makes it easier to correlate events across web servers, databases, firewalls, identity systems, and applications.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+----------------+  +----------------+   +-----------------+
+| Web Servers    |  | DB Servers     |   | Firewalls/IDPS  |
+| logs           |  | logs           |   | logs            |
++--------+-------+  +--------+-------+   +--------+--------+
+         |                  |                     |
+         | Syslog/Beat      | Syslog/Beat         |
+         v                  v                     v
+       +-------------------------------+
+       |    Central Log Collector      |
+       | Elasticsearch, Splunk, etc.   |
+       +-------------------------------+</pre></div>
+<p>Example centralized log entry:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;auth-api&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;event&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;failed_login&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice@example.com&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sourceIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.50&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Centralized logs help identify patterns that may not be obvious from one server alone.</p>
+<h3 id="alerting-and-anomaly-detection">Alerting and Anomaly Detection<a class="hd-anchor" href="#alerting-and-anomaly-detection" aria-label="Link to this section">#</a></h3>
+<p>Alerts notify teams when suspicious or abnormal behavior occurs. This may include large data exports, unusual login locations, repeated failed logins, sudden traffic spikes, high error rates, or access outside normal hours.</p>
+<p>Example alert rule:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Trigger alert if:
+failed_login_count &gt; 20 for same user within 5 minutes</pre></div>
+<p>Example alert output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;alert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Possible brute-force attack&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice@example.com&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;failedAttempts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">28</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timeWindow&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Anomaly detection can also compare behavior against baselines. For example, a user downloading 10 GB of data at 3 AM may be unusual if they normally access only a few records during business hours.</p>
+<h3 id="audit-trails">Audit Trails<a class="hd-anchor" href="#audit-trails" aria-label="Link to this section">#</a></h3>
+<p>Audit trails record important user and system actions. They are especially important for administrative actions, financial changes, permission updates, data exports, and security-sensitive operations.</p>
+<p>A good audit log includes timestamp, user identity, source IP, action, resource, result, and any changed values.</p>
+<p>Example audit entry:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:05:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;actor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;admin-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;grant_role&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;targetUser&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user-456&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;billing_admin&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sourceIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;198.51.100.20&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;result&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Audit logs should be protected from tampering. Append-only storage, restricted permissions, and cryptographic integrity checks can help preserve trust in the records.</p>
+<h2 id="patch-management-and-hardening">Patch Management and Hardening<a class="hd-anchor" href="#patch-management-and-hardening" aria-label="Link to this section">#</a></h2>
+<p>Patch management and hardening reduce the number of known weaknesses in systems. Attackers often exploit vulnerabilities that already have public fixes, so staying current is one of the most effective defenses.</p>
+<h3 id="regular-updates">Regular Updates<a class="hd-anchor" href="#regular-updates" aria-label="Link to this section">#</a></h3>
+<p>Operating systems, applications, libraries, containers, and firmware should be kept up to date. Teams should subscribe to vendor security advisories and use automated patch management where possible.</p>
+<p>Example Ubuntu update:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">sudo apt-get update
+sudo apt-get upgrade</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>15 packages upgraded
+0 newly installed
+Security updates applied successfully</pre></div>
+<p>Patches should be tested before production rollout when possible, especially for critical systems. Emergency security patches may require faster deployment.</p>
+<h3 id="system-hardening">System Hardening<a class="hd-anchor" href="#system-hardening" aria-label="Link to this section">#</a></h3>
+<p>System hardening removes unnecessary services, closes unused ports, disables default accounts, restricts permissions, and applies secure configuration baselines.</p>
+<p>Example firewall rules:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+iptables -A INPUT -j DROP</code></pre></div>
+<p>Example result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;allowedInboundPorts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">22</span><span class="hljs-punctuation">,</span> <span class="hljs-number">443</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;defaultInboundPolicy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;drop&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This allows SSH and HTTPS while dropping other inbound traffic. In production, SSH may be further restricted to a VPN, bastion host, or trusted IP range.</p>
+<p>Tools such as CIS Benchmarks, OpenSCAP, and cloud security posture tools can guide hardening work.</p>
+<h3 id="secure-configuration-baselines">Secure Configuration Baselines<a class="hd-anchor" href="#secure-configuration-baselines" aria-label="Link to this section">#</a></h3>
+<p>Secure baselines define standard settings for servers, containers, cloud accounts, databases, and network devices. They make security consistent across environments.</p>
+<p>Automation tools such as Ansible, Chef, Puppet, Terraform, and cloud policy engines can enforce these baselines.</p>
+<p>Example baseline output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;sshRootLogin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;disabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;firewall&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;diskEncryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;auditLogging&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;automaticSecurityUpdates&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Automated checks help ensure new systems are created securely instead of relying on manual configuration.</p>
+<h2 id="incident-response-and-recovery">Incident Response and Recovery<a class="hd-anchor" href="#incident-response-and-recovery" aria-label="Link to this section">#</a></h2>
+<p>Even strong security programs must assume incidents can happen. Incident response prepares teams to detect, contain, investigate, eradicate, recover, and learn from security events.</p>
+<p>A good response plan reduces confusion during a crisis. It defines roles, responsibilities, communication paths, and technical steps.</p>
+<h3 id="prepare-an-incident-response-plan">Prepare an Incident Response Plan<a class="hd-anchor" href="#prepare-an-incident-response-plan" aria-label="Link to this section">#</a></h3>
+<p>An incident response plan should explain how the organization handles security incidents. It should identify key roles such as Incident Commander, Communications Lead, Forensics Lead, Legal Contact, and Engineering Lead.</p>
+<p>Example incident response structure:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;incidentCommander&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;security-lead&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;communicationsLead&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;comms-lead&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;forensicsLead&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;infra-security&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;legalContact&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;legal-team&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The plan should include escalation paths, emergency contacts, evidence handling procedures, and criteria for notifying customers, regulators, or law enforcement.</p>
+<h3 id="backups-and-recovery">Backups and Recovery<a class="hd-anchor" href="#backups-and-recovery" aria-label="Link to this section">#</a></h3>
+<p>Backups protect against ransomware, accidental deletion, corruption, and catastrophic failures. Backups should be automated, encrypted, access-controlled, and stored separately from production systems.</p>
+<p>Offline or immutable backups are especially useful against ransomware because attackers cannot easily modify or delete them.</p>
+<p>Example backup policy:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;frequency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;daily&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;storage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;offsite&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;encryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;retentionDays&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;restoreTests&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;monthly&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Backups must be tested. A backup that cannot be restored is not useful.</p>
+<p>Example restore test output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;backupDate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;restoreStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;recordsVerified&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">250000</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="post-incident-review">Post-Incident Review<a class="hd-anchor" href="#post-incident-review" aria-label="Link to this section">#</a></h3>
+<p>After an incident is resolved, teams should perform a post-incident review. The goal is not blame. The goal is to understand what happened, why it happened, and how to prevent a similar issue.</p>
+<p>A useful review should identify root causes, detection gaps, response delays, missing controls, and follow-up actions.</p>
+<p>Example post-incident output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;rootCause&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;unpatched dependency&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;detectionGap&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;no alert for unusual outbound traffic&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;correctiveActions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;enable dependency scanning&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;add egress monitoring&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;rotate affected credentials&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;update patch SLA&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Post-incident learning turns security failures into stronger defenses.</p>
+<h2 id="additional-best-practices">Additional Best Practices<a class="hd-anchor" href="#additional-best-practices" aria-label="Link to this section">#</a></h2>
+<p>Security should be integrated into everyday engineering and operations.</p>
+<h3 id="security-by-design">Security by Design<a class="hd-anchor" href="#security-by-design" aria-label="Link to this section">#</a></h3>
+<p>Security should be considered during system design, not added only after deployment. Threat modeling, secure architecture reviews, and least-privilege design can prevent problems before code is written.</p>
+<p>Example design review result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;publicDatabaseAccess&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;removed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;serviceAuthentication&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;required&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sensitiveDataFlow&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;documented&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="regular-security-assessments">Regular Security Assessments<a class="hd-anchor" href="#regular-security-assessments" aria-label="Link to this section">#</a></h3>
+<p>Run vulnerability scans, penetration tests, dependency scans, infrastructure reviews, and code reviews. These assessments help find weaknesses before attackers exploit them.</p>
+<p>Example scan output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;criticalFindings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;highFindings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;mediumFindings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">7</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;remediation_required&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="employee-training">Employee Training<a class="hd-anchor" href="#employee-training" aria-label="Link to this section">#</a></h3>
+<p>People are part of the security system. Train staff to recognize phishing, social engineering, suspicious links, unsafe credential sharing, and risky data handling.</p>
+<p>Example training result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;training&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;phishing awareness&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;completionRate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;96%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reportedPhishingAttempts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="rotate-credentials">Rotate Credentials<a class="hd-anchor" href="#rotate-credentials" aria-label="Link to this section">#</a></h3>
+<p>Admin passwords, API tokens, SSH keys, encryption keys, and service credentials should be rotated periodically and immediately after suspected exposure.</p>
+<p>Example rotation output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;credential&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;production-api-key&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;rotationStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;completed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;oldCredentialRevoked&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="use-reputable-libraries">Use Reputable Libraries<a class="hd-anchor" href="#use-reputable-libraries" aria-label="Link to this section">#</a></h3>
+<p>Third-party libraries should be reviewed before adoption. Avoid abandoned, unmaintained, or unnecessary dependencies. Use dependency scanning and lock files to reduce supply chain risk.</p>
+<p>Example dependency review:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;package&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;example-lib&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;maintained&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;knownVulnerabilities&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;approved&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="carry-out-honeytokens-and-honeypots">Carry Out Honeytokens and Honeypots<a class="hd-anchor" href="#carry-out-honeytokens-and-honeypots" aria-label="Link to this section">#</a></h3>
+<p>Honeytokens are fake credentials, records, or resources designed to detect unauthorized access. Honeypots are decoy systems that attract attackers and reveal malicious behavior.</p>
+<p>Example honeytoken alert:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;alert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Honeytoken used&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fake-prod-api-key&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sourceIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.50&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;critical&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If a honeytoken is used, it likely means someone accessed a location they should not have accessed.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Google BeyondCorp</div><h3>Zero trust instead of a trusted network</h3><p>After the 2009 "Operation Aurora" attacks, Google moved to <b>BeyondCorp</b>: no implicit trust for being on the corporate network. Every request to an internal app is authenticated and authorized based on user identity and device state, so employees work securely from any network without a VPN.</p><p class="takeaway"><b>Takeaway:</b> Authenticate and authorize every request; network location isn&#x27;t identity.</p></div><div class="case"><div class="lab">Capital One (2019)</div><h3>Misconfiguration plus overly broad permissions</h3><p>In 2019 an attacker exploited a misconfigured web application firewall to perform SSRF against AWS's instance metadata service, obtained the instance role's credentials, and used that role's broad S3 permissions to copy data on about 100 million people. AWS later promoted IMDSv2, which requires a session token that makes this kind of SSRF much harder.</p><p class="takeaway"><b>Takeaway:</b> Least privilege limits the blast radius when one layer fails.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-security-best-practices-and-measures">All interview questions →</a></p><div class="iq" data-iq="security-best-practices-and-measures:i0" data-topic="security-best-practices-and-measures" data-sec="08" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Security Best Practices</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is defence in depth?</p>
+<textarea id="ans-security-best-practices-and-measures-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Layering independent controls so one failure doesn't mean a breach: network firewalls and private subnets, TLS, authentication with MFA, authorization checks, input validation, parameterised queries, encryption at rest, least-privilege credentials, logging and alerting, backups. Each layer assumes the one in front might fail.</div><div class="fb" hidden></div></div><div class="iq" data-iq="security-best-practices-and-measures:i1" data-topic="security-best-practices-and-measures" data-sec="08" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Security Best Practices</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What does "least privilege" mean in a PERN deployment?</p>
+<textarea id="ans-security-best-practices-and-measures-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Every user, service and credential gets only what it needs. The app's Postgres user can read and write its tables but not drop the database or create roles; migrations run with a separate role; the server process runs as a non-root user; cloud keys are scoped to specific buckets and actions; admin panels require separate roles and MFA.</div><div class="fb" hidden></div></div><div class="iq" data-iq="security-best-practices-and-measures:i2" data-topic="security-best-practices-and-measures" data-sec="08" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Security Best Practices</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What should you log for security, and what must you never log?</p>
+<textarea id="ans-security-best-practices-and-measures-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Log authentication events (logins, failures, MFA changes, password resets), authorization failures, admin actions, configuration changes and unusual rates, with user id, IP, request id and timestamp, centrally and tamper-resistant. Never log passwords, full tokens or session ids, card numbers, API keys or unnecessary personal data; mask or hash them.</div><div class="fb" hidden></div></div><div class="iq" data-iq="security-best-practices-and-measures:i3" data-topic="security-best-practices-and-measures" data-sec="08" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Security Best Practices</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Outline an incident response process for a suspected leaked database credential.</p>
+<textarea id="ans-security-best-practices-and-measures-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Contain</b>: rotate the credential immediately and revoke the old one, check for persistence (new users, keys). <b>Investigate</b>: query DB and access logs for use of the credential, scope what data was touched, preserve evidence. <b>Eradicate and recover</b>: fix how it leaked (repo, logs, CI), rotate related secrets. <b>Communicate</b>: notify stakeholders and, where required, regulators and users (India's DPDP Act and CERT-In rules have reporting obligations). Then a blameless postmortem with preventive actions (secret scanning, a secrets manager).</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-08" data-proj="sec-08" data-steps="10" style="--sc:#B0127A;--sc-bg:#FBE4F2"><div class="proj-h"><div><div class="lab">Security · practice project</div><h3>Secure a PERN app end to end: auth, OWASP fixes and secrets</h3><p class="stack">Node.js · Express · PostgreSQL · React · argon2/bcrypt · helmet · zod</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Take a deliberately vulnerable notes app, attack it, fix it, and add production-grade authentication and secret handling.</p><a class="btn-s solid" href="projects.html#proj-sec-08">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="security-best-practices-and-measures"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="2"><p class="qt">1. What is 'least privilege'?</p><div class="opts"><button type="button">No passwords</button><button type="button">Everyone is admin</button><button type="button">Give each user or service only the access it needs</button><button type="button">Disable logging</button></div><div class="why" hidden>It limits the damage of a compromised account.</div></div><div class="qq" data-a="0"><p class="qt">2. Which SSH hardening step is common?</p><div class="opts"><button type="button">Disable password login and use keys</button><button type="button">Open port 22 to everyone with no limits</button><button type="button">Turn off logging</button><button type="button">Allow root password login</button></div><div class="why" hidden>Key-based auth stops password brute force.</div></div><div class="qq" data-a="2"><p class="qt">3. Why test backup restores?</p><div class="opts"><button type="button">It's a legal requirement only</button><button type="button">To use disk space</button><button type="button">A backup you can't restore doesn't protect you</button><button type="button">Restores speed up servers</button></div><div class="why" hidden>Many teams discover broken backups during an incident.</div></div></section><section class="mynotes" id="my-notes" data-notes="security-best-practices-and-measures">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="security-best-practices-and-measures">Add to my review deck</button><a class="btn-s" href="review.html#practice-security-best-practices-and-measures">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-security-best-practices-and-measures" class="visually-hidden">My notes for Security Best Practices</label><textarea id="note-security-best-practices-and-measures" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="security-vulnerabilities.html"><div class="dir">← Previous</div><div class="nm">Security Vulnerabilities</div></a><a class="next" href="third-party-cookies-vulnerabilities.html"><div class="dir">Next →</div><div class="nm">Third-Party Cookies</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a><a class="chip" href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-08">5 Security examples</a>. Ready to test yourself? <a href="test-08.html">Take the Security section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#network-security">Network Security</a></li><li><a href="#application-security">Application Security</a></li><li><a href="#data-security">Data Security</a></li><li><a href="#access-control">Access Control</a></li><li><a href="#monitoring-and-logging">Monitoring and Logging</a></li><li><a href="#patch-management-and-hardening">Patch Management and Hardening</a></li><li><a href="#incident-response-and-recovery">Incident Response and Recovery</a></li><li><a href="#additional-best-practices">Additional Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

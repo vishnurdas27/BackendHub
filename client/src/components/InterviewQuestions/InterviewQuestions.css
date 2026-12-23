@@ -1,0 +1,10 @@
+.iq { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+.iq-h { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.lvl { font-family: var(--f-mono); font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 5px; text-transform: uppercase; letter-spacing: .04em; }
+.lvl-basic { background: var(--good-bg); color: var(--good); }
+.lvl-intermediate { background: var(--warn-bg); color: var(--warn); }
+.lvl-advanced { background: var(--bad-bg); color: var(--bad); }
+.iq-t { font-size: 13px; color: var(--muted); font-weight: 700; }
+.iq-q { font-weight: 700; font-size: 1.04rem; margin: 10px 0; }
+.model { margin-top: 12px; background: var(--tint); border-radius: 10px; padding: 12px 14px; font-size: 15.5px; }
+.model .lab { margin-bottom: 4px; }

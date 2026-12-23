@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Environment variables (real keys and the database password live here)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build output
+dist/
+build/
+
+# Vite
+*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+.vs/
+*.suo
+*.sw?
+
+# Claude Code local tooling (dev-server config + local permission settings).
+# Analogous to .vscode/.idea — not needed by other developers to run the app.
+.claude/
+
+# Coverage
+coverage/
+
+# The original upload; its contents are unpacked in prototype/
+backend-hub.zip
+
+# Office lock/temp files
+~$*

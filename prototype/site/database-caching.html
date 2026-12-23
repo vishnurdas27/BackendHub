@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Database Caching · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="database-caching" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#C2373B;--sc-bg:#FBE6E6"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details open style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching" class="cur" aria-current="page"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-05" class="sec-pill">05 · Caching</a><span>/</span><span>Topic 4 of 8</span></nav><h1 class="title">Database Caching</h1><p class="desc">Query and result caching techniques</p><div class="meta"><span><b>11</b> min read</span><span><b>14</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Database caching stores query results or objects in a fast layer (Redis, Memcached, or the database's own buffers) so repeated reads don't hit the database. The hard part is consistency: when the underlying rows change, the cached copy must be updated, invalidated or allowed to expire.</p><p class="ana"><b>Think of it like</b>Writing frequently asked answers on a sticky note so you don't search the archive every time, and remembering to update the note when the answer changes.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Cache what's read often and changes rarely: product pages, reference tables, aggregates.</span></li><li><span>On writes, update the DB then delete the cache key (avoid racing updates).</span></li><li><span>Use TTLs as a safety net even with explicit invalidation.</span></li><li><span>Avoid caching highly personalized, fast-changing or strongly consistent data (balances, stock counts at checkout).</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Caching query results</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Caching query results", "n": [["app", "App", 95, 125, "api"], ["r", "Redis", 440, 55, "cache"], ["pg", "Postgres", 440, 195, "db"]], "s": [{"c": "An expensive query: top products by revenue.", "m": [["app", "pg", "GROUP BY … 800 ms", "w"], ["pg", "app", "rows", "g"]]}, {"c": "Cache the result under a deterministic key.", "m": [["app", "r", "SET top:v2:IN", "g"]], "st": {"r": "top:v2:IN (60 s)"}}, {"c": "Later requests read the cached result.", "m": [["app", "r", "GET top:v2:IN"], ["r", "app", "hit 1 ms", "g"]]}, {"c": "Or keep it inside Postgres as a materialized view refreshed on a schedule.", "m": [["pg", "pg", "REFRESH MV", "g"]], "st": {"pg": "mv_top_products"}}, {"c": "Changes made elsewhere trigger invalidation through LISTEN/NOTIFY.", "m": [["pg", "app", "NOTIFY products", "k"], ["app", "r", "DEL top:*", "w"]]}], "id": "databasecaching"}</script></figure></section><details class="toc-inline"><summary>On this page (20)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#why-database-caching-matters">Why Database Caching Matters</a></li><li><a href="#concrete-database-cache-targets">Concrete Database Cache Targets</a></li><li><a href="#cache-aside-with-a-database-example">Cache-Aside with a Database Example</a></li><li><a href="#read-through-database-cache">Read-Through Database Cache</a></li><li><a href="#write-through-database-cache">Write-Through Database Cache</a></li><li><a href="#cache-invalidation-with-database-writes">Cache Invalidation with Database Writes</a></li><li><a href="#ttls-for-database-query-results">TTLs for Database Query Results</a></li><li><a href="#database-specific-consistency-problems">Database-Specific Consistency Problems</a></li><li><a href="#queries-that-usually-should-not-be-cached">Queries That Usually Should Not Be Cached</a></li><li><a href="#concrete-example-caching-product-pages-from-sql">Concrete Example: Caching Product Pages from SQL</a></li><li><a href="#concrete-example-caching-dashboard-aggregates">Concrete Example: Caching Dashboard Aggregates</a></li><li><a href="#concrete-example-caching-reference-tables">Concrete Example: Caching Reference Tables</a></li><li><a href="#monitoring-database-cache-effectiveness">Monitoring Database Cache Effectiveness</a></li><li><a href="#database-caching-best-practices">Database Caching Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Database caching stores frequently requested <strong>database query results, rows, aggregates, or relational lookup data</strong> in a faster layer so the application does not repeatedly execute the same expensive database operations. The main goal is to reduce database read load, lower query latency, and protect the primary database from repetitive traffic.</p>
+<p>In backend systems, databases often become bottlenecks because many requests depend on the same tables. For example, thousands of users may repeatedly request the same product page, category list, dashboard count, or account metadata. Instead of executing the same SQL query again and again, the application can cache the result and reuse it until the data changes or expires.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+--------------+
+| Application  |
++-------+------+
+        |
+        | 1. Need product id=123
+        v
++-------+------+
+| Database     |
+| Cache        |
++-------+------+
+        |
+        | 2. Cache miss
+        v
++-------+------+
+| PostgreSQL / |
+| MySQL / etc. |
++--------------+</pre></div>
+<p>Example uncached database query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, name, price, stock_count
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Example cached result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;stock_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If many users request product <code>123</code>, the application can serve this cached row instead of repeatedly querying the <code>products</code> table.</p>
+<h2 id="why-database-caching-matters">Why Database Caching Matters<a class="hd-anchor" href="#why-database-caching-matters" aria-label="Link to this section">#</a></h2>
+<p>Database queries can be expensive. Even a simple query may involve network latency, query parsing, permission checks, index lookups, row fetching, locking behavior, serialization, and result transfer. More complex queries may involve joins, grouping, sorting, filtering, subqueries, and scans over large tables.</p>
+<p>Caching is especially helpful when:</p>
+<ul>
+<li>The same query is executed frequently.</li>
+<li>The result changes less often than it is read.</li>
+<li>The query is expensive because of joins, aggregations, or large table scans.</li>
+<li>The database is under heavy read load.</li>
+<li>Slightly stale data is acceptable for a short period.</li>
+</ul>
+<p>Example expensive query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> category_id, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> product_count
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> active <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> category_id;</code></pre></div>
+<p>Example cached aggregate:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1842</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">921</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">377</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Without caching, every request for category counts may force the database to aggregate data again. With caching, the result can be reused for a short period, such as 60 seconds or 5 minutes.</p>
+<h2 id="concrete-database-cache-targets">Concrete Database Cache Targets<a class="hd-anchor" href="#concrete-database-cache-targets" aria-label="Link to this section">#</a></h2>
+<p>Database caching should focus on specific database access patterns. Not every query should be cached.</p>
+<h3 id="1-single-row-lookups">1. Single-Row Lookups<a class="hd-anchor" href="#1-single-row-lookups" aria-label="Link to this section">#</a></h3>
+<p>Single-row lookups are common in APIs. They often use a primary key and return one entity.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, username, display_name, avatar_url
+<span class="hljs-keyword">FROM</span> users
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">42</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:user:id:42</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;username&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;display_name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;avatar_url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://cdn.example.com/alice.png&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is useful when the same user profile is loaded frequently across pages, comments, posts, or notifications.</p>
+<h3 id="2-multi-row-list-queries">2. Multi-Row List Queries<a class="hd-anchor" href="#2-multi-row-list-queries" aria-label="Link to this section">#</a></h3>
+<p>List queries return multiple rows and are often used for category pages, feeds, search results, or admin tables.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, name, price
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> category_id <span class="hljs-operator">=</span> <span class="hljs-number">7</span> <span class="hljs-keyword">AND</span> active <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> popularity <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">20</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:products:category:7:active:true:sort:popularity:limit:20</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">456</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;USB-C Dock&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">79.99</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>This type of cache must include all query parameters in the key. If <code>category_id</code>, <code>sort</code>, <code>limit</code>, filters, or pagination values change, the cache key must change too.</p>
+<h3 id="3-expensive-join-results">3. Expensive Join Results<a class="hd-anchor" href="#3-expensive-join-results" aria-label="Link to this section">#</a></h3>
+<p>Joins can be expensive, especially when they combine large tables or are executed frequently.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span>
+  o.id <span class="hljs-keyword">AS</span> order_id,
+  o.created_at,
+  o.total,
+  c.name <span class="hljs-keyword">AS</span> customer_name,
+  c.email <span class="hljs-keyword">AS</span> customer_email
+<span class="hljs-keyword">FROM</span> orders o
+<span class="hljs-keyword">JOIN</span> customers c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> o.customer_id
+<span class="hljs-keyword">WHERE</span> o.id <span class="hljs-operator">=</span> <span class="hljs-number">9001</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:order_summary:id:9001</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;order_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">9001</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;created_at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T10:30:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">149.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;customer_name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice Example&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;customer_email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice@example.com&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This avoids repeatedly joining <code>orders</code> and <code>customers</code> when the order summary is viewed many times.</p>
+<h3 id="4-aggregates-and-counts">4. Aggregates and Counts<a class="hd-anchor" href="#4-aggregates-and-counts" aria-label="Link to this section">#</a></h3>
+<p>Aggregates are often good cache candidates because they may scan or group many rows.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> open_ticket_count
+<span class="hljs-keyword">FROM</span> support_tickets
+<span class="hljs-keyword">WHERE</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;open&#x27;</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:support_tickets:count:status:open</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;open_ticket_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">128</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For dashboards, counts and aggregates can often tolerate short staleness.</p>
+<p>Another example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span>
+  <span class="hljs-type">DATE</span>(created_at) <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>,
+  <span class="hljs-built_in">SUM</span>(total) <span class="hljs-keyword">AS</span> revenue
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> created_at <span class="hljs-operator">&gt;=</span> <span class="hljs-built_in">CURRENT_DATE</span> <span class="hljs-operator">-</span> <span class="hljs-type">INTERVAL</span> <span class="hljs-string">&#x27;30 days&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-type">DATE</span>(created_at)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:orders:revenue:last_30_days:daily</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-03-27&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">18420.50</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-03-28&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">19311.25</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>This is a strong cache candidate because daily revenue charts are often read repeatedly but do not need millisecond-level freshness.</p>
+<h3 id="5-reference-tables">5. Reference Tables<a class="hd-anchor" href="#5-reference-tables" aria-label="Link to this section">#</a></h3>
+<p>Reference tables are small, stable tables used frequently in joins or validations.</p>
+<p>Examples:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> code, name
+<span class="hljs-keyword">FROM</span> countries;</code></pre></div>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, name, tax_rate
+<span class="hljs-keyword">FROM</span> tax_regions;</code></pre></div>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, label
+<span class="hljs-keyword">FROM</span> order_statuses;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:reference:countries</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;DE&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;FR&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;France&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;US&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;United States&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Reference data is one of the safest database-specific cache targets because it changes rarely and is read often.</p>
+<h2 id="cache-aside-with-a-database-example">Cache-Aside with a Database Example<a class="hd-anchor" href="#cache-aside-with-a-database-example" aria-label="Link to this section">#</a></h2>
+<p>The most common database caching pattern is <strong>cache-aside</strong>. The application explicitly checks the cache before querying the database.</p>
+<p>Flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>1. Application needs product 123.
+2. Check cache key db:product:id:123.
+3. If found, return cached product.
+4. If missing, query database.
+5. Store database result in cache.
+6. Return result.</pre></div>
+<p>Example Python-style pseudo-code:</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_product</span>(<span class="hljs-params">product_id</span>):
+    cache_key = <span class="hljs-string">f&quot;db:product:id:<span class="hljs-subst">{product_id}</span>&quot;</span>
+
+    cached = cache.get(cache_key)
+    <span class="hljs-keyword">if</span> cached <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> cached
+
+    product = db.query_one(
+        <span class="hljs-string">&quot;&quot;&quot;
+        SELECT id, name, price, stock_count
+        FROM products
+        WHERE id = %s
+        &quot;&quot;&quot;</span>,
+        [product_id]
+    )
+
+    <span class="hljs-keyword">if</span> product <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+        cache.<span class="hljs-built_in">set</span>(cache_key, product, ttl=<span class="hljs-number">300</span>)
+
+    <span class="hljs-keyword">return</span> product</code></pre></div>
+<p>Example first request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;product_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_query_executed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latency_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">84</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example second request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;product_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_query_executed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;latency_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This example is specifically caching the result of a database lookup, not general application state.</p>
+<h2 id="read-through-database-cache">Read-Through Database Cache<a class="hd-anchor" href="#read-through-database-cache" aria-label="Link to this section">#</a></h2>
+<p>In a read-through pattern, the cache layer knows how to load missing data from the database. The application asks the cache for data, and the cache handles the database read on a miss.</p>
+<p>Example:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Application asks cache for db:user:id:42.
+Cache misses.
+Cache loader executes SELECT query.
+Cache stores result.
+Cache returns result to application.</pre></div>
+<p>Example loader query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> id, username, display_name
+<span class="hljs-keyword">FROM</span> users
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">42</span>;</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;strategy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;read-through&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;db:user:id:42&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;loaded_from_database&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Read-through can keep application code cleaner, but it requires a cache abstraction that understands how to fetch data from the database.</p>
+<h2 id="write-through-database-cache">Write-Through Database Cache<a class="hd-anchor" href="#write-through-database-cache" aria-label="Link to this section">#</a></h2>
+<p>In a write-through pattern, the application writes changes to the database and cache together. This helps keep cached database rows fresh.</p>
+<p>Example update:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Cache update:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>SET db:product:id:123 {&quot;id&quot;:123,&quot;name&quot;:&quot;Laptop Stand&quot;,&quot;price&quot;:34.99,&quot;stock_count&quot;:42}</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;database_updated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_updated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;db:product:id:123&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Write-through is useful when cached rows must stay close to the current database state. The downside is that writes become more complex because both the database and cache must be updated correctly.</p>
+<h2 id="cache-invalidation-with-database-writes">Cache Invalidation with Database Writes<a class="hd-anchor" href="#cache-invalidation-with-database-writes" aria-label="Link to this section">#</a></h2>
+<p>Database cache invalidation means deleting or refreshing cached query results when the underlying database rows change.</p>
+<p>Example cached keys:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:product:id:123
+db:products:category:7:active:true:sort:popularity:limit:20
+db:orders:revenue:last_30_days:daily</pre></div>
+<p>If product <code>123</code> changes, it may not be enough to invalidate only <code>db:product:id:123</code>. The product might also appear in category lists, search results, recommendations, or aggregate counts.</p>
+<p>Example update:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Invalidation actions:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>DELETE db:product:id:123
+DELETE db:products:category:7:active:true:sort:popularity:limit:20
+DELETE db:homepage:popular_products</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;database_row_updated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;products.id=123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;invalidated_cache_keys&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;db:product:id:123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;db:products:category:7:active:true:sort:popularity:limit:20&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;db:homepage:popular_products&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This is the hard part of database caching: one row can influence many cached query results.</p>
+<h2 id="ttls-for-database-query-results">TTLs for Database Query Results<a class="hd-anchor" href="#ttls-for-database-query-results" aria-label="Link to this section">#</a></h2>
+<p>A TTL, or time to live, controls how long a cached database result remains valid before expiring.</p>
+<p>Different database data should have different TTLs.</p>
+<div class="tbl"><table><thead><tr>
+<th>Data Type</th>
+<th>Example Query</th>
+<th align="right">Suggested TTL</th>
+</tr>
+</thead><tbody><tr>
+<td>Country list</td>
+<td><code>SELECT * FROM countries</code></td>
+<td align="right">Hours or days</td>
+</tr>
+<tr>
+<td>Product details</td>
+<td><code>SELECT * FROM products WHERE id = ?</code></td>
+<td align="right">Minutes</td>
+</tr>
+<tr>
+<td>Inventory count</td>
+<td><code>SELECT stock_count FROM products WHERE id = ?</code></td>
+<td align="right">Seconds</td>
+</tr>
+<tr>
+<td>Dashboard aggregate</td>
+<td><code>SELECT COUNT(*) FROM events ...</code></td>
+<td align="right">1–15 minutes</td>
+</tr>
+<tr>
+<td>User permissions</td>
+<td><code>SELECT role FROM user_roles ...</code></td>
+<td align="right">Very short TTL or explicit invalidation</td>
+</tr>
+</tbody></table></div>
+<p>Example TTL configuration:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;db:reference:countries&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;24h&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;db:product:id:*&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5m&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;db:inventory:product:*&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;10s&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;db:dashboard:*&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;15m&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The TTL should depend on how often the database value changes and how harmful stale data would be.</p>
+<h2 id="database-specific-consistency-problems">Database-Specific Consistency Problems<a class="hd-anchor" href="#database-specific-consistency-problems" aria-label="Link to this section">#</a></h2>
+<p>Caching database results introduces consistency problems because the cache and database can disagree.</p>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> price
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Database value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">34.99</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Problem:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;inconsistent&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">34.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cause&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cache was not invalidated after product update&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For product descriptions, this might be acceptable briefly. For account balances, payment status, permissions, or inventory reservations, it may not be acceptable.</p>
+<h2 id="queries-that-usually-should-not-be-cached">Queries That Usually Should Not Be Cached<a class="hd-anchor" href="#queries-that-usually-should-not-be-cached" aria-label="Link to this section">#</a></h2>
+<p>Some database queries are poor cache candidates.</p>
+<h3 id="highly-personalized-queries">Highly Personalized Queries<a class="hd-anchor" href="#highly-personalized-queries" aria-label="Link to this section">#</a></h3>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> notifications
+<span class="hljs-keyword">WHERE</span> user_id <span class="hljs-operator">=</span> <span class="hljs-number">42</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> created_at <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">20</span>;</code></pre></div>
+<p>This may change frequently and may have a low reuse rate across users. Caching it can be useful in some cases, but the cache key must include the user ID and invalidation must be precise.</p>
+<h3 id="security-critical-permission-checks">Security-Critical Permission Checks<a class="hd-anchor" href="#security-critical-permission-checks" aria-label="Link to this section">#</a></h3>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> role
+<span class="hljs-keyword">FROM</span> user_roles
+<span class="hljs-keyword">WHERE</span> user_id <span class="hljs-operator">=</span> <span class="hljs-number">42</span> <span class="hljs-keyword">AND</span> organization_id <span class="hljs-operator">=</span> <span class="hljs-number">9</span>;</code></pre></div>
+<p>Caching permissions for too long can be dangerous. If an admin removes a user’s access, stale cached permissions may still allow access.</p>
+<p>Safer approach:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Use very short TTLs or explicit invalidation on role changes.</pre></div>
+<h3 id="rapidly-changing-counters">Rapidly Changing Counters<a class="hd-anchor" href="#rapidly-changing-counters" aria-label="Link to this section">#</a></h3>
+<p>Example:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> stock_count
+<span class="hljs-keyword">FROM</span> products
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Inventory and counters can change rapidly. If stale values are harmful, either avoid caching or use very short TTLs and strong invalidation.</p>
+<h2 id="concrete-example-caching-product-pages-from-sql">Concrete Example: Caching Product Pages from SQL<a class="hd-anchor" href="#concrete-example-caching-product-pages-from-sql" aria-label="Link to this section">#</a></h2>
+<p>Suppose an e-commerce product page needs this query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span>
+  p.id,
+  p.name,
+  p.description,
+  p.price,
+  p.stock_count,
+  c.name <span class="hljs-keyword">AS</span> category_name
+<span class="hljs-keyword">FROM</span> products p
+<span class="hljs-keyword">JOIN</span> categories c <span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> p.category_id
+<span class="hljs-keyword">WHERE</span> p.id <span class="hljs-operator">=</span> <span class="hljs-number">123</span> <span class="hljs-keyword">AND</span> p.active <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:product_page:id:123</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Laptop Stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Adjustable aluminum laptop stand&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">29.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;stock_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;category_name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Accessories&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>When the product is updated:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">UPDATE</span> products
+<span class="hljs-keyword">SET</span> price <span class="hljs-operator">=</span> <span class="hljs-number">34.99</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">123</span>;</code></pre></div>
+<p>Invalidate:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>DELETE db:product_page:id:123</pre></div>
+<p>Then the next page request reloads the fresh value from the database.</p>
+<p>Example reload output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache_status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MISS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_query_executed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;new_price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">34.99</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="concrete-example-caching-dashboard-aggregates">Concrete Example: Caching Dashboard Aggregates<a class="hd-anchor" href="#concrete-example-caching-dashboard-aggregates" aria-label="Link to this section">#</a></h2>
+<p>A dashboard may run this expensive query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span>
+  <span class="hljs-type">DATE</span>(created_at) <span class="hljs-keyword">AS</span> <span class="hljs-keyword">day</span>,
+  <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> order_count,
+  <span class="hljs-built_in">SUM</span>(total) <span class="hljs-keyword">AS</span> revenue
+<span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> created_at <span class="hljs-operator">&gt;=</span> <span class="hljs-built_in">CURRENT_DATE</span> <span class="hljs-operator">-</span> <span class="hljs-type">INTERVAL</span> <span class="hljs-string">&#x27;30 days&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-type">DATE</span>(created_at)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-keyword">day</span>;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:dashboard:orders:last_30_days</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-01&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;order_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">892</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">45210.75</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;day&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-02&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;order_count&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">914</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;revenue&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">46883.20</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>This query may be expensive because it scans and groups many order rows. If the dashboard is viewed often, caching the result for 5 minutes can significantly reduce database load.</p>
+<p>Example cache result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache_key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;db:dashboard:orders:last_30_days&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5m&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_queries_avoided_last_hour&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1140</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="concrete-example-caching-reference-tables">Concrete Example: Caching Reference Tables<a class="hd-anchor" href="#concrete-example-caching-reference-tables" aria-label="Link to this section">#</a></h2>
+<p>Reference tables are excellent database cache candidates because they change rarely and are read often.</p>
+<p>Example query:</p>
+<div class="blk code"><div class="blk-h"><span>sql</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">SELECT</span> code, name, currency
+<span class="hljs-keyword">FROM</span> countries;</code></pre></div>
+<p>Cache key:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>db:ref:countries</pre></div>
+<p>Cached value:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;DE&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;US&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;United States&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;USD&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;GB&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;United Kingdom&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GBP&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example use in application:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Order has country_code = &quot;DE&quot;.
+Application reads country metadata from cache.
+Application displays Germany, EUR.</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;country_code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DE&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;country_name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Germany&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;database_cache&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This avoids repeatedly querying the <code>countries</code> table for stable lookup data.</p>
+<h2 id="monitoring-database-cache-effectiveness">Monitoring Database Cache Effectiveness<a class="hd-anchor" href="#monitoring-database-cache-effectiveness" aria-label="Link to this section">#</a></h2>
+<p>Database cache monitoring should focus on whether the cache is actually reducing database work.</p>
+<p>Useful metrics include:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache_hit_ratio&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;87%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;database_queries_avoided&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">250000</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;average_cached_read_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;average_database_read_ms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">92</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;evictions_per_minute&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">80</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;stale_read_incidents&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Important questions:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Which SQL queries are being cached?
+Which cache keys have the most hits?
+Which cache keys miss too often?
+Are cached results becoming stale?
+Is the database CPU lower after caching?
+Are slow queries reduced?</pre></div>
+<p>A high cache hit ratio is useful only if it reduces expensive database work. Caching cheap queries that are rarely repeated may add complexity without meaningful benefit.</p>
+<h2 id="database-caching-best-practices">Database Caching Best Practices<a class="hd-anchor" href="#database-caching-best-practices" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Cache expensive and repeated database reads</strong> Focus on repeated SQL queries, joins, aggregates, and lookup tables.</li>
+<li><strong>Design cache keys from query parameters</strong> Include IDs, filters, sort order, pagination, tenant ID, and user scope where relevant.</li>
+<li><strong>Use short TTLs for frequently changing data</strong> Inventory, permissions, and status fields should not stay stale for long.</li>
+<li><strong>Invalidate caches on writes</strong> When database rows change, delete or refresh related cached query results.</li>
+<li><strong>Avoid caching sensitive permission checks for too long</strong> Stale authorization data can create security issues.</li>
+<li><strong>Measure database impact</strong> Track reduced query volume, lower database CPU, improved p95 latency, and fewer slow queries.</li>
+<li><strong>Protect against cache stampedes</strong> When an expensive cached query expires, prevent thousands of requests from recomputing it at once.</li>
+</ol>
+<p>Example stampede-safe behavior:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cache_key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;db:dashboard:orders:last_30_days&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache_expired&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;first_request_recomputes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;other_requests_wait_or_use_stale_value&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Shopify</div><h3>Caching around a sharded MySQL core</h3><p>Shopify's engineering posts describe protecting their sharded MySQL databases with layers of caching, including <b>IdentityCache</b>, an open-source Rails library that caches whole model records in Memcached and expires them automatically when records are saved, so hot reads like products avoid the database.</p><p class="takeaway"><b>Takeaway:</b> Caching by primary key with automatic expiry on save is a simple, high-value pattern.</p></div><div class="case"><div class="lab">PostgreSQL</div><h3>The database already caches</h3><p>Postgres keeps recently used data pages in <code>shared_buffers</code> and relies on the operating system's page cache too. A query that seems "slow" the first time can be much faster the second time because pages are now in memory. Before adding Redis, check buffer hit rates and indexes.</p><p class="takeaway"><b>Takeaway:</b> Your database has its own cache; measure it before adding another layer.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-database-caching">All interview questions →</a></p><div class="iq" data-iq="database-caching:i0" data-topic="database-caching" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Database Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What kinds of database results are good candidates for caching?</p>
+<textarea id="ans-database-caching-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Read-heavy data that changes rarely or tolerates slight staleness: product details, configuration, permission lookups, computed aggregates like "top 10 products", and expensive queries with joins. Poor candidates: data that must be exactly current (balances, stock during checkout) and highly personalised results with a low chance of reuse.</div><div class="fb" hidden></div></div><div class="iq" data-iq="database-caching:i1" data-topic="database-caching" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Database Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you build cache keys for query results?</p>
+<textarea id="ans-database-caching-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Make keys deterministic and include everything that changes the result: <code>product:42</code>, <code>products:list:cat=shoes:page=2:sort=price</code>. Normalise parameter order, add a version prefix (<code>v2:</code>) so a schema change can invalidate everything at once, and keep personalised data in user-scoped keys.</div><div class="fb" hidden></div></div><div class="iq" data-iq="database-caching:i2" data-topic="database-caching" data-sec="05" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Database Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you keep the cache consistent when the database changes?</p>
+<textarea id="ans-database-caching-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Delete affected keys right after the DB write (cache-aside), use TTLs as a safety net, and for list or aggregate keys either delete them too or use short TTLs. For changes made outside the app (migrations, other services), invalidate from the change stream: Postgres <code>LISTEN/NOTIFY</code> or CDC (Debezium) events trigger deletes.</div><div class="fb" hidden></div></div><div class="iq" data-iq="database-caching:i3" data-topic="database-caching" data-sec="05" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Database Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Should you cache in the database tier (materialized views) or the application tier (Redis)? Compare.</p>
+<textarea id="ans-database-caching-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Materialized views</b> keep results in Postgres, queryable with SQL and indexes and consistent as of the last refresh; <code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code> avoids blocking reads, but refreshes recompute everything and still use DB resources. <b>Redis</b> takes load off the database entirely with sub-millisecond reads and fine-grained invalidation, but adds another system and consistency logic. Use materialized views for heavy aggregates read by reports; Redis for hot, small, frequently read objects.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-05" data-proj="sec-05" data-steps="10" style="--sc:#C2373B;--sc-bg:#FBE6E6"><div class="proj-h"><div><div class="lab">Caching · practice project</div><h3>Make a slow API fast with Redis: cache-aside, stampede protection and HTTP caching</h3><p class="stack">Node.js · Express · PostgreSQL · Redis (ioredis) · autocannon</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Measure a deliberately slow product API, then layer caching on it the right way and prove each gain.</p><a class="btn-s solid" href="projects.html#proj-sec-05">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="database-caching"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="3"><p class="qt">1. Safest common order on a write?</p><div class="opts"><button type="button">Never invalidate</button><button type="button">Update cache, then DB</button><button type="button">Only update the cache</button><button type="button">Update DB, then delete the cache key</button></div><div class="why" hidden>Deleting forces the next read to reload the fresh value.</div></div><div class="qq" data-a="3"><p class="qt">2. Which is a poor candidate for caching?</p><div class="opts"><button type="button">Yesterday's sales total</button><button type="button">A country list</button><button type="button">A product description</button><button type="button">A user's current bank balance during a transfer</button></div><div class="why" hidden>It must be exact and up to date.</div></div><div class="qq" data-a="0"><p class="qt">3. Why add a TTL even with explicit invalidation?</p><div class="opts"><button type="button">As a safety net if an invalidation is missed</button><button type="button">To disable the cache</button><button type="button">To use more memory</button><button type="button">To speed up writes</button></div><div class="why" hidden>Stale entries eventually expire on their own.</div></div></section><section class="mynotes" id="my-notes" data-notes="database-caching">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="database-caching">Add to my review deck</button><a class="btn-s" href="review.html#practice-database-caching">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-database-caching" class="visually-hidden">My notes for Database Caching</label><textarea id="note-database-caching" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="content-delivery-networks.html"><div class="dir">← Previous</div><div class="nm">Content Delivery Networks</div></a><a class="next" href="memcached.html"><div class="dir">Next →</div><div class="nm">Memcached</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a><a class="chip" href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-05">4 Caching examples</a>. Ready to test yourself? <a href="test-05.html">Take the Caching section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#why-database-caching-matters">Why Database Caching Matters</a></li><li><a href="#concrete-database-cache-targets">Concrete Database Cache Targets</a></li><li><a href="#cache-aside-with-a-database-example">Cache-Aside with a Database Example</a></li><li><a href="#read-through-database-cache">Read-Through Database Cache</a></li><li><a href="#write-through-database-cache">Write-Through Database Cache</a></li><li><a href="#cache-invalidation-with-database-writes">Cache Invalidation with Database Writes</a></li><li><a href="#ttls-for-database-query-results">TTLs for Database Query Results</a></li><li><a href="#database-specific-consistency-problems">Database-Specific Consistency Problems</a></li><li><a href="#queries-that-usually-should-not-be-cached">Queries That Usually Should Not Be Cached</a></li><li><a href="#concrete-example-caching-product-pages-from-sql">Concrete Example: Caching Product Pages from SQL</a></li><li><a href="#concrete-example-caching-dashboard-aggregates">Concrete Example: Caching Dashboard Aggregates</a></li><li><a href="#concrete-example-caching-reference-tables">Concrete Example: Caching Reference Tables</a></li><li><a href="#monitoring-database-cache-effectiveness">Monitoring Database Cache Effectiveness</a></li><li><a href="#database-caching-best-practices">Database Caching Best Practices</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

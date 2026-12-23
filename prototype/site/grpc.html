@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gRPC · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="grpc" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#2347C9;--sc-bg:#E6ECFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details open style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc" class="cur" aria-current="page"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-01" class="sec-pill">01 · API Design</a><span>/</span><span>Topic 4 of 6</span></nav><h1 class="title">gRPC</h1><p class="desc">High-performance RPC framework using Protocol Buffers</p><div class="meta"><span><b>22</b> min read</span><span><b>12</b> sections</span><span><b>19</b> flashcards</span><span><b>9</b> interview questions</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="rest.html" data-slug-link="rest"><span class="tick"></span>REST</a><a class="chip" href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></div></div><div class="lesson-banner"><p><b>Interactive lesson available</b>Diagrams, a live playground and demos for this topic.</p><a href="grpc-lesson.html">Open the lesson</a></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">gRPC is a high-performance remote procedure call framework from Google. You define services and messages in a <code>.proto</code> file, generate client and server code in many languages, and call remote methods as if they were local functions. It sends compact binary Protocol Buffers over HTTP/2.</p><p class="ana"><b>Think of it like</b>Calling a colleague's extension directly with a script you both agreed on, instead of mailing letters in free-form English.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>The <code>.proto</code> contract is the source of truth; code generators build typed stubs.</span></li><li><span>Four call types: unary, server streaming, client streaming and bidirectional streaming.</span></li><li><span>Always set deadlines, and use gRPC status codes (NOT_FOUND, UNAVAILABLE, DEADLINE_EXCEEDED…) instead of HTTP codes.</span></li><li><span>Great service-to-service; browsers need gRPC-Web or a gateway.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>gRPC calls between services</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "gRPC calls between services", "n": [["proto", "inventory.proto", 280, 40, "box", 130], ["o", "Orders", 90, 175, "server"], ["i", "Inventory", 470, 175, "server"]], "s": [{"c": "Both services generate code from one <b>.proto<\/b> contract.", "m": [["proto", "o", "client stub", "k"], ["proto", "i", "server base", "k", "p"]]}, {"c": "Unary call over HTTP/2, encoded as compact Protobuf bytes.", "m": [["o", "i", "CheckStock(sku)"], ["i", "o", "qty: 12", "g"]]}, {"c": "Server streaming: one request, many responses on the same stream.", "m": [["o", "i", "WatchStock"], ["i", "o", "qty 11", "g"], ["i", "o", "qty 9", "g"], ["i", "o", "qty 4", "g"]]}, {"c": "Deadlines travel with the call. When 300 ms pass, the call fails fast instead of hanging.", "m": [["o", "i", "deadline 300ms"], ["i", "o", "DEADLINE_EXCEEDED", "b"]], "st": {"o": "timeout 300 ms"}}, {"c": "Errors use gRPC status codes such as <b>NOT_FOUND<\/b> and <b>UNAVAILABLE<\/b>.", "m": [["o", "i", "CheckStock(x)"], ["i", "o", "NOT_FOUND", "b"]]}], "id": "grpc"}</script></figure></section><details class="toc-inline"><summary>On this page (18)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#architecture-overview">Architecture Overview</a></li><li><a href="#core-concepts">Core Concepts</a></li><li><a href="#protocol-buffers-protobuf">Protocol Buffers (Protobuf)</a></li><li><a href="#example-implementation-in-go">Example Implementation in Go</a></li><li><a href="#working-with-grpc-on-the-command-line">Working with gRPC on the Command Line</a></li><li><a href="#performance-characteristics">Performance Characteristics</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#error-handling-and-status-codes">Error Handling and Status Codes</a></li><li><a href="#deadlines-and-timeouts">Deadlines and Timeouts</a></li><li><a href="#metadata-and-interceptors">Metadata and Interceptors</a></li><li><a href="#health-checking">Health Checking</a></li><li><a href="#grpc-vs-rest">gRPC vs REST</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>gRPC is a high-performance open-source framework that was developed at Google for remote procedure calls. It uses the Protocol Buffers (protobuf) serialization format by default and runs over HTTP/2 to support features like full-duplex streaming and efficient compression. Many microservices architectures choose gRPC for its speed and type safety, enabling strong contracts between service providers and consumers.  </p>
+<h2 id="architecture-overview">Architecture Overview<a class="hd-anchor" href="#architecture-overview" aria-label="Link to this section">#</a></h2>
+<p>gRPC builds on the concept that a client can directly call methods on a server application as if it were a local object, with the communication details handled under the hood. It relies on protocol buffers to define data schemas (messages) and service endpoints (RPC methods). When a client calls a method, gRPC handles the transport details over HTTP/2, manages efficient binary serialization, and returns a strongly typed response.</p>
+<figure class="svgfig"><div class="diagram"><svg viewBox="0 0 820 230" role="img" aria-label="Client code calls a generated stub, which sends protobuf over HTTP/2 to the server stub, which calls the service implementation">
+            <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <text x="150" y="22" text-anchor="middle" font-weight="700">CLIENT SERVICE</text>
+            <text x="670" y="22" text-anchor="middle" font-weight="700">SERVER SERVICE</text>
+            <rect x="20" y="40" width="260" height="56" rx="10" class="box"/><text x="150" y="64" text-anchor="middle" font-size="13" font-weight="700">Your code</text><text x="150" y="84" text-anchor="middle" class="mono" font-size="11">client.getBook({ id: "1" })</text>
+            <rect x="20" y="130" width="260" height="70" rx="10" class="box-a"/><text x="150" y="154" text-anchor="middle" font-size="13" font-weight="700">Generated client stub</text><text x="150" y="174" text-anchor="middle" font-size="11">serialize to protobuf bytes</text><text x="150" y="190" text-anchor="middle" font-size="11" class="muted">adds deadline, metadata</text>
+            <rect x="540" y="130" width="260" height="70" rx="10" class="box-a"/><text x="670" y="154" text-anchor="middle" font-size="13" font-weight="700">Generated server stub</text><text x="670" y="174" text-anchor="middle" font-size="11">deserialize, route to method</text><text x="670" y="190" text-anchor="middle" font-size="11" class="muted">interceptors run here</text>
+            <rect x="540" y="40" width="260" height="56" rx="10" class="box"/><text x="670" y="64" text-anchor="middle" font-size="13" font-weight="700">Your implementation</text><text x="670" y="84" text-anchor="middle" class="mono" font-size="11">getBook(call) → Book</text>
+            <path d="M150 96 L150 126" class="ln" marker-end="url(#gm)"/><path d="M670 126 L670 100" class="ln" marker-end="url(#gm)"/>
+            <path d="M280 150 L536 150" class="ln-a" marker-end="url(#ga)"/><path d="M540 182 L284 182" class="ln-a" marker-end="url(#ga)"/>
+            <text x="410" y="140" text-anchor="middle" font-size="12" class="acc" font-weight="700">HTTP/2 · POST /bookstore.Bookstore/GetBook</text>
+            <text x="410" y="200" text-anchor="middle" font-size="12" class="acc" font-weight="700">binary Book + status OK</text>
+            <circle r="6" class="acc"><animateMotion dur="2.4s" repeatCount="indefinite" path="M280 150 L536 150"/></circle>
+          </svg></div><details class="orig"><summary>Show the original ASCII diagram</summary><pre>+---------------------------+               +---------------------------+
+|                           |               |                           |
+|         gRPC Client       |               |         gRPC Server       |
+|  (Desktop, Mobile, etc.)  |               | (Implements gRPC methods) |
++---------------------------+               +------------+--------------+
+          |                                  ^           |
+          | 1. Client calls gRPC method      |           |
+          | (Unary, Streaming, etc.)         |           |
+          v                                  |           |
++---------------------------+                |           |
+|  HTTP/2 request with      |---------------&gt;            |
+|  protobuf-encoded data    |                            |
++---------------------------+                            |
+                                                         |
+        (Server processes request, prepares response)    |
+                                                         |
++---------------------------+                            |
+|  HTTP/2 response with     |&lt;---------------------------|
+|  protobuf-encoded data    |
++---------------------------+
+          |
+          | 2. Client decodes
+          |    protobuf message
+          v
++---------------------------+
+|  Uses strong-typed data   |
+|  in the application logic |
++---------------------------+</pre></details></figure>
+<p>This diagram shows how the client calls a remote procedure, sends serialized data over HTTP/2, and receives a response in the same serialized format. The strong typing provided by protobuf ensures that both client and server agree on data structures before runtime.</p>
+<h2 id="core-concepts">Core Concepts<a class="hd-anchor" href="#core-concepts" aria-label="Link to this section">#</a></h2>
+<p>gRPC is a framework for building APIs where clients call functions on a server as if they were local methods. Instead of designing many REST endpoints around resources, gRPC defines services and methods in a contract file. This contract describes the messages that clients and servers exchange and the operations that are available.</p>
+<p>The foundation of gRPC is <strong>Protocol Buffers</strong>, often shortened to <strong>Protobuf</strong>. Protobuf defines the structure of the data and allows that data to be serialized into a compact binary format. This makes gRPC efficient for service-to-service communication, especially in systems where performance and strong contracts are important.</p>
+<h2 id="protocol-buffers-protobuf">Protocol Buffers (Protobuf)<a class="hd-anchor" href="#protocol-buffers-protobuf" aria-label="Link to this section">#</a></h2>
+<p>Protocol Buffers is a language-neutral, platform-neutral, extensible mechanism for serializing structured data. This means the same <code>.proto</code> file can be used to generate code for different programming languages, such as Go, Java, Python, C#, JavaScript, or Kotlin.</p>
+<p>In a <code>.proto</code> file, developers define <strong>message types</strong> and <strong>services</strong>. Message types describe the shape of the data being sent between client and server. Services describe the RPC methods that can be called. Code generation tools then produce client and server stubs in multiple languages based on these definitions.</p>
+<p>A major benefit of Protobuf is that it creates a clear contract between systems. Both the client and server know exactly what fields are expected, what types those fields should have, and which methods are available. This reduces ambiguity and helps teams build APIs that are easier to maintain over time.</p>
+<h3 id="service-definition">Service Definition<a class="hd-anchor" href="#service-definition" aria-label="Link to this section">#</a></h3>
+<p>A service definition describes the RPC methods that can be invoked by a client. Each method specifies the request message type and the response message type. It also shows whether the method uses a single request and response or one of gRPC’s streaming patterns.</p>
+<p>Here is a sample <code>.proto</code> file:</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">syntax = <span class="hljs-string">&quot;proto3&quot;</span>;
+
+<span class="hljs-keyword">package</span> bookstore;
+
+<span class="hljs-comment">// Message definitions</span>
+<span class="hljs-keyword">message </span><span class="hljs-title class_">Book</span> {
+  <span class="hljs-type">string</span> id = <span class="hljs-number">1</span>;
+  <span class="hljs-type">string</span> title = <span class="hljs-number">2</span>;
+  <span class="hljs-type">string</span> author = <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">GetBookRequest</span> {
+  <span class="hljs-type">string</span> id = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">BookList</span> {
+  <span class="hljs-keyword">repeated</span> Book books = <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-comment">// Service definition</span>
+<span class="hljs-keyword">service </span><span class="hljs-title class_">Bookstore</span> {
+  <span class="hljs-comment">// Unary request/response</span>
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetBook(GetBookRequest) <span class="hljs-keyword">returns</span> (Book)</span>;
+
+  <span class="hljs-comment">// Server streaming</span>
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> ListBooks(google.protobuf.Empty) <span class="hljs-keyword">returns</span> (stream Book)</span>;
+
+  <span class="hljs-comment">// Client streaming</span>
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> AddBooks(stream Book) <span class="hljs-keyword">returns</span> (BookList)</span>;
+
+  <span class="hljs-comment">// Bidirectional streaming</span>
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Chat(stream Book) <span class="hljs-keyword">returns</span> (stream Book)</span>;
+}</code></pre></div>
+<p>Example unary request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example unary response:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;gRPC Fundamentals&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This definition includes a <code>Bookstore</code> service with four RPC methods. The <code>GetBook</code> method is a unary RPC, meaning the client sends one request and receives one response. The <code>ListBooks</code> method is server streaming, meaning the server can return multiple <code>Book</code> messages over time. The <code>AddBooks</code> method is client streaming, where the client sends multiple books and receives one final response. The <code>Chat</code> method is bidirectional streaming, where both sides can send messages during the same connection.</p>
+<p>The numbers assigned to each field, such as <code>string id = 1</code>, are field tags. These tags are used in the binary encoding and should be treated carefully once the API is in use. Changing or reusing field numbers can break compatibility between clients and servers.</p>
+<h3 id="communication-modes">Communication Modes<a class="hd-anchor" href="#communication-modes" aria-label="Link to this section">#</a></h3>
+<p>gRPC supports four primary communication patterns. These patterns make it flexible enough for simple request-response APIs as well as more advanced real-time or batch-style workflows.</p>
+<p>A <strong>unary RPC</strong> is the simplest pattern. The client sends a single request, and the server sends a single response. This is useful for operations like fetching one book, creating one user, or checking the status of an order.</p>
+<p>Example unary call:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends: GetBookRequest { id: &quot;1&quot; }
+Server returns: Book { id: &quot;1&quot;, title: &quot;gRPC Fundamentals&quot;, author: &quot;Jane Smith&quot; }</pre></div>
+<p>A <strong>server streaming RPC</strong> starts with one request from the client, but the server responds with a stream of messages. This is useful when the server needs to send many results or send updates over time.</p>
+<p>Example server streaming call:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends: ListBooksRequest
+Server streams:
+Book { id: &quot;1&quot;, title: &quot;gRPC Fundamentals&quot;, author: &quot;Jane Smith&quot; }
+Book { id: &quot;2&quot;, title: &quot;Protobuf in Practice&quot;, author: &quot;Alex Johnson&quot; }
+Book { id: &quot;3&quot;, title: &quot;Streaming APIs&quot;, author: &quot;Mia Chen&quot; }</pre></div>
+<p>A <strong>client streaming RPC</strong> allows the client to send multiple messages to the server. After the client finishes sending messages, the server returns a single response. This is useful for uploads, batch inserts, or collecting data before processing it.</p>
+<p>Example client streaming call:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client streams:
+Book { id: &quot;1&quot;, title: &quot;gRPC Fundamentals&quot;, author: &quot;Jane Smith&quot; }
+Book { id: &quot;2&quot;, title: &quot;Protobuf in Practice&quot;, author: &quot;Alex Johnson&quot; }
+
+Server returns:
+BookList {
+  books: [
+    Book { id: &quot;1&quot;, title: &quot;gRPC Fundamentals&quot;, author: &quot;Jane Smith&quot; },
+    Book { id: &quot;2&quot;, title: &quot;Protobuf in Practice&quot;, author: &quot;Alex Johnson&quot; }
+  ]
+}</pre></div>
+<p>A <strong>bidirectional streaming RPC</strong> allows both client and server to send messages independently over the same connection. The client and server can read and write at the same time until both sides are finished. This is useful for chat systems, live collaboration, multiplayer games, or real-time monitoring.</p>
+<p>Example bidirectional streaming call:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends: Book { id: &quot;1&quot;, title: &quot;Draft Book&quot;, author: &quot;Jane Smith&quot; }
+Server sends: Book { id: &quot;1&quot;, title: &quot;Draft Book - Received&quot;, author: &quot;Jane Smith&quot; }
+
+Client sends: Book { id: &quot;2&quot;, title: &quot;Another Draft&quot;, author: &quot;Alex Johnson&quot; }
+Server sends: Book { id: &quot;2&quot;, title: &quot;Another Draft - Received&quot;, author: &quot;Alex Johnson&quot; }</pre></div>
+<p>These communication modes are one reason gRPC is useful for internal microservices and real-time systems. Instead of forcing every interaction into a simple request-response pattern, gRPC supports both single-message and streaming workflows.</p>
+<h3 id="code-generation">Code Generation<a class="hd-anchor" href="#code-generation" aria-label="Link to this section">#</a></h3>
+<p>After defining a <code>.proto</code> file, developers use the Protocol Buffers compiler, usually called <code>protoc</code>, together with language-specific gRPC plugins. These tools generate source code from the schema so developers do not need to manually write low-level serialization code or networking stubs.</p>
+<p>The generated code usually includes message classes or structs, client stubs, and server interfaces. On the client side, the generated stub provides methods that can be called like normal functions. On the server side, the generated interface defines the methods that the server must implement.</p>
+<p>The following table summarizes some common <code>protoc</code> flags:</p>
+<div class="tbl"><table><thead><tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead><tbody><tr>
+<td><code>--proto_path</code></td>
+<td>Specifies directories in which to search for imports.</td>
+</tr>
+<tr>
+<td><code>--go_out</code>, <code>--java_out</code></td>
+<td>Generates language-specific source files, such as Go or Java message code.</td>
+</tr>
+<tr>
+<td><code>--go-grpc_out</code></td>
+<td>Generates gRPC service interfaces in Go.</td>
+</tr>
+<tr>
+<td><code>--grpc-java_out</code></td>
+<td>Generates gRPC service stubs for Java.</td>
+</tr>
+<tr>
+<td><code>--plugin</code></td>
+<td>Allows specifying the path to the gRPC plugin for <code>protoc</code>.</td>
+</tr>
+</tbody></table></div>
+<p>As an example, running <code>protoc</code> for Go might look like this:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">protoc --proto_path=. --go_out=. --go-grpc_out=. bookstore.proto</code></pre></div>
+<p>Example generated files:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>bookstore.pb.go
+bookstore_grpc.pb.go</pre></div>
+<p>The <code>bookstore.pb.go</code> file usually contains the generated Protobuf message types, such as <code>Book</code>, <code>GetBookRequest</code>, and <code>BookList</code>. The <code>bookstore_grpc.pb.go</code> file usually contains the generated gRPC client and server interfaces for the <code>Bookstore</code> service.</p>
+<p>After generation, a Go server would implement the generated service interface, while a Go client would use the generated client stub to call methods such as <code>GetBook</code>, <code>ListBooks</code>, <code>AddBooks</code>, or <code>Chat</code>.</p>
+<p>This workflow keeps the API contract centralized in the <code>.proto</code> file. When the contract changes, developers regenerate the stubs and update the client or server code accordingly.</p>
+<h2 id="example-implementation-in-go">Example Implementation in Go<a class="hd-anchor" href="#example-implementation-in-go" aria-label="Link to this section">#</a></h2>
+<p>A gRPC service implementation usually starts with the code generated from the <code>.proto</code> file. The generated code defines the service interface, request and response message types, and helper functions for registering the service with a gRPC server.</p>
+<p>In this example, the <code>Bookstore</code> service is implemented in Go. The server exposes a <code>GetBook</code> method that accepts a <code>GetBookRequest</code> and returns a <code>Book</code>. To keep the example simple, the server does not connect to a real database. Instead, it returns a static book response using the ID provided in the request.</p>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+    <span class="hljs-string">&quot;net&quot;</span>
+
+    <span class="hljs-string">&quot;google.golang.org/grpc&quot;</span>
+    pb <span class="hljs-string">&quot;path/to/generated/bookstore&quot;</span>
+)
+
+<span class="hljs-keyword">type</span> bookstoreServer <span class="hljs-keyword">struct</span> {
+    pb.UnimplementedBookstoreServer
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(s *bookstoreServer)</span></span> GetBook(ctx context.Context, req *pb.GetBookRequest) (*pb.Book, <span class="hljs-type">error</span>) {
+    <span class="hljs-comment">// For demonstration, returns a static book.</span>
+    <span class="hljs-keyword">return</span> &amp;pb.Book{
+        Id:     req.GetId(),
+        Title:  <span class="hljs-string">&quot;A Sample Book&quot;</span>,
+        Author: <span class="hljs-string">&quot;An Author&quot;</span>,
+    }, <span class="hljs-literal">nil</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+    listener, err := net.Listen(<span class="hljs-string">&quot;tcp&quot;</span>, <span class="hljs-string">&quot;:50051&quot;</span>)
+    <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+        fmt.Println(<span class="hljs-string">&quot;Failed to listen:&quot;</span>, err)
+        <span class="hljs-keyword">return</span>
+    }
+
+    grpcServer := grpc.NewServer()
+    pb.RegisterBookstoreServer(grpcServer, &amp;bookstoreServer{})
+
+    fmt.Println(<span class="hljs-string">&quot;gRPC server listening on port 50051...&quot;</span>)
+    <span class="hljs-keyword">if</span> err := grpcServer.Serve(listener); err != <span class="hljs-literal">nil</span> {
+        fmt.Println(<span class="hljs-string">&quot;Failed to serve:&quot;</span>, err)
+    }
+}</code></pre></div>
+<p>Example terminal output when the server starts:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>gRPC server listening on port 50051...</pre></div>
+<p>In this example, <code>bookstoreServer</code> provides a <code>GetBook</code> method that satisfies the interface generated from the <code>.proto</code> file. The method receives a context and a request object. The request contains the book ID, which is accessed using <code>req.GetId()</code>.</p>
+<p>The <code>main</code> function creates a TCP listener on port <code>50051</code>, creates a new gRPC server, and registers the <code>Bookstore</code> service implementation. Once <code>grpcServer.Serve(listener)</code> is called, the server begins listening for incoming gRPC requests.</p>
+<p>If a client sends a request with the ID <code>&quot;123&quot;</code>, the server returns a <code>Book</code> response using that same ID:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This response matches the <code>Book</code> message defined in the <code>.proto</code> file. In a production system, the <code>GetBook</code> method would usually look up the book in a database, check permissions, handle missing records, and return an appropriate error if the book could not be found.</p>
+<h2 id="working-with-grpc-on-the-command-line">Working with gRPC on the Command Line<a class="hd-anchor" href="#working-with-grpc-on-the-command-line" aria-label="Link to this section">#</a></h2>
+<p>Clients usually connect to a gRPC service using generated stubs in the same programming language as the application. For example, a Go client would use generated Go code, while a Java client would use generated Java code.</p>
+<p>However, during development and testing, it is often useful to call a gRPC service directly from the command line. A popular tool for this is <code>grpcurl</code>. It works like <code>curl</code>, but for gRPC services. It lets developers send requests, inspect responses, and test methods without writing a full client application.</p>
+<p>The following command calls the <code>GetBook</code> method on the local <code>Bookstore</code> service:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">grpcurl -plaintext -d <span class="hljs-string">&#x27;{&quot;id&quot;:&quot;123&quot;}&#x27;</span> localhost:50051 bookstore.Bookstore/GetBook</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The response shows the book data returned by the server. The JSON output corresponds to the <code>Book</code> message defined in the <code>.proto</code> file. Although gRPC uses Protobuf internally, <code>grpcurl</code> allows the request and response to be written and displayed as JSON, which makes testing easier for humans.</p>
+<p>The <code>-plaintext</code> option tells <code>grpcurl</code> to use an unencrypted connection. This is common for local testing, but production services usually use TLS. The <code>-d</code> flag provides the request body. In this example, the request body contains the book ID:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The final part of the command identifies the service and method being called:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>bookstore.Bookstore/GetBook</pre></div>
+<p>Here, <code>bookstore</code> refers to the package name from the <code>.proto</code> file, <code>Bookstore</code> is the service name, and <code>GetBook</code> is the RPC method.</p>
+<p>If the request is successful, the server returns the matching response message. If the method does not exist, the server is unavailable, or the request body does not match the expected schema, <code>grpcurl</code> will return an error message instead.</p>
+<p>Example error output for an unavailable server:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Failed to dial target host &quot;localhost:50051&quot;: connection refused</pre></div>
+<p>This means no gRPC server is currently listening at <code>localhost:50051</code>, or the server failed to start.</p>
+<h2 id="performance-characteristics">Performance Characteristics<a class="hd-anchor" href="#performance-characteristics" aria-label="Link to this section">#</a></h2>
+<p>A major reason teams choose gRPC is performance. gRPC uses HTTP/2, which supports multiplexing, streaming, header compression, and long-lived connections. These features can make gRPC efficient for service-to-service communication, especially in backend systems where many small requests happen frequently.</p>
+<p>HTTP/2 multiplexing allows multiple requests and responses to share the same connection at the same time. This reduces the overhead of repeatedly opening new connections. Streaming also helps when large datasets need to be transferred gradually instead of all at once.</p>
+<p>A simple way to think about server capacity is:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Server capacity = total_threads / average_call_duration</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>total_threads = 100
+average_call_duration = 0.05 seconds
+
+Server capacity = 100 / 0.05
+Server capacity = 2,000 calls per second</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated server capacity: 2,000 calls per second</pre></div>
+<p>This is only a simplified model, but it shows the basic relationship between concurrency and call duration. If each request finishes quickly, the server can handle more calls over time. If requests take longer, fewer calls can be processed with the same resources.</p>
+<p>In practice, real server capacity depends on many factors, including CPU usage, memory, database performance, network latency, serialization cost, connection limits, and how much work each RPC method performs. A fast gRPC server can still become slow if each resolver or service method makes expensive database calls.</p>
+<p>Streaming can improve performance when large responses are involved. Instead of waiting for the server to build one large response, the server can send data in smaller chunks.</p>
+<p>Example server streaming output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;gRPC Fundamentals&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jane Smith&quot;</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Protobuf in Practice&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alex Johnson&quot;</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Streaming APIs&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mia Chen&quot;</span> <span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client can begin processing books as they arrive instead of waiting for the entire list to be prepared. This is useful for large datasets, logs, notifications, live updates, and long-running operations.</p>
+<p>gRPC is often a strong choice for internal microservices because it provides fast communication, strict contracts through <code>.proto</code> files, and support for multiple programming languages. However, it may require extra tooling when exposed directly to browsers or public clients, because standard browser APIs do not support all gRPC features as directly as backend clients do.</p>
+<h2 id="best-practices">Best Practices<a class="hd-anchor" href="#best-practices" aria-label="Link to this section">#</a></h2>
+<p>Designing and operating gRPC services requires attention to structure, reliability, security, and observability. Because gRPC is often used for internal microservices, small design decisions can have a large impact when many services depend on one another.</p>
+<p>A good gRPC service should have clear <code>.proto</code> definitions, predictable error handling, secure connections, reasonable timeouts, and strong monitoring. These practices help teams build services that are easier to maintain and safer to run in production.</p>
+<p>Consider a few approaches when designing and operating gRPC services:</p>
+<ul>
+<li>Keep <code>.proto</code> definitions organized, preferably with smaller files that each handle a logical domain.</li>
+<li>Employ secure connections by using TLS in production environments to encrypt traffic on HTTP/2.</li>
+<li>Use deadlines or timeouts to prevent client calls from hanging indefinitely.</li>
+<li>Rely on load balancing strategies that are compatible with HTTP/2 and maintain persistent connections.</li>
+<li>Monitor service performance by collecting metrics on request latencies, error rates, and resource usage.</li>
+</ul>
+<p>Example project structure:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>proto/
+  bookstore/
+    book.proto
+    author.proto
+    bookstore_service.proto
+  users/
+    user.proto
+    user_service.proto</pre></div>
+<p>Example output from a monitoring dashboard:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Bookstore/GetBook latency p95: 42ms
+Bookstore/GetBook error rate: 0.3%
+Bookstore/ListBooks active streams: 18
+CPU usage: 61%
+Memory usage: 512MB</pre></div>
+<p>This example shows how service definitions can be organized by domain. Instead of placing every message and service in one large <code>.proto</code> file, the API is split into smaller files for books, authors, users, and services. The monitoring output shows the type of operational data teams should collect to understand how the service behaves in production.</p>
+<h2 id="error-handling-and-status-codes">Error Handling and Status Codes<a class="hd-anchor" href="#error-handling-and-status-codes" aria-label="Link to this section">#</a></h2>
+<p>gRPC uses its own standard status codes instead of relying only on HTTP status codes. Every RPC call finishes with a status. If the call succeeds, the status is <code>OK</code>. If the call fails, the status explains the general reason for failure.</p>
+<p>These status codes help clients respond appropriately. For example, a client might retry a request when the service returns <code>UNAVAILABLE</code>, but it should not retry the same request when the server returns <code>INVALID_ARGUMENT</code>, because the request itself is wrong.</p>
+<div class="tbl"><table><thead><tr>
+<th>Code</th>
+<th align="right">Number</th>
+<th>Description</th>
+</tr>
+</thead><tbody><tr>
+<td>OK</td>
+<td align="right">0</td>
+<td>The call succeeded</td>
+</tr>
+<tr>
+<td>CANCELLED</td>
+<td align="right">1</td>
+<td>The call was cancelled by the caller</td>
+</tr>
+<tr>
+<td>UNKNOWN</td>
+<td align="right">2</td>
+<td>An unknown error occurred</td>
+</tr>
+<tr>
+<td>INVALID_ARGUMENT</td>
+<td align="right">3</td>
+<td>The client sent an invalid argument</td>
+</tr>
+<tr>
+<td>DEADLINE_EXCEEDED</td>
+<td align="right">4</td>
+<td>The operation did not complete before the deadline</td>
+</tr>
+<tr>
+<td>NOT_FOUND</td>
+<td align="right">5</td>
+<td>The requested resource was not found</td>
+</tr>
+<tr>
+<td>ALREADY_EXISTS</td>
+<td align="right">6</td>
+<td>The resource the client tried to create already exists</td>
+</tr>
+<tr>
+<td>PERMISSION_DENIED</td>
+<td align="right">7</td>
+<td>The caller does not have permission for this operation</td>
+</tr>
+<tr>
+<td>RESOURCE_EXHAUSTED</td>
+<td align="right">8</td>
+<td>A resource limit has been reached, such as a rate limit</td>
+</tr>
+<tr>
+<td>UNIMPLEMENTED</td>
+<td align="right">12</td>
+<td>The method is not implemented on the server</td>
+</tr>
+<tr>
+<td>INTERNAL</td>
+<td align="right">13</td>
+<td>An internal server error occurred</td>
+</tr>
+<tr>
+<td>UNAVAILABLE</td>
+<td align="right">14</td>
+<td>The service is temporarily unavailable</td>
+</tr>
+<tr>
+<td>UNAUTHENTICATED</td>
+<td align="right">16</td>
+<td>The caller has not provided valid authentication credentials</td>
+</tr>
+</tbody></table></div>
+<p>Example Go error response:</p>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>, status.Error(codes.NotFound, <span class="hljs-string">&quot;book not found&quot;</span>)</code></pre></div>
+<p>Example client-side output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>rpc error: code = NotFound desc = book not found</pre></div>
+<p>In this example, the server returns a <code>NOT_FOUND</code> status because the requested book does not exist. The client receives both a machine-readable status code and a human-readable message.</p>
+<p>Servers attach a status code and an optional message to every response. Clients should handle these codes explicitly to provide meaningful error messages, decide whether to retry, or show the correct feedback to users.</p>
+<p>For example, <code>UNAUTHENTICATED</code> usually means the client needs to provide valid credentials. <code>PERMISSION_DENIED</code> means the client may be authenticated but does not have permission to perform the operation. <code>DEADLINE_EXCEEDED</code> means the request took too long and was cancelled after the configured deadline.</p>
+<h2 id="deadlines-and-timeouts">Deadlines and Timeouts<a class="hd-anchor" href="#deadlines-and-timeouts" aria-label="Link to this section">#</a></h2>
+<p>Every gRPC call should include a deadline or timeout. A deadline defines the point in time by which the call must complete. If the server does not respond before that deadline, the call fails with <code>DEADLINE_EXCEEDED</code>.</p>
+<p>Deadlines are important because they prevent client calls from hanging indefinitely. Without deadlines, a slow or unavailable downstream service could cause requests to pile up, consume resources, and eventually affect other parts of the system.</p>
+<p>Deadlines can also propagate across service boundaries. If a client calls Service A with a 5-second deadline, and Service A then calls Service B, the remaining time is passed along. This helps the entire request chain respect the original time budget.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client (deadline: 5s) → Service A (remaining: 4.8s) → Service B (remaining: 4.5s)</pre></div>
+<p>Example Go client with timeout:</p>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">ctx, cancel := context.WithTimeout(context.Background(), <span class="hljs-number">2</span>*time.Second)
+<span class="hljs-keyword">defer</span> cancel()
+
+response, err := client.GetBook(ctx, &amp;pb.GetBookRequest{Id: <span class="hljs-string">&quot;1&quot;</span>})</code></pre></div>
+<p>Example output when the deadline is exceeded:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>rpc error: code = DeadlineExceeded desc = context deadline exceeded</pre></div>
+<p>In this example, the client gives the request two seconds to complete. If the server does not return a response within that time, the context is cancelled and the call fails with <code>DEADLINE_EXCEEDED</code>.</p>
+<p>Setting appropriate deadlines prevents cascading failures and ensures that no single slow downstream service can block the entire request pipeline indefinitely. Deadlines should be long enough for normal operations to complete, but short enough to protect the system when something goes wrong.</p>
+<h2 id="metadata-and-interceptors">Metadata and Interceptors<a class="hd-anchor" href="#metadata-and-interceptors" aria-label="Link to this section">#</a></h2>
+<p>gRPC metadata is similar to HTTP headers. Clients and servers can attach key-value pairs to RPC calls for purposes such as authentication, tracing, request identification, locale settings, or feature flags.</p>
+<p>Metadata is commonly used to pass tokens or correlation IDs. For example, a client might send an authorization token so the server can verify the caller’s identity. It might also send a request ID so logs across multiple services can be connected.</p>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">md := metadata.Pairs(<span class="hljs-string">&quot;authorization&quot;</span>, <span class="hljs-string">&quot;Bearer my-token&quot;</span>)
+ctx := metadata.NewOutgoingContext(context.Background(), md)
+response, err := client.GetBook(ctx, &amp;pb.GetBookRequest{Id: <span class="hljs-string">&quot;1&quot;</span>})</code></pre></div>
+<p>Example metadata sent with the request:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>authorization: Bearer my-token</pre></div>
+<p>Example response:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client adds an <code>authorization</code> value to the outgoing context. When the request reaches the server, server-side logic can read the metadata and validate the token before allowing the <code>GetBook</code> method to run.</p>
+<p>Interceptors, also called middleware in some frameworks, are functions that run before or after RPC calls. They are useful for cross-cutting concerns such as logging, authentication, metrics collection, tracing, error handling, and request validation.</p>
+<p>Both unary and streaming calls support interceptors. A unary interceptor for logging might look like this:</p>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">loggingInterceptor</span><span class="hljs-params">(
+    ctx context.Context,
+    req <span class="hljs-keyword">interface</span>{},
+    info *grpc.UnaryServerInfo,
+    handler grpc.UnaryHandler,
+)</span></span> (<span class="hljs-keyword">interface</span>{}, <span class="hljs-type">error</span>) {
+    log.Printf(<span class="hljs-string">&quot;Method: %s&quot;</span>, info.FullMethod)
+    resp, err := handler(ctx, req)
+    log.Printf(<span class="hljs-string">&quot;Response error: %v&quot;</span>, err)
+    <span class="hljs-keyword">return</span> resp, err
+}</code></pre></div>
+<p>Example log output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Method: /bookstore.Bookstore/GetBook
+Response error: &lt;nil&gt;</pre></div>
+<p>In this example, the interceptor logs the full method name before the RPC is handled. It then calls <code>handler(ctx, req)</code> to continue processing the request. After the handler returns, it logs whether an error occurred.</p>
+<p>Interceptors keep repeated logic out of individual service methods. Instead of adding authentication or logging code to every RPC method, developers can place that logic in one interceptor and apply it consistently across the server.</p>
+<h2 id="health-checking">Health Checking<a class="hd-anchor" href="#health-checking" aria-label="Link to this section">#</a></h2>
+<p>Health checking allows infrastructure to determine whether a gRPC service is ready to accept traffic. This is especially important in containerized environments where load balancers, orchestrators, and readiness probes need a reliable way to know whether a service is healthy.</p>
+<p>gRPC provides a standardized health checking protocol defined in <code>grpc.health.v1</code>. Services can implement a <code>Health</code> service that exposes methods for checking current status or watching status changes over time.</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">service </span><span class="hljs-title class_">Health</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Check(HealthCheckRequest) <span class="hljs-keyword">returns</span> (HealthCheckResponse)</span>;
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> Watch(HealthCheckRequest) <span class="hljs-keyword">returns</span> (stream HealthCheckResponse)</span>;
+}
+
+<span class="hljs-keyword">message </span><span class="hljs-title class_">HealthCheckResponse</span> {
+  <span class="hljs-keyword">enum </span><span class="hljs-title class_">ServingStatus</span> {
+    UNKNOWN = <span class="hljs-number">0</span>;
+    SERVING = <span class="hljs-number">1</span>;
+    NOT_SERVING = <span class="hljs-number">2</span>;
+  }
+  ServingStatus status = <span class="hljs-number">1</span>;
+}</code></pre></div>
+<p>Example health check request:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>grpc.health.v1.Health/Check</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SERVING&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The <code>Check</code> method returns the current serving status. If the service returns <code>SERVING</code>, a load balancer or orchestrator can send traffic to it. If it returns <code>NOT_SERVING</code>, the service should usually be removed from active traffic until it recovers.</p>
+<p>The <code>Watch</code> method streams status changes. This allows clients or infrastructure components to monitor health continuously instead of repeatedly polling the service.</p>
+<p>Example status stream:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>SERVING
+NOT_SERVING
+SERVING</pre></div>
+<p>This means the service started healthy, became unavailable, and later recovered. In Kubernetes or similar environments, health checks help determine whether a container should receive traffic, be restarted, or be temporarily removed from service discovery.</p>
+<p>Health checking is a small part of the API surface, but it is critical for reliable operations. A service that exposes a clear health status is easier to deploy, monitor, and recover when failures happen.</p>
+<h2 id="grpc-vs-rest">gRPC vs REST<a class="hd-anchor" href="#grpc-vs-rest" aria-label="Link to this section">#</a></h2>
+<p>Choosing between gRPC and REST depends on the use case, the clients that will consume the API, and the performance requirements of the system. Both approaches allow services to communicate over a network, but they use different conventions and are often better suited to different environments.</p>
+<p>REST is commonly used for public-facing APIs because it works naturally with browsers, HTTP tools, and JSON-based clients. It is easy to test with standard tools like <code>curl</code>, and its text-based payloads are simple for developers to inspect and debug.</p>
+<p>gRPC is commonly used for internal service-to-service communication, especially in microservice architectures. It provides strong contracts through <code>.proto</code> files, efficient binary serialization with Protocol Buffers, and native support for streaming. These features make it a strong choice when performance, type safety, and consistent contracts are important.</p>
+<div class="tbl"><table><thead><tr>
+<th>Aspect</th>
+<th>gRPC</th>
+<th>REST</th>
+</tr>
+</thead><tbody><tr>
+<td>Transport</td>
+<td>HTTP/2</td>
+<td>HTTP/1.1 or HTTP/2</td>
+</tr>
+<tr>
+<td>Data format</td>
+<td>Protocol Buffers, usually binary</td>
+<td>JSON, XML, or other text-based formats</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Strict <code>.proto</code> file</td>
+<td>Informal documentation or OpenAPI specification</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td>Native bidirectional streaming</td>
+<td>Usually requires WebSockets or Server-Sent Events</td>
+</tr>
+<tr>
+<td>Browser support</td>
+<td>Limited without grpc-web or a proxy</td>
+<td>Universal browser support</td>
+</tr>
+<tr>
+<td>Code generation</td>
+<td>Built in from <code>.proto</code> definitions</td>
+<td>Optional through OpenAPI generators</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Generally faster due to binary format and HTTP/2 features</td>
+<td>Often slower due to text parsing and larger payloads</td>
+</tr>
+<tr>
+<td>Human readability</td>
+<td>Low because payloads are binary on the wire</td>
+<td>High because JSON is human-readable</td>
+</tr>
+<tr>
+<td>Typical use case</td>
+<td>Internal microservices</td>
+<td>Public-facing APIs</td>
+</tr>
+</tbody></table></div>
+<p>Example gRPC-style operation:</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">service </span><span class="hljs-title class_">Bookstore</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetBook(GetBookRequest) <span class="hljs-keyword">returns</span> (Book)</span>;
+}</code></pre></div>
+<p>Example request data:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In gRPC, the method is defined in the <code>.proto</code> contract. The client calls <code>GetBook</code> using generated code, and the request and response are serialized using Protocol Buffers. This gives both the client and server a shared understanding of the expected message types.</p>
+<p>Example REST-style operation:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /books/1</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In REST, the client uses an HTTP method and URL to request the resource. The response is commonly returned as JSON, which is easy to read, inspect, and debug using standard browser or command-line tools.</p>
+<p>The choice often depends on who the API is for. If the API is mainly used by backend services controlled by the same organization, gRPC can be a strong option because of its speed, strict contracts, and streaming support. If the API is intended for browsers, third-party developers, mobile apps, or public integrations, REST is often easier to adopt because of its broad compatibility.</p>
+<p>gRPC excels for internal service-to-service communication where performance matters and both ends share the <code>.proto</code> contract. REST remains a better choice for public APIs that need broad client compatibility, simple debugging, and human-readable payloads.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Google</div><h3>From Stubby to gRPC</h3><p>Google connected its internal services for over a decade with an RPC system called Stubby, handling enormous call volumes across its data centres. In 2015 it released gRPC as a redesigned, open version built on open standards (HTTP/2 and Protobuf). It's now a Cloud Native Computing Foundation project.</p><p class="takeaway"><b>Takeaway:</b> gRPC comes from years of running service-to-service RPC at very large scale.</p></div><div class="case"><div class="lab">Kubernetes &amp; etcd</div><h3>gRPC as infrastructure plumbing</h3><p>etcd, the key-value store at the heart of Kubernetes, exposes its v3 API over gRPC, including <b>Watch</b> streams that push key changes. The kubelet talks to container runtimes such as containerd through the Container Runtime Interface (CRI), which is also a gRPC API. Kubernetes can even run gRPC health checks as liveness and readiness probes.</p><p class="takeaway"><b>Takeaway:</b> Streaming plus strict contracts make gRPC a natural fit for infrastructure components that must interoperate.</p></div><div class="case"><div class="lab">Envoy &amp; service meshes</div><h3>Dynamic config over gRPC streams</h3><p>Envoy proxies receive routes, clusters and endpoints from control planes (like Istio) through the xDS APIs, typically as long-lived bidirectional gRPC streams. When the mesh changes, the control plane pushes updates down the stream instantly instead of proxies polling for config.</p><p class="takeaway"><b>Takeaway:</b> Bidirectional streaming turns 'poll for changes' into 'get told immediately'.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html">All interview questions →</a></p><div class="iq" data-iq="grpc:i0" data-topic="grpc" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is gRPC and why would you use it?</p>
+<textarea id="ans-grpc-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>gRPC is a remote procedure call framework: you define services and messages in a <code>.proto</code> file, generate typed client and server code for many languages, and call remote methods like local functions. It sends compact binary Protocol Buffers over HTTP/2. Use it for internal service-to-service traffic where performance, strict contracts across languages and streaming matter. For public or browser-facing APIs, REST or GraphQL is usually easier.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i1" data-topic="grpc" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Explain the four types of gRPC calls with an example each.</p>
+<textarea id="ans-grpc-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Unary</b>: one request, one response: <code>GetUser(id)</code>. <b>Server streaming</b>: one request, a stream of responses: <code>WatchPrices(symbols)</code> pushes updates. <b>Client streaming</b>: the client streams many messages then gets one response: <code>UploadChunks(stream Chunk) → UploadResult</code>. <b>Bidirectional</b>: both sides stream independently on one call: a chat or a live game session.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i2" data-topic="grpc" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How does Protobuf keep messages small, and what does that mean for schema changes?</p>
+<textarea id="ans-grpc-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Messages carry no field names: each field is a tag byte (<code>field_number &lt;&lt; 3 | wire_type</code>) followed by the value; integers use variable-length varints; strings are length-prefixed; and proto3 omits default values. A JSON object that's 90 bytes can be ~40 bytes in Protobuf, and parsing is cheaper. Because numbers identify fields, the rules are: never change a field's number or type, never reuse a deleted number (mark it <code>reserved</code>), add new fields with new numbers. Old clients skip unknown fields, so additive changes are backward and forward compatible.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i3" data-topic="grpc" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are deadlines and deadline propagation?</p>
+<textarea id="ans-grpc-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A deadline is the absolute time by which a call must complete; after it, the call fails with <code>DEADLINE_EXCEEDED</code> and the server-side context is cancelled. When service A handles a call with 1 s left and spends 300 ms before calling B, it passes the remaining ~700 ms to B. That way the whole chain stops working when the original caller gives up, instead of wasting resources. Every outbound call should have a deadline; many libraries default to none.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i4" data-topic="grpc" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you handle errors and retries in gRPC?</p>
+<textarea id="ans-grpc-4" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Every call ends with a status code plus message (and optional rich details). The server returns codes like <code>NOT_FOUND</code> or <code>INVALID_ARGUMENT</code>; the client branches on the code. Retry only transient failures, mainly <code>UNAVAILABLE</code>, with exponential backoff and jitter, within the original deadline, and only for idempotent operations (or with an idempotency key). gRPC supports declarative retry policies in service config. Never retry INVALID_ARGUMENT, PERMISSION_DENIED or UNAUTHENTICATED: the same request will fail again.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i5" data-topic="grpc" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why might gRPC traffic be unevenly distributed behind a load balancer, and how do you fix it?</p>
+<textarea id="ans-grpc-5" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>gRPC keeps one long-lived HTTP/2 connection per client and multiplexes every call over it. A layer-4 balancer decides once per TCP connection, so all of that client's calls go to one backend and newly added servers get nothing. Fixes: an L7 proxy that understands HTTP/2 and balances per request (Envoy, Linkerd, NGINX <code>grpc_pass</code>), client-side load balancing with a resolver that knows all backends (e.g. headless Kubernetes services), or a lookaside balancer; plus <code>max connection age</code> settings to force periodic reconnection.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i6" data-topic="grpc" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Compare gRPC, REST and GraphQL. When would you choose each?</p>
+<textarea id="ans-grpc-6" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>REST</b>: JSON over HTTP, resource URLs, great caching and universal tooling: public APIs and simple CRUD. <b>GraphQL</b>: typed schema, client-chosen response shape, one round trip per screen: complex frontends and many client types. <b>gRPC</b>: strict .proto contracts, binary Protobuf, HTTP/2 streaming, generated clients: internal microservices, high throughput, low latency, streaming. A common architecture uses all three: gRPC between services, a GraphQL or REST BFF for web/mobile, and REST for public partners.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i7" data-topic="grpc" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How would you add authentication, logging and tracing to a gRPC service without touching every method?</p>
+<textarea id="ans-grpc-7" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Use <b>interceptors</b> (unary and stream). An auth interceptor reads the <code>authorization</code> metadata, validates the token (or relies on mTLS identities), puts the user in the context and returns <code>UNAUTHENTICATED</code> early on failure. A logging/metrics interceptor records method, status code and latency per call. For tracing, OpenTelemetry provides gRPC instrumentation that propagates trace context through metadata, so spans connect across services. Chain them in a fixed order: auth, then logging/metrics, then the handler.</div><div class="fb" hidden></div></div><div class="iq" data-iq="grpc:i8" data-topic="grpc" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">gRPC</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you expose a gRPC service to a web browser?</p>
+<textarea id="ans-grpc-8" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Browsers can't speak native gRPC because they don't expose HTTP/2 frames and trailers to JavaScript. Options: <b>gRPC-Web</b> (a generated JS client talking to a proxy like Envoy that translates to gRPC; supports unary and server streaming), <b>REST transcoding</b> (gRPC-Gateway or Envoy's JSON transcoder, using <code>google.api.http</code> annotations in the .proto to generate REST endpoints), or a <b>BFF</b> in REST/GraphQL that calls internal gRPC services. Connect-RPC is another option that serves gRPC, gRPC-Web and plain JSON from one server.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-grpc" data-proj="grpc" data-steps="10" style="--sc:#2347C9;--sc-bg:#E6ECFC"><div class="proj-h"><div><div class="lab">gRPC · practice project</div><h3>Build a gRPC microservice in Node with an Express gateway</h3><p class="stack">Node.js · @grpc/grpc-js · @grpc/proto-loader · Express · PostgreSQL</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>An inventory service spoken to over gRPC, exposed to the outside world through a small REST gateway, the same split many microservice systems use.</p><a class="btn-s solid" href="projects.html#proj-grpc">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="grpc"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. What transport does gRPC use?</p><div class="opts"><button type="button">HTTP/2</button><button type="button">Raw UDP</button><button type="button">SMTP</button><button type="button">HTTP/1.0</button></div><div class="why" hidden>HTTP/2 gives multiplexed streams over one connection, which gRPC streaming relies on.</div></div><div class="qq" data-a="3"><p class="qt">2. Why set a deadline on every gRPC call?</p><div class="opts"><button type="button">To compress messages</button><button type="button">To encrypt data</button><button type="button">It is required by Protobuf syntax</button><button type="button">So a slow downstream can't hang the caller forever</button></div><div class="why" hidden>Deadlines propagate and cancel work that can no longer finish in time.</div></div><div class="qq" data-a="1"><p class="qt">3. A dashboard needs a server to keep sending price updates after one request. Which call type?</p><div class="opts"><button type="button">Client streaming</button><button type="button">Server streaming</button><button type="button">Unary</button><button type="button">Bidirectional only</button></div><div class="why" hidden>One request in, a stream of responses out.</div></div></section><section class="mynotes" id="my-notes" data-notes="grpc">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>19 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="grpc">Add to my review deck</button><a class="btn-s" href="review.html#practice-grpc">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-grpc" class="visually-hidden">My notes for gRPC</label><textarea id="note-grpc" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="graphql.html"><div class="dir">← Previous</div><div class="nm">GraphQL</div></a><a class="next" href="state-management.html"><div class="dir">Next →</div><div class="nm">Stateful vs Stateless</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL</a><a class="chip" href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-01">6 API Design examples</a>. Ready to test yourself? <a href="test-01.html">Take the API Design section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards, interview questions, case studies and project added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#architecture-overview">Architecture Overview</a></li><li><a href="#core-concepts">Core Concepts</a></li><li><a href="#protocol-buffers-protobuf">Protocol Buffers (Protobuf)</a></li><li><a href="#example-implementation-in-go">Example Implementation in Go</a></li><li><a href="#working-with-grpc-on-the-command-line">Working with gRPC on the Command Line</a></li><li><a href="#performance-characteristics">Performance Characteristics</a></li><li><a href="#best-practices">Best Practices</a></li><li><a href="#error-handling-and-status-codes">Error Handling and Status Codes</a></li><li><a href="#deadlines-and-timeouts">Deadlines and Timeouts</a></li><li><a href="#metadata-and-interceptors">Metadata and Interceptors</a></li><li><a href="#health-checking">Health Checking</a></li><li><a href="#grpc-vs-rest">gRPC vs REST</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

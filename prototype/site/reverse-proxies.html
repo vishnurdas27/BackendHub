@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reverse Proxies · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="reverse-proxies" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details open style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies" class="cur" aria-current="page"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-03" class="sec-pill">03 · Web Servers</a><span>/</span><span>Topic 7 of 8</span></nav><h1 class="title">Reverse Proxies</h1><p class="desc">Server-side proxy patterns</p><div class="meta"><span><b>11</b> min read</span><span><b>8</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a><a class="chip" href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">A reverse proxy sits in front of servers and receives client requests on their behalf, then forwards them to backend services. It can terminate TLS, balance load, cache responses, compress, rate-limit and hide your internal topology. Nginx, HAProxy, Envoy and Traefik are common choices.</p><p class="ana"><b>Think of it like</b>A hotel reception desk: guests only talk to reception, which routes requests to the right department behind the scenes.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Clients see one address; many backends can sit behind it.</span></li><li><span>Pass client info with <code>X-Forwarded-For</code>, <code>X-Forwarded-Proto</code> and <code>Host</code> headers.</span></li><li><span>Common jobs: TLS termination, load balancing, caching, compression, WAF.</span></li><li><span>It becomes critical infrastructure, so run it redundantly.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>A reverse proxy in front of servers</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "A reverse proxy in front of servers", "n": [["c", "Client", 75, 125, "client"], ["rp", "Reverse proxy", 275, 125, "proxy"], ["a", "App 1", 470, 55, "server"], ["b", "App 2", 470, 195, "server"]], "s": [{"c": "Clients only ever talk to the reverse proxy.", "m": [["c", "rp", "HTTPS GET /products"]]}, {"c": "It terminates TLS and forwards the request with X-Forwarded-For.", "m": [["rp", "a", "HTTP + XFF"]], "st": {"rp": "TLS offload"}}, {"c": "Public responses can be cached at the proxy.", "m": [["a", "rp", "public, s-maxage=60", "g"], ["rp", "c", "200", "g"]], "st": {"rp": "cached /products"}}, {"c": "The next identical request never reaches the app.", "m": [["c", "rp", "GET /products"], ["rp", "c", "HIT", "g"]]}, {"c": "Personal pages must say private, or the proxy could serve them to other users.", "m": [["b", "rp", "private, no-store", "w"]]}], "id": "reverseproxies"}</script></figure></section><details class="toc-inline"><summary>On this page (14)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#comparing-forward-and-reverse-proxies">Comparing Forward and Reverse Proxies</a></li><li><a href="#how-a-reverse-proxy-works">How a Reverse Proxy Works</a></li><li><a href="#common-use-cases">Common Use Cases</a></li><li><a href="#preserving-client-and-request-metadata">Preserving Client and Request Metadata</a></li><li><a href="#example-nginx-configuration">Example Nginx Configuration</a></li><li><a href="#operational-considerations">Operational Considerations</a></li><li><a href="#types-of-reverse-proxies">Types of Reverse Proxies</a></li><li><a href="#security-implications">Security Implications</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>A reverse proxy is a server that receives incoming requests from external clients and forwards them to one or more internal servers. To the client, the reverse proxy looks like the application server. Behind the scenes, the proxy decides where the request should go.</p>
+<p>Reverse proxies are common in modern backend architectures because they provide a single controlled entry point into a system. They can improve load balancing, security, caching, SSL/TLS handling, compression, observability, and routing.</p>
+<p>Instead of exposing every backend server directly to the internet, teams place a reverse proxy in front of them. This hides internal server details and allows traffic to be managed centrally.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Reverse Proxy in Action
+
+          +----------------------+
+          |      Internet        |
+          +---------+------------+
+                    |
+             Incoming Requests
+                    v
+             +------+------+
+             | Reverse     |
+             |  Proxy      |
+             +------+------+ 
+                    |
+   Traffic routed to appropriate server
+     +------+--------+--------+------+
+     |      |        |        |      |
+     v      v        v        v      v
+ +--------------+  +--------------+  +--------------+
+ | Web Server 1 |  | Web Server 2 |  | Web Server 3 |
+ +--------------+  +--------------+  +--------------+</pre></div>
+<p>Example request to the reverse proxy:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/dashboard</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>app.example.com</code></pre></div>
+<p>Example backend routing result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;clientRequested&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;app.example.com/dashboard&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reverseProxyRoutedTo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;web-server-2:3000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The client does not need to know that <code>web-server-2</code> handled the request. It only communicates with <code>app.example.com</code>.</p>
+<h2 id="comparing-forward-and-reverse-proxies">Comparing Forward and Reverse Proxies<a class="hd-anchor" href="#comparing-forward-and-reverse-proxies" aria-label="Link to this section">#</a></h2>
+<p>Forward proxies and reverse proxies both sit between two network participants, but they serve different sides of the connection.</p>
+<p>A <strong>forward proxy</strong> acts on behalf of clients. It is often used by organizations to filter outbound traffic, cache external resources, or hide client identity from the internet.</p>
+<p>A <strong>reverse proxy</strong> acts on behalf of servers. It receives inbound traffic from the internet and forwards it to internal application servers.</p>
+<div class="tbl"><table><thead><tr>
+<th>Forward Proxy</th>
+<th>Reverse Proxy</th>
+</tr>
+</thead><tbody><tr>
+<td>Sits between <strong>clients</strong> and the <strong>internet</strong>.</td>
+<td>Sits between <strong>external users</strong> and <strong>internal servers</strong>.</td>
+</tr>
+<tr>
+<td>Primarily used for client anonymity, outbound caching, or content filtering.</td>
+<td>Primarily used for load balancing, security, caching, and inbound traffic control.</td>
+</tr>
+<tr>
+<td>Often used to apply organizational policies or route outbound traffic.</td>
+<td>Often used to protect internal servers, improve performance, and handle SSL offloading.</td>
+</tr>
+</tbody></table></div>
+<p>Example forward proxy flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Employee Laptop → Corporate Proxy → Internet Website</pre></div>
+<p>Example reverse proxy flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Internet User → Reverse Proxy → Internal App Server</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;forwardProxyProtects&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;client side&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reverseProxyProtects&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;server side&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The key difference is who the proxy represents. A forward proxy represents the client. A reverse proxy represents the server infrastructure.</p>
+<h2 id="how-a-reverse-proxy-works">How a Reverse Proxy Works<a class="hd-anchor" href="#how-a-reverse-proxy-works" aria-label="Link to this section">#</a></h2>
+<p>A reverse proxy receives client requests, applies routing or policy rules, forwards the request to a backend server, receives the backend response, and returns that response to the client.</p>
+<p>The backend server usually sees the reverse proxy as the immediate network peer. The client usually sees only the reverse proxy.</p>
+<p>Basic flow:</p>
+<ol>
+<li><strong>Request to Proxy</strong> The client sends a request, such as <code>GET /index.html</code>, to the reverse proxy’s public domain or IP address.</li>
+<li><strong>Server Selection</strong> The proxy checks its rules, such as path routing, host routing, load balancing, caching, or health status.</li>
+<li><strong>Forwarding</strong> The proxy forwards the request to a suitable backend server.</li>
+<li><strong>Response Return</strong> The backend server processes the request and sends the response back to the proxy.</li>
+<li><strong>Final Delivery</strong> The proxy returns the response to the client.</li>
+</ol>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client -&gt; Reverse Proxy -&gt; Web Server -&gt; Reverse Proxy -&gt; Client</pre></div>
+<p>Example routing rule:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>/api/*      -&gt; api-service:3000
+/static/*   -&gt; static-server:8080
+/admin/*    -&gt; admin-service:4000</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requestPath&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/api/users&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;selectedBackend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;api-service:3000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;proxyAction&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;forwarded&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This allows one public domain to route different paths to different internal services.</p>
+<h2 id="common-use-cases">Common Use Cases<a class="hd-anchor" href="#common-use-cases" aria-label="Link to this section">#</a></h2>
+<p>Reverse proxies are useful because they sit at a strategic point in the request path. Since all inbound traffic passes through them, they can apply performance, security, and routing policies before requests reach backend servers.</p>
+<h3 id="i-load-balancing">I. Load Balancing<a class="hd-anchor" href="#i-load-balancing" aria-label="Link to this section">#</a></h3>
+<p>Load balancing distributes incoming requests across multiple backend servers. This prevents one server from receiving all traffic while others sit idle.</p>
+<p>A reverse proxy can choose a backend using strategies such as round-robin, least connections, random selection, weighted routing, or consistent hashing. It can also remove unhealthy servers from rotation.</p>
+<p>Example backend pool:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Backend servers:
+- web-1: healthy
+- web-2: healthy
+- web-3: unhealthy</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/api/products&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;selectedBackend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;web-2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;excludedBackends&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;web-3&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;health check failed&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This improves availability. If one backend fails, the reverse proxy can continue sending traffic to healthy instances.</p>
+<h3 id="ii-web-acceleration">II. Web Acceleration<a class="hd-anchor" href="#ii-web-acceleration" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies can improve performance by caching, compressing, and optimizing responses before they reach the client.</p>
+<p><strong>Caching</strong> stores frequently requested responses at the proxy. If many users request the same static file or public page, the proxy can serve it directly without contacting the backend.</p>
+<p>Example cached response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/css
+<span class="hljs-attribute">X-Cache</span><span class="hljs-punctuation">: </span>HIT
+
+<span class="language-css"><span class="hljs-selector-tag">body</span> {
+  <span class="hljs-attribute">font-family</span>: Arial;
+}</span></code></pre></div>
+<p><strong>Compression</strong> reduces payload size, lowering bandwidth usage and improving load time.</p>
+<p>Example compression header:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>br</code></pre></div>
+<p><strong>SSL/TLS termination</strong> lets the proxy handle HTTPS encryption and decryption. This centralizes certificate management and can reduce work on backend servers.</p>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;tlsTerminatedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reverse-proxy&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;backendConnection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://api-service:3000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;compression&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;brotli&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cache&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="iii-security-and-observability">III. Security and Observability<a class="hd-anchor" href="#iii-security-and-observability" aria-label="Link to this section">#</a></h3>
+<p>A reverse proxy can hide the internal network structure from external users. Attackers see only the proxy address, not the private IPs of backend servers.</p>
+<p>It can also enforce security policies before traffic reaches application code. These policies may include IP blocking, rate limiting, request size limits, WAF rules, bot detection, header validation, and TLS enforcement.</p>
+<p>Example blocked request:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;clientIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.50&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/login&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;too many failed requests&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Reverse proxies also centralize logs. Since all requests pass through the proxy, teams can capture request IDs, latency, status codes, client IPs, user agents, and routing decisions in one place.</p>
+<p>Example access log:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requestId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;req-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;clientIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;198.51.100.20&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;method&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GET&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/api/orders&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;upstream&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders-service:3000&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;durationMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This observability helps teams debug errors, trace traffic, and monitor service health.</p>
+<h3 id="iv-ssl-encryption">IV. SSL Encryption<a class="hd-anchor" href="#iv-ssl-encryption" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies often handle SSL/TLS termination. This means the client connects to the proxy over HTTPS, and the proxy forwards the request to the backend using HTTP or HTTPS.</p>
+<p>Centralized TLS termination simplifies certificate renewal and configuration. Instead of installing certificates on every backend service, teams can manage them at the proxy layer.</p>
+<p>Example HTTPS request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/profile</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>app.example.com
+<span class="hljs-attribute">Protocol</span><span class="hljs-punctuation">: </span>HTTPS</code></pre></div>
+<p>Example proxy behavior:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;clientToProxy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTPS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;proxyToBackend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;certificateManagedAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reverse-proxy&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In higher-security environments, the proxy-to-backend connection may also use HTTPS or mutual TLS.</p>
+<p>Example stricter setup:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;clientToProxy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTPS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;proxyToBackend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;mTLS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;backendAuthentication&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;required&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>SSL offloading can improve operational simplicity, but teams must ensure internal network traffic is protected according to the sensitivity of the system.</p>
+<h2 id="preserving-client-and-request-metadata">Preserving Client and Request Metadata<a class="hd-anchor" href="#preserving-client-and-request-metadata" aria-label="Link to this section">#</a></h2>
+<p>Without extra headers, the backend usually sees the reverse proxy as the immediate client. This is useful for network isolation, but application code may still need the original client IP, public host, or original protocol.</p>
+<p>Reverse proxies commonly add forwarding headers to preserve this metadata.</p>
+<ul>
+<li><strong><code>X-Forwarded-For</code></strong> carries the original client IP chain.</li>
+<li><strong><code>X-Forwarded-Proto</code></strong> indicates whether the original request used HTTP or HTTPS.</li>
+<li><strong><code>X-Forwarded-Host</code></strong> preserves the public hostname the client used.</li>
+<li><strong><code>Forwarded</code></strong> is the standardized alternative to the <code>X-Forwarded-*</code> headers.</li>
+</ul>
+<p>Example proxied request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/profile</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>internal-app:3000
+<span class="hljs-attribute">X-Forwarded-For</span><span class="hljs-punctuation">: </span>198.51.100.20, 10.0.0.5
+<span class="hljs-attribute">X-Forwarded-Proto</span><span class="hljs-punctuation">: </span>https
+<span class="hljs-attribute">X-Forwarded-Host</span><span class="hljs-punctuation">: </span>app.example.com</code></pre></div>
+<p>Example backend interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;originalClientIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;198.51.100.20&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;originalProtocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;originalHost&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;app.example.com&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Backends should trust these headers only when the request comes from known proxies or load balancers. If the backend accepts these headers from any client, attackers can spoof IP addresses or protocols.</p>
+<p>Example spoofing risk:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">X-Forwarded-For</span><span class="hljs-punctuation">: </span>127.0.0.1</code></pre></div>
+<p>Example safe policy:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;trustForwardedHeadersOnlyFrom&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;10.0.0.5&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;10.0.0.6&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;publicClientsCannotSetTrustedForwardedHeaders&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="example-nginx-configuration">Example Nginx Configuration<a class="hd-anchor" href="#example-nginx-configuration" aria-label="Link to this section">#</a></h2>
+<p>Nginx is commonly used as a reverse proxy. The following configuration listens on HTTPS, terminates TLS, forwards requests to an internal service, and preserves useful request metadata.</p>
+<div class="blk code"><div class="blk-h"><span>nginx</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-section">server</span> {
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">443</span> ssl;
+    <span class="hljs-attribute">server_name</span> app.example.com;
+
+    <span class="hljs-attribute">ssl_certificate</span>     /etc/ssl/certs/app.crt;
+    <span class="hljs-attribute">ssl_certificate_key</span> /etc/ssl/private/app.key;
+
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:3000;
+        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Forwarded-For <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Forwarded-Proto <span class="hljs-variable">$scheme</span>;
+        <span class="hljs-attribute">proxy_read_timeout</span> <span class="hljs-number">60s</span>;
+    }
+}</code></pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/status</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>app.example.com</code></pre></div>
+<p>Example backend response:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ok&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;node-api&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example proxy access log:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>198.51.100.20 - GET /api/status 200 upstream=127.0.0.1:3000 time=12ms</pre></div>
+<p>This setup terminates TLS at the proxy, forwards requests to an internal service, and preserves metadata that the backend may need for redirects, logging, and audit trails.</p>
+<h2 id="operational-considerations">Operational Considerations<a class="hd-anchor" href="#operational-considerations" aria-label="Link to this section">#</a></h2>
+<p>Running a reverse proxy in production requires careful attention to health checks, retries, timeouts, caching, long-lived connections, and high availability.</p>
+<h3 id="health-checks-and-failover">Health Checks and Failover<a class="hd-anchor" href="#health-checks-and-failover" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies often check whether backend servers are healthy. If a backend fails, the proxy stops sending traffic to it.</p>
+<p>Example health check output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;backend&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;api-3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;health&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;unhealthy&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;removed_from_rotation&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="retries-and-timeouts">Retries and Timeouts<a class="hd-anchor" href="#retries-and-timeouts" aria-label="Link to this section">#</a></h3>
+<p>Timeouts prevent requests from waiting forever. Retries can reduce user-facing failures, but they must be used carefully. Retrying unsafe operations such as non-idempotent <code>POST</code> requests can accidentally create duplicate orders, payments, or records.</p>
+<p>Example retry policy:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;retryOn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;connection_error&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;timeout&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;retryMethods&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;GET&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;HEAD&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;avoidRetryMethods&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;POST&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;PATCH&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;DELETE&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="caching">Caching<a class="hd-anchor" href="#caching" aria-label="Link to this section">#</a></h3>
+<p>A reverse proxy can cache static or slowly changing responses. This reduces latency and protects backends during traffic spikes.</p>
+<p>Example cache result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/assets/app.js&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cacheStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HIT&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;originContacted&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="websockets-and-streaming">WebSockets and Streaming<a class="hd-anchor" href="#websockets-and-streaming" aria-label="Link to this section">#</a></h3>
+<p>WebSockets and streaming responses require explicit proxy configuration. Otherwise, the proxy may close long-lived connections too early.</p>
+<p>Example WebSocket routing output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/socket&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;upgrade&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;websocket&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;connection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;upgraded&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timeoutPolicy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;long-lived&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="high-availability">High Availability<a class="hd-anchor" href="#high-availability" aria-label="Link to this section">#</a></h3>
+<p>Because the reverse proxy is a critical entry point, production systems should not rely on only one proxy instance. Teams often run multiple proxy instances behind DNS failover, anycast, cloud load balancers, or another high-availability layer.</p>
+<p>Example HA output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;reverseProxyInstances&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;failover&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;singlePointOfFailure&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="types-of-reverse-proxies">Types of Reverse Proxies<a class="hd-anchor" href="#types-of-reverse-proxies" aria-label="Link to this section">#</a></h2>
+<p>Reverse proxies can be software-based, hardware-based, or cloud-based. The right option depends on scale, budget, operational model, performance needs, and team expertise.</p>
+<h3 id="i-software-based">I. Software-Based<a class="hd-anchor" href="#i-software-based" aria-label="Link to this section">#</a></h3>
+<p>Software reverse proxies are installed and configured on general-purpose servers or containers.</p>
+<p>Examples include:</p>
+<ul>
+<li>Nginx</li>
+<li>Apache HTTP Server</li>
+<li>HAProxy</li>
+<li>Envoy</li>
+<li>Traefik</li>
+<li>Caddy</li>
+</ul>
+<p>Characteristics:</p>
+<ul>
+<li><strong>Flexible</strong>: Highly configurable through files, APIs, modules, or service discovery.</li>
+<li><strong>Open Source Options</strong>: Many tools have large communities and strong documentation.</li>
+<li><strong>Scalable</strong>: Suitable for small applications and high-traffic systems when configured correctly.</li>
+</ul>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;software_reverse_proxy&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;example&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Nginx&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;strength&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;flexible and widely used&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="ii-hardware-based">II. Hardware-Based<a class="hd-anchor" href="#ii-hardware-based" aria-label="Link to this section">#</a></h3>
+<p>Hardware reverse proxies are dedicated appliances from vendors such as F5, Citrix, or Cisco. They are often used in enterprise data centers.</p>
+<p>Characteristics:</p>
+<ul>
+<li><strong>Specialized</strong>: Dedicated hardware and optimized features.</li>
+<li><strong>High Performance</strong>: Useful for environments needing very high throughput or specialized networking.</li>
+<li><strong>Advanced Features</strong>: May include SSL acceleration, content switching, WAF capabilities, and enterprise support.</li>
+<li><strong>Costly</strong>: Usually more expensive than software-based options.</li>
+</ul>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hardware_reverse_proxy&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bestFor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enterprise data centers with specialized performance or support requirements&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="iii-cloud-based-reverse-proxies">III. Cloud-Based Reverse Proxies<a class="hd-anchor" href="#iii-cloud-based-reverse-proxies" aria-label="Link to this section">#</a></h3>
+<p>Cloud-based reverse proxies are managed services that sit in front of applications. They often combine load balancing, TLS termination, CDN caching, DDoS protection, WAF features, and global routing.</p>
+<p>Examples include:</p>
+<ul>
+<li>AWS Application Load Balancer or Elastic Load Balancing</li>
+<li>Google Cloud Load Balancing</li>
+<li>Azure Application Gateway or Front Door</li>
+<li>Cloudflare</li>
+<li>Akamai</li>
+<li>Fastly</li>
+</ul>
+<p>Characteristics:</p>
+<ul>
+<li><strong>Scalable</strong>: Capacity can grow without managing physical hardware.</li>
+<li><strong>Global</strong>: Edge locations can reduce latency for users around the world.</li>
+<li><strong>Low Maintenance</strong>: The provider handles much of the infrastructure, patching, and availability.</li>
+</ul>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cloud_reverse_proxy&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;features&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;global edge routing&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;TLS termination&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;DDoS protection&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;caching&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;maintenance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;managed by provider&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="security-implications">Security Implications<a class="hd-anchor" href="#security-implications" aria-label="Link to this section">#</a></h2>
+<p>Reverse proxies can improve security, but they also become highly sensitive infrastructure. If the proxy is misconfigured, unavailable, or compromised, the entire application may be affected.</p>
+<h3 id="i-security-benefits">I. Security Benefits<a class="hd-anchor" href="#i-security-benefits" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies reduce direct exposure of backend servers. External clients connect to the proxy, while internal servers can remain on private networks.</p>
+<p>Security benefits include:</p>
+<ul>
+<li><strong>Hides Backend Servers</strong>: Attackers see only the proxy’s address, not private backend IPs.</li>
+<li><strong>Traffic Filtering</strong>: WAF rules can block SQL injection, XSS attempts, suspicious paths, or malformed requests.</li>
+<li><strong>DDoS Mitigation</strong>: Proxies can throttle, challenge, block, or absorb malicious traffic.</li>
+<li><strong>Centralized TLS Policy</strong>: Strong TLS settings can be enforced at one entry point.</li>
+<li><strong>Rate Limiting</strong>: Abusive clients can be slowed or blocked before reaching application servers.</li>
+</ul>
+<p>Example WAF block:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SQL injection pattern detected&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/search&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;clientIp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;203.0.113.50&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="ii-potential-risks">II. Potential Risks<a class="hd-anchor" href="#ii-potential-risks" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies also introduce risks.</p>
+<ul>
+<li><strong>Single Point of Failure</strong>: If the proxy goes down and no redundancy exists, the whole site may become unavailable.</li>
+<li><strong>Misconfiguration</strong>: Incorrect routing, weak TLS settings, open admin panels, or overly permissive headers can create vulnerabilities.</li>
+<li><strong>Trust Issues</strong>: If TLS terminates at the proxy, the proxy can see unencrypted request data.</li>
+<li><strong>Header Spoofing</strong>: Backends may incorrectly trust client-supplied <code>X-Forwarded-*</code> headers.</li>
+<li><strong>Cache Leaks</strong>: Misconfigured caching may serve private data to the wrong user.</li>
+</ul>
+<p>Example cache misconfiguration risk:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/account&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;problem&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;private user page cached publicly&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;impact&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;one user may receive another user&#x27;s data&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Careful configuration, testing, and monitoring are required to prevent these issues.</p>
+<h3 id="iii-integrating-with-other-security-tools">III. Integrating with Other Security Tools<a class="hd-anchor" href="#iii-integrating-with-other-security-tools" aria-label="Link to this section">#</a></h3>
+<p>Reverse proxies work best as part of a layered security system. They should be combined with firewalls, WAFs, intrusion prevention, identity-aware access controls, logging, and regular patching.</p>
+<p>Examples:</p>
+<ul>
+<li><strong>Firewalls</strong> restrict which networks can reach the proxy and backend servers.</li>
+<li><strong>WAFs</strong> inspect HTTP traffic and block common attack patterns.</li>
+<li><strong>Intrusion Prevention Systems</strong> detect and block suspicious network behavior.</li>
+<li><strong>Regular Updates</strong> ensure known vulnerabilities in proxy software are patched.</li>
+<li><strong>Centralized Logging</strong> helps investigate incidents.</li>
+</ul>
+<p>Example layered security output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;firewall&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;waf&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enabled&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;reverseProxy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;nginx&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tls&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;enforced&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;logs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;centralized&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;patching&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;scheduled&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A reverse proxy is not a complete security solution by itself, but it is an important control point. When configured well, it improves performance, protects backend servers, and gives teams a powerful place to manage inbound traffic.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Cloudflare</div><h3>A reverse proxy in front of millions of sites</h3><p>When a site uses Cloudflare's proxy, DNS points to Cloudflare, which terminates TLS, filters attacks, caches content and forwards the rest to the origin server. The origin's real IP stays hidden, and Cloudflare adds the <code>CF-Connecting-IP</code> header so the origin still knows the visitor's address.</p><p class="takeaway"><b>Takeaway:</b> A reverse proxy is where you add security, caching and TLS without touching the application.</p></div><div class="case"><div class="lab">Envoy at Lyft</div><h3>Proxies as the service mesh</h3><p>Lyft built <b>Envoy</b> as a high-performance proxy that runs beside every service, handling retries, timeouts, circuit breaking, observability and load balancing for service-to-service traffic. It became the data plane for service meshes like Istio.</p><p class="takeaway"><b>Takeaway:</b> Moving networking concerns into a proxy keeps them consistent across services written in different languages.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-reverse-proxies">All interview questions →</a></p><div class="iq" data-iq="reverse-proxies:i0" data-topic="reverse-proxies" data-sec="03" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Reverse Proxies</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Name five things a reverse proxy commonly does.</p>
+<textarea id="ans-reverse-proxies-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>TLS termination, load balancing across backends, caching responses, compression, serving static files, request routing by host or path, rate limiting and WAF filtering, hiding backend topology, and buffering slow clients so app servers aren't tied up.</div><div class="fb" hidden></div></div><div class="iq" data-iq="reverse-proxies:i1" data-topic="reverse-proxies" data-sec="03" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Reverse Proxies</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why does Express need "trust proxy" behind Nginx?</p>
+<textarea id="ans-reverse-proxies-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Behind a proxy, every request appears to come from the proxy's IP over plain HTTP. Nginx passes the real client IP and protocol in <code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code>. <code>app.set('trust proxy', 1)</code> tells Express to trust one hop of those headers, so <code>req.ip</code>, <code>req.secure</code> and rate limiters see the real client. Trusting them blindly without a proxy lets clients spoof their IP.</div><div class="fb" hidden></div></div><div class="iq" data-iq="reverse-proxies:i2" data-topic="reverse-proxies" data-sec="03" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Reverse Proxies</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is SSL/TLS termination and what are its trade-offs?</p>
+<textarea id="ans-reverse-proxies-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The proxy decrypts HTTPS and forwards plain HTTP (or re-encrypted HTTPS) to backends. Pros: certificates and TLS CPU in one place, the proxy can inspect, cache and route by path. Cons: traffic between proxy and backend is plaintext unless you re-encrypt (TLS bridging) or use mTLS, which matters on shared networks and for compliance.</div><div class="fb" hidden></div></div><div class="iq" data-iq="reverse-proxies:i3" data-topic="reverse-proxies" data-sec="03" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Reverse Proxies</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">A reverse proxy cache served one user's private account page to another user. How could that happen and how do you prevent it?</p>
+<textarea id="ans-reverse-proxies-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The response was cached under a key that didn't include identity (just the URL), because the app sent <code>Cache-Control: public</code> or no cache headers and the proxy defaulted to caching. Prevent it: mark personalised responses <code>Cache-Control: private, no-store</code>, have the proxy skip caching when an Authorization header or session cookie is present, use <code>Vary</code> correctly, and test caching rules for authenticated routes explicitly.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-03" data-proj="sec-03" data-steps="10" style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><div class="proj-h"><div><div class="lab">Web Servers · practice project</div><h3>Put Nginx in front of a PERN app: TLS, static files, load balancing and rate limits</h3><p class="stack">Nginx · Node.js · Express · PostgreSQL · Docker Compose</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Serve a built React app and a scaled Express API through one Nginx, the way most PERN apps run in production.</p><a class="btn-s solid" href="projects.html#proj-sec-03">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="reverse-proxies"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. Why does a backend behind a reverse proxy need X-Forwarded-For?</p><div class="opts"><button type="button">To get the real client IP</button><button type="button">To pick a database</button><button type="button">To sign JWTs</button><button type="button">To enable gzip</button></div><div class="why" hidden>Otherwise every request appears to come from the proxy's IP.</div></div><div class="qq" data-a="3"><p class="qt">2. Which is NOT a typical reverse proxy job?</p><div class="opts"><button type="button">TLS termination</button><button type="button">Response caching</button><button type="button">Load balancing</button><button type="button">Filtering employees' outbound browsing</button></div><div class="why" hidden>Filtering outbound browsing is a forward-proxy task.</div></div><div class="qq" data-a="2"><p class="qt">3. Why run reverse proxies redundantly?</p><div class="opts"><button type="button">To increase latency</button><button type="button">They're decorative</button><button type="button">If the only one fails, the whole site is unreachable</button><button type="button">Licenses require it</button></div><div class="why" hidden>A single proxy is a single point of failure.</div></div></section><section class="mynotes" id="my-notes" data-notes="reverse-proxies">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="reverse-proxies">Add to my review deck</button><a class="btn-s" href="review.html#practice-reverse-proxies">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-reverse-proxies" class="visually-hidden">My notes for Reverse Proxies</label><textarea id="note-reverse-proxies" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="forward-proxies.html"><div class="dir">← Previous</div><div class="nm">Forward Proxies</div></a><a class="next" href="load-balancing.html"><div class="dir">Next →</div><div class="nm">Load Balancing</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-03">4 Web Servers examples</a>. Ready to test yourself? <a href="test-03.html">Take the Web Servers section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#comparing-forward-and-reverse-proxies">Comparing Forward and Reverse Proxies</a></li><li><a href="#how-a-reverse-proxy-works">How a Reverse Proxy Works</a></li><li><a href="#common-use-cases">Common Use Cases</a></li><li><a href="#preserving-client-and-request-metadata">Preserving Client and Request Metadata</a></li><li><a href="#example-nginx-configuration">Example Nginx Configuration</a></li><li><a href="#operational-considerations">Operational Considerations</a></li><li><a href="#types-of-reverse-proxies">Types of Reverse Proxies</a></li><li><a href="#security-implications">Security Implications</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

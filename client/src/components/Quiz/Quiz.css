@@ -1,0 +1,16 @@
+.quiz { margin-top: 48px; padding-top: 28px; border-top: 2px solid var(--ink); }
+.quiz h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0 0 4px; }
+.quiz .sub { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+.qq { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+.qq .qt { font-weight: 700; margin: 0 0 10px; }
+.qq .opts { display: grid; gap: 6px; }
+.qq button { text-align: left; font: inherit; padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; line-height: 1.45; }
+.qq button:hover:not([disabled]) { border-color: var(--sc, var(--accent)); }
+.qq button.right { border-color: var(--good); background: var(--good-bg); }
+.qq button.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.qq button[disabled] { cursor: default; color: var(--ink); }
+.qq .why { font-size: .95rem; color: var(--ink-2); margin-top: 10px; padding: 10px 12px; background: var(--tint); border-radius: 9px; }
+.score { font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.quiz .best { font-size: 14px; }
+.quiz-end { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 14px; }
+.quiz-end b { font-family: var(--f-display); font-size: 1.1rem; }

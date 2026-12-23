@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caching Lab · Backend Hub</title>
+<meta name="claude:search" content="caching lesson cache simulator hit rate TTL cache-aside write-through stampede single-flight jitter LRU LFU eviction"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="lessons.css"></head>
+<body data-slug="" data-page="lesson">
+<header class="topbar"><div class="topbar-in wrap">
+
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="lsn-page wrap" style="--sc:#C2373B;--sc-bg:#FBE6E6"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="caching-strategies.html">Caching Strategies</a><span>/</span><span>Interactive lesson</span></nav><header class="lsn-hero"><p class="eyebrow">05 · Caching · Interactive lesson</p><h1>Caching Lab</h1><p>Run a live cache in front of a database. Change TTL, traffic and write policy, cause a stampede and fix it, and race LRU against LFU.</p><ol class="lsn-toc" aria-label="Lesson contents"><li><a href="#why"><i>01</i>Why a cache helps</a></li><li><a href="#sim"><i>02</i>Cache playground</a></li><li><a href="#stampede"><i>03</i>Cache stampede and how to stop it</a></li><li><a href="#evict"><i>04</i>Eviction: who gets kicked out?</a></li><li><a href="#quiz"><i>05</i>Check yourself</a></li></ol></header>
+<section class="ls-sec" id="why">
+<div class="ls-h"><span class="n">01</span><h2>Why a cache helps</h2></div>
+<p>A cache keeps a copy of data somewhere faster than where it really lives. Your API asks the cache first. If the copy is there (a <b>hit</b>), you skip the database. If not (a <b>miss</b>), you read the database and usually save the answer for next time.</p>
+<div class="concepts">
+<div class="concept"><span class="big">~0.1 µs</span><b>RAM in your Node process</b><p>An in-memory <code>Map</code>. Fastest, but each server has its own copy.</p></div>
+<div class="concept"><span class="big">~0.5 ms</span><b>Redis over the network</b><p>Shared by every API server. One round trip inside the data centre.</p></div>
+<div class="concept"><span class="big">5–50 ms</span><b>PostgreSQL query</b><p>Disk, joins, locks. Gets much slower when the database is busy.</p></div>
+</div>
+<p>The win is not only speed. Every hit is a query the database never sees, so the database stays calm when traffic grows. The playground below shows both effects.</p>
+</section>
+
+<section class="ls-sec" id="sim">
+<div class="ls-h"><span class="n">02</span><h2>Cache playground</h2></div>
+<p>1,000 products, each read through <code>GET /products/:id</code>. A few products are very popular, like a real shop. The database can handle about <b>400 queries a second</b> before it slows down.</p>
+<div class="wd" id="c-sim">
+<div class="wd-ctl">
+<div class="ctl"><span>Read path</span><div class="seg" id="c-mode"><button data-v="none">No cache</button><button data-v="aside" aria-pressed="true">Cache-aside</button></div></div>
+<div class="ctl"><span class="lbl">Traffic <output for="c-rps"></output></span><input type="range" id="c-rps" min="50" max="3000" step="50" value="800"></div>
+<div class="ctl"><span class="lbl">TTL <output for="c-ttl"></output></span><input type="range" id="c-ttl" min="1" max="300" value="60"></div>
+<div class="ctl"><span class="lbl">Cache size <output for="c-cap"></output></span><input type="range" id="c-cap" min="10" max="1000" step="10" value="200"></div>
+<div class="ctl"><span class="lbl">Writes <output for="c-wps"></output></span><input type="range" id="c-wps" min="0" max="200" step="5" value="20"></div>
+<div class="ctl"><span>On write</span><div class="seg" id="c-wp"><button data-v="ttl">Wait for TTL</button><button data-v="del" aria-pressed="true">Delete key</button><button data-v="wt">Write-through</button></div></div>
+<label class="chk"><input type="checkbox" id="c-skew" checked> Popular items get most traffic</label>
+<div class="btns"><button class="btn-s pri" id="c-run" type="button">Pause</button><button class="btn-s" id="c-flush" type="button">Flush cache</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="t-hit"><span>Hit rate</span><b>–</b></div>
+<div class="tile2" id="t-db"><span>DB queries / s</span><b>–</b></div>
+<div class="tile2" id="t-lat"><span>Avg response</span><b>–</b></div>
+<div class="tile2" id="t-stale"><span>Stale reads</span><b>–</b></div>
+</div>
+<canvas class="chart" id="c-chart" aria-label="Hit rate and database load over the last 30 seconds"></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>Hit rate %</span><span><i style="background:var(--bad)"></i>DB load % of capacity</span><span>last 30 simulated seconds</span></div>
+<p class="note">Top 60 products, most popular first. Red = in cache right now, amber = cached copy is stale, grey = not cached.</p>
+<div class="slots" id="c-slots"></div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Switch to <b>No cache</b> and push traffic past 1,000/s. Watch DB load and response time explode.</li>
+<li>Back on cache-aside, set cache size to 10. Hit rate drops because popular items keep getting pushed out.</li>
+<li>Set writes to 150/s and pick <b>Wait for TTL</b>. Stale reads appear: users see old prices until the TTL runs out. Lower the TTL and they shrink, but DB load grows. That trade-off is the core of caching.</li>
+<li>Untick <b>Popular items</b>. With evenly spread traffic, a small cache helps much less.</li>
+</ol></div>
+<pre class="plan" aria-label="Cache-aside code"><span class="k">async function</span> getProduct(id) {
+  <span class="k">const</span> hit = <span class="k">await</span> redis.get(<span class="g">`product:${id}`</span>);
+  <span class="k">if</span> (hit) <span class="k">return</span> JSON.parse(hit);                 <span class="w">// hit: no DB query</span>
+  <span class="k">const</span> { rows } = <span class="k">await</span> pool.query(<span class="g">'SELECT * FROM products WHERE id = $1'</span>, [id]);
+  <span class="k">await</span> redis.set(<span class="g">`product:${id}`</span>, JSON.stringify(rows[0]), { EX: <span class="w">60</span> }); <span class="w">// TTL</span>
+  <span class="k">return</span> rows[0];
+}
+<span class="k">async function</span> updatePrice(id, price) {
+  <span class="k">await</span> pool.query(<span class="g">'UPDATE products SET price = $1 WHERE id = $2'</span>, [price, id]);
+  <span class="k">await</span> redis.del(<span class="g">`product:${id}`</span>);                <span class="w">// "Delete key" policy</span>
+}</pre>
+</section>
+
+<section class="ls-sec" id="stampede">
+<div class="ls-h"><span class="n">03</span><h2>Cache stampede and how to stop it</h2></div>
+<p>One hot key, say the home page feed, gets hundreds of requests a second. Building it takes 300 ms. When its TTL runs out, every request that arrives in those 300 ms misses at the same moment and they <b>all</b> hit the database. That pile-up is a <b>stampede</b> (also called a thundering herd).</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Protection</span><div class="seg" id="s-mode"><button data-v="naive" aria-pressed="true">None</button><button data-v="lock">Single-flight lock</button><button data-v="swr">Serve stale, refresh in background</button></div></div>
+<div class="ctl"><span class="lbl">Requests for the key <output for="s-rps"></output></span><input type="range" id="s-rps" min="50" max="2000" step="50" value="600"></div>
+<div class="ctl"><span class="lbl">Rebuild time <output for="s-cost"></output></span><input type="range" id="s-cost" min="50" max="1000" step="50" value="300"></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="s-q"><span>DB queries at expiry</span><b>–</b></div>
+<div class="tile2" id="s-wait"><span>Slowest user waited</span><b>–</b></div>
+<div class="tile2" id="s-stale"><span>Users served stale data</span><b>–</b></div>
+</div>
+<canvas class="chart" id="s-chart" aria-label="Database queries per 50 milliseconds around the moment the key expires"></canvas>
+<div class="legend"><span><i style="background:var(--bad)"></i>DB queries per 50 ms</span><span>key expires at the dashed line</span></div>
+</div>
+</div>
+<p>A related problem: if you warm 10,000 keys at deploy time with the same 60 s TTL, they all expire together. Adding a little random <b>jitter</b> to each TTL spreads the expiries out.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">TTL jitter <output for="j-pct"></output></span><input type="range" id="j-pct" min="0" max="50" step="5" value="0"></div>
+</div>
+<div class="wd-body">
+<div class="tiles"><div class="tile2" id="j-peak"><span>Peak DB queries / s</span><b>–</b></div><div class="tile2"><span>Keys</span><b>10,000</b></div><div class="tile2"><span>Base TTL</span><b>60 s</b></div></div>
+<canvas class="chart" id="j-chart" aria-label="Database queries per second over three minutes"></canvas>
+<div class="legend"><span><i style="background:var(--bad)"></i>DB queries / s from expiring keys, over 3 minutes</span></div>
+</div>
+</div>
+<pre class="plan" aria-label="Jitter and single-flight code"><span class="k">const</span> ttl = <span class="w">60</span> + Math.floor(Math.random() * <span class="w">12</span>);   <span class="w">// 60 s ± 20% jitter</span>
+<span class="k">const</span> inflight = <span class="k">new</span> Map();                      <span class="w">// single-flight inside one process</span>
+<span class="k">function</span> once(key, build) {
+  <span class="k">if</span> (!inflight.has(key)) inflight.set(key, build().finally(() =&gt; inflight.delete(key)));
+  <span class="k">return</span> inflight.get(key);                          <span class="w">// everyone awaits the same promise</span>
+}</pre>
+<p class="note">Across many servers, the lock usually lives in Redis: <code>SET lock:key 1 NX PX 5000</code>. Only the server that gets the lock rebuilds.</p>
+</section>
+
+<section class="ls-sec" id="evict">
+<div class="ls-h"><span class="n">04</span><h2>Eviction: who gets kicked out?</h2></div>
+<p>A full cache must drop something to make room. <b>LRU</b> drops the item unused for the longest time. <b>LFU</b> drops the item used the fewest times. <b>FIFO</b> drops the oldest item, however popular it is. Type a sequence of keys and see each one play out.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl" style="flex:1 1 260px"><span>Requests (space separated)</span><input type="text" id="e-seq" value="A B C A D A E B A F A B" style="font:inherit;font-family:var(--f-mono);font-size:14.5px;font-weight:400;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:100%"></div>
+<div class="ctl"><span class="lbl">Capacity <output for="e-cap"></output></span><input type="range" id="e-cap" min="1" max="6" value="3"></div>
+<div class="btns"><button class="btn-s" type="button" data-seq="A B C A D A E B A F A B">Hot key</button><button class="btn-s" type="button" data-seq="A B C D A B C D A B C D">Loop bigger than cache</button><button class="btn-s" type="button" data-seq="A A A A B C D E F G A B">Old favourite</button></div>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows" id="e-tbl"></table></div>
+<p class="note" id="e-sum"></p></div>
+</div>
+<div class="try"><b>Notice</b><ul><li><b>Loop bigger than cache</b> gives LRU zero hits: every key is evicted just before it comes back. Real systems hit this with full table scans.</li><li><b>Old favourite</b>: LFU keeps A forever because it was popular once, even after traffic moves on. Redis's <code>allkeys-lfu</code> slowly decays counts to fix this.</li></ul></div>
+</section>
+
+<section class="ls-sec" id="quiz">
+<div class="ls-h"><span class="n">05</span><h2>Check yourself</h2></div>
+<div id="c-quiz"></div>
+</section>
+
+<div class="lsn-end"><a class="btn-s pri" href="caching-strategies.html">Read the Caching Strategies notes</a><a class="btn-s" href="test-05.html">Caching section test</a><a class="btn-s" href="indexes-lesson.html">Next lesson: Indexes →</a></div></div>
+<script src="hub-data.js"></script><script src="hub.js"></script><script src="lessons.js"></script>
+<script>
+(function(){
+var L = LSN, $ = L.$;
+/* ---------- 02 cache playground ---------- */
+var N = 1000, DBCAP = 400;
+function cdf(skew){ var w = [], t = 0; for(var i = 0; i < N; i++){ var v = skew ? 1 / Math.pow(i + 1, 1.05) : 1; t += v; w.push(t); } return w.map(function(x){ return x / t; }); }
+var CDF = { true: cdf(true), false: cdf(false) };
+function pick(c, r){ var lo = 0, hi = N - 1; while(lo < hi){ var m = (lo + hi) >> 1; if(c[m] < r) lo = m + 1; else hi = m; } return lo; }
+var mode = L.seg($('#c-mode'), reset), wp = L.seg($('#c-wp'));
+var rps = L.range('c-rps', function(v){ return v.toLocaleString('en-IN') + '/s'; });
+var ttl = L.range('c-ttl', function(v){ return v + ' s'; });
+var cap = L.range('c-cap', function(v){ return v + ' keys'; }, function(){ trim(); });
+var wps = L.range('c-wps', function(v){ return v + '/s'; });
+var skew = $('#c-skew');
+var cache = new Map(), ver = new Int32Array(N), now = 0, util = 0, acc = 0;
+var bucket = newB(), hist = [], last = null;
+function newB(){ return { req: 0, hit: 0, db: 0, lat: 0, stale: 0 }; }
+function trim(){ while(cache.size > cap.get()){ cache.delete(cache.keys().next().value); } }
+function reset(){ cache.clear(); hist = []; bucket = newB(); last = null; draw(); }
+$('#c-flush').addEventListener('click', function(){ cache.clear(); });
+var slots = $('#c-slots'); slots.innerHTML = Array.from({length: 60}, function(_, i){ return '<span class="slot" title="Product #'+(i+1)+'">'+(i+1)+'</span>'; }).join('');
+var slotEls = L.$$('.slot', slots);
+function dbLat(){ var u = util; return u < .95 ? 5 / (1 - u) : 100 + (u - .95) * 2500; }
+function step(dt){
+  var sec = dt / 1000, c = CDF[skew.checked], aside = mode.get() === 'aside', T = ttl.get() * 1000;
+  now += dt;
+  acc += rps.get() * sec; var nReq = Math.floor(acc); acc -= nReq;
+  var w = wps.get() * sec; var nW = Math.floor(w) + (Math.random() < w % 1 ? 1 : 0);
+  var dbq = 0, policy = wp.get();
+  for(var j = 0; j < nW; j++){
+    var k = pick(c, Math.random()); ver[k]++; dbq++;
+    if(!aside) continue;
+    if(policy === 'del') cache.delete(k);
+    else if(policy === 'wt'){ cache.delete(k); cache.set(k, { exp: now + T, v: ver[k] }); trim(); }
+  }
+  var lat = 0, hits = 0, stale = 0, dl = dbLat();
+  for(var i = 0; i < nReq; i++){
+    var key = pick(c, Math.random());
+    if(aside){
+      var e = cache.get(key);
+      if(e && e.exp > now){ hits++; lat += .5; if(e.v < ver[key]) stale++; cache.delete(key); cache.set(key, e); continue; }
+      cache.delete(key); cache.set(key, { exp: now + T, v: ver[key] }); if(cache.size > cap.get()) cache.delete(cache.keys().next().value);
+    }
+    dbq++; lat += .5 + dl;
+  }
+  // DB utilisation, smoothed
+  var inst = sec > 0 ? (dbq / sec) / DBCAP : 0; util += (inst - util) * Math.min(1, sec * 4);
+  bucket.req += nReq; bucket.hit += hits; bucket.db += dbq; bucket.lat += lat; bucket.stale += stale;
+  bucket.t = (bucket.t || 0) + dt;
+  if(bucket.t >= 1000){ hist.push(bucket); if(hist.length > 30) hist.shift(); last = bucket; bucket = newB(); draw(); }
+  if((now / 250 | 0) !== ((now - dt) / 250 | 0)) paintSlots();
+}
+function paintSlots(){
+  slotEls.forEach(function(el, k){ var e = cache.get(k), on = e && e.exp > now; el.style.background = on ? (e.v < ver[k] ? 'var(--warn)' : 'var(--sc)') : 'var(--tint)'; el.style.color = on ? '#fff' : 'var(--muted)'; });
+}
+function tile(id, txt, cls){ var t = $(id); t.className = 'tile2' + (cls ? ' ' + cls : ''); $('b', t).innerHTML = txt; }
+function draw(){
+  var b = last;
+  if(b){
+    var sec = b.t / 1000, hr = b.req ? b.hit / b.req * 100 : 0, dq = b.db / sec, al = b.req ? b.lat / b.req : 0, st = b.hit ? b.stale / b.req * 100 : 0;
+    tile('#t-hit', mode.get() === 'none' ? '0<small>%</small>' : hr.toFixed(0) + '<small>%</small>', hr > 80 ? 'good' : hr < 40 ? 'bad' : 'warn');
+    tile('#t-db', Math.round(dq).toLocaleString('en-IN') + '<small> / ' + DBCAP + '</small>', dq > DBCAP ? 'bad' : dq > DBCAP * .7 ? 'warn' : 'good');
+    tile('#t-lat', al >= 1000 ? (al / 1000).toFixed(1) + '<small> s</small>' : al.toFixed(al < 10 ? 1 : 0) + '<small> ms</small>', al > 100 ? 'bad' : al > 20 ? 'warn' : 'good');
+    tile('#t-stale', st.toFixed(st < 1 && st > 0 ? 2 : 1) + '<small>% of reads</small>', st > 1 ? 'bad' : st > 0 ? 'warn' : 'good');
+  }
+  L.chart($('#c-chart'), [
+    { data: hist.map(function(b){ return b.req ? b.hit / b.req * 100 : 0; }), color: L.css('--good') },
+    { data: hist.map(function(b){ return Math.min(200, b.db / (b.t / 1000) / DBCAP * 100); }), color: L.css('--bad') }
+  ], { n: 30, max: 200, fmt: function(v){ return v + '%'; } });
+}
+var loop = L.loop($('#c-sim'), step);
+var runBtn = $('#c-run');
+runBtn.addEventListener('click', function(){ if(loop.running){ loop.stop(); runBtn.textContent = 'Run'; } else { loop.start(); runBtn.textContent = 'Pause'; } });
+if(L.reduced){ runBtn.textContent = 'Run'; } else loop.start();
+draw(); paintSlots();
+window.addEventListener('resize', function(){ draw(); drawS(); drawJ(); });
+
+/* ---------- 03 stampede ---------- */
+var sMode = L.seg($('#s-mode'), drawS);
+var sRps = L.range('s-rps', function(v){ return v + '/s'; }, function(){ drawS(); });
+var sCost = L.range('s-cost', function(v){ return v + ' ms'; }, function(){ drawS(); });
+function drawS(){
+  if(!sMode) return;
+  var r = sRps.get(), cost = sCost.get(), BIN = 50, NB = 40, EXP = 10;
+  // naive: concurrent rebuilds slow the DB down, which widens the window
+  var den = 1 - cost * r / 400000, c = den > .1 ? cost / den : cost * 10, melted = den <= .1;
+  var naive = new Array(NB).fill(0), qN = Math.round(r * c / 1000);
+  for(var i = 0; i < qN; i++){ var b = EXP + Math.floor((i / Math.max(qN, 1)) * c / BIN); if(b < NB) naive[b]++; }
+  var m = sMode.get(), data = m === 'naive' ? naive : new Array(NB).fill(0);
+  if(m !== 'naive') data[EXP] = 1;
+  var q = m === 'naive' ? qN : 1, wait = m === 'naive' ? c : m === 'lock' ? cost : 1, stale = m === 'swr' ? Math.round(r * cost / 1000) : 0;
+  tile('#s-q', q.toLocaleString('en-IN') + (melted && m === 'naive' ? '<small> DB melting</small>' : ''), q > 20 ? 'bad' : 'good');
+  tile('#s-wait', wait >= 1000 ? (wait / 1000).toFixed(1) + '<small> s</small>' : Math.round(wait) + '<small> ms</small>', wait > cost * 1.2 ? 'bad' : wait > 50 ? 'warn' : 'good');
+  tile('#s-stale', stale.toLocaleString('en-IN') + (stale ? '<small> for ' + cost + ' ms</small>' : ''), stale ? 'warn' : 'good');
+  var peak = Math.max.apply(null, naive);
+  L.chart($('#s-chart'), [{ data: data, color: L.css('--bad'), bars: true }], { n: NB, max: L.niceMax(Math.max(peak, 2)), marks: [{ x: EXP, label: 'TTL expires' }], xlab: ['-0.5 s', '+1.5 s'] });
+}
+/* jitter */
+var jp = L.range('j-pct', function(v){ return '± ' + v + '%'; }, function(){ drawJ(); });
+function drawJ(){
+  if(!jp) return;
+  var j = jp.get() / 100, bins = new Array(180).fill(0), r = L.rng(42);
+  for(var k = 0; k < 10000; k++){ var t = 0; while(true){ t += 60 * (1 + (r() * 2 - 1) * j); if(t >= 180) break; bins[Math.floor(t)]++; } }
+  var peak = Math.max.apply(null, bins);
+  tile('#j-peak', peak.toLocaleString('en-IN') + '<small> / s</small>', peak > 2000 ? 'bad' : peak > 400 ? 'warn' : 'good');
+  L.chart($('#j-chart'), [{ data: bins, color: L.css('--bad'), bars: true }], { n: 180, max: L.niceMax(Math.max(peak, 100)), xlab: ['0 s', '180 s'] });
+}
+drawS(); drawJ();
+
+/* ---------- 04 eviction ---------- */
+var eCap = L.range('e-cap', null, function(){ drawE(); });
+var seq = $('#e-seq'); seq.addEventListener('input', drawE);
+L.$$('[data-seq]').forEach(function(b){ b.addEventListener('click', function(){ seq.value = b.dataset.seq; drawE(); }); });
+function simulate(keys, cap, pol){
+  var c = [], meta = {}, out = [], t = 0;
+  keys.forEach(function(k){
+    t++; var hit = c.indexOf(k) >= 0, ev = null;
+    if(hit){ meta[k].used = t; meta[k].n++; }
+    else {
+      if(c.length >= cap){
+        var victim = c.slice().sort(function(a, b){
+          if(pol === 'LRU') return meta[a].used - meta[b].used;
+          if(pol === 'LFU') return (meta[a].n - meta[b].n) || (meta[a].used - meta[b].used);
+          return meta[a].added - meta[b].added;
+        })[0];
+        c.splice(c.indexOf(victim), 1); ev = victim; delete meta[victim];
+      }
+      c.push(k); meta[k] = { used: t, n: 1, added: t };
+    }
+    out.push({ hit: hit, c: c.slice(), ev: ev });
+  });
+  return out;
+}
+function drawE(){
+  var keys = seq.value.trim().toUpperCase().split(/[\s,]+/).filter(Boolean).slice(0, 40), cap = eCap.get();
+  var pols = ['LRU', 'LFU', 'FIFO'], res = pols.map(function(p){ return simulate(keys, cap, p); });
+  var h = '<tr><th>#</th><th>Get</th>' + pols.map(function(p){ return '<th>' + p + '</th>'; }).join('') + '</tr>';
+  keys.forEach(function(k, i){
+    h += '<tr><td>' + (i + 1) + '</td><td><b>' + L.esc(k) + '</b></td>' + res.map(function(r){
+      var s = r[i]; return '<td style="background:' + (s.hit ? 'var(--good-bg)' : 'transparent') + '">' + (s.hit ? '<b style="color:var(--good)">hit</b> ' : '<span style="color:var(--bad)">miss</span> ') + '[' + s.c.map(L.esc).join(' ') + ']' + (s.ev ? ' <span style="color:var(--muted)">−' + L.esc(s.ev) + '</span>' : '') + '</td>';
+    }).join('') + '</tr>';
+  });
+  $('#e-tbl').innerHTML = h;
+  $('#e-sum').innerHTML = keys.length ? 'Hits: ' + pols.map(function(p, i){ return '<b>' + p + ' ' + res[i].filter(function(s){ return s.hit; }).length + '</b>'; }).join(' · ') + ' out of ' + keys.length + ' requests.' : 'Type some keys.';
+}
+drawE();
+
+/* ---------- quiz ---------- */
+L.quiz($('#c-quiz'), [
+  { q: 'Your cache hit rate is 95%. Traffic doubles. What happens to database reads, roughly?', opts: ['They double too, because 5% of a bigger number is bigger', 'They stay the same, because the cache absorbs the growth', 'They drop, because a busier cache warms up faster', 'They go to zero'], why: 'Misses are a fixed share of traffic. Double the traffic and you double the 5% that reaches the database. Caching shrinks the load; it does not cap it.' },
+  { q: 'Users see an old price for up to a minute after an admin edits it. Which change fixes this best without hurting hit rate much?', opts: ['Delete the cache key right after the UPDATE commits', 'Set the TTL to 1 second', 'Turn off the cache for products', 'Make the cache bigger'], why: 'Deleting the key on write means the next read rebuilds a fresh copy. A tiny TTL would also work but throws away most of your hits.' },
+  { q: 'A hot key expires and 400 requests hit Postgres at once. What is the most direct fix?', opts: ['Single-flight: let one request rebuild while the others wait for its result', 'Add more API servers', 'Use a longer TTL', 'Switch from LRU to LFU'], why: 'The problem is many identical rebuilds at the same moment. Single-flight (or serve-stale-and-refresh) turns them into one query. A longer TTL only delays the stampede.' },
+  { q: 'Why add random jitter to TTLs when warming many keys at once?', opts: ['So the keys do not all expire in the same second', 'So the cache uses less memory', 'So keys are evicted in LRU order', 'So reads are always fresh'], why: 'Keys set together with the same TTL expire together and cause a burst of misses. Jitter spreads the expiries over time.' },
+  { q: 'A nightly report scans every row once. Afterwards your LRU cache hit rate collapses. Why?', opts: ['The scan touched each item once, pushing the genuinely hot items out', 'LRU caches cannot store report data', 'The TTL expired during the scan', 'The scan locked the cache'], why: 'LRU treats "used most recently" as "most valuable". A one-off scan makes every scanned item recent and evicts the real hot set. LFU, or keeping scans out of the cache, avoids this.' }
+]);
+})();
+
+</script>
+</body></html>

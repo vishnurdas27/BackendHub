@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCP vs UDP · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="tcp-and-udp" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details open style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp" class="cur" aria-current="page"><span class="tick"></span>TCP vs UDP</a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-02" class="sec-pill">02 · Network Communications</a><span>/</span><span>Topic 2 of 5</span></nav><h1 class="title">TCP vs UDP</h1><p class="desc">Comparison of transport layer protocols</p><div class="meta"><span><b>11</b> min read</span><span><b>6</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></div></div><div class="lesson-banner"><p><b>Interactive lesson: TCP & HTTP Lab</b>Simulations you can click, then a short quiz.</p><a href="tcp-http-lesson.html">Open the lesson</a></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">TCP and UDP are the two main transport protocols. TCP sets up a connection with a three-way handshake, then guarantees ordered, reliable delivery with retransmission, flow control and congestion control. UDP just sends independent datagrams: no handshake, no guarantees, but very low overhead.</p><p class="ana"><b>Think of it like</b>TCP is a registered courier that gets a signature for every parcel and resends lost ones. UDP is dropping flyers in letterboxes: fast and cheap, but some may never arrive.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>TCP: connection-oriented, ordered, reliable. Used by HTTP/1.1, HTTP/2, databases, SSH.</span></li><li><span>UDP: connectionless, may lose or reorder packets. Used by DNS, video calls, games, QUIC (HTTP/3).</span></li><li><span>TCP's handshake is SYN → SYN-ACK → ACK.</span></li><li><span>Pick TCP when every byte matters; UDP when fresh data beats complete data.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>TCP vs UDP on the wire</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "TCP vs UDP on the wire", "n": [["c", "Client", 85, 60, "client"], ["s", "Server", 475, 60, "server"], ["g", "Game client", 85, 190, "client"], ["gs", "Game server", 475, 190, "server"]], "s": [{"c": "<b>TCP<\/b> opens with a three-way handshake.", "m": [["c", "s", "SYN"], ["s", "c", "SYN-ACK", "g"], ["c", "s", "ACK"]]}, {"c": "Data is numbered and acknowledged.", "m": [["c", "s", "seq 1"], ["s", "c", "ACK 2", "g"]]}, {"c": "A lost segment is retransmitted, and later data waits so order is kept.", "m": [["c", "s", "seq 2", "a", "x"], ["c", "s", "seq 2 (retry)", "w"], ["s", "c", "ACK 3", "g"]]}, {"c": "<b>UDP<\/b> just sends datagrams: no handshake and no acknowledgements.", "m": [["g", "gs", "pos t1", "p"], ["g", "gs", "pos t2", "p"], ["g", "gs", "pos t3", "p"]]}, {"c": "If one is lost, nothing is resent; the next update replaces it.", "m": [["g", "gs", "pos t4", "p", "x"], ["g", "gs", "pos t5", "p"]], "st": {"gs": "uses t5"}}], "id": "tcpandudp"}</script></figure></section><details class="toc-inline"><summary>On this page (12)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#tcp-transmission-control-protocol">TCP — Transmission Control Protocol</a></li><li><a href="#udp-user-datagram-protocol">UDP — User Datagram Protocol</a></li><li><a href="#comparing-tcp-and-udp">Comparing TCP and UDP</a></li><li><a href="#performance-and-throughput">Performance and Throughput</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#choosing-between-tcp-and-udp-in-practice">Choosing Between TCP and UDP in Practice</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Transmission Control Protocol, or <strong>TCP</strong>, and User Datagram Protocol, or <strong>UDP</strong>, are foundational Internet protocols that operate on top of IP. IP is responsible for addressing and routing packets between devices, while TCP and UDP define how applications send and receive data through ports on those devices.</p>
+<p>TCP prioritizes reliability, ordering, and correctness. It is designed for situations where missing or out-of-order data would cause problems. UDP focuses on speed, simplicity, and low overhead. It is useful when applications can tolerate some packet loss or when the application wants to manage reliability itself.</p>
+<p>Both protocols are important, and neither is universally better. The right choice depends on the application’s requirements for latency, reliability, ordering, throughput, and network behavior.</p>
+<h2 id="tcp-transmission-control-protocol">TCP — Transmission Control Protocol<a class="hd-anchor" href="#tcp-transmission-control-protocol" aria-label="Link to this section">#</a></h2>
+<p>TCP is a connection-oriented protocol. Before application data is sent, the client and server establish a connection using a handshake. Once connected, TCP provides a reliable stream of bytes between the two endpoints.</p>
+<p>This reliability makes TCP ideal for scenarios where missing data is unacceptable. Examples include loading web pages, transferring files, sending emails, querying databases, or using APIs where the client expects a complete and correct response.</p>
+<p>TCP uses acknowledgments, sequence numbers, retransmissions, flow control, and congestion control. These mechanisms make TCP more reliable, but they also add overhead compared with UDP.</p>
+<h3 id="how-tcp-works">How TCP Works<a class="hd-anchor" href="#how-tcp-works" aria-label="Link to this section">#</a></h3>
+<p>The TCP process begins with a three-way handshake. This handshake allows the client and server to agree that both sides are ready to communicate before sending payload data.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                           Server
+   |                                |
+   |    1. SYN (Synchronize)        |
+   |-------------------------------&gt;|
+   |                                |
+   |    2. SYN + ACK (Acknowledge)  |
+   |&lt;-------------------------------|
+   |                                |
+   |    3. ACK                      |
+   |-------------------------------&gt;|
+   |                                |
+   |   Connection Established       |
+   |&lt;==============================&gt;|</pre></div>
+<p>Example sequence:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends SYN
+Server responds with SYN-ACK
+Client sends ACK
+Connection is ready for data</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>TCP connection established between client and server.</pre></div>
+<p>After the connection is established, TCP sends data in segments. Each segment includes sequence information so the receiver can reassemble data in the correct order. If a segment is lost, TCP can retransmit it. If segments arrive out of order, TCP can reorder them before delivering the data to the application.</p>
+<p>This means the application usually receives a clean, ordered byte stream instead of having to manually manage packet loss or packet ordering.</p>
+<h3 id="features-of-tcp">Features of TCP<a class="hd-anchor" href="#features-of-tcp" aria-label="Link to this section">#</a></h3>
+<p>TCP provides several features that make it reliable and widely used in backend systems.</p>
+<ol>
+<li><strong>Connection-oriented communication</strong> TCP requires a handshake before data is exchanged. The connection also has a controlled shutdown process when communication ends.</li>
+<li><strong>Ordered delivery</strong> TCP tracks sequence numbers so data can be delivered to the application in the correct order, even if packets take different paths through the network.</li>
+<li><strong>Reliability</strong> Acknowledgments, timeouts, and retransmissions help ensure that lost data is resent.</li>
+<li><strong>Flow and congestion control</strong> TCP adjusts the sending rate based on receiver capacity and network conditions. This helps avoid overwhelming the receiver or congesting the network.</li>
+</ol>
+<p>Example TCP behavior:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Packet 1 sent → acknowledged
+Packet 2 sent → lost
+Packet 2 retransmitted → acknowledged
+Packet 3 sent → acknowledged</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;delivery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reliable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ordering&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;preserved&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;lostPackets&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;retransmitted&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The application does not usually need to know that Packet 2 was lost and retransmitted. TCP handles that at the transport layer.</p>
+<h3 id="code-example-simple-tcp-server-in-python">Code Example: Simple TCP Server in Python<a class="hd-anchor" href="#code-example-simple-tcp-server-in-python" aria-label="Link to this section">#</a></h3>
+<p>This example creates a basic TCP server using Python’s built-in <code>socket</code> module. The server listens on localhost port <code>5000</code>, accepts one connection, receives data, and sends a response.</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> socket
+
+HOST = <span class="hljs-string">&#x27;127.0.0.1&#x27;</span>
+PORT = <span class="hljs-number">5000</span>
+
+<span class="hljs-keyword">with</span> socket.socket(socket.AF_INET, socket.SOCK_STREAM) <span class="hljs-keyword">as</span> s:
+    s.bind((HOST, PORT))
+    s.listen()
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;TCP server listening on port&quot;</span>, PORT)
+    
+    conn, addr = s.accept()
+    <span class="hljs-keyword">with</span> conn:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Connected by&quot;</span>, addr)
+        data = conn.recv(<span class="hljs-number">1024</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Received:&quot;</span>, data.decode())
+        conn.sendall(<span class="hljs-string">b&quot;Hello from TCP server!&quot;</span>)</code></pre></div>
+<p>Example terminal output after starting the server:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>TCP server listening on port 5000</pre></div>
+<p>Example client command using netcat:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">nc 127.0.0.1 5000</code></pre></div>
+<p>Example message typed by the client:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Hello server</pre></div>
+<p>Example server output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Connected by ('127.0.0.1', 53422)
+Received: Hello server</pre></div>
+<p>Example client output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Hello from TCP server!</pre></div>
+<p>In this example, the server accepts a TCP connection and receives data from the client. The <code>SOCK_STREAM</code> setting indicates that the socket uses TCP. The server then sends a response back over the same connection.</p>
+<h3 id="typical-tcp-use-cases">Typical TCP Use Cases<a class="hd-anchor" href="#typical-tcp-use-cases" aria-label="Link to this section">#</a></h3>
+<p>TCP is used when correctness and reliable delivery are more important than minimizing every bit of latency.</p>
+<p>Common TCP use cases include:</p>
+<ol>
+<li><strong>Web browsing</strong> using HTTP/HTTPS.</li>
+<li><strong>File transfers</strong> using FTP, SFTP, or SCP.</li>
+<li><strong>Email protocols</strong> such as SMTP, IMAP, and POP3.</li>
+<li><strong>Database connections</strong> that require reliable delivery of queries and results.</li>
+</ol>
+<p>Example HTTP-over-TCP request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/posts/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP is reliable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;delivered in order&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The API response must arrive complete and in order. TCP is well suited for this because the client expects the full response body to be correct before processing it.</p>
+<h2 id="udp-user-datagram-protocol">UDP — User Datagram Protocol<a class="hd-anchor" href="#udp-user-datagram-protocol" aria-label="Link to this section">#</a></h2>
+<p>UDP is a connectionless protocol. It sends packets, called datagrams, without first establishing a formal connection. UDP does not guarantee delivery, ordering, or retransmission.</p>
+<p>This makes UDP lightweight and fast. It is often used when low latency matters more than perfect reliability, or when the application protocol handles reliability itself.</p>
+<p>UDP is common in real-time communication, gaming, streaming, DNS, service discovery, and newer protocols such as QUIC. In these situations, waiting for retransmissions may be worse than simply dropping outdated data and continuing with newer data.</p>
+<h3 id="how-udp-works">How UDP Works<a class="hd-anchor" href="#how-udp-works" aria-label="Link to this section">#</a></h3>
+<p>UDP communication takes place by sending datagrams to a target IP address and port. There is no three-way handshake, and each datagram is handled independently.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                               Server
+   |                                    |
+   |   1. UDP Datagram (Data)           |
+   |-----------------------------------&gt;|
+   |                                    |
+   |   2. UDP Datagram (Response)       |
+   |&lt;-----------------------------------|
+   |                                    |
+   |   No handshake or guaranteed       |
+   |   arrival order                    |</pre></div>
+<p>Example sequence:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends datagram 1
+Client sends datagram 2
+Client sends datagram 3</pre></div>
+<p>Example possible result:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Server receives datagram 1
+Server receives datagram 3
+Datagram 2 is lost</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;delivery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;best effort&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ordering&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;not guaranteed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;retransmission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;not built in&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>UDP does not automatically fix missing or out-of-order packets. If the application cares about those issues, it must implement its own handling at a higher layer.</p>
+<h3 id="features-of-udp">Features of UDP<a class="hd-anchor" href="#features-of-udp" aria-label="Link to this section">#</a></h3>
+<p>UDP provides a simpler transport model than TCP. This simplicity is what makes it useful in low-latency systems.</p>
+<ol>
+<li><strong>Connectionless communication</strong> UDP does not require a handshake or session setup before sending data.</li>
+<li><strong>No guaranteed delivery</strong> Datagrams can be lost, duplicated, or arrive out of order.</li>
+<li><strong>Low overhead</strong> UDP has fewer built-in control mechanisms than TCP, which can reduce latency and processing overhead.</li>
+<li><strong>Suitable for broadcast or multicast</strong> UDP is commonly used in local network discovery and one-to-many communication patterns.</li>
+</ol>
+<p>Example UDP behavior:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Datagram 1 sent → received
+Datagram 2 sent → lost
+Datagram 3 sent → received</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;receivedDatagrams&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-number">3</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;missingDatagrams&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">2</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;action&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;application decides whether this matters&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>For a live video stream, losing one datagram may cause a small visual glitch but the stream can continue. For a bank transfer, losing data would be unacceptable, so raw UDP would not be appropriate.</p>
+<h3 id="code-example-simple-udp-server-in-python">Code Example: Simple UDP Server in Python<a class="hd-anchor" href="#code-example-simple-udp-server-in-python" aria-label="Link to this section">#</a></h3>
+<p>This example creates a basic UDP server using Python’s built-in <code>socket</code> module. The server listens on localhost port <code>5001</code>, receives datagrams, and sends a response to the sender.</p>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> socket
+
+HOST = <span class="hljs-string">&#x27;127.0.0.1&#x27;</span>
+PORT = <span class="hljs-number">5001</span>
+
+<span class="hljs-keyword">with</span> socket.socket(socket.AF_INET, socket.SOCK_DGRAM) <span class="hljs-keyword">as</span> s:
+    s.bind((HOST, PORT))
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;UDP server listening on port&quot;</span>, PORT)
+    
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        data, addr = s.recvfrom(<span class="hljs-number">1024</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Received from&quot;</span>, addr, <span class="hljs-string">&quot;:&quot;</span>, data.decode())
+        s.sendto(<span class="hljs-string">b&quot;Hello from UDP server!&quot;</span>, addr)</code></pre></div>
+<p>Example terminal output after starting the server:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>UDP server listening on port 5001</pre></div>
+<p>Example client command using netcat:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">nc -u 127.0.0.1 5001</code></pre></div>
+<p>Example message typed by the client:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Hello UDP server</pre></div>
+<p>Example server output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Received from ('127.0.0.1', 54022) : Hello UDP server</pre></div>
+<p>Example client output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Hello from UDP server!</pre></div>
+<p>In this example, the server does not call <code>listen()</code> or <code>accept()</code> because UDP does not establish a connection. Instead, it waits for datagrams using <code>recvfrom()</code> and replies to the address that sent the message.</p>
+<h3 id="typical-udp-use-cases">Typical UDP Use Cases<a class="hd-anchor" href="#typical-udp-use-cases" aria-label="Link to this section">#</a></h3>
+<p>UDP is useful when low latency, simplicity, or one-to-many communication matters more than guaranteed delivery.</p>
+<p>Common UDP use cases include:</p>
+<ol>
+<li><strong>Live video or audio streaming</strong>, where some packet loss is tolerable.</li>
+<li><strong>Online gaming</strong>, especially for real-time position updates.</li>
+<li><strong>DNS lookups</strong>, especially small request-response exchanges.</li>
+<li><strong>Internal network broadcast or multicast services</strong>.</li>
+</ol>
+<p>Example DNS-style request:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client asks: What is the IP address for example.com?
+Server replies: 93.184.216.34</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;query&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;example.com&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;93.184.216.34&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>UDP is only the transport layer. Higher-level protocols can add reliability, encryption, stream management, or retransmission behavior on top of it. For example, QUIC runs over UDP and implements its own recovery, congestion control, multiplexing, and secure session establishment.</p>
+<h2 id="comparing-tcp-and-udp">Comparing TCP and UDP<a class="hd-anchor" href="#comparing-tcp-and-udp" aria-label="Link to this section">#</a></h2>
+<p>TCP and UDP make different trade-offs. TCP is more reliable and easier for many application developers because it handles ordering and retransmission automatically. UDP is lighter and gives application designers more control, but it requires additional logic if reliability matters.</p>
+<div class="tbl"><table><thead><tr>
+<th>Aspect</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead><tbody><tr>
+<td>Connection Model</td>
+<td>Connection-oriented with a three-way handshake</td>
+<td>Connectionless</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Guaranteed delivery with retransmissions</td>
+<td>Best-effort delivery with no guarantee</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>Data is delivered in order</td>
+<td>Datagrams can arrive in any order</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Higher due to handshakes, acknowledgments, and control mechanisms</td>
+<td>Lower due to lightweight headers and no built-in retransmissions</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Often slower because of reliability mechanisms</td>
+<td>Often faster but less reliable</td>
+</tr>
+<tr>
+<td>Typical Use Cases</td>
+<td>Web requests, file transfers, email, database access</td>
+<td>Streaming media, online games, DNS, QUIC/HTTP/3</td>
+</tr>
+</tbody></table></div>
+<p>Example decision output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;useTCPWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The application needs reliable, ordered delivery.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;useUDPWhen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The application needs low latency or custom transport behavior.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>A practical way to think about the choice is this: TCP gives reliability by default, while UDP gives flexibility by default.</p>
+<h2 id="performance-and-throughput">Performance and Throughput<a class="hd-anchor" href="#performance-and-throughput" aria-label="Link to this section">#</a></h2>
+<p>TCP throughput is affected by round-trip time, congestion control, packet loss, and window size. A simplified throughput equation can illustrate the relationship:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Throughput_tcp ≈ Window_size / RTT</pre></div>
+<p><code>Window_size</code> is how much data can be sent before waiting for acknowledgments. <code>RTT</code>, or round-trip time, is the time it takes for data to reach the receiver and for an acknowledgment to return.</p>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Window_size = 1,000,000 bytes
+RTT = 0.1 seconds
+
+Throughput_tcp ≈ 1,000,000 / 0.1
+Throughput_tcp ≈ 10,000,000 bytes per second</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated TCP throughput: 10 MB/s</pre></div>
+<p>This is simplified, but it shows why latency matters. Higher RTT reduces throughput unless the window size increases. Packet loss can also reduce TCP throughput because TCP interprets loss as a signal of congestion and may slow down.</p>
+<p>UDP does not have a built-in window mechanism. UDP throughput depends on application behavior, network capacity, packet size, and whether the application implements its own congestion control or retransmission strategy.</p>
+<p>Example UDP output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;throughputControl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;application-defined&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;risk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sending too fast can cause packet loss or network congestion&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>UDP can be fast, but responsible applications still need to avoid overwhelming the network.</p>
+<h2 id="security-considerations">Security Considerations<a class="hd-anchor" href="#security-considerations" aria-label="Link to this section">#</a></h2>
+<p>Both TCP and UDP can be used with secure protocols. The security layer depends on the application protocol and transport behavior.</p>
+<p>For TCP-based web traffic, TLS is commonly used. HTTPS is HTTP over TLS, which protects data from eavesdropping and tampering.</p>
+<p>For UDP-based traffic, DTLS can provide security for datagram-based communication. QUIC also includes encryption as part of its design.</p>
+<ol>
+<li><strong>TCP over TLS</strong> Commonly used for HTTPS, secure APIs, and many encrypted application protocols.</li>
+<li><strong>UDP over DTLS</strong> Used when datagram-based traffic needs encryption, such as some VoIP or real-time systems.</li>
+</ol>
+<p>Example HTTPS request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/account</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...</code></pre></div>
+<p>Example protected output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;accountId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acct-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;active&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The application sees normal HTTP data, but TLS encrypts it while it travels across the network.</p>
+<p>Example DTLS-style use case output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;security&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DTLS&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;useCase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;secure real-time communication&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Security should be considered regardless of whether TCP or UDP is used. Sensitive data should not be transmitted in clear text.</p>
+<h2 id="choosing-between-tcp-and-udp-in-practice">Choosing Between TCP and UDP in Practice<a class="hd-anchor" href="#choosing-between-tcp-and-udp-in-practice" aria-label="Link to this section">#</a></h2>
+<p>The choice is rarely just “reliable versus unreliable.” A better question is where the complexity should live.</p>
+<p>Choose <strong>TCP</strong> when the application expects ordered bytes, built-in retransmission, and straightforward interoperability with existing tooling. TCP is usually the right choice for REST APIs, GraphQL APIs, traditional web apps, file transfer, email, and database connections.</p>
+<p>Choose <strong>UDP</strong> when low latency, multicast, broadcast, or custom transport behavior matters more than in-order delivery. UDP is common in real-time audio/video, games, discovery protocols, and systems where stale data is less useful than fresh data.</p>
+<p>Choose a <strong>UDP-based higher-level protocol</strong> such as QUIC when you want low-latency connection setup and stream multiplexing, but still need reliability and encryption above raw UDP.</p>
+<p>Example final decision guide:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;webApi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;fileTransfer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;databaseConnection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;liveGamePositions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;videoCallMedia&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UDP or UDP-based protocol&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;modernHTTP3Traffic&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUIC over UDP&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>TCP is best when correctness and ordering are essential. UDP is best when speed, flexibility, or real-time behavior matters more. Modern protocols such as QUIC show that UDP can also be used as a foundation for more advanced reliable transports when the application needs finer control than TCP provides.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Google / IETF</div><h3>QUIC and HTTP/3 move to UDP</h3><p>HTTP/3 runs over <b>QUIC</b>, a transport built on UDP. Google started QUIC to work around TCP limits: TCP's ordered byte stream means one lost packet stalls every multiplexed HTTP/2 stream (head-of-line blocking), and TCP lives in operating system kernels that are slow to change. QUIC implements reliability per stream in user space and combines the transport and TLS handshakes.</p><p class="takeaway"><b>Takeaway:</b> UDP is a foundation you can build exactly the reliability you need on top of.</p></div><div class="case"><div class="lab">Online games and voice calls</div><h3>Late data is useless data</h3><p>Real-time games and voice/video (WebRTC media) send over UDP. If a position update or a 20 ms audio frame is lost, retransmitting it would arrive too late to use, so the application just uses the next packet and smooths over the gap. TCP would pause the whole stream waiting for the retransmission.</p><p class="takeaway"><b>Takeaway:</b> Choose UDP when freshness matters more than completeness.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-tcp-and-udp">All interview questions →</a></p><div class="iq" data-iq="tcp-and-udp:i0" data-topic="tcp-and-udp" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">TCP vs UDP</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are the main differences between TCP and UDP?</p>
+<textarea id="ans-tcp-and-udp-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>TCP</b> is connection-oriented: a three-way handshake, ordered and reliable delivery with retransmission, flow control and congestion control. <b>UDP</b> is connectionless: it sends independent datagrams with no delivery, ordering or duplication guarantees, and almost no overhead. TCP suits web, APIs, databases and file transfer; UDP suits DNS queries, streaming media, games and protocols like QUIC that build their own reliability.</div><div class="fb" hidden></div></div><div class="iq" data-iq="tcp-and-udp:i1" data-topic="tcp-and-udp" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">TCP vs UDP</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Describe the TCP three-way handshake.</p>
+<textarea id="ans-tcp-and-udp-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The client sends <b>SYN</b> with its initial sequence number. The server replies <b>SYN-ACK</b>, acknowledging it and sending its own sequence number. The client sends <b>ACK</b>. Both sides now agree on sequence numbers and the connection is established. It costs one round trip before data flows, which is why connection reuse (keep-alive, pooling) matters.</div><div class="fb" hidden></div></div><div class="iq" data-iq="tcp-and-udp:i2" data-topic="tcp-and-udp" data-sec="02" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">TCP vs UDP</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Why does DNS normally use UDP, and when does it switch to TCP?</p>
+<textarea id="ans-tcp-and-udp-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A DNS query and answer usually fit in one small packet, so UDP avoids the handshake and is fast; if the answer is lost, the client simply retries. DNS uses <b>TCP</b> when the response is too large for UDP (the server sets the truncation bit and the client retries over TCP), for zone transfers between servers, and for DNS over TLS.</div><div class="fb" hidden></div></div><div class="iq" data-iq="tcp-and-udp:i3" data-topic="tcp-and-udp" data-sec="02" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">TCP vs UDP</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is head-of-line blocking, and how does it differ between HTTP/1.1, HTTP/2 and HTTP/3?</p>
+<textarea id="ans-tcp-and-udp-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Head-of-line blocking is when one slow or lost item holds up everything queued behind it. <b>HTTP/1.1</b>: one request at a time per connection, so a slow response blocks the next (browsers open ~6 connections). <b>HTTP/2</b> multiplexes many streams over one TCP connection, fixing it at the HTTP layer, but a single lost TCP packet still stalls all streams. <b>HTTP/3</b> over QUIC retransmits per stream, so loss on one stream doesn't block the others.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-02" data-proj="sec-02" data-steps="10" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><div class="proj-h"><div><div class="lab">Network Communications · practice project</div><h3>Observe a real-time API: WebSockets, health checks and Prometheus metrics</h3><p class="stack">Node.js · Express · ws · prom-client · Prometheus · Grafana (Docker Compose)</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A small live-chat service you instrument properly: request metrics, connection gauges, latency histograms, a dashboard and one useful alert.</p><a class="btn-s solid" href="projects.html#proj-sec-02">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="tcp-and-udp"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. Which is the TCP handshake order?</p><div class="opts"><button type="button">SYN → SYN-ACK → ACK</button><button type="button">HELLO → OK</button><button type="button">ACK → SYN → FIN</button><button type="button">SYN → ACK → SYN</button></div><div class="why" hidden>Client SYN, server SYN-ACK, client ACK.</div></div><div class="qq" data-a="2"><p class="qt">2. A multiplayer game sends player positions 30 times a second. Which protocol fits better?</p><div class="opts"><button type="button">TCP</button><button type="button">SMTP</button><button type="button">UDP</button><button type="button">FTP</button></div><div class="why" hidden>A late position is useless; the next update replaces it. UDP avoids waiting for retransmits.</div></div><div class="qq" data-a="0"><p class="qt">3. HTTP/3 runs on top of…</p><div class="opts"><button type="button">QUIC over UDP</button><button type="button">SCTP</button><button type="button">Raw IP</button><button type="button">TCP</button></div><div class="why" hidden>QUIC rebuilds reliability on UDP to avoid TCP head-of-line blocking.</div></div></section><section class="mynotes" id="my-notes" data-notes="tcp-and-udp">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="tcp-and-udp">Add to my review deck</button><a class="btn-s" href="review.html#practice-tcp-and-udp">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-tcp-and-udp" class="visually-hidden">My notes for TCP vs UDP</label><textarea id="note-tcp-and-udp" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="network-communications.html"><div class="dir">← Previous</div><div class="nm">Network Communications</div></a><a class="next" href="http-protocol.html"><div class="dir">Next →</div><div class="nm">HTTP Protocol</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-02">5 Network Communications examples</a>. Ready to test yourself? <a href="test-02.html">Take the Network Communications section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#tcp-transmission-control-protocol">TCP — Transmission Control Protocol</a></li><li><a href="#udp-user-datagram-protocol">UDP — User Datagram Protocol</a></li><li><a href="#comparing-tcp-and-udp">Comparing TCP and UDP</a></li><li><a href="#performance-and-throughput">Performance and Throughput</a></li><li><a href="#security-considerations">Security Considerations</a></li><li><a href="#choosing-between-tcp-and-udp-in-practice">Choosing Between TCP and UDP in Practice</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

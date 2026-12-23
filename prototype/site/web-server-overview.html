@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Server Overview · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="web-server-overview" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details open style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview" class="cur" aria-current="page"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-03" class="sec-pill">03 · Web Servers</a><span>/</span><span>Topic 1 of 8</span></nav><h1 class="title">Web Server Overview</h1><p class="desc">Introduction to web server architecture</p><div class="meta"><span><b>14</b> min read</span><span><b>12</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">A web server accepts HTTP requests and returns responses: files from disk, or output from an application. This topic covers the client-server model, common architecture patterns, server types and operating systems, and the operational side: configuration, security, tuning, backups, automation and monitoring.</p><p class="ana"><b>Think of it like</b>A restaurant front-of-house: it greets every customer, serves ready-made items directly, and passes cooked-to-order requests to the kitchen (your application).</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Clients ask, servers answer; the server must handle many clients at once.</span></li><li><span>Common servers: Nginx and Apache (HTTP), Tomcat (Java), plus app servers like Gunicorn or Node.</span></li><li><span>Harden by default: least privilege, firewall, TLS, regular patching.</span></li><li><span>Plan for failure: backups, monitoring and alerts before you need them.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Web server and app servers</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Web server and app servers", "n": [["u", "Users", 70, 125, "user"], ["n", "Nginx", 250, 125, "proxy"], ["a", "Node 1", 450, 55, "server"], ["b", "Node 2", 450, 195, "server"]], "s": [{"c": "The web server accepts connections and terminates TLS.", "m": [["u", "n", "HTTPS GET /"]]}, {"c": "Static files are served straight from disk.", "m": [["n", "u", "app.js (static)", "g"]]}, {"c": "API requests are passed to application servers.", "m": [["u", "n", "GET /api/cart"], ["n", "a", "proxy"], ["a", "n", "JSON", "g"], ["n", "u", "200", "g"]]}, {"c": "Deploy: Node 1 stops taking new requests and finishes in-flight ones…", "m": [["u", "n", "GET /api"], ["n", "b", "proxy"], ["b", "n", "200", "g"]], "st": {"a": "draining"}, "d": ["a"]}, {"c": "…restarts on the new version, passes its health check and rejoins.", "m": [["n", "a", "health ✓", "g"]], "st": {"a": "v2 ready"}}], "id": "webserveroverview"}</script></figure></section><details class="toc-inline"><summary>On this page (18)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#client-server-architecture">Client-Server Architecture</a></li><li><a href="#architecture-patterns">Architecture Patterns</a></li><li><a href="#advantages">Advantages</a></li><li><a href="#disadvantages">Disadvantages</a></li><li><a href="#server-types">Server Types</a></li><li><a href="#operating-systems">Operating Systems</a></li><li><a href="#server-configuration">Server Configuration</a></li><li><a href="#security">Security</a></li><li><a href="#performance-tuning">Performance Tuning</a></li><li><a href="#backup-and-disaster-recovery">Backup and Disaster Recovery</a></li><li><a href="#automation-and-ci-cd">Automation and CI/CD</a></li><li><a href="#monitoring-and-alerts">Monitoring and Alerts</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Backend engineers are responsible for setting up and maintaining servers that host web applications, APIs, background jobs, and databases. A web server is not just a machine that returns files. In modern systems, it may also route traffic, terminate HTTPS, proxy requests to application services, enforce security rules, cache responses, and collect logs or metrics.</p>
+<p>A solid understanding of server management helps backend engineers build systems that are reliable, secure, and scalable. Good server design affects how quickly users receive responses, how safely data is protected, how easily applications can grow, and how quickly teams can recover from failures.</p>
+<h2 id="client-server-architecture">Client-Server Architecture<a class="hd-anchor" href="#client-server-architecture" aria-label="Link to this section">#</a></h2>
+<p>Client-server architecture is the foundation of most modern networked systems. In this model, a <strong>client</strong> requests a service, and a <strong>server</strong> provides that service. The client might be a web browser, mobile app, command-line tool, IoT device, or another backend service. The server listens for requests, processes them, and returns responses.</p>
+<p>This model separates responsibilities. The client focuses on user interaction or request initiation, while the server manages business logic, storage, authentication, and communication with other systems.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>          +-----------+            +-----------+
+          |  Client 1 |            |  Client 2 |
+          +-----+-----+            +-----+-----+
+                ^                        ^
+                |                        |
+                |  Request/Response      |  Request/Response
+                |                        |
+                v                        ^
+          +-----+-----+            +-----+-----+
+          |           |            |           |
+          |           +------------&gt;           |
+          |  Server   &lt;------------+  Server   |
+          |           |            |           |
+          |           |            |           |
+          +-----+-----+            +-----+-----+
+                ^                        ^
+                |                        |
+                v                        ^
+          +-----+-----+            +-----+-----+
+          |  Client 3 |            |  Client 4 |
+          +-----------+            +-----------+</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/products/123</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Wireless Keyboard&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;price&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">49.99</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;inStock&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client asks the server for product data. The server processes the request, retrieves the product, and returns a JSON response.</p>
+<h3 id="1-client">1. Client<a class="hd-anchor" href="#1-client" aria-label="Link to this section">#</a></h3>
+<p>A client sends requests for data or services. In a web application, the client is often a browser. In a mobile application, the client may be an iOS or Android app. In backend systems, one service can also act as a client when it calls another service.</p>
+<p>Clients typically communicate with servers using protocols such as HTTP, HTTPS, FTP, SMTP, WebSockets, or gRPC. The protocol determines how requests and responses are structured.</p>
+<p>Example client types:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Browser → requests HTML, CSS, JavaScript, and API data
+Mobile App → requests API data
+Backend Service → requests data from another service
+IoT Device → sends sensor readings to a server</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;clientTypes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;browser&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;mobile_app&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;backend_service&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;iot_device&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;commonProtocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTPS&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="2-server">2. Server<a class="hd-anchor" href="#2-server" aria-label="Link to this section">#</a></h3>
+<p>A server receives and processes client requests. It may return a static file, execute application logic, query a database, validate authentication, or forward the request to another service.</p>
+<p>Different types of servers perform different roles. A web server may serve pages or proxy API requests. A database server stores and retrieves structured data. A mail server sends and receives email. A cache server stores frequently accessed data for faster retrieval.</p>
+<p>Example server response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Request processed successfully&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>This shows the server returning a successful response after handling the client request.</p>
+<h3 id="3-communication">3. Communication<a class="hd-anchor" href="#3-communication" aria-label="Link to this section">#</a></h3>
+<p>Communication between clients and servers relies on a network, often the internet. The request travels from the client through routers, proxies, load balancers, and firewalls before reaching the server.</p>
+<p>Common protocols include:</p>
+<ul>
+<li><strong>HTTP/HTTPS</strong> for web traffic and APIs.</li>
+<li><strong>FTP/SFTP</strong> for file transfer.</li>
+<li><strong>SMTP</strong> for sending email.</li>
+<li><strong>WebSockets</strong> for real-time bidirectional communication.</li>
+<li><strong>gRPC</strong> for efficient service-to-service communication.</li>
+</ul>
+<p>Example communication flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client → DNS Lookup → Load Balancer → Web Server → App Server → Database</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requestPath&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;client&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;dns&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;load_balancer&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;web_server&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;application_server&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;database&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;completed&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="architecture-patterns">Architecture Patterns<a class="hd-anchor" href="#architecture-patterns" aria-label="Link to this section">#</a></h2>
+<p>Applications can be organized in different architectural patterns. The right pattern depends on system size, traffic, security requirements, team structure, and complexity.</p>
+<p>Simple applications may use two tiers. More complex applications often use three-tier or multi-tier architectures so that each part of the system can scale and evolve independently.</p>
+<h3 id="two-tier-architecture">Two-Tier Architecture<a class="hd-anchor" href="#two-tier-architecture" aria-label="Link to this section">#</a></h3>
+<p>In a two-tier architecture, the client communicates directly with the server or database layer. This pattern is simple and can work well for small systems, internal tools, or early prototypes.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+--------+       +------------------+
+| Client |  &lt;--&gt; |    Server (DB)   |
++--------+       +------------------+</pre></div>
+<p>Example request:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client sends query directly to server/database layer.</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;architecture&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;two-tier&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;simple setup&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;limitation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;harder to scale and secure as complexity grows&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The main advantage is simplicity. The main drawback is that business logic, data access, and presentation concerns may become tightly coupled.</p>
+<h3 id="three-tier-architecture">Three-Tier Architecture<a class="hd-anchor" href="#three-tier-architecture" aria-label="Link to this section">#</a></h3>
+<p>A three-tier architecture separates the system into presentation, application, and data layers. The client handles presentation. The application server handles business logic. The database stores and retrieves data.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+--------+       +------------------+       +------------------+
+| Client |  &lt;--&gt; |   App Server     | &lt;--&gt;  |   Database       |
++--------+       +------------------+       +------------------+</pre></div>
+<p>Example flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client requests order details.
+App server validates the request.
+Database returns order records.
+App server formats the response.
+Client receives JSON data.</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;shipped&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;three-tier architecture&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This pattern improves organization and security. The database does not need to be exposed directly to clients, and the application layer can enforce business rules.</p>
+<h3 id="n-tier-or-multi-tier-architecture">N-Tier or Multi-Tier Architecture<a class="hd-anchor" href="#n-tier-or-multi-tier-architecture" aria-label="Link to this section">#</a></h3>
+<p>N-tier architecture adds more layers, such as API gateways, caching systems, message queues, microservices, search services, and specialized business logic services.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>          +--------+
+          | Client |
+          +---+----+
+              |
+              v
+   +-------------------+        +-------------------+
+   |  Web Tier (API)   |  &lt;--&gt;  |  Business Logic   |
+   +--------+----------+        +---------+---------+
+             |                          |
+             v                          v
+   +-------------------+       +--------------------+
+   |  Caching / Queue  |       |  Database / Storage|
+   +-------------------+       +--------------------+</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;architecture&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;n-tier&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;components&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;api_gateway&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;application_service&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;cache&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;message_queue&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;database&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;each layer can scale independently&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Multi-tier systems are more flexible and scalable, but they also introduce more operational complexity. Teams must monitor more components, handle network failures between services, and keep deployments coordinated.</p>
+<h2 id="advantages">Advantages<a class="hd-anchor" href="#advantages" aria-label="Link to this section">#</a></h2>
+<p>Client-server architecture offers several important benefits for modern applications.</p>
+<ol>
+<li><strong>Scalability</strong> Servers can be scaled vertically with more CPU and memory or horizontally by adding more server instances.</li>
+<li><strong>Maintenance</strong> Backend services can be updated without requiring every client to be reinstalled, especially when clients communicate through stable APIs.</li>
+<li><strong>Security</strong> Data, authentication, and access control can be managed centrally on the server.</li>
+<li><strong>Resource Sharing</strong> Server hardware, databases, caches, and application logic can be shared by many clients.</li>
+</ol>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;advantages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;scalability&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;multiple clients can be served concurrently&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;maintenance&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;backend updates can be centralized&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;security&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;access control can be enforced server-side&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;resourceSharing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;shared infrastructure improves efficiency&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="disadvantages">Disadvantages<a class="hd-anchor" href="#disadvantages" aria-label="Link to this section">#</a></h2>
+<p>Client-server architecture also introduces risks and trade-offs.</p>
+<ol>
+<li><strong>Dependency</strong> If the server is down, clients may not be able to use the application.</li>
+<li><strong>Network Dependency</strong> Clients need stable network connections to communicate with the server.</li>
+<li><strong>Congestion</strong> High traffic can overwhelm the server if it is not scaled properly.</li>
+</ol>
+<p>Example failure output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Service unavailable&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SERVER_OVERLOADED&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;suggestion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;retry later&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This type of error can happen when too many clients send requests and the server does not have enough capacity to process them.</p>
+<h2 id="server-types">Server Types<a class="hd-anchor" href="#server-types" aria-label="Link to this section">#</a></h2>
+<p>Servers can be provisioned in different ways depending on performance requirements, budget, control, scalability, and operational responsibility.</p>
+<p>The three common options are dedicated servers, virtual private servers, and cloud servers.</p>
+<h3 id="1-dedicated-servers">1. Dedicated Servers<a class="hd-anchor" href="#1-dedicated-servers" aria-label="Link to this section">#</a></h3>
+<p>A dedicated server is a physical machine assigned to one application, organization, or customer. It provides strong performance isolation because the hardware is not shared with unrelated workloads.</p>
+<p>Dedicated servers are useful when an application needs predictable performance, full hardware control, or specialized configurations. The trade-off is cost and maintenance responsibility.</p>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;serverType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dedicated&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;control&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cost&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bestFor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;performance-sensitive or specialized workloads&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="2-virtual-private-servers">2. Virtual Private Servers<a class="hd-anchor" href="#2-virtual-private-servers" aria-label="Link to this section">#</a></h3>
+<p>A VPS is a virtualized portion of a physical server. Multiple VPS instances may run on the same physical hardware, but each has its own operating system, resources, and configuration.</p>
+<p>A VPS is often more affordable than a dedicated server while still giving developers control over the environment. It is a common choice for small to medium applications.</p>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;serverType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;vps&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;control&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;moderate&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cost&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;moderate&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bestFor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;small to medium applications&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="3-cloud-servers">3. Cloud Servers<a class="hd-anchor" href="#3-cloud-servers" aria-label="Link to this section">#</a></h3>
+<p>Cloud servers are provided by platforms such as AWS, Azure, Google Cloud, DigitalOcean, or similar providers. They can be created, resized, replicated, and removed through dashboards, APIs, or infrastructure-as-code tools.</p>
+<p>Cloud servers are flexible and scalable. They support pay-as-you-go pricing, managed databases, load balancers, autoscaling, object storage, monitoring, and many other services. The trade-off is that costs can grow quickly if usage is not monitored.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>      +-----------+
+      |  Client 1 |
+      +-----+-----+
+            |
+            | HTTP Request
+            v
++-----------------------+
+|      Web Server       |
+|-----------------------|
+| - Hosts Web Pages     |
+| - Processes Requests  |
+| - Sends Responses     |
++-----------------------+
+            ^
+            | HTTP Response
+            |
+      +-----+-----+
+      |  Client 2 |
+      +-----------+</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;serverType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cloud&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;scalability&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;high&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pricing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;usage-based&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;bestFor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;applications that need flexible capacity&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h2 id="operating-systems">Operating Systems<a class="hd-anchor" href="#operating-systems" aria-label="Link to this section">#</a></h2>
+<p>A server operating system provides the base environment for running applications, managing files, controlling users, securing network access, and installing software.</p>
+<p>The two most common categories are Linux-based server operating systems and Windows Server.</p>
+<h3 id="linux">Linux<a class="hd-anchor" href="#linux" aria-label="Link to this section">#</a></h3>
+<p>Linux distributions such as Ubuntu, Debian, Rocky Linux, AlmaLinux, and CentOS Stream are widely used in server environments. Linux is popular because it is stable, secure, scriptable, and supported by a large open-source ecosystem.</p>
+<p>Linux servers are often managed through the command line. Tools such as <code>ssh</code>, <code>systemctl</code>, <code>journalctl</code>, <code>ufw</code>, <code>nginx</code>, <code>docker</code>, and package managers are common in day-to-day operations.</p>
+<p>Example command:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">sudo systemctl status nginx</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>nginx.service - A high performance web server
+   Active: active (running)</pre></div>
+<p>This output indicates that the Nginx service is running successfully.</p>
+<h3 id="windows-server">Windows Server<a class="hd-anchor" href="#windows-server" aria-label="Link to this section">#</a></h3>
+<p>Windows Server is often used for applications built around the Microsoft ecosystem, such as .NET applications, Active Directory, Microsoft SQL Server, IIS, and Windows-based enterprise tools.</p>
+<p>It provides graphical administration tools as well as PowerShell automation. It is a strong choice when organizations already rely heavily on Microsoft infrastructure.</p>
+<p>Example PowerShell command:</p>
+<div class="blk code"><div class="blk-h"><span>powershell</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-built_in">Get-Service</span> W3SVC</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Status   Name    DisplayName
+------   ----    -----------
+Running  W3SVC   World Wide Web Publishing Service</pre></div>
+<p>This output shows that the IIS web service is running.</p>
+<h2 id="server-configuration">Server Configuration<a class="hd-anchor" href="#server-configuration" aria-label="Link to this section">#</a></h2>
+<p>A server needs careful configuration before it can reliably host applications. Configuration includes installing required software, opening only necessary ports, setting environment variables, configuring reverse proxies, connecting databases, and enabling logging.</p>
+<p>Common server components include:</p>
+<ul>
+<li><strong>Web Server Software</strong>: Apache, Nginx, Caddy, IIS, or similar tools.</li>
+<li><strong>Database Servers</strong>: PostgreSQL, MySQL, MongoDB, SQL Server, or others.</li>
+<li><strong>Caching Systems</strong>: Redis or Memcached for faster data retrieval.</li>
+<li><strong>Language Runtimes and Frameworks</strong>: Node.js, Python, Ruby, Java, PHP, Go, or .NET.</li>
+</ul>
+<h3 id="example-setup-ubuntu-nginx-node-js-mongodb">Example Setup: Ubuntu + Nginx + Node.js + MongoDB<a class="hd-anchor" href="#example-setup-ubuntu-nginx-node-js-mongodb" aria-label="Link to this section">#</a></h3>
+<p>This example describes a common deployment pattern for a JavaScript backend application.</p>
+<ol>
+<li><strong>Install Ubuntu</strong> Ubuntu provides the operating system and package management tools.</li>
+<li><strong>Install Nginx</strong> Nginx serves static files and proxies API requests to the Node.js application.</li>
+<li><strong>Install Node.js</strong> Node.js runs the backend application logic or API.</li>
+<li><strong>Install MongoDB</strong> MongoDB stores application data.</li>
+<li><strong>Configure Firewalls</strong> The firewall allows only required traffic, such as SSH, HTTP, and HTTPS.</li>
+</ol>
+<p>Example Nginx reverse proxy configuration:</p>
+<div class="blk code"><div class="blk-h"><span>nginx</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-section">server</span> {
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span> example.com;
+
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_pass</span> http://localhost:3000;
+        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;
+    }
+}</code></pre></div>
+<p>Example output after testing Nginx configuration:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful</pre></div>
+<p>This confirms that the Nginx configuration is valid. After reloading Nginx, requests to <code>example.com</code> can be forwarded to the Node.js app running on port <code>3000</code>.</p>
+<h2 id="security">Security<a class="hd-anchor" href="#security" aria-label="Link to this section">#</a></h2>
+<p>Securing a server is critical because servers are exposed to networks and often handle sensitive data. A misconfigured server can lead to unauthorized access, data leaks, malware installation, service outages, or privilege escalation.</p>
+<p>Security should be layered. No single control is enough by itself. Firewalls, encryption, user permissions, updates, monitoring, and intrusion detection all work together.</p>
+<p>Common server security practices include:</p>
+<ul>
+<li><strong>Firewalls</strong>: Use <code>ufw</code>, <code>iptables</code>, cloud security groups, or network ACLs to restrict traffic.</li>
+<li><strong>SSL/TLS Certificates</strong>: Use HTTPS to secure client-server communication.</li>
+<li><strong>User Access Control</strong>: Prefer SSH keys, disable password login where appropriate, and limit administrative access.</li>
+<li><strong>Regular Updates</strong>: Keep operating system packages and application dependencies patched.</li>
+<li><strong>Intrusion Detection</strong>: Use tools such as fail2ban, audit logs, or file integrity monitoring.</li>
+</ul>
+<p>Example firewall commands:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw <span class="hljs-built_in">enable</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Firewall is active and enabled on system startup</pre></div>
+<p>Example firewall status:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere
+80/tcp                     ALLOW       Anywhere
+443/tcp                    ALLOW       Anywhere</pre></div>
+<p>This configuration allows SSH, HTTP, and HTTPS while blocking other unsolicited inbound traffic.</p>
+<h2 id="performance-tuning">Performance Tuning<a class="hd-anchor" href="#performance-tuning" aria-label="Link to this section">#</a></h2>
+<p>Performance tuning focuses on making the server respond quickly and use resources efficiently. A slow server may be caused by CPU pressure, memory exhaustion, disk I/O bottlenecks, inefficient queries, poor caching, network latency, or overloaded application workers.</p>
+<p>Optimization should be guided by metrics rather than guesses. Teams usually monitor CPU, memory, disk, network, request latency, error rates, database query time, and cache hit rates.</p>
+<p>Common performance strategies include:</p>
+<ul>
+<li><strong>Load Balancing</strong>: Distribute requests across multiple servers.</li>
+<li><strong>Caching</strong>: Store frequently requested data in memory or at the edge.</li>
+<li><strong>Resource Monitoring</strong>: Use tools like <code>top</code>, <code>htop</code>, <code>nmon</code>, Prometheus, or Grafana.</li>
+<li><strong>Database Indexing</strong>: Add indexes and optimize queries to reduce database latency.</li>
+</ul>
+<p>Example monitoring output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>CPU usage: 72%
+Memory usage: 61%
+Disk I/O wait: 4%
+Requests per second: 850
+p95 latency: 180ms</pre></div>
+<p>Example cache metrics:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheHitRate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;82%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;averageResponseTimeBeforeCacheMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">240</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;averageResponseTimeAfterCacheMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">75</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This output suggests that caching is reducing response time significantly.</p>
+<h2 id="backup-and-disaster-recovery">Backup and Disaster Recovery<a class="hd-anchor" href="#backup-and-disaster-recovery" aria-label="Link to this section">#</a></h2>
+<p>Backup and disaster recovery planning helps protect against data loss and downtime. Servers can fail, databases can become corrupted, files can be deleted accidentally, and deployments can introduce bugs. A recovery plan ensures the system can be restored.</p>
+<p>A good backup strategy includes regular backups, secure storage, retention policies, encryption, and restore testing. A backup that has never been tested may not be reliable.</p>
+<p>Important practices include:</p>
+<ul>
+<li><strong>Regular Backups</strong>: Automate database snapshots and file backups.</li>
+<li><strong>Redundancy</strong>: Use replicas, failover systems, or high-availability clusters.</li>
+<li><strong>Recovery Testing</strong>: Regularly test restoring backups to verify they work.</li>
+</ul>
+<p>Example backup command:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">mongodump --uri=<span class="hljs-string">&quot;mongodb://localhost:27017/bookstore&quot;</span> --out=/backups/bookstore</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>done dumping bookstore.books
+done dumping bookstore.users
+done dumping bookstore.orders</pre></div>
+<p>Example restore test output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;backup&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bookstore-2026-04-25&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;restoreStatus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;recordsVerified&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">125000</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This confirms that the backup can actually be restored and validated.</p>
+<h2 id="automation-and-ci-cd">Automation and CI/CD<a class="hd-anchor" href="#automation-and-ci-cd" aria-label="Link to this section">#</a></h2>
+<p>Automation helps keep server environments consistent and reduces manual mistakes. Instead of manually repeating setup steps, teams can use scripts, configuration management tools, containers, and CI/CD pipelines.</p>
+<p>CI/CD stands for Continuous Integration and Continuous Deployment or Delivery. It helps teams build, test, and deploy code safely and repeatedly.</p>
+<p>Common automation approaches include:</p>
+<ul>
+<li><strong>Scripting</strong>: Use Bash, Python, or PowerShell for routine tasks.</li>
+<li><strong>Configuration Management</strong>: Use Ansible, Puppet, Chef, or similar tools.</li>
+<li><strong>Continuous Integration</strong>: Run automated builds and tests with tools such as GitHub Actions, GitLab CI, Jenkins, or CircleCI.</li>
+<li><strong>Continuous Deployment</strong>: Deploy tested changes to staging or production using controlled workflows.</li>
+</ul>
+<p>Example CI pipeline output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Build: passed
+Unit tests: passed
+Security scan: passed
+Docker image: built
+Deployment to staging: successful</pre></div>
+<p>Example deployment result:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.8.4&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;environment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;staging&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;deployed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;healthCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;passing&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This shows a successful automated deployment where the application was built, tested, deployed, and verified.</p>
+<h2 id="monitoring-and-alerts">Monitoring and Alerts<a class="hd-anchor" href="#monitoring-and-alerts" aria-label="Link to this section">#</a></h2>
+<p>Monitoring helps teams detect issues quickly. Alerts notify teams when something requires attention. Without monitoring, failures may only become visible after users complain.</p>
+<p>Monitoring should include both infrastructure metrics and application metrics. Infrastructure metrics include CPU, memory, disk, network, and process health. Application metrics include request latency, error rates, throughput, queue depth, database latency, and cache hit rate.</p>
+<p>Common tools include:</p>
+<ul>
+<li><strong>Monitoring Tools</strong>: Prometheus, Grafana, Nagios, Datadog, New Relic, or CloudWatch.</li>
+<li><strong>Log Management</strong>: ELK Stack, OpenSearch, Loki, Splunk, or centralized cloud logging.</li>
+<li><strong>Alerts</strong>: Email, SMS, PagerDuty, Slack, or incident management tools.</li>
+</ul>
+<p>Example alert rule:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Trigger alert if:
+p95 latency &gt; 500ms for 5 minutes
+OR
+5xx error rate &gt; 2% for 3 minutes
+OR
+CPU usage &gt; 90% for 10 minutes</pre></div>
+<p>Example alert output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;alert&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;High API latency&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders-api&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;p95LatencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">760</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;duration&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;6 minutes&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;warning&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example log entry:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;level&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;error&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;orders-api&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;req-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Database timeout while creating order&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Monitoring and logs work best together. Metrics show that something is wrong, while logs and traces help explain why it is happening. Together, they help teams respond faster and maintain reliable web servers.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Stack Overflow</div><h3>A huge site on a small, well-tuned fleet</h3><p>Stack Overflow has long been known for serving very high traffic from a surprisingly small number of on-premises web servers running IIS and .NET, with heavy caching (Redis and in-process) and a well-indexed SQL Server. Their engineers have written about scaling <b>up</b> with good hardware and efficient code before scaling <b>out</b>.</p><p class="takeaway"><b>Takeaway:</b> Measure first: efficient code, caching and good indexes can postpone a distributed architecture for years.</p></div><div class="case"><div class="lab">Most PERN deployments</div><h3>Nginx in front of Node</h3><p>A common production layout puts Nginx (or a cloud load balancer) in front of several Node.js processes managed by PM2 or containers. Nginx terminates TLS, serves static files, compresses responses and buffers slow clients, while Node only handles API requests. Each tier does what it is best at.</p><p class="takeaway"><b>Takeaway:</b> Let a web server handle the HTTP plumbing so your application server can focus on application logic.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-web-server-overview">All interview questions →</a></p><div class="iq" data-iq="web-server-overview:i0" data-topic="web-server-overview" data-sec="03" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Web Server Overview</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is the difference between a web server and an application server?</p>
+<textarea id="ans-web-server-overview-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A <b>web server</b> (Nginx, Apache) handles HTTP connections, serves static files, terminates TLS and forwards requests. An <b>application server</b> runs your code to build dynamic responses (Node/Express, Tomcat for Java, Gunicorn for Python). In production they are usually layered: the web server in front as a reverse proxy, the app servers behind it. Node blurs the line because it is its own HTTP server.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-server-overview:i1" data-topic="web-server-overview" data-sec="03" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Web Server Overview</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are the main ways a web server can handle concurrent connections?</p>
+<textarea id="ans-web-server-overview-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Process per connection</b> (early Apache prefork): isolated but memory-heavy. <b>Thread per connection</b>: lighter but still costly at thousands of connections. <b>Event-driven, non-blocking I/O</b> (Nginx, Node.js): a few workers multiplex thousands of connections with epoll/kqueue. Modern servers often combine a small number of event-loop workers per CPU core.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-server-overview:i2" data-topic="web-server-overview" data-sec="03" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Web Server Overview</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Your Express server on one VM is at 90% CPU at peak. What do you do, in order?</p>
+<textarea id="ans-web-server-overview-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>First <b>profile</b> (clinic.js, --prof, APM) to find hot paths: slow JSON serialisation, sync crypto, N+1 queries. Then use all cores (cluster mode / PM2 / several containers), add caching for hot reads, move static files and TLS to Nginx or a CDN, and offload heavy work to a queue. Only then scale horizontally behind a load balancer, which requires the app to be stateless.</div><div class="fb" hidden></div></div><div class="iq" data-iq="web-server-overview:i3" data-topic="web-server-overview" data-sec="03" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Web Server Overview</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How would you achieve a zero-downtime deploy for a Node API on two servers behind a load balancer?</p>
+<textarea id="ans-web-server-overview-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Drain and replace one server at a time: remove it from the LB pool (or fail its readiness check), let in-flight requests finish via graceful shutdown on SIGTERM (<code>server.close()</code>, close DB pools), deploy, run a health check, add it back, then repeat. Database migrations must be backward compatible (expand → deploy → contract) so old and new code can run side by side.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-03" data-proj="sec-03" data-steps="10" style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><div class="proj-h"><div><div class="lab">Web Servers · practice project</div><h3>Put Nginx in front of a PERN app: TLS, static files, load balancing and rate limits</h3><p class="stack">Nginx · Node.js · Express · PostgreSQL · Docker Compose</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Serve a built React app and a scaled Express API through one Nginx, the way most PERN apps run in production.</p><a class="btn-s solid" href="projects.html#proj-sec-03">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="web-server-overview"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="3"><p class="qt">1. What is the main job of a web server?</p><div class="opts"><button type="button">Store backups</button><button type="button">Assign IP addresses</button><button type="button">Compile code</button><button type="button">Accept HTTP requests and return responses</button></div><div class="why" hidden>It speaks HTTP to clients, serving files or forwarding to apps.</div></div><div class="qq" data-a="2"><p class="qt">2. Which is an example of performance tuning?</p><div class="opts"><button type="button">Running as root</button><button type="button">Disabling TLS</button><button type="button">Adjusting worker counts, keep-alive and caching</button><button type="button">Removing logs entirely</button></div><div class="why" hidden>Workers, connection reuse and caching are typical knobs.</div></div><div class="qq" data-a="0"><p class="qt">3. Why monitor and alert on servers?</p><div class="opts"><button type="button">To learn about problems before users report them</button><button type="button">To avoid using DNS</button><button type="button">It speeds up CPUs</button><button type="button">It replaces backups</button></div><div class="why" hidden>Alerts let you react early to errors, saturation or downtime.</div></div></section><section class="mynotes" id="my-notes" data-notes="web-server-overview">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="web-server-overview">Add to my review deck</button><a class="btn-s" href="review.html#practice-web-server-overview">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-web-server-overview" class="visually-hidden">My notes for Web Server Overview</label><textarea id="note-web-server-overview" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="metrics-and-analysis.html"><div class="dir">← Previous</div><div class="nm">Metrics and Analysis</div></a><a class="next" href="static-dynamic-content.html"><div class="dir">Next →</div><div class="nm">Static &amp; Dynamic Content</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a><a class="chip" href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a><a class="chip" href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-03">4 Web Servers examples</a>. Ready to test yourself? <a href="test-03.html">Take the Web Servers section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#client-server-architecture">Client-Server Architecture</a></li><li><a href="#architecture-patterns">Architecture Patterns</a></li><li><a href="#advantages">Advantages</a></li><li><a href="#disadvantages">Disadvantages</a></li><li><a href="#server-types">Server Types</a></li><li><a href="#operating-systems">Operating Systems</a></li><li><a href="#server-configuration">Server Configuration</a></li><li><a href="#security">Security</a></li><li><a href="#performance-tuning">Performance Tuning</a></li><li><a href="#backup-and-disaster-recovery">Backup and Disaster Recovery</a></li><li><a href="#automation-and-ci-cd">Automation and CI/CD</a></li><li><a href="#monitoring-and-alerts">Monitoring and Alerts</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

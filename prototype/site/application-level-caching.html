@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Application-Level Caching · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="application-level-caching" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#C2373B;--sc-bg:#FBE6E6"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details open style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching" class="cur" aria-current="page"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-05" class="sec-pill">05 · Caching</a><span>/</span><span>Topic 7 of 8</span></nav><h1 class="title">Application-Level Caching</h1><p class="desc">In-process caches and two-tier patterns</p><div class="meta"><span><b>9</b> min read</span><span><b>6</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Application-level caching keeps data inside your process's memory (an L1 cache like Caffeine, Guava, lru_cache or node-cache), often combined with a shared cache like Redis (L2). It's the fastest possible lookup, but each instance has its own copy, so invalidation, sizing and memory use need care.</p><p class="ana"><b>Think of it like</b>A notepad on each worker's desk (L1) plus a shared office whiteboard (L2): check your notepad first, then the whiteboard, then the archive.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>In-process caches avoid network hops entirely: nanoseconds instead of milliseconds.</span></li><li><span>Each instance caches separately, so data can differ between servers until it expires.</span></li><li><span>Two-tier: L1 in memory with short TTLs, L2 in Redis shared by all instances.</span></li><li><span>Bound size (entries or bytes) to avoid memory pressure and GC pauses.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Two-tier caching (L1 + L2)</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Two-tier caching (L1 + L2)", "n": [["rq", "Requests", 70, 125, "user"], ["app", "App + L1", 250, 125, "api"], ["l2", "Redis L2", 450, 55, "cache"], ["db", "Postgres", 450, 195, "db"]], "s": [{"c": "L1, an in-process LRU, answers in microseconds.", "m": [["rq", "app", "GET p:42"], ["app", "rq", "L1 hit", "g"]], "st": {"app": "L1: 5k items"}}, {"c": "On an L1 miss, try L2 (Redis), shared by every instance.", "m": [["app", "l2", "GET p:42"], ["l2", "app", "hit", "g"]]}, {"c": "On an L2 miss, load from the database and fill both tiers.", "m": [["app", "db", "SELECT"], ["db", "app", "row", "g"], ["app", "l2", "SET", "g"]]}, {"c": "Fifty concurrent misses share one in-flight load (cache the promise).", "m": [["rq", "app", "× 50 GET p:9", "w"], ["app", "db", "1 query", "g"]]}, {"c": "On update, broadcast an invalidation so every instance drops its L1 copy.", "m": [["l2", "app", "pub: drop p:42", "k"]]}], "id": "applicationlevelcaching"}</script></figure></section><details class="toc-inline"><summary>On this page (12)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#common-in-process-cache-libraries">Common In-Process Cache Libraries</a></li><li><a href="#cache-patterns-at-the-application-layer">Cache Patterns at the Application Layer</a></li><li><a href="#invalidation-strategies">Invalidation Strategies</a></li><li><a href="#two-tier-l1-l2-caching">Two-Tier (L1 + L2) Caching</a></li><li><a href="#sizing-and-capacity-planning">Sizing and Capacity Planning</a></li><li><a href="#observability">Observability</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Application-level caching stores computed results or frequently accessed objects directly inside the running process or in a dedicated in-process store. Because data never leaves the application&#39;s memory space, reads are limited only by CPU and memory bandwidth — no network hop, no serialisation, and no socket overhead. This makes application-level caches the fastest possible cache tier, complementing distributed caches like Redis or Memcached that serve data across multiple instances.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>               Application-Level vs Distributed Cache
+
+  Single Process                       Distributed Setup
+  +--------------------------+         +----------------------------------+
+  |  Application Instance    |         | App1   App2   App3   App4       |
+  |                          |         | +---+  +---+  +---+  +---+      |
+  |  +--------------------+  |         | |L1 |  |L1 |  |L1 |  |L1 |     |
+  |  |  In-Process Cache  |  |         | +--++  +--++  +-+-+  +-+-+     |
+  |  | (heap / off-heap)  |  |         |    |      |     |       |       |
+  |  +--------+-----------+  |         |    +--+---+--+--+       |       |
+  |           |              |         |       |         |       |       |
+  |           v              |         |  +----+----+ +--+----+  |       |
+  |  +--------------------+  |         |  | Redis / | | Redis / | |      |
+  |  |  Database / Source |  |         |  |Memcached | |Memcached| |      |
+  |  +--------------------+  |         |  +---------+ +---------+  |     |
+  +--------------------------+         +----------------------------------+
+
+  In-process cache = L1 (ultra-fast, node-local)
+  Distributed cache = L2 (fast, cluster-wide)
+  Database = source of truth</pre></div>
+<ul>
+<li>An in-process cache is <strong>faster</strong> than any network-based store because it requires no serialisation or I/O to serve a cached entry.</li>
+<li>Application-level caches are <strong>bounded</strong> by the JVM heap or native memory limit of a single process, unlike distributed caches that scale across many nodes.</li>
+<li>When multiple application instances run behind a load balancer, each instance holds its own <strong>independent</strong> cache, meaning cache entries are not shared across nodes without a distributed layer.</li>
+<li>A local cache combined with a distributed cache forms a <strong>two-tier</strong> hierarchy that minimises latency for hot keys while still maintaining cluster-wide consistency.</li>
+<li>Cache population is <strong>event-driven</strong> in most frameworks, triggered automatically on a cache miss or explicitly pre-loaded at startup.</li>
+</ul>
+<h2 id="common-in-process-cache-libraries">Common In-Process Cache Libraries<a class="hd-anchor" href="#common-in-process-cache-libraries" aria-label="Link to this section">#</a></h2>
+<h3 id="caffeine-java">Caffeine (Java)<a class="hd-anchor" href="#caffeine-java" aria-label="Link to this section">#</a></h3>
+<p>Caffeine is a high-performance, near-optimal Java caching library based on the W-TinyLFU eviction algorithm.</p>
+<div class="blk code"><div class="blk-h"><span>java</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">LoadingCache&lt;String, Product&gt; cache = Caffeine.newBuilder()
+    .maximumSize(<span class="hljs-number">10_000</span>)
+    .expireAfterWrite(Duration.ofMinutes(<span class="hljs-number">5</span>))
+    .refreshAfterWrite(Duration.ofMinutes(<span class="hljs-number">1</span>))
+    .recordStats()
+    .build(key -&gt; productRepository.findById(key));
+
+<span class="hljs-type">Product</span> <span class="hljs-variable">p</span> <span class="hljs-operator">=</span> cache.get(<span class="hljs-string">&quot;product:42&quot;</span>);  <span class="hljs-comment">// auto-loads on miss</span></code></pre></div>
+<ul>
+<li>The W-TinyLFU policy is <strong>optimal</strong> for workloads with skewed access patterns because it evicts items with both low frequency and low recency.</li>
+<li><code>expireAfterWrite</code> resets the TTL after each <strong>write</strong>, ensuring stale entries are eventually removed even if they remain popular.</li>
+<li><code>refreshAfterWrite</code> triggers a <strong>background</strong> reload after the specified interval while still serving the old value until the refresh completes.</li>
+<li><code>maximumSize</code> bounds heap usage, and the eviction algorithm automatically <strong>selects</strong> the lowest-value entries when the limit is reached.</li>
+<li>Caffeine&#39;s <code>recordStats()</code> method exposes <strong>metrics</strong> including hit rate, load time, and eviction count via a <code>CacheStats</code> object.</li>
+</ul>
+<h3 id="guava-cache-java">Guava Cache (Java)<a class="hd-anchor" href="#guava-cache-java" aria-label="Link to this section">#</a></h3>
+<p>Guava Cache is the predecessor to Caffeine and is still widely used in the Java ecosystem.</p>
+<div class="blk code"><div class="blk-h"><span>java</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">LoadingCache&lt;String, User&gt; userCache = CacheBuilder.newBuilder()
+    .maximumSize(<span class="hljs-number">5000</span>)
+    .expireAfterAccess(<span class="hljs-number">10</span>, TimeUnit.MINUTES)
+    .weakValues()
+    .build(key -&gt; userDao.load(key));</code></pre></div>
+<ul>
+<li><code>expireAfterAccess</code> removes entries that have not been <strong>read</strong> within the specified duration, which is useful for session-like data.</li>
+<li><code>weakValues()</code> tells Guava to hold values via weak references, allowing the garbage collector to <strong>reclaim</strong> memory under pressure.</li>
+<li>Guava Cache is <strong>thread-safe</strong> by default and segments its internal structure to reduce contention under concurrent reads and writes.</li>
+</ul>
+<h3 id="ehcache-java">Ehcache (Java)<a class="hd-anchor" href="#ehcache-java" aria-label="Link to this section">#</a></h3>
+<p>Ehcache is a full-featured cache framework widely used in enterprise Java and Spring applications.</p>
+<div class="blk code"><div class="blk-h"><span>xml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">
+<span class="hljs-tag">&lt;<span class="hljs-name">cache</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;products&quot;</span>
+       <span class="hljs-attr">maxEntriesLocalHeap</span>=<span class="hljs-string">&quot;10000&quot;</span>
+       <span class="hljs-attr">timeToLiveSeconds</span>=<span class="hljs-string">&quot;300&quot;</span>
+       <span class="hljs-attr">timeToIdleSeconds</span>=<span class="hljs-string">&quot;120&quot;</span>
+       <span class="hljs-attr">overflowToDisk</span>=<span class="hljs-string">&quot;true&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">cache</span>&gt;</span></code></pre></div>
+<ul>
+<li>Ehcache supports both <strong>heap</strong> and off-heap storage, allowing very large caches without adding GC pressure.</li>
+<li>Off-heap storage serialises entries to native memory that is <strong>not</strong> managed by the JVM garbage collector.</li>
+<li>Ehcache integrates with <strong>JCache</strong> (JSR-107), enabling portable cache code that can be swapped between providers.</li>
+<li>Terracotta clustering adds a distributed <strong>tier</strong> to Ehcache for sharing entries across multiple nodes without a separate Redis deployment.</li>
+</ul>
+<h3 id="python-functools-lrucache-and-cachetools">Python: functools.lru_cache and cachetools<a class="hd-anchor" href="#python-functools-lrucache-and-cachetools" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>python</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> lru_cache
+<span class="hljs-keyword">from</span> cachetools <span class="hljs-keyword">import</span> TTLCache, cached
+
+<span class="hljs-meta">@lru_cache(<span class="hljs-params">maxsize=<span class="hljs-number">512</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_config</span>(<span class="hljs-params">key: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-keyword">return</span> db.fetch(key)
+
+_ttl_cache: TTLCache = TTLCache(maxsize=<span class="hljs-number">1000</span>, ttl=<span class="hljs-number">300</span>)
+
+<span class="hljs-meta">@cached(<span class="hljs-params">cache=_ttl_cache</span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_user</span>(<span class="hljs-params">user_id: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
+    <span class="hljs-keyword">return</span> user_service.fetch(user_id)</code></pre></div>
+<ul>
+<li><code>lru_cache</code> uses Python&#39;s <strong>built-in</strong> LRU eviction and is suitable for functions whose inputs have a small, bounded cardinality.</li>
+<li><code>cachetools.TTLCache</code> adds time-based <strong>expiry</strong> on top of LRU eviction, removing entries that are older than the configured TTL.</li>
+<li>Neither cache is <strong>thread-safe</strong> by default under concurrent writes, so a lock wrapper is needed in multithreaded applications.</li>
+</ul>
+<h3 id="node-js-node-cache-and-lru-cache">Node.js: node-cache and lru-cache<a class="hd-anchor" href="#node-js-node-cache-and-lru-cache" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>javascript</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> <span class="hljs-variable constant_">LRU</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;lru-cache&#x27;</span>;
+
+<span class="hljs-keyword">const</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title function_">LRU</span>({
+  <span class="hljs-attr">max</span>: <span class="hljs-number">500</span>,
+  <span class="hljs-attr">ttl</span>: <span class="hljs-number">1000</span> * <span class="hljs-number">60</span> * <span class="hljs-number">5</span>,  <span class="hljs-comment">// 5 minutes</span>
+});
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getProduct</span>(<span class="hljs-params">id</span>) {
+  <span class="hljs-keyword">const</span> hit = cache.<span class="hljs-title function_">get</span>(id);
+  <span class="hljs-keyword">if</span> (hit) <span class="hljs-keyword">return</span> hit;
+  <span class="hljs-keyword">const</span> product = db.<span class="hljs-title function_">query</span>(id);
+  cache.<span class="hljs-title function_">set</span>(id, product);
+  <span class="hljs-keyword">return</span> product;
+}</code></pre></div>
+<ul>
+<li><code>lru-cache</code> is a widely-used <strong>npm</strong> package providing an LRU cache with optional TTL support.</li>
+<li>Because Node.js runs on a single event-loop thread, in-process caches require <strong>no</strong> locking for concurrent access within the same process.</li>
+<li>Multiple Node.js worker processes (via <code>cluster</code> or PM2) each have their own <strong>isolated</strong> cache, making a distributed layer necessary for cross-process consistency.</li>
+</ul>
+<h3 id="go-sync-map-and-groupcache">Go: sync.Map and groupcache<a class="hd-anchor" href="#go-sync-map-and-groupcache" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>go</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">var</span> cache sync.Map
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">GetUser</span><span class="hljs-params">(id <span class="hljs-type">string</span>)</span></span> *User {
+    <span class="hljs-keyword">if</span> val, ok := cache.Load(id); ok {
+        <span class="hljs-keyword">return</span> val.(*User)
+    }
+    user := db.FetchUser(id)
+    cache.Store(id, user)
+    <span class="hljs-keyword">return</span> user
+}</code></pre></div>
+<ul>
+<li><code>sync.Map</code> provides <strong>concurrent</strong> read and write access without explicit locking, optimised for the case where entries are written once and read many times.</li>
+<li><code>groupcache</code> (from the Go team) fills the gap between a simple map and Redis by providing <strong>consistent</strong> hashing, request coalescing, and hot-key replication across a small cluster of app servers.</li>
+<li>Libraries like <code>ristretto</code> from Dgraph offer a more <strong>sophisticated</strong> eviction algorithm (TinyLFU) and metrics collection for production Go services.</li>
+</ul>
+<h2 id="cache-patterns-at-the-application-layer">Cache Patterns at the Application Layer<a class="hd-anchor" href="#cache-patterns-at-the-application-layer" aria-label="Link to this section">#</a></h2>
+<h3 id="cache-aside">Cache-Aside<a class="hd-anchor" href="#cache-aside" aria-label="Link to this section">#</a></h3>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>  Application code manages loading:
+
+  func Get(key) -&gt; value:
+    val = cache.get(key)
+    if val == nil:
+      val = db.fetch(key)
+      cache.set(key, val, ttl)
+    return val</pre></div>
+<ul>
+<li>The calling code is <strong>responsible</strong> for populating the cache on a miss, giving it full control over what is stored and for how long.</li>
+<li>This pattern is <strong>lazy</strong>: data is only loaded into the cache when it is first requested, keeping memory usage proportional to actual demand.</li>
+</ul>
+<h3 id="read-through">Read-Through<a class="hd-anchor" href="#read-through" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The cache itself is <strong>responsible</strong> for fetching from the backing store on a miss, using a loader function configured at setup time.</li>
+<li>Read-through simplifies <strong>calling</strong> code because it always reads from a single interface regardless of whether the data is cached.</li>
+<li><code>Caffeine.build(loader)</code> and Spring&#39;s <code>@Cacheable</code> annotation both implement the <strong>read-through</strong> pattern transparently.</li>
+</ul>
+<h3 id="write-through">Write-Through<a class="hd-anchor" href="#write-through" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Every write goes to both the cache and the <strong>backing</strong> store synchronously before the operation is acknowledged.</li>
+<li>Write-through keeps the cache <strong>consistent</strong> with the database at the cost of higher write latency.</li>
+<li>Spring&#39;s <code>@CachePut</code> annotation implements <strong>write-through</strong> by updating the cache entry alongside the database call.</li>
+</ul>
+<h3 id="write-behind-write-back">Write-Behind (Write-Back)<a class="hd-anchor" href="#write-behind-write-back" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The application writes to the cache <strong>immediately</strong> and defers persistence to the backing store asynchronously.</li>
+<li>Write-behind improves <strong>write</strong> throughput by batching multiple updates into fewer database calls.</li>
+<li>The risk of data loss is <strong>higher</strong> because any crash between the cache write and the deferred flush can result in lost updates.</li>
+</ul>
+<h3 id="refresh-ahead">Refresh-Ahead<a class="hd-anchor" href="#refresh-ahead" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The cache <strong>pre-emptively</strong> refreshes an entry in the background before it expires, ensuring reads never block on a slow loader.</li>
+<li>Caffeine&#39;s <code>refreshAfterWrite</code> implements this pattern by triggering a <strong>background</strong> reload when a read occurs after the refresh threshold has passed.</li>
+<li>Refresh-ahead is most <strong>beneficial</strong> for entries with predictable, high-frequency access where expiry-induced latency spikes are unacceptable.</li>
+</ul>
+<h2 id="invalidation-strategies">Invalidation Strategies<a class="hd-anchor" href="#invalidation-strategies" aria-label="Link to this section">#</a></h2>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  Invalidation Approaches
+
+  Time-based (TTL)         Event-based              Version-based
+  +---------------+        +---------------+         +--------------+
+  | Entry expires |        | DB update     |         | Key includes |
+  | after N secs  |        | triggers a    |         | version or   |
+  | automatically |        | cache.delete  |         | hash suffix  |
+  +---------------+        +---------------+         +--------------+
+  Simple, no coupling    Precise, event-driven     No invalidation needed;
+  Risk: stale data       Complexity: messaging     old keys expire naturally</pre></div>
+<ul>
+<li>Time-to-live invalidation is <strong>simple</strong> to implement but may serve stale data for the entire TTL interval after an update.</li>
+<li>Event-driven invalidation reacts to <strong>domain</strong> events (e.g., &quot;product updated&quot;) and removes or refreshes the affected key immediately.</li>
+<li>Version-based keys embed a <strong>hash</strong> of the data version into the cache key so a data change produces a new key and the old entry is naturally displaced.</li>
+<li>Spring&#39;s <code>@CacheEvict</code> annotation removes <strong>specific</strong> cache entries by key or clears the entire cache when a method modifies underlying data.</li>
+</ul>
+<h2 id="two-tier-l1-l2-caching">Two-Tier (L1 + L2) Caching<a class="hd-anchor" href="#two-tier-l1-l2-caching" aria-label="Link to this section">#</a></h2>
+<p>Many production architectures combine a local in-process cache (L1) with a distributed cache (L2) for maximum efficiency.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>  Two-Tier Cache Read Flow
+
+  App Instance
+  +--------------------------------------------+
+  |  1. Check L1 (Caffeine / lru-cache)         |
+  |         |                                   |
+  |    HIT  +  MISS                             |
+  |     |         |                             |
+  |     v         v                             |
+  |  Return    2. Check L2 (Redis / Memcached)  |
+  |  value          |                           |
+  |            HIT  +  MISS                     |
+  |             |         |                     |
+  |             v         v                     |
+  |     Populate L1   3. Fetch from DB          |
+  |     Return val        |                     |
+  |                  Populate L2 + L1           |
+  |                  Return value               |
+  +--------------------------------------------+</pre></div>
+<ul>
+<li>L1 serves the <strong>hottest</strong> keys with zero network latency; L2 catches misses that fall through from L1.</li>
+<li>L1 invalidation across nodes is <strong>challenging</strong> because a write on one instance does not automatically update the in-process caches of other instances.</li>
+<li>Pub/Sub invalidation broadcasts a <strong>delete</strong> message over Redis or a message queue so all instances evict their local copy when the source data changes.</li>
+<li>Short L1 TTLs (a few seconds) combined with longer L2 TTLs achieve a <strong>balance</strong> between staleness risk and latency reduction.</li>
+<li>Near-cache patterns keep a <strong>replica</strong> of a remote distributed cache entry locally, refreshed on demand, and are used by frameworks like Hazelcast and Apache Ignite.</li>
+</ul>
+<h2 id="sizing-and-capacity-planning">Sizing and Capacity Planning<a class="hd-anchor" href="#sizing-and-capacity-planning" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The target hit rate for an in-process cache is typically <strong>95%</strong> or higher; lower rates suggest the cache is undersized or the key space is too large.</li>
+<li>Access frequency histograms should <strong>guide</strong> sizing: if the top 1 % of keys account for 80 % of requests, a small cache serving those keys provides most of the benefit.</li>
+<li>Heap impact can be <strong>estimated</strong> by multiplying the average serialised entry size by the maximum number of entries.</li>
+<li>Off-heap caches in Ehcache or Chronicle Map allow <strong>large</strong> caches (tens of GB) without triggering long GC pauses.</li>
+<li>Monitoring eviction rate trends over time is <strong>important</strong> to detect a growing working set that is outpacing the configured cache size.</li>
+</ul>
+<h2 id="observability">Observability<a class="hd-anchor" href="#observability" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Hit rate, miss rate, load time, and eviction count are the <strong>core</strong> metrics every application cache should expose.</li>
+<li>Caffeine&#39;s <code>CacheStats</code> object provides all <strong>four</strong> standard metrics and integrates with Micrometer for Prometheus or Datadog export.</li>
+<li>Tracing cache operations with OpenTelemetry spans makes it <strong>visible</strong> how much time each request spends in cache lookup versus database I/O.</li>
+<li>Setting up alerts on a sudden drop in hit rate is <strong>valuable</strong> for catching cache misconfigurations or deployment-induced invalidation storms.</li>
+<li>Logging slow cache loads (loader duration &gt; threshold) helps <strong>identify</strong> backing queries that need their own optimisation independent of the cache.</li>
+</ul>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Netflix</div><h3>EVCache as a shared, replicated cache</h3><p>Netflix built <b>EVCache</b>, a memcached-based cache replicated across AWS availability zones and regions, so services read from a nearby copy and survive the loss of a zone. Services often add small in-process caches in front of it for the very hottest data.</p><p class="takeaway"><b>Takeaway:</b> Two tiers, local memory and a shared distributed cache, give both speed and resilience.</p></div><div class="case"><div class="lab">Caffeine (Java)</div><h3>Smarter in-process eviction</h3><p>The Caffeine library for Java uses <b>Window TinyLFU</b>, an admission policy that only admits a new item into the cache if it is likely to be used more often than the item it would evict. This keeps one-off requests from flushing out the real hot set and gives near-optimal hit rates.</p><p class="takeaway"><b>Takeaway:</b> Eviction policy matters: protect the hot set from one-time scans.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-application-level-caching">All interview questions →</a></p><div class="iq" data-iq="application-level-caching:i0" data-topic="application-level-caching" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Application-Level Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is an in-process cache and when would you use it?</p>
+<textarea id="ans-application-level-caching-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A cache inside the application's own memory (a Map with LRU, <code>lru-cache</code> in Node). Lookups take nanoseconds with no network hop. Use it for small, hot, rarely changing data: feature flags, configuration, permission maps, compiled templates. The downsides: each instance has its own copy, so they can disagree, and it's lost on restart.</div><div class="fb" hidden></div></div><div class="iq" data-iq="application-level-caching:i1" data-topic="application-level-caching" data-sec="05" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Application-Level Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is memoization?</p>
+<textarea id="ans-application-level-caching-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Caching a function's result for given arguments so repeated calls return the stored result: pure, expensive functions are ideal. In Node, beware of unbounded memo caches (memory leaks) and memoizing async functions incorrectly; cache the promise so concurrent calls share one in-flight computation.</div><div class="fb" hidden></div></div><div class="iq" data-iq="application-level-caching:i2" data-topic="application-level-caching" data-sec="05" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Application-Level Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you keep in-process caches on 10 instances consistent after an update?</p>
+<textarea id="ans-application-level-caching-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Use short TTLs if brief staleness is fine; broadcast invalidations through Redis pub/sub (or Postgres LISTEN/NOTIFY) so every instance drops the key; or version the data (a version number in Redis checked cheaply). Two-tier designs keep L1 tiny with short TTLs and L2 (Redis) as the shared source.</div><div class="fb" hidden></div></div><div class="iq" data-iq="application-level-caching:i3" data-topic="application-level-caching" data-sec="05" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Application-Level Caching</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Design a two-tier (L1 + L2) cache for a hot product-details endpoint.</p>
+<textarea id="ans-application-level-caching-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>L1</b>: in-process LRU, a few thousand items, TTL 5–30 s. <b>L2</b>: Redis, TTL of minutes, keyed by product id and version. Read L1 → L2 → Postgres, filling both on the way back, with single-flight per key to avoid stampedes. On update: write Postgres, delete the L2 key, publish an invalidation so instances drop L1. Monitor hit rates per tier and memory use.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-05" data-proj="sec-05" data-steps="10" style="--sc:#C2373B;--sc-bg:#FBE6E6"><div class="proj-h"><div><div class="lab">Caching · practice project</div><h3>Make a slow API fast with Redis: cache-aside, stampede protection and HTTP caching</h3><p class="stack">Node.js · Express · PostgreSQL · Redis (ioredis) · autocannon</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>Measure a deliberately slow product API, then layer caching on it the right way and prove each gain.</p><a class="btn-s solid" href="projects.html#proj-sec-05">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="application-level-caching"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="1"><p class="qt">1. Main drawback of a pure in-process cache with 10 app instances?</p><div class="opts"><button type="button">It needs a database</button><button type="button">Each instance may hold a different, stale copy</button><button type="button">It's slow</button><button type="button">It can't use TTLs</button></div><div class="why" hidden>Invalidating one instance doesn't touch the other nine.</div></div><div class="qq" data-a="2"><p class="qt">2. In a two-tier cache, what's checked first?</p><div class="opts"><button type="button">The CDN</button><button type="button">The shared Redis (L2)</button><button type="button">The local in-memory cache (L1)</button><button type="button">The database</button></div><div class="why" hidden>L1 is fastest; fall back to L2, then the source.</div></div><div class="qq" data-a="3"><p class="qt">3. Why set a max size on an in-process cache?</p><div class="opts"><button type="button">To enable HTTPS</button><button type="button">To slow it down</button><button type="button">It's decorative</button><button type="button">To avoid running out of memory</button></div><div class="why" hidden>Unbounded caches grow until the process crashes or GC thrashes.</div></div></section><section class="mynotes" id="my-notes" data-notes="application-level-caching">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="application-level-caching">Add to my review deck</button><a class="btn-s" href="review.html#practice-application-level-caching">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-application-level-caching" class="visually-hidden">My notes for Application-Level Caching</label><textarea id="note-application-level-caching" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="http-caching.html"><div class="dir">← Previous</div><div class="nm">HTTP Caching</div></a><a class="next" href="memory-map.html"><div class="dir">Next →</div><div class="nm">Memory Map</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a><a class="chip" href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-05">4 Caching examples</a>. Ready to test yourself? <a href="test-05.html">Take the Caching section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#common-in-process-cache-libraries">Common In-Process Cache Libraries</a></li><li><a href="#cache-patterns-at-the-application-layer">Cache Patterns at the Application Layer</a></li><li><a href="#invalidation-strategies">Invalidation Strategies</a></li><li><a href="#two-tier-l1-l2-caching">Two-Tier (L1 + L2) Caching</a></li><li><a href="#sizing-and-capacity-planning">Sizing and Capacity Planning</a></li><li><a href="#observability">Observability</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

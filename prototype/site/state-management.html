@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stateful vs Stateless · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="state-management" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#2347C9;--sc-bg:#E6ECFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details open style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management" class="cur" aria-current="page"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-01" class="sec-pill">01 · API Design</a><span>/</span><span>Topic 5 of 6</span></nav><h1 class="title">Stateful vs Stateless</h1><p class="desc">State management patterns in API design</p><div class="meta"><span><b>23</b> min read</span><span><b>7</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="rest.html" data-slug-link="rest"><span class="tick"></span>REST</a></div></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">State is the data a system remembers between requests, like a logged-in session or a shopping cart. Stateful servers keep it in their own memory; stateless servers keep nothing between requests and put state in the request (a token) or in a shared store (a database or Redis).</p><p class="ana"><b>Think of it like</b>A stateful server is a shopkeeper who remembers you; a stateless one asks for your loyalty card every time, so any shopkeeper at any branch can serve you.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Stateless services scale horizontally because any instance can handle any request.</span></li><li><span>Stateful designs need sticky sessions or replication and are harder to fail over.</span></li><li><span>JWTs move session state to the client; server sessions keep it central and easy to revoke.</span></li><li><span>Shared state usually ends up in an external store such as Redis or a database.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>Where session state lives</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "Where session state lives", "n": [["c", "User", 65, 125, "user"], ["lb", "Load balancer", 215, 125, "lb"], ["a", "App A", 375, 55, "server"], ["b", "App B", 375, 195, "server"], ["r", "Redis", 505, 125, "cache", 90]], "s": [{"c": "In-memory sessions: the user logs in and App A stores the session in its own memory.", "m": [["c", "lb", "POST /login"], ["lb", "a", "login"], ["a", "c", "cookie sid=7", "g"]], "st": {"a": "sessions {7}"}}, {"c": "The next request lands on App B, which has never seen session 7.", "m": [["c", "lb", "GET /cart"], ["lb", "b", "sid=7"], ["b", "c", "401", "b"]], "h": ["b"]}, {"c": "Fix 1: keep sessions in a shared store that every instance reads.", "m": [["a", "r", "SET sess:7"], ["b", "r", "GET sess:7"], ["r", "b", "user 42", "g"]], "st": {"a": "", "r": "sess:7"}}, {"c": "Fix 2: a signed token (JWT) carries the claims, so any instance can verify it without a lookup.", "m": [["c", "lb", "GET + JWT"], ["lb", "b", "GET + JWT"], ["b", "c", "200", "g"]], "st": {"b": "verify signature"}}, {"c": "With no per-user memory, instances can be added or removed freely.", "h": ["a", "b"], "st": {"lb": "any instance works"}}], "id": "statemanagement"}</script></figure></section><details class="toc-inline"><summary>On this page (13)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-concept-of-state">The Concept of State</a></li><li><a href="#stateful-applications">Stateful Applications</a></li><li><a href="#stateless-applications">Stateless Applications</a></li><li><a href="#common-considerations">Common Considerations</a></li><li><a href="#identifying-stateful-vs-stateless-designs">Identifying Stateful vs Stateless Designs</a></li><li><a href="#token-based-authentication-vs-server-side-sessions">Token-Based Authentication vs Server-Side Sessions</a></li><li><a href="#distributed-state-management">Distributed State Management</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Stateful and stateless designs are common terms in software architecture. They describe how an application handles data over multiple interactions. This set of notes explains the differences between applications that remember information between requests and those that treat every request as a fresh transaction.</p>
+<h2 id="the-concept-of-state">The Concept of State<a class="hd-anchor" href="#the-concept-of-state" aria-label="Link to this section">#</a></h2>
+<p>Software often needs to remember information about users, actions, preferences, sessions, or transactions. This remembered information is called <strong>state</strong>. State can influence how the application behaves in the future because the system can use previous information to decide what should happen next.</p>
+<p>For example, an online store might remember that a user is logged in, which items are in their shopping cart, and what shipping address they selected. A banking application might remember the current step in a transfer process. A learning platform might remember which lesson a student completed most recently.</p>
+<p>In a <strong>stateful</strong> design, the application stores information between requests. This information may be kept in server memory, a database, a cache, or another persistent storage system. In a <strong>stateless</strong> design, each request is handled independently, and the server does not rely on stored context from previous requests.</p>
+<p>A quick concurrency formula for a system that stores user sessions in memory could look like this:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>M_total = N_sessions * S_session</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>N_sessions = 10,000
+S_session = 50 KB
+
+M_total = 10,000 * 50 KB
+M_total = 500,000 KB
+M_total ≈ 500 MB</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated memory required for session state: 500 MB</pre></div>
+<p><code>M_total</code> indicates the total memory required, <code>N_sessions</code> is the number of simultaneous sessions, and <code>S_session</code> is the memory required per session. If the number of sessions grows, the memory required also grows. This can become a problem when session state is stored directly on the server, especially if the application needs to support many users at the same time.</p>
+<h2 id="stateful-applications">Stateful Applications<a class="hd-anchor" href="#stateful-applications" aria-label="Link to this section">#</a></h2>
+<p>A <strong>stateful application</strong> tracks user or session data across multiple requests. This means the server remembers information about what happened earlier and can use that information when handling future requests.</p>
+<p>For example, after a user logs in, the server might remember their session. When the user later views their profile, updates settings, or adds an item to a shopping cart, the server can connect those actions to the same user. This makes many application workflows easier to design because the server already has access to the needed context.</p>
+<p>Stateful applications are useful when the system needs continuity. Multi-step forms, shopping carts, online games, chat sessions, dashboards, and transaction workflows often depend on state. The application can remember where the user is in the process and respond accordingly.</p>
+<p>Here is a high-level ASCII diagram illustrating how a stateful server might maintain and update state as multiple clients interact:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+-----------+            +-----------+
+|  Client A |            |  Client B |
++-----+-----+            +-----+-----+
+    |                        |
+    |   Request with         |   Request with
+    |   Session Info         |   Session Info
+    v                        v
++-----------------------------------------+
+|                API Server               |
+|-----------------------------------------|
+|  State Management (Session Tracking)    |
+|  - User Data                            |
+|  - Preferences                          |
+|  - Interaction History                  |
++-----------------------------------------+
+    ^                        ^
+    |    Response with       |   Response with
+    |    Updated State       |   Updated State
++-----+-----+            +-----+-----+
+|  Client C |            |  Client D |
++-----------+            +-----------+</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /cart/items
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;productId&quot;: &quot;book-1&quot;,
+  &quot;quantity&quot;: 2
+}</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;sessionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;abc123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cart&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;productId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;totalItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client sends a request that includes a session identifier. The server uses that session identifier to find the user’s existing cart state, updates it, and returns the new cart information. The next request from the same session can continue from this updated state.</p>
+<p>The server updates shared or session-specific state and returns new information to each client. This enables more cohesive workflows because the server can remember previous actions and maintain continuity across requests.</p>
+<h3 id="advantages-of-stateful-applications">Advantages of Stateful Applications<a class="hd-anchor" href="#advantages-of-stateful-applications" aria-label="Link to this section">#</a></h3>
+<p>Stateful applications can make certain workflows easier to build because the server keeps track of important context. Instead of requiring every request to include all information from previous steps, the server can remember it.</p>
+<p>One advantage is that stateful applications can maintain logical continuity. This often leads to more intuitive code when designing multi-step processes. For example, a checkout process might include cart review, shipping information, payment details, and order confirmation. A stateful server can remember progress across those steps.</p>
+<p>Another advantage is a smoother user experience. Users expect applications to remember data such as login sessions, shopping cart contents, preferences, recently viewed items, or draft work. Stateful systems make it easier to provide this kind of continuity.</p>
+<p>Stateful applications can also handle complex, multi-stage workflows more easily because the server has the necessary context. This is useful for workflows such as booking travel, completing forms, processing transactions, or managing real-time collaboration.</p>
+<p>Example stateful workflow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Step 1: User logs in
+Step 2: Server creates session abc123
+Step 3: User adds item to cart
+Step 4: Server stores cart under session abc123
+Step 5: User checks out
+Step 6: Server uses stored session and cart data</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;sessionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;abc123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;currentStep&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;checkout&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cartItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userLoggedIn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This output shows that the server remembers the user’s session, cart, and current workflow step. The client does not need to resend the full cart or login context with every request.</p>
+<h3 id="disadvantages-of-stateful-applications">Disadvantages of Stateful Applications<a class="hd-anchor" href="#disadvantages-of-stateful-applications" aria-label="Link to this section">#</a></h3>
+<p>Stateful applications can be harder to scale because state must remain available and consistent across requests. If session data is stored on one server, future requests from the same user may need to reach that same server. This can complicate load balancing and deployment.</p>
+<p>One disadvantage is that each application instance needs consistent access to session data. If there are multiple server instances, they must either share state through a central store, replicate state between servers, or rely on session affinity. Each option adds operational complexity.</p>
+<p>Another disadvantage is the risk of data loss. If session state is stored only in memory and the server crashes, that state may disappear. This can log users out, clear shopping carts, interrupt workflows, or lose temporary progress unless proper failover or persistence is in place.</p>
+<p>Load balancing can also become more complicated. Some systems use <strong>session affinity</strong>, also called sticky sessions, to route the same user to the same server instance. While this can work, it may reduce flexibility because traffic is no longer distributed purely based on current server capacity.</p>
+<p>Example problem scenario:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>User session abc123 is stored in Server 1 memory.
+
+Request 1 → Server 1 → Success
+Request 2 → Server 2 → Session not found</pre></div>
+<p>Example error output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Session not found&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SESSION_MISSING&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the user’s session exists only on Server 1. If the load balancer sends the next request to Server 2, that server may not know anything about the session. To avoid this, teams often use shared session storage, distributed caches, databases, or sticky sessions.</p>
+<p>Stateful applications are powerful, but they require careful planning. As traffic grows, teams need reliable ways to store, replicate, expire, and recover state so users do not lose important progress.</p>
+<h3 id="example-stateful-counter">Example: Stateful Counter<a class="hd-anchor" href="#example-stateful-counter" aria-label="Link to this section">#</a></h3>
+<p>A stateful counter is a simple example of how a server can remember information between requests. Instead of the client keeping track of the count, the server stores the current counter value in memory. Each time the user clicks a button, the client sends a request to the server, and the server increments its stored value.</p>
+<p>This design means the server is responsible for remembering the current state. The client only needs to say that an increment happened. It does not need to calculate the new value itself or send the previous count back to the server.</p>
+<div class="blk code"><div class="blk-h"><span>javascript</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment">// Client-side</span>
+button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// Just notify the server that the button was clicked</span>
+    <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/increment&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span> })
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">data</span> =&gt;</span> {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(data.<span class="hljs-property">counter</span>); <span class="hljs-comment">// e.g., 5</span>
+      });
+});
+
+<span class="hljs-comment">// Server-side</span>
+<span class="hljs-keyword">let</span> counter = <span class="hljs-number">0</span>;
+
+app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/increment&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+    counter++;
+    res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">counter</span>: counter });
+});</code></pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /increment</code></pre></div>
+<p>Example output after the first click:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output after the fifth click:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the <code>counter</code> variable lives in the server’s memory. Every time the <code>/increment</code> endpoint is called, the server increases the stored value by one and sends the updated total back to the client.</p>
+<p>The important detail is that the client does not send the current count. It only sends a request saying that the button was clicked. The server remembers the previous value and uses it to calculate the next value.</p>
+<p>This approach is easy to understand and works well for a single server running a small application. However, it becomes more complicated when the application runs on multiple servers.</p>
+<p>Example multi-server problem:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Request 1 → Server A → counter = 1
+Request 2 → Server B → counter = 1
+Request 3 → Server A → counter = 2</pre></div>
+<p>Example inconsistent output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;serverA_counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;serverB_counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If each server keeps its own counter in memory, the count can become inconsistent. One server may think the counter is <code>2</code>, while another server thinks it is <code>1</code>. To avoid this, multiple servers must share or synchronize the count using a shared database, distributed cache, or another centralized state store.</p>
+<p>A more scalable version might store the counter in Redis or a database instead of keeping it only in local memory. That way, every server reads and updates the same counter value, regardless of which server receives the request.</p>
+<h2 id="stateless-applications">Stateless Applications<a class="hd-anchor" href="#stateless-applications" aria-label="Link to this section">#</a></h2>
+<p>Stateless applications process each request independently. This means the server does not remember previous interactions, session data, or user-specific progress between requests. Each request must include all the information the server needs to complete the operation.</p>
+<p>In a stateless design, the server treats every request as a new and complete unit of work. It does not depend on local memory from earlier requests. This makes the system easier to scale because any server instance can handle any request.</p>
+<p>For example, if an application has five identical server instances, a stateless request can go to any one of them. The server does not need to know what happened in the previous request because the client provides the required context each time.</p>
+<p>The main tradeoff is that the client or request must carry more information. This can make client-side code more responsible for storing temporary state, such as tokens, form progress, selected options, or the current value of a counter.</p>
+<h3 id="advantages-of-stateless-applications">Advantages of Stateless Applications<a class="hd-anchor" href="#advantages-of-stateless-applications" aria-label="Link to this section">#</a></h3>
+<p>Stateless applications are often easier to scale horizontally. Since the server does not store session-specific information in memory, new server instances can be added behind a load balancer without needing to copy or synchronize user state.</p>
+<p>This makes stateless systems especially useful for cloud environments, containerized deployments, and APIs that receive high traffic. If one server becomes overloaded, requests can be routed to another server without worrying about whether that server has the user’s session data.</p>
+<p>Another advantage is simpler failure handling. If a server crashes, another server can handle the next request because no important session state was stored only on the failed machine. This reduces the risk of users losing progress due to server-side memory loss.</p>
+<p>Requests are also often easier to retry because they include the information needed for processing. While not every stateless request is automatically idempotent, stateless designs often encourage clearer request boundaries and more predictable behavior.</p>
+<p>Example stateless request flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Request 1 → Server A → Success
+Request 2 → Server B → Success
+Request 3 → Server C → Success</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Any available server can process the request.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, each request can be handled by a different server. No special routing is required because the servers do not depend on locally stored session state.</p>
+<h3 id="disadvantages-of-stateless-applications">Disadvantages of Stateless Applications<a class="hd-anchor" href="#disadvantages-of-stateless-applications" aria-label="Link to this section">#</a></h3>
+<p>Stateless applications can make complex multi-step workflows harder to implement. Since the server does not remember previous steps, the client must send enough information for the server to understand the current request.</p>
+<p>For example, a checkout process may require cart contents, shipping details, payment information, and user identity. In a purely stateless design, the server needs that context to be included with each relevant request or retrieved from external storage.</p>
+<p>Code can also become more verbose because the client may need to repeatedly send the same information. This can increase request size and make client-side logic more complicated.</p>
+<p>Client overhead increases as well. The client may need to store temporary data locally, manage tokens, track progress through a workflow, and provide the correct context on every request. If the client loses that information, the server may not be able to continue the process.</p>
+<p>Example missing-context problem:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /checkout/confirm
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;paymentToken&quot;: &quot;tok_123&quot;
+}</code></pre></div>
+<p>Example error output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Missing cart and shipping information&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;INSUFFICIENT_CONTEXT&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server cannot complete the checkout confirmation because the request does not include enough information. Since the server is not storing session context, the client must provide the missing details or reference data stored somewhere else.</p>
+<h3 id="example-stateless-counter">Example: Stateless Counter<a class="hd-anchor" href="#example-stateless-counter" aria-label="Link to this section">#</a></h3>
+<p>In a stateless version of a counter, the server does not remember the current count. Instead, the client keeps track of the count and sends the current value with each request. The server receives that value, increments it, and returns the new result.</p>
+<p>This design keeps the server simple. The server only performs a calculation based on the input it receives. It does not store the updated counter in memory after the response is sent.</p>
+<div class="blk code"><div class="blk-h"><span>javascript</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-comment">// Client-side</span>
+<span class="hljs-keyword">let</span> counter = <span class="hljs-number">0</span>;
+
+button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/increment&#x27;</span>, {
+        <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+        <span class="hljs-attr">headers</span>: { <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span> },
+        <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ <span class="hljs-attr">currentCount</span>: counter })
+    })
+    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">data</span> =&gt;</span> {
+        counter = data.<span class="hljs-property">counter</span>;
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(counter); <span class="hljs-comment">// e.g., 5</span>
+    });
+});
+
+<span class="hljs-comment">// Server-side</span>
+app.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;/increment&quot;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+    <span class="hljs-keyword">let</span> newCount = req.<span class="hljs-property">body</span>.<span class="hljs-property">currentCount</span> + <span class="hljs-number">1</span>;
+    <span class="hljs-comment">// No server storage of newCount</span>
+    res.<span class="hljs-title function_">json</span>({ <span class="hljs-attr">counter</span>: newCount });
+});</code></pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /increment
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;currentCount&quot;: 4
+}</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the client sends <code>currentCount: 4</code>. The server adds <code>1</code> and returns <code>counter: 5</code>. After sending the response, the server does not remember that the counter is now <code>5</code>.</p>
+<p>The client is responsible for storing the updated value:</p>
+<div class="blk code"><div class="blk-h"><span>javascript</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">counter = data.<span class="hljs-property">counter</span>;</code></pre></div>
+<p>This design makes scaling simple because every server can process the request in the same way. If the next request goes to a different server, it does not matter because the current count is included in the request.</p>
+<p>Example multi-server flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Request 1 with currentCount = 0 → Server A → returns 1
+Request 2 with currentCount = 1 → Server B → returns 2
+Request 3 with currentCount = 2 → Server C → returns 3</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;stateStoredOn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;client&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This works because the state is not stored inside any one server. The client carries the current counter value from request to request.</p>
+<p>The main limitation is trust and consistency. If the client sends the wrong count, the server has no internal value to compare against. For important data, such as account balances, inventory, or payment totals, the server should not rely only on client-provided state. Stateless designs often use signed tokens, databases, or validation checks when correctness and security matter.</p>
+<h2 id="common-considerations">Common Considerations<a class="hd-anchor" href="#common-considerations" aria-label="Link to this section">#</a></h2>
+<p>There are several universal factors that affect both stateful and stateless applications. Even if an application does not store session state on the server, it still has to deal with networking, storage, databases, authentication, errors, and scaling.</p>
+<p>Networking plays a major role because distributed applications must handle timeouts, dropped connections, retries, and partial failures. Storage and filesystem changes also need consistent practices to avoid corruption or conflicting writes. Database interactions must be reliable whether the server itself is holding session data or relying on external storage.</p>
+<p>A short formula can help illustrate the overhead difference between stateful and stateless request handling:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>T_stateful = T_processing + T_sessionOverhead
+T_stateless = T_processing</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>T_processing = 40ms
+T_sessionOverhead = 15ms
+
+T_stateful = 40ms + 15ms
+T_stateful = 55ms
+
+T_stateless = 40ms</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Stateful average request time: 55ms
+Stateless average request time: 40ms</pre></div>
+<p>In this simplified example, the stateful request takes longer because the server must load, update, or save session information. In smaller systems, this overhead may not matter much. In high-traffic systems, even a small amount of extra latency can become significant when multiplied across thousands or millions of requests.</p>
+<h2 id="identifying-stateful-vs-stateless-designs">Identifying Stateful vs Stateless Designs<a class="hd-anchor" href="#identifying-stateful-vs-stateless-designs" aria-label="Link to this section">#</a></h2>
+<p>A good way to identify whether a system is stateful or stateless is to ask whether the server remembers user-specific data between requests. If the server stores information such as sessions, shopping carts, user progress, or temporary workflow data, the system is likely stateful. If each request contains everything needed for processing, the system is closer to stateless.</p>
+<p>A stateful server might keep a session object or memory of user interactions. A stateless server usually expects the client to provide the necessary data every time. Both approaches can be valid, but they create different scaling and reliability trade-offs.</p>
+<p>Below is an illustration of a web application that implements a simple counter, with the server either remembering or forgetting the current count between requests:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+-----------------------------+
+|                             |
+|       Web Application       |
+|        (Counter App)        |
+|                             |
++-----------------------------+
+              ||
+              || User Interface
+              \/
++-----------------------------+
+|                             |
+|        +------------+       |
+|        |   Button   |       |
+|        +------------+       |
+|                             |
+|        Count Display        |
+|          [  0  ]            |
+|                             |
++-----------------------------+
+              ||
+              || Button Click
+              \/
++-----------------------------+
+|                             |
+|       Server Handling       |
+|                             |
+|   Increment &amp; Store Count   |
+|   (Stateful) or Respond     |
+|   with Increment (Stateless)|
+|                             |
++-----------------------------+
+              ||
+              || Update &amp; Display
+              || New Count
+              \/
++-----------------------------+
+|                             |
+|        Count Display        |
+|          [  1  ]            |
+|                             |
++-----------------------------+</pre></div>
+<p>Example stateful request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /increment
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123</code></pre></div>
+<p>Example stateful output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;storedOn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;server&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sessionId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;abc123&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In the stateful version, the server uses the session ID to find the stored counter value. It increments the value, saves the updated count, and returns the new result.</p>
+<p>Example stateless request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /increment
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;currentCount&quot;: 0
+}</code></pre></div>
+<p>Example stateless output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;counter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;storedOn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;client&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In the stateless version, the client sends the current count with the request. The server increments the number and returns the result, but it does not remember the updated value after the response is sent.</p>
+<p>A stateful approach has the server track the count internally. A stateless approach relies on the client to send the current count with every interaction. The best choice depends on scalability requirements, workflow complexity, reliability needs, and overall system design.</p>
+<h2 id="token-based-authentication-vs-server-side-sessions">Token-Based Authentication vs Server-Side Sessions<a class="hd-anchor" href="#token-based-authentication-vs-server-side-sessions" aria-label="Link to this section">#</a></h2>
+<p>One of the most common decisions related to state is how to handle authentication. After a user logs in, the application needs a way to identify that user on later requests. The two common approaches are <strong>server-side sessions</strong> and <strong>token-based authentication</strong>, often using JWTs.</p>
+<p>Server-side sessions are stateful because the server stores session information after login. Token-based authentication is usually considered stateless because the client stores a signed token and sends it with every request.</p>
+<p>Both approaches are widely used. Server-side sessions are often simpler to revoke and control centrally. Token-based authentication is often easier to scale across many server instances because the server can validate the token without looking up a session record.</p>
+<h3 id="server-side-sessions-stateful">Server-Side Sessions — Stateful<a class="hd-anchor" href="#server-side-sessions-stateful" aria-label="Link to this section">#</a></h3>
+<p>With server-side sessions, the server creates a session object after the user logs in. This session might be stored in memory, a database, or a cache such as Redis. The client receives a session ID, usually as a cookie, and sends that session ID with future requests.</p>
+<p>The session ID itself does not usually contain all user data. Instead, it acts like a key. The server uses that key to look up the actual session information.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                              Server
+  |   POST /login                    |
+  |   {user, password}               |
+  | --------------------------------&gt;|
+  |                                  | Creates session in memory/store
+  |   Set-Cookie: session_id=abc123  |
+  | &lt;--------------------------------|
+  |                                  |
+  |   GET /profile                   |
+  |   Cookie: session_id=abc123      |
+  | --------------------------------&gt;|
+  |                                  | Looks up session abc123
+  |   {name: &quot;Alice&quot;, role: &quot;admin&quot;} |
+  | &lt;--------------------------------|</pre></div>
+<p>Example login request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /login
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;user&quot;: &quot;alice&quot;,
+  &quot;password&quot;: &quot;correct-password&quot;
+}</code></pre></div>
+<p>Example login output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Set-Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123; HttpOnly; Secure
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Login successful&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example profile request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /profile
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123</code></pre></div>
+<p>Example profile output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;admin&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server uses <code>session_id=abc123</code> to look up Alice’s session. If Alice logs out, the server can delete that session, immediately revoking access.</p>
+<p>This approach makes revocation straightforward because the server controls the session record. The trade-off is that all server instances need access to the same session storage. Without shared storage, a request routed to a different server may fail because that server does not know about the session.</p>
+<h3 id="token-based-authentication-stateless">Token-Based Authentication — Stateless<a class="hd-anchor" href="#token-based-authentication-stateless" aria-label="Link to this section">#</a></h3>
+<p>With token-based authentication, the server issues a signed token after login. A common format is a JWT, or JSON Web Token. The token contains claims such as the user ID, role, and expiration time. The client stores the token and sends it in the <code>Authorization</code> header on future requests.</p>
+<p>The server validates the token signature to confirm that it was issued by a trusted source and has not been modified. Because the token is self-contained, the server usually does not need to look up session data.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                              Server
+  |   POST /login                    |
+  |   {user, password}               |
+  | --------------------------------&gt;|
+  |                                  | Signs JWT with secret key
+  |   {token: &quot;eyJhbG...&quot;}           |
+  | &lt;--------------------------------|
+  |                                  |
+  |   GET /profile                   |
+  |   Authorization: Bearer eyJhbG...|
+  | --------------------------------&gt;|
+  |                                  | Verifies JWT signature
+  |   {name: &quot;Alice&quot;, role: &quot;admin&quot;} |
+  | &lt;--------------------------------|</pre></div>
+<p>Example login request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /login
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;user&quot;: &quot;alice&quot;,
+  &quot;password&quot;: &quot;correct-password&quot;
+}</code></pre></div>
+<p>Example login output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example profile request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /profile
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></pre></div>
+<p>Example profile output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;admin&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server does not need to find a session record. It verifies the token signature and reads the claims inside the token. This makes horizontal scaling easier because any server instance with the correct verification key can process the request.</p>
+<p>The main drawback is revocation. If a token is valid until a future expiration time, the server may continue accepting it unless additional infrastructure is used. Common solutions include short-lived access tokens, refresh tokens, token blocklists, or rotating signing keys.</p>
+<div class="tbl"><table><thead><tr>
+<th>Aspect</th>
+<th>Server-Side Sessions</th>
+<th>Token-Based Authentication</th>
+</tr>
+</thead><tbody><tr>
+<td>State storage</td>
+<td>Server, memory, database, or cache</td>
+<td>Client stores the token</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Requires shared session store</td>
+<td>Scales easily across instances</td>
+</tr>
+<tr>
+<td>Revocation</td>
+<td>Simple because the server can delete the session</td>
+<td>Requires blocklist, short expiry, or token rotation</td>
+</tr>
+<tr>
+<td>Payload size</td>
+<td>Small cookie containing a session ID</td>
+<td>Larger header because the token carries claims</td>
+</tr>
+<tr>
+<td>Offline validation</td>
+<td>Not possible without session lookup</td>
+<td>Server can verify token without a session store</td>
+</tr>
+</tbody></table></div>
+<h2 id="distributed-state-management">Distributed State Management<a class="hd-anchor" href="#distributed-state-management" aria-label="Link to this section">#</a></h2>
+<p>When stateful behavior is necessary in a distributed system, state must be accessible to all instances that may handle a request. This is important because modern applications often run multiple copies of the same service behind a load balancer.</p>
+<p>If state is stored only in one server’s memory, users may experience inconsistent behavior when requests are routed to different instances. Distributed state management solves this by moving important state into shared systems such as databases, caches, queues, or event logs.</p>
+<p>Several strategies can address this problem, including external session stores, sticky sessions, and designing microservices to keep state in dedicated data stores.</p>
+<h3 id="external-session-stores">External Session Stores<a class="hd-anchor" href="#external-session-stores" aria-label="Link to this section">#</a></h3>
+<p>An external session store keeps session data outside the application server. Common choices include Redis, Memcached, or a database. This allows any server instance to read or update the same session.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+----------+      +----------+      +----------+
+| Server 1 |      | Server 2 |      | Server 3 |
++-----+----+      +-----+----+      +-----+----+
+      |                 |                 |
+      +--------+--------+--------+--------+
+               |                 |
+         +-----+-----+    +-----+------+
+         |   Redis   |    |  Database  |
+         | Sessions  |    | Persistent |
+         +-----------+    +------------+</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /cart
+<span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>session_id=abc123</code></pre></div>
+<p>Example session lookup in Redis:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>GET session:abc123</pre></div>
+<p>Example session data:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;cartItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;productId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;expiresAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T18:00:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example API output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cartItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;productId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;totalItems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Redis provides fast reads and writes with built-in expiration, making it a popular choice for session storage. The trade-off is that the system now depends on additional infrastructure. If Redis becomes unavailable, session-based features may fail unless the system has replication, fallback behavior, or graceful degradation.</p>
+<h3 id="sticky-sessions">Sticky Sessions<a class="hd-anchor" href="#sticky-sessions" aria-label="Link to this section">#</a></h3>
+<p>Sticky sessions, also called session affinity, tell the load balancer to route requests from the same client to the same server instance. This allows the server to keep session data locally without using a shared session store.</p>
+<p>Example routing flow:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Request 1 from Client A → Load Balancer → Server 1
+Request 2 from Client A → Load Balancer → Server 1
+Request 3 from Client A → Load Balancer → Server 1</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;client&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Client A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;routedTo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Server 1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sessionFound&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Sticky sessions can be simple to implement, but they reduce flexibility. If Server 1 becomes overloaded, the load balancer may still need to keep sending Client A’s requests to it. If Server 1 crashes, any sessions stored only in its memory may be lost.</p>
+<p>Example failure scenario:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client A session stored on Server 1
+Server 1 crashes
+Client A routed to Server 2
+Server 2 cannot find session</pre></div>
+<p>Example error output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Session not found&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SESSION_LOST&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Sticky sessions can work for smaller systems, but they are usually less resilient than using a shared session store. They avoid one kind of complexity but introduce another: the health and capacity of individual servers become more tightly tied to specific users.</p>
+<h3 id="state-in-microservices">State in Microservices<a class="hd-anchor" href="#state-in-microservices" aria-label="Link to this section">#</a></h3>
+<p>Microservice architectures often mix stateful and stateless patterns. API gateways and edge services are often designed to be stateless, especially when they use token-based authentication. Domain services, such as order services, payment services, or inventory services, may be stateful because they manage important business data.</p>
+<p>The key principle is to keep application services as stateless as possible and place durable state in dedicated data stores. This makes services easier to deploy, scale, restart, and replace. If a service crashes, another instance can continue processing requests using the same database, cache, or event stream.</p>
+<p>Example microservices layout:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client
+  |
+  v
+API Gateway
+  |
+  +--&gt; User Service --------&gt; User Database
+  |
+  +--&gt; Order Service -------&gt; Order Database
+  |
+  +--&gt; Inventory Service ---&gt; Inventory Database
+  |
+  +--&gt; Notification Service -&gt; Message Queue</pre></div>
+<p>Example order request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /orders
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbG...
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;userId&quot;: &quot;user-1&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;productId&quot;: &quot;book-1&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ]
+}</code></pre></div>
+<p>Example order output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;created&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;productId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the API gateway can remain stateless by validating the token and forwarding the request. The order service stores durable order state in the order database. The inventory service may update stock levels in its own database. The notification service may publish messages to a queue.</p>
+<p>Important design principles include:</p>
+<ul>
+<li>Stateless services are easier to deploy, scale, and replace.</li>
+<li>State that must persist belongs in a dedicated data store with proper replication and backups.</li>
+<li>Event-driven patterns, such as event sourcing and CQRS, can reduce the need for shared mutable state by recording changes as immutable events.</li>
+</ul>
+<p>Example event-driven output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;OrderCreated&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Instead of relying on many services to share the same mutable state, an event-driven system records what happened. Other services can react to those events and build their own views of the data. This can improve scalability and reliability, but it also introduces complexity around event ordering, retries, and eventual consistency.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">The Twelve-Factor App</div><h3>Stateless processes as a rule</h3><p>The Twelve-Factor methodology, written by Heroku engineers, says app processes should be <b>stateless and share-nothing</b>: anything that must persist lives in a backing service like a database or Redis. Heroku restarts dynos at least daily and moves them between machines, so in-memory sessions or files on local disk simply disappear.</p><p class="takeaway"><b>Takeaway:</b> Assume any instance can vanish at any moment; keep state in services designed to keep it.</p></div><div class="case"><div class="lab">Typical Express + Postgres setup</div><h3>Moving sessions out of memory</h3><p>An Express app using the default in-memory <code>express-session</code> store works on one server but breaks once a load balancer spreads users across two: half the requests land on an instance that never saw the login. Teams fix it either by moving sessions to Redis (<code>connect-redis</code>) or by switching to stateless signed tokens so any instance can verify the user.</p><p class="takeaway"><b>Takeaway:</b> Scaling out forces the question &quot;where does this state live?&quot;. Answer it before you add the second server.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-state-management">All interview questions →</a></p><div class="iq" data-iq="state-management:i0" data-topic="state-management" data-sec="01" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Stateful vs Stateless</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What does it mean for an API to be stateless?</p>
+<textarea id="ans-state-management-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Each request carries everything the server needs to process it (credentials, ids, parameters), and the server keeps <b>no per-client memory</b> between requests. Data still lives in databases; "stateless" is about the application tier. The payoff: any instance can serve any request, so you can add or remove instances freely and recover from crashes without losing sessions.</div><div class="fb" hidden></div></div><div class="iq" data-iq="state-management:i1" data-topic="state-management" data-sec="01" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Stateful vs Stateless</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Compare server-side sessions with JWTs.</p>
+<textarea id="ans-state-management-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Sessions</b>: the server stores session data (in Redis or a DB) and the client holds an opaque session id cookie. Easy to revoke (delete the row), but every request needs a lookup. <b>JWTs</b>: the claims are signed into the token, so any instance can verify it without a lookup. Hard to revoke before expiry, tokens grow with claims, and secrets must be shared. A common hybrid: short-lived access JWTs plus a revocable refresh token stored server-side.</div><div class="fb" hidden></div></div><div class="iq" data-iq="state-management:i2" data-topic="state-management" data-sec="01" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Stateful vs Stateless</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Your WebSocket chat server keeps connections in memory. How do you scale it to several instances?</p>
+<textarea id="ans-state-management-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Connections are inherently stateful, so accept that each user is pinned to one instance and share <b>messages</b> instead of connections: when instance A receives a message for room 42, it publishes to a Redis pub/sub channel (or Kafka topic), and every instance with members in room 42 delivers it locally. Keep presence and room membership in Redis, use sticky sessions only for the upgrade, and handle reconnects to a different instance.</div><div class="fb" hidden></div></div><div class="iq" data-iq="state-management:i3" data-topic="state-management" data-sec="01" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Stateful vs Stateless</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Sticky sessions vs externalised state: what are the failure modes of each?</p>
+<textarea id="ans-state-management-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Sticky sessions</b> keep state in memory on one node, so a node crash or deploy logs those users out, load spreads unevenly when some users are heavy, and autoscaling down kills sessions. <b>Externalised state</b> (Redis, DB) survives node loss but adds a network hop and a new dependency: if Redis is down, everyone is logged out, so it needs replication, timeouts and maybe a fallback. Prefer externalised state for anything users would notice losing.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-rest" data-proj="rest" data-steps="10" style="--sc:#2347C9;--sc-bg:#E6ECFC"><div class="proj-h"><div><div class="lab">API Design · practice project</div><h3>Build a Tasks REST API with Express and PostgreSQL</h3><p class="stack">Node.js · Express · PostgreSQL (pg) · Jest + Supertest</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A production-shaped REST API that puts this section&#x27;s ideas into practice.</p><a class="btn-s solid" href="projects.html#proj-rest">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="state-management"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="2"><p class="qt">1. Why do stateless services scale more easily?</p><div class="opts"><button type="button">They avoid HTTPS</button><button type="button">They never need a database</button><button type="button">Any instance can serve any request</button><button type="button">They use less CPU</button></div><div class="why" hidden>No per-user memory means the load balancer can send requests anywhere.</div></div><div class="qq" data-a="3"><p class="qt">2. A main downside of JWTs compared with server sessions?</p><div class="opts"><button type="button">They only work with SOAP</button><button type="button">They can't hold user ids</button><button type="button">They need sticky sessions</button><button type="button">They are hard to revoke before they expire</button></div><div class="why" hidden>The server doesn't look them up, so a stolen token works until expiry unless you add a denylist.</div></div><div class="qq" data-a="1"><p class="qt">3. Where should a stateless web tier keep shopping carts?</p><div class="opts"><button type="button">In each server's RAM</button><button type="button">In a shared store like Redis or the DB</button><button type="button">In DNS</button><button type="button">In the load balancer</button></div><div class="why" hidden>A shared store keeps the cart available whichever server handles the next request.</div></div></section><section class="mynotes" id="my-notes" data-notes="state-management">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="state-management">Add to my review deck</button><a class="btn-s" href="review.html#practice-state-management">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-state-management" class="visually-hidden">My notes for Stateful vs Stateless</label><textarea id="note-state-management" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="grpc.html"><div class="dir">← Previous</div><div class="nm">gRPC</div></a><a class="next" href="data-transmission.html"><div class="dir">Next →</div><div class="nm">Data Transmission</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a><a class="chip" href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a><a class="chip" href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-01">6 API Design examples</a>. Ready to test yourself? <a href="test-01.html">Take the API Design section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-concept-of-state">The Concept of State</a></li><li><a href="#stateful-applications">Stateful Applications</a></li><li><a href="#stateless-applications">Stateless Applications</a></li><li><a href="#common-considerations">Common Considerations</a></li><li><a href="#identifying-stateful-vs-stateless-designs">Identifying Stateful vs Stateless Designs</a></li><li><a href="#token-based-authentication-vs-server-side-sessions">Token-Based Authentication vs Server-Side Sessions</a></li><li><a href="#distributed-state-management">Distributed State Management</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REST · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="rest" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#2347C9;--sc-bg:#E6ECFC"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details open style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest" class="cur" aria-current="page"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-01" class="sec-pill">01 · API Design</a><span>/</span><span>Topic 2 of 6</span></nav><h1 class="title">REST</h1><p class="desc">RESTful API architecture and best practices</p><div class="meta"><span><b>18</b> min read</span><span><b>13</b> sections</span><span><b>19</b> flashcards</span><span><b>9</b> interview questions</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></div></div><div class="lesson-banner"><p><b>Interactive lesson available</b>Diagrams, a live playground and demos for this topic.</p><a href="rest-lesson.html">Open the lesson</a></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">REST is an architectural style for web APIs. You name things as resources with URLs (<code>/users/42</code>), act on them with HTTP methods (GET, POST, PUT, PATCH, DELETE), and every request carries everything the server needs, because the server keeps no session memory between calls.</p><p class="ana"><b>Think of it like</b>A restaurant with a fixed menu: you order by name, the kitchen sends a plate and a note (status code), and the waiter doesn't need to remember your last order.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>URLs are nouns; the HTTP method is the verb.</span></li><li><span>Status codes tell the story: 2xx success, 4xx client mistake, 5xx server fault.</span></li><li><span>GET, PUT and DELETE are idempotent, so retries are safe; POST is not, unless you add an Idempotency-Key.</span></li><li><span>Paginate big lists, version your API, and use HTTPS with token auth.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>A REST request lifecycle</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "A REST request lifecycle", "n": [["c", "Client", 80, 125, "client"], ["api", "Express API", 280, 125, "api"], ["db", "Postgres", 480, 125, "db"]], "s": [{"c": "A client asks for a resource by its URL: <b>GET /users/42<\/b>.", "m": [["c", "api", "GET /users/42"]]}, {"c": "The API looks the user up with a parameterised query.", "m": [["api", "db", "SELECT … $1"], ["db", "api", "row", "g"]]}, {"c": "It replies with a representation and a real status code: <b>200 OK<\/b> + JSON.", "m": [["api", "c", "200 {…}", "g"]]}, {"c": "Creating uses <b>POST /users<\/b> and answers <b>201 Created<\/b> with a Location header.", "m": [["c", "api", "POST /users"], ["api", "db", "INSERT"], ["api", "c", "201 + Location", "g"]]}, {"c": "Stateless: each request carries its own credentials (a Bearer token), so any instance can serve it.", "m": [["c", "api", "GET + Bearer"], ["api", "c", "200", "g"]], "st": {"api": "no session memory"}}, {"c": "A missing resource gets <b>404<\/b>, not 200 with an error message.", "m": [["c", "api", "GET /users/999"], ["api", "c", "404", "b"]]}], "id": "rest"}</script></figure></section><details class="toc-inline"><summary>On this page (19)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#rest-representational-state-transfer">REST (Representational State Transfer)</a></li><li><a href="#core-principles-of-rest">Core Principles of REST</a></li><li><a href="#components-of-a-restful-system">Components of a RESTful System</a></li><li><a href="#idempotency">Idempotency</a></li><li><a href="#hateoas">HATEOAS</a></li><li><a href="#rest-vs-soap">REST vs SOAP</a></li><li><a href="#content-negotiation">Content Negotiation</a></li><li><a href="#authentication-and-authorization">Authentication and Authorization</a></li><li><a href="#rate-limiting">Rate Limiting</a></li><li><a href="#pagination-filtering-and-sorting">Pagination, Filtering, and Sorting</a></li><li><a href="#creating-a-restful-api">Creating a RESTful API</a></li><li><a href="#common-commands-with-curl">Common Commands with curl</a></li><li><a href="#best-practices-for-rest-api-design">Best Practices for REST API Design</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Representational State Transfer, often referred to as REST, is an architectural style used to design web services. It uses a stateless communication model between clients and servers, relies on standard HTTP methods, and focuses on simple but powerful conventions.</p>
+<h2 id="rest-representational-state-transfer">REST (Representational State Transfer)<a class="hd-anchor" href="#rest-representational-state-transfer" aria-label="Link to this section">#</a></h2>
+<p>REST emphasizes a uniform way for clients and servers to exchange representations of resources. The approach fosters decoupled systems that are easier to maintain, scale, and evolve over time.</p>
+<p>The diagram below outlines how a client typically makes a request to a RESTful service, and how the server responds:</p>
+<figure class="svgfig"><div class="diagram"><svg viewBox="0 0 820 300" role="img" aria-label="Request and response flow between client and server">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker></defs>
+            <text x="110" y="24" text-anchor="middle" font-weight="700" font-size="15">CLIENT</text>
+            <text x="110" y="42" text-anchor="middle" class="muted" font-size="12">browser, mobile app, curl</text>
+            <text x="710" y="24" text-anchor="middle" font-weight="700" font-size="15">SERVER</text>
+            <text x="710" y="42" text-anchor="middle" class="muted" font-size="12">your Express / Django API</text>
+            <rect x="20" y="62" width="180" height="84" rx="10" class="box-a"/>
+            <text x="110" y="88" text-anchor="middle" font-weight="700" font-size="13">1 · Build request</text>
+            <text x="110" y="108" text-anchor="middle" class="mono" font-size="11">GET /posts/1</text>
+            <text x="110" y="124" text-anchor="middle" class="mono" font-size="11">Accept: application/json</text>
+            <text x="110" y="138" text-anchor="middle" class="muted" font-size="11">URL · method · headers · body</text>
+            <rect x="620" y="62" width="180" height="84" rx="10" class="box"/>
+            <text x="710" y="88" text-anchor="middle" font-weight="700" font-size="13">2 · Process</text>
+            <text x="710" y="108" text-anchor="middle" font-size="11">route → check auth</text>
+            <text x="710" y="124" text-anchor="middle" font-size="11">→ query database</text>
+            <text x="710" y="138" text-anchor="middle" font-size="11">→ build response</text>
+            <path d="M200 96 L616 96" class="ln-a" marker-end="url(#ar)"/>
+            <text x="408" y="86" text-anchor="middle" class="acc" font-size="12" font-weight="700">HTTP request</text>
+            <circle r="6" class="flowdot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M200 96 L616 96"/></circle>
+            <rect x="620" y="182" width="180" height="84" rx="10" class="box-g"/>
+            <text x="710" y="208" text-anchor="middle" font-weight="700" font-size="13">Send response</text>
+            <text x="710" y="228" text-anchor="middle" class="mono" font-size="11">200 OK</text>
+            <text x="710" y="244" text-anchor="middle" class="mono" font-size="11">{ "id": 1, "title": … }</text>
+            <path d="M710 146 L710 178" class="ln" marker-end="url(#ag)"/>
+            <rect x="20" y="182" width="180" height="84" rx="10" class="box-g"/>
+            <text x="110" y="208" text-anchor="middle" font-weight="700" font-size="13">3 · Use the data</text>
+            <text x="110" y="228" text-anchor="middle" font-size="11">check status code</text>
+            <text x="110" y="244" text-anchor="middle" font-size="11">render page / show error</text>
+            <path d="M620 224 L204 224" class="ln-g" marker-end="url(#ag)"/>
+            <text x="412" y="214" text-anchor="middle" class="grn" font-size="12" font-weight="700">HTTP response</text>
+          </svg></div><details class="orig"><summary>Show the original ASCII diagram</summary><pre>+---------------------+                   +----------------------+
+|                     |                   |                      |
+|    REST Client      |                   |    RESTful API       |
+|  (Web, Mobile, etc.)|                   |    Server            |
++---------------------+                   +----------------------+
+         ||                                        ||
+         || 1. Client sends a HTTP                 ||
+         ||    request (GET, POST,                 ||
+         ||    PUT, DELETE)                        ||
+         \/                                        \/
++---------------------+                   +-----------------------+
+|                     |                   |                       |
+|  Prepare HTTP       |                   |  Process HTTP Request |
+|  Request with URL,  |-----------------&gt; |  &amp; Determine Response |
+|  Headers, and Body  |                   |  (Fetch, Create,      |
+|  (if applicable)    |                   |  Update, Delete Data) |
+|                     |                   |                       |
++---------------------+                   +-----------------------+
+                                               ||
+                                               || 2. Server processes
+                                               ||    the request and 
+                                               \/    prepares a response
++----------------------+                 +----------------------+
+|                      |                 |                      |
+|  Receive &amp; Process   |                 |  Send HTTP Response  |
+|  HTTP Response       | &lt;---------------|  with Status Code,   |
+|  (Data, Status Code) |                 |  Headers, and Body   |
+|                      |                 |  (if applicable)     |
++----------------------+                 +----------------------+
+         ||                                        
+         || 3. Client uses the                    
+         ||    received data                       
+         \/                                       
++----------------------+                   
+|                      |                   
+|  Display/Use Data    |                   
+|  (Render, Trigger)   |                   
+|                      |                   
++----------------------+                   </pre></details></figure>
+<p>This flow shows how a request starts with the client, moves to the server, then returns with a response containing data and status information. The client then processes the response for display or further actions.</p>
+<h2 id="core-principles-of-rest">Core Principles of REST<a class="hd-anchor" href="#core-principles-of-rest" aria-label="Link to this section">#</a></h2>
+<p>REST is built upon certain guiding principles that shape how a client and server communicate. These principles ensure a scalable, reliable, and efficient system.</p>
+<h3 id="client-server-architecture">Client-Server Architecture<a class="hd-anchor" href="#client-server-architecture" aria-label="Link to this section">#</a></h3>
+<p>A client-server model means the client handles presentation (for example, a web page or mobile app), while the server deals with data storage and manipulation. When the client and server are properly separated, each side can scale or change independently. This arrangement can be represented with a simple performance equation for total request latency:  </p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>T_total = T_client + T_server</pre></div>
+<p>T_client accounts for client-side processing, and T_server measures server-side handling. Keeping these roles distinct prevents either side from unduly affecting the other’s performance.</p>
+<h3 id="statelessness">Statelessness<a class="hd-anchor" href="#statelessness" aria-label="Link to this section">#</a></h3>
+<p>A stateless protocol means that every request contains all the information needed for the server to process it. The server does not store session data. One way to quantify server memory usage is:  </p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>M_active = R_requests * (D_server / T_stateless)</pre></div>
+<p>R_requests is the request rate, D_server is the duration of server processing, and T_stateless is the time factor associated with not storing state. Statelessness helps keep M_active low and makes the system simpler to maintain.</p>
+<h3 id="cacheable">Cacheable<a class="hd-anchor" href="#cacheable" aria-label="Link to this section">#</a></h3>
+<p>REST encourages caching of responses to reduce unnecessary calls and lower bandwidth usage. A simple formula for cache effectiveness is:  </p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>L_final = L_initial * (1 - C_hitRate)</pre></div>
+<p>L_initial is the original load (requests per second), C_hitRate is the fraction of requests served from the cache, and L_final is the remaining load after caching. The ASCII diagram below illustrates basic caching:</p>
+<figure class="svgfig"><div class="diagram"><svg viewBox="0 0 760 210" role="img" aria-label="Caching: first request goes to server, second is served from cache">
+            <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="ag2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="grn"/></marker></defs>
+            <rect x="20" y="70" width="120" height="60" rx="10" class="box-a"/><text x="80" y="105" text-anchor="middle" font-weight="700">Client</text>
+            <rect x="320" y="70" width="120" height="60" rx="10" class="box-p"/><text x="380" y="98" text-anchor="middle" font-weight="700">Cache</text><text x="380" y="116" text-anchor="middle" font-size="11" class="muted">browser / CDN</text>
+            <rect x="620" y="70" width="120" height="60" rx="10" class="box"/><text x="680" y="105" text-anchor="middle" font-weight="700">Server</text>
+            <path d="M140 84 L316 84" class="ln-a" marker-end="url(#ar2)"/><path d="M440 84 L616 84" class="ln-a" marker-end="url(#ar2)"/>
+            <text x="228" y="74" text-anchor="middle" font-size="12" class="acc">1st GET (miss)</text><text x="528" y="74" text-anchor="middle" font-size="12" class="acc">forwarded</text>
+            <path d="M616 116 L444 116" class="ln" marker-end="url(#ag2)"/><text x="528" y="134" text-anchor="middle" font-size="11" class="muted">Cache-Control: max-age=60</text>
+            <path d="M320 160 Q 230 200 140 160" class="ln-g" marker-end="url(#ag2)"/>
+            <text x="230" y="200" text-anchor="middle" font-size="12" class="grn" font-weight="700">2nd GET within 60s → answered by cache (hit)</text>
+            <text x="80" y="40" text-anchor="middle" font-size="12" class="muted">server never sees the 2nd request</text>
+          </svg></div><details class="orig"><summary>Show the original ASCII diagram</summary><pre>   Client              Server
+      |                   |
+ GET  | ---------------&gt;  |  Resource
+      |  &lt;--------------- |  Representation
+      |                   |
+      |  Cache response   |
+      |  for some time    |
+      |                   |
+      |  Use cached       |
+ GET  |  response         |
+      |  if allowed       |
+      |                   |</pre></details></figure>
+<h3 id="layered-system">Layered System<a class="hd-anchor" href="#layered-system" aria-label="Link to this section">#</a></h3>
+<p>Layering allows you to insert intermediaries (like proxies, firewalls, or load balancers) between the client and server without the client needing to know. Each layer interacts only with the layer directly before or after it. This modularity makes it easier to scale components, introduce caching servers, or handle security in separate layers.</p>
+<h3 id="uniform-interface">Uniform Interface<a class="hd-anchor" href="#uniform-interface" aria-label="Link to this section">#</a></h3>
+<p>A uniform interface simplifies how clients interact with servers because the same conventions apply everywhere. Resources are identified by URIs, and actions are performed through well-known HTTP methods (GET, POST, PUT, DELETE, and so forth). Uniformity increases predictability and reduces the learning curve for developers using the API.</p>
+<h3 id="code-on-demand-optional">Code on Demand (Optional)<a class="hd-anchor" href="#code-on-demand-optional" aria-label="Link to this section">#</a></h3>
+<p>This optional constraint allows servers to send executable code (such as JavaScript) to clients when needed. While rarely used in practice, it permits extending client functionality after deployment. The server transfers logic rather than just data, letting the client adapt its behavior without an update.</p>
+<h2 id="components-of-a-restful-system">Components of a RESTful System<a class="hd-anchor" href="#components-of-a-restful-system" aria-label="Link to this section">#</a></h2>
+<p>A RESTful approach identifies resources, manipulates those resources with standard HTTP methods, and communicates success or failure with standardized status codes.</p>
+<h4 id="resources">Resources<a class="hd-anchor" href="#resources" aria-label="Link to this section">#</a></h4>
+<p>Resources are anything of interest that can be named, such as users, orders, articles, or blog posts. Each resource is usually identified by a URI like <code>/users/123</code> or <code>/posts/42</code>. Collections of resources are represented by plural nouns (e.g., <code>/users</code>), while individual resources include an identifier (e.g., <code>/users/42</code>).</p>
+<h4 id="request-methods">Request Methods<a class="hd-anchor" href="#request-methods" aria-label="Link to this section">#</a></h4>
+<p>Common HTTP methods include GET for retrieval, POST for creation, PUT for full replacement, and DELETE for removals. PATCH is used for partial updates when only specific fields need to change. The table below summarizes each method and its typical semantics:</p>
+<div class="tbl"><table><thead><tr>
+<th>Method</th>
+<th>Purpose</th>
+<th>Idempotent</th>
+<th>Safe</th>
+<th>Typical Status Codes</th>
+</tr>
+</thead><tbody><tr>
+<td>GET</td>
+<td>Retrieve a resource</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>200, 404</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Create a resource</td>
+<td>No</td>
+<td>No</td>
+<td>201, 400, 409</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Replace a resource</td>
+<td>Yes</td>
+<td>No</td>
+<td>200, 204, 404</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>Partially update</td>
+<td>No*</td>
+<td>No</td>
+<td>200, 204, 404</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Remove a resource</td>
+<td>Yes</td>
+<td>No</td>
+<td>204, 404</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>Retrieve headers only</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>200, 404</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>Describe allowed methods</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>200, 204</td>
+</tr>
+</tbody></table></div>
+<p>* PATCH can be made idempotent depending on implementation, but it is not required.</p>
+<h4 id="response-codes">Response Codes<a class="hd-anchor" href="#response-codes" aria-label="Link to this section">#</a></h4>
+<p>HTTP status codes convey the result of a request. The table below lists commonly used codes grouped by category:</p>
+<div class="tbl"><table><thead><tr>
+<th>Code</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead><tbody><tr>
+<td>200</td>
+<td>OK</td>
+<td>Request succeeded; response body contains the result</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Created</td>
+<td>A new resource was successfully created</td>
+</tr>
+<tr>
+<td>204</td>
+<td>No Content</td>
+<td>Request succeeded; no body is returned</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Moved Permanently</td>
+<td>Resource has a new permanent URI</td>
+</tr>
+<tr>
+<td>304</td>
+<td>Not Modified</td>
+<td>Cached version is still valid</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>The request was malformed or invalid</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>Authentication is required or has failed</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+<td>The client lacks permission for this action</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>The requested resource does not exist</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflict</td>
+<td>The request conflicts with the current state of the resource</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Unprocessable Entity</td>
+<td>The request body is syntactically correct but semantically invalid</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests</td>
+<td>The client has exceeded a rate limit</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error</td>
+<td>An unexpected server-side error occurred</td>
+</tr>
+<tr>
+<td>502</td>
+<td>Bad Gateway</td>
+<td>The server received an invalid response from an upstream server</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Service Unavailable</td>
+<td>The server is temporarily unable to handle the request</td>
+</tr>
+</tbody></table></div>
+<h2 id="idempotency">Idempotency<a class="hd-anchor" href="#idempotency" aria-label="Link to this section">#</a></h2>
+<p>An operation is idempotent if performing it multiple times produces the same result as performing it once. GET, PUT, and DELETE are idempotent by convention, which means repeating a failed request is safe. POST is not idempotent because each call may create a new resource. APIs often include an <code>Idempotency-Key</code> header so clients can safely retry POST requests without creating duplicates:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -H <span class="hljs-string">&quot;Idempotency-Key: abc-123-unique&quot;</span> \
+  -d <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Retry-safe Post&quot;}&#x27;</span> \
+  http://example.com/posts</code></pre></div>
+<p>If the server has already processed a request with the same idempotency key, it returns the original response instead of creating a duplicate.</p>
+<h2 id="hateoas">HATEOAS<a class="hd-anchor" href="#hateoas" aria-label="Link to this section">#</a></h2>
+<p>Hypermedia as the Engine of Application State (HATEOAS) is a constraint where the server includes links in responses so clients can discover available actions dynamically. Rather than hardcoding endpoint URLs, clients follow links provided by the API:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My First Blog Post&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;This is my first blog post.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;_links&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;self&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;href&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/posts/1&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;href&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/users/42&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;comments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;href&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/posts/1/comments&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;update&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;href&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/posts/1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;method&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PUT&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;delete&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;href&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/posts/1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;method&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DELETE&quot;</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>HATEOAS makes APIs more discoverable and helps clients adapt when the server adds new features or changes URI structures.</p>
+<h2 id="rest-vs-soap">REST vs SOAP<a class="hd-anchor" href="#rest-vs-soap" aria-label="Link to this section">#</a></h2>
+<p>REST generally consumes fewer resources and uses less overhead than SOAP, making it a popular choice for modern web APIs. SOAP supports protocols beyond HTTP (such as SMTP), integrates standards for security and transactions, but can be more verbose.</p>
+<div class="tbl"><table><thead><tr>
+<th>Aspect</th>
+<th>REST</th>
+<th>SOAP</th>
+</tr>
+</thead><tbody><tr>
+<td>Protocol</td>
+<td>HTTP only</td>
+<td>HTTP, SMTP, TCP, and others</td>
+</tr>
+<tr>
+<td>Data format</td>
+<td>JSON, XML, or any format</td>
+<td>XML only</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Informal (often OpenAPI/Swagger)</td>
+<td>Formal WSDL</td>
+</tr>
+<tr>
+<td>Statefulness</td>
+<td>Stateless by design</td>
+<td>Can be stateful or stateless</td>
+</tr>
+<tr>
+<td>Error handling</td>
+<td>HTTP status codes</td>
+<td>SOAP fault elements in the XML body</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>HTTPS, OAuth, JWT</td>
+<td>WS-Security, WS-Trust</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Lightweight, broad support</td>
+<td>Heavier, enterprise-oriented tooling</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Generally faster (smaller payloads)</td>
+<td>Slower due to XML parsing and envelope overhead</td>
+</tr>
+</tbody></table></div>
+<h2 id="content-negotiation">Content Negotiation<a class="hd-anchor" href="#content-negotiation" aria-label="Link to this section">#</a></h2>
+<p>Content negotiation allows the client and server to agree on the format of the data being exchanged. The client sends an <code>Accept</code> header indicating preferred formats, and the server responds with the best match:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET -H <span class="hljs-string">&quot;Accept: application/json&quot;</span> http://example.com/posts</code></pre></div>
+<p>The server uses the <code>Content-Type</code> header in the response to indicate the chosen format. Common media types include <code>application/json</code>, <code>application/xml</code>, and <code>text/plain</code>. A well-designed API typically defaults to JSON but can support additional formats when needed.</p>
+<h2 id="authentication-and-authorization">Authentication and Authorization<a class="hd-anchor" href="#authentication-and-authorization" aria-label="Link to this section">#</a></h2>
+<p>REST APIs commonly use one or more of the following strategies to control access:</p>
+<ul>
+<li><strong>API keys</strong> are simple tokens passed in a header or query parameter. They identify the caller but provide limited security on their own.  </li>
+<li><strong>Bearer tokens (JWT)</strong> are self-contained tokens that carry claims about the user. The server validates the token signature without needing a session store.  </li>
+<li><strong>OAuth 2.0</strong> is a framework where a third-party authorization server issues tokens. It is well suited for delegated access, such as allowing an application to act on behalf of a user.  </li>
+<li><strong>Basic authentication</strong> sends a base64-encoded username and password in the <code>Authorization</code> header. It should only be used over HTTPS.</li>
+</ul>
+<p>An example request with a bearer token:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET \
+  -H <span class="hljs-string">&quot;Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;</span> \
+  http://example.com/posts</code></pre></div>
+<h2 id="rate-limiting">Rate Limiting<a class="hd-anchor" href="#rate-limiting" aria-label="Link to this section">#</a></h2>
+<p>Rate limiting protects an API from excessive use by capping the number of requests a client can make within a time window. Servers typically communicate limits through response headers:</p>
+<div class="tbl"><table><thead><tr>
+<th>Header</th>
+<th>Purpose</th>
+</tr>
+</thead><tbody><tr>
+<td><code>X-RateLimit-Limit</code></td>
+<td>Maximum number of requests allowed in the window</td>
+</tr>
+<tr>
+<td><code>X-RateLimit-Remaining</code></td>
+<td>Requests remaining before the limit is reached</td>
+</tr>
+<tr>
+<td><code>X-RateLimit-Reset</code></td>
+<td>Timestamp when the window resets</td>
+</tr>
+<tr>
+<td><code>Retry-After</code></td>
+<td>Seconds to wait before sending another request</td>
+</tr>
+</tbody></table></div>
+<p>When a client exceeds the limit, the server returns a <code>429 Too Many Requests</code> status code. Common strategies include fixed windows, sliding windows, and token-bucket algorithms.</p>
+<h2 id="pagination-filtering-and-sorting">Pagination, Filtering, and Sorting<a class="hd-anchor" href="#pagination-filtering-and-sorting" aria-label="Link to this section">#</a></h2>
+<p>When an API returns a large collection of resources, it is usually not practical to send every item in a single response. Returning too much data at once can slow down the server, increase network usage, and make the client harder to work with. Pagination solves this problem by dividing results into smaller, manageable groups called pages.</p>
+<p>Pagination is especially useful for endpoints that return lists, such as blog posts, users, products, comments, or search results. Instead of asking for every post at once, the client can request a limited number of posts at a time. This improves performance and gives users a smoother experience when browsing through data.</p>
+<p>Filtering and sorting are often used together with pagination. Filtering allows the client to narrow the results based on specific criteria, while sorting controls the order in which the results are returned. Together, these features make an API more flexible and useful.</p>
+<h3 id="offset-based-pagination">Offset-based pagination<a class="hd-anchor" href="#offset-based-pagination" aria-label="Link to this section">#</a></h3>
+<p>Offset-based pagination uses two common query parameters: <code>offset</code> and <code>limit</code>. The <code>limit</code> parameter tells the server how many items to return, while the <code>offset</code> parameter tells the server how many items to skip before starting the response.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl <span class="hljs-string">&quot;http://example.com/posts?offset=20&amp;limit=10&quot;</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">21</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding API Pagination&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Pagination helps divide large collections into smaller pages.&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">22</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REST API Design Tips&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Consistent endpoint naming makes APIs easier to use.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pagination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;offset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">20</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;limit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">52</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;next_offset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;previous_offset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server skips the first 20 posts and returns the next set of results. The <code>pagination</code> object gives the client extra information about the current page, including the offset, limit, total number of posts, and where to start the next or previous page.</p>
+<p>Offset-based pagination is simple to understand and easy to implement. It works well for smaller datasets or admin-style interfaces where users may want to jump to a specific page. However, it can become less reliable with large or frequently changing datasets. For example, if new posts are added or existing posts are deleted while a user is browsing, items may shift between pages, causing duplicates or missing results.</p>
+<h3 id="cursor-based-pagination">Cursor-based pagination<a class="hd-anchor" href="#cursor-based-pagination" aria-label="Link to this section">#</a></h3>
+<p>Cursor-based pagination uses a cursor value to mark the position of the last item retrieved. Instead of saying “skip 20 items,” the client says “continue after this specific point.” The cursor is usually an encoded value that represents information such as the last item’s ID, timestamp, or sorting position.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl <span class="hljs-string">&quot;http://example.com/posts?cursor=eyJpZCI6MjB9&amp;limit=10&quot;</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">21</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding API Pagination&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Pagination helps divide large collections into smaller pages.&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">22</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REST API Design Tips&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Consistent endpoint naming makes APIs easier to use.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;pagination&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;limit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;next_cursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJpZCI6MjJ9&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;previous_cursor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJpZCI6MjB9&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;has_more&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server uses the cursor to determine where the next set of results should begin. The response includes a <code>next_cursor</code>, which the client can use to request the following page of results.</p>
+<p>Cursor-based pagination is often preferred for large or frequently changing datasets because it avoids many of the problems caused by shifting records. It is especially useful for feeds, timelines, activity logs, and search results where new items may be added while users are browsing. A well-designed response may also include a <code>has_more</code> field so the client knows whether additional pages are available.</p>
+<h3 id="filtering-and-sorting">Filtering and sorting<a class="hd-anchor" href="#filtering-and-sorting" aria-label="Link to this section">#</a></h3>
+<p>Filtering allows clients to request only the resources that match certain conditions. Sorting determines the order in which those resources are returned. These options are usually passed as query parameters in the URL.</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl <span class="hljs-string">&quot;http://example.com/posts?author=jane&amp;sort=created_at&amp;order=desc&quot;</span></code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">34</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Advanced REST API Patterns&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;jane&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;created_at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-18T10:30:00Z&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Advanced REST patterns help make APIs more predictable.&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">27</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Getting Started with REST&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;jane&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;created_at&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-02-11T14:15:00Z&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;REST APIs use resources, methods, and representations.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;filters&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;jane&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;sorting&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;sort&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;created_at&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;order&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;desc&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the server returns only posts written by <code>jane</code>. The results are sorted by the <code>created_at</code> field in descending order, so the newest post appears first.</p>
+<p>Filtering and sorting make the API more efficient because the client receives only the data it actually needs. They also improve usability because clients can build features such as search pages, category views, author pages, and newest-first lists without needing to process all the data themselves.</p>
+<p>Consistent query parameter naming across all endpoints makes the API easier to learn. For example, using <code>limit</code>, <code>cursor</code>, <code>sort</code>, and <code>order</code> in the same way across multiple endpoints helps developers understand the API more quickly and reduces mistakes when building applications.</p>
+<h2 id="creating-a-restful-api">Creating a RESTful API<a class="hd-anchor" href="#creating-a-restful-api" aria-label="Link to this section">#</a></h2>
+<p>Designing a RESTful API means creating a clear and predictable way for clients, such as web apps, mobile apps, or other services, to interact with data on a server. In a RESTful design, each important object in the system is treated as a <strong>resource</strong>. For example, in a blogging application, a blog post can be represented as a resource called <code>posts</code>.</p>
+<p>A RESTful API usually exposes resources through endpoints such as <code>/posts</code> or <code>/posts/{id}</code>. These endpoints are combined with HTTP methods like <code>POST</code>, <code>GET</code>, <code>PUT</code>, and <code>DELETE</code> to define what action should happen. The API also decides how data will be sent and received, commonly using JSON because it is lightweight and easy to read.</p>
+<h3 id="post-create-a-new-post">POST - Create a new post<a class="hd-anchor" href="#post-create-a-new-post" aria-label="Link to this section">#</a></h3>
+<p>The <code>POST</code> method is used when a client wants to create a new resource on the server. In this case, the client sends the title and content of a new blog post to the <code>/posts</code> endpoint. The server receives the data, creates a new post, assigns it a unique ID, and returns the newly created resource.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>POST /posts</pre></div>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;My First Blog Post&quot;,&quot;content&quot;:&quot;This is my first blog post.&quot;}&#x27;</span> \
+http://example.com/posts</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My First Blog Post&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;This is my first blog post.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server created a new post and assigned it an ID of <code>1</code>. This ID can be used later to retrieve, update, or delete the specific post. A successful <code>POST</code> request often returns a <code>201 Created</code> status code, which indicates that the resource was successfully created on the server.</p>
+<h3 id="get-retrieve-all-posts">GET - Retrieve all posts<a class="hd-anchor" href="#get-retrieve-all-posts" aria-label="Link to this section">#</a></h3>
+<p>The <code>GET</code> method is used to request data from the server without changing it. When a client sends a <code>GET</code> request to <code>/posts</code>, it is asking the server to return a list of all available blog posts. This type of request is useful when displaying a feed, index page, or archive of posts.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>GET /posts</pre></div>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET http://example.com/posts</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My First Blog Post&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;This is my first blog post.&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Another Post&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;More content.&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span></code></pre></div>
+<p>The response includes an array of post objects. Each object represents one blog post and contains fields such as <code>id</code>, <code>title</code>, and <code>content</code>. A <code>200 OK</code> status code means the request was successful and the server was able to return the requested data.</p>
+<h3 id="get-retrieve-a-specific-post">GET - Retrieve a specific post<a class="hd-anchor" href="#get-retrieve-a-specific-post" aria-label="Link to this section">#</a></h3>
+<p>A <code>GET</code> request can also be used to retrieve one specific resource. Instead of requesting <code>/posts</code>, the client includes the post’s ID in the URL, such as <code>/posts/1</code>. This tells the server to return only the blog post that matches that ID.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>GET /posts/{id}</pre></div>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET http://example.com/posts/1</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My First Blog Post&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;This is my first blog post.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server returned the post identified by ID <code>1</code>. This is useful when displaying a single blog post page or when a client needs the full details of one resource. A successful response typically comes with a <code>200 OK</code> status code. If no post with that ID exists, the server would usually return a <code>404 Not Found</code> error.</p>
+<h3 id="put-update-a-post">PUT - Update a post<a class="hd-anchor" href="#put-update-a-post" aria-label="Link to this section">#</a></h3>
+<p>The <code>PUT</code> method is used to update an existing resource. In this example, the client sends new data for the post with ID <code>1</code>. The server replaces or updates the existing post with the new title and content provided in the request body.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>PUT /posts/{id}</pre></div>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X PUT -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;My Updated Blog Post&quot;,&quot;content&quot;:&quot;Updated content.&quot;}&#x27;</span> \
+http://example.com/posts/1</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My Updated Blog Post&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Updated content.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server updated the existing post with the new title and content. The response shows the updated version of the resource, confirming that the change was applied successfully. A server may return a <code>200 OK</code> status code with the updated resource, or a <code>204 No Content</code> status code if the update succeeded but no response body is returned.</p>
+<h3 id="delete-delete-a-post">DELETE - Delete a post<a class="hd-anchor" href="#delete-delete-a-post" aria-label="Link to this section">#</a></h3>
+<p>The <code>DELETE</code> method is used to remove a resource from the server. In this example, the client sends a request to <code>/posts/1</code>, which tells the server to delete the blog post with the ID of <code>1</code>.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>DELETE /posts/{id}</pre></div>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X DELETE http://example.com/posts/1</code></pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>(No response body)</pre></div>
+<p>The post with ID <code>1</code> was removed from the server. A successful delete operation often returns a <code>204 No Content</code> status code, meaning the request was successful but there is no response body to display. If the client tries to retrieve the same post again after deletion, the server would typically return a <code>404 Not Found</code> error because the resource no longer exists.</p>
+<h2 id="common-commands-with-curl">Common Commands with curl<a class="hd-anchor" href="#common-commands-with-curl" aria-label="Link to this section">#</a></h2>
+<p>curl is a popular command-line tool for sending HTTP requests to REST endpoints. The table below describes a few commonly used options:</p>
+<div class="tbl"><table><thead><tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead><tbody><tr>
+<td>-X METHOD</td>
+<td>Specifies the HTTP method (GET, POST, PUT, DELETE, etc.)</td>
+</tr>
+<tr>
+<td>-H</td>
+<td>Adds extra HTTP headers</td>
+</tr>
+<tr>
+<td>-d</td>
+<td>Sends data in the request body (for POST, PUT, etc.)</td>
+</tr>
+<tr>
+<td>-i</td>
+<td>Includes HTTP response headers in the output</td>
+</tr>
+<tr>
+<td>-v</td>
+<td>Shows verbose (detailed) request/response information</td>
+</tr>
+</tbody></table></div>
+<h2 id="best-practices-for-rest-api-design">Best Practices for REST API Design<a class="hd-anchor" href="#best-practices-for-rest-api-design" aria-label="Link to this section">#</a></h2>
+<p>A few guidelines improve the usefulness and maintainability of RESTful services:</p>
+<ul>
+<li>Version your endpoints so existing clients are not broken by changes. Common strategies include URL path versioning (<code>/v1/posts</code>), custom headers (<code>Accept-Version: v2</code>), and query parameters (<code>?version=1</code>).  </li>
+<li>Handle errors gracefully by using clear status codes and messages. Include a consistent error response body with fields like <code>code</code>, <code>message</code>, and <code>details</code> so clients can programmatically handle failures.  </li>
+<li>Use HTTPS to protect data in transit, and rely on token-based authentication or OAuth for secure access.  </li>
+<li>Split large data sets through pagination, filtering, or searching to keep responses manageable.  </li>
+<li>Document your endpoints, request formats, and response examples so developers can integrate quickly. Tools like OpenAPI (Swagger) generate interactive documentation from a specification file.  </li>
+<li>Use plural nouns for resource names (<code>/users</code>, <code>/posts</code>) and avoid verbs in URIs since the HTTP method already conveys the action.  </li>
+<li>Support idempotency keys for non-idempotent operations to allow safe retries.  </li>
+<li>Return appropriate status codes rather than always returning 200 with an error message in the body.  </li>
+<li>Provide meaningful <code>Location</code> headers after creating resources so clients can follow up immediately.  </li>
+<li>Consider hypermedia links (HATEOAS) to make the API self-discoverable and reduce tight coupling between client and server.</li>
+</ul>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Stripe</div><h3>Payments that are safe to retry</h3><p>Stripe's API accepts an <code>Idempotency-Key</code> header on POST requests. If a network error hides whether a charge went through, the client simply retries with the same key and Stripe returns the original result instead of charging twice. Stripe also pins every account to a <b>dated API version</b>, so breaking changes never surprise existing integrations; you upgrade when you choose to.</p><p class="takeaway"><b>Takeaway:</b> Idempotency keys and explicit versioning turn retries and API evolution from risks into routine.</p></div><div class="case"><div class="lab">GitHub</div><h3>Pagination and rate limits in headers</h3><p>GitHub's REST API returns pagination as a <code>Link</code> header with <code>rel="next"</code> and <code>rel="last"</code> URLs, so clients follow links instead of building them. Every response carries <code>x-ratelimit-limit</code>, <code>x-ratelimit-remaining</code> and <code>x-ratelimit-reset</code>, and GitHub supports conditional requests with ETags, so unchanged data can come back as <code>304</code>.</p><p class="takeaway"><b>Takeaway:</b> Put the information clients need to behave well (next page, remaining budget, freshness) in standard headers.</p></div><div class="case"><div class="lab">Twitter / X &amp; many SaaS APIs</div><h3>Cursor pagination for timelines</h3><p>Feeds where new items arrive every second can't use offset pagination: items would shift between pages. Timeline APIs return a <b>cursor</b> or <code>next_token</code> that points at the last item seen, so the next page continues exactly where the previous one ended.</p><p class="takeaway"><b>Takeaway:</b> For fast-changing lists, paginate by position in the data, not by row count.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html">All interview questions →</a></p><div class="iq" data-iq="rest:i0" data-topic="rest" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What makes an API RESTful?</p>
+<textarea id="ans-rest-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>An API is RESTful when it follows REST's constraints: <b>resources</b> identified by URLs, a <b>uniform interface</b> using standard HTTP methods and status codes, <b>stateless</b> requests that carry their own context (like a bearer token), responses that say whether they're <b>cacheable</b>, and a <b>layered</b> architecture where proxies and load balancers can sit in between. In practice: <code>GET /users/42</code> instead of <code>POST /getUser</code>, real status codes instead of 200-with-error, and JSON representations of resources.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i1" data-topic="rest" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Explain the difference between PUT, PATCH and POST.</p>
+<textarea id="ans-rest-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>POST</b> creates a new resource in a collection; the server picks the id, and it's not idempotent (two POSTs = two resources). <b>PUT</b> replaces a resource at a known URL with the full representation you send; it's idempotent. <b>PATCH</b> partially updates a resource with only the changed fields; whether it's idempotent depends on the operation (setting a value is, incrementing isn't). Example: <code>PUT /users/7</code> with the full profile vs <code>PATCH /users/7</code> with <code>{"email": "…"}</code>.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i2" data-topic="rest" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What's the difference between 401 and 403? Give an example of each.</p>
+<textarea id="ans-rest-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>401 Unauthorized</b> means the server can't identify you: no token, an invalid token, or an expired one. The fix is to authenticate (log in, refresh the token). <b>403 Forbidden</b> means you're identified but lack permission: a normal user calling an admin endpoint. Logging in again won't help. Some APIs return 404 instead of 403 to avoid revealing that a resource exists.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i3" data-topic="rest" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What is idempotency, and how would you make a payment endpoint safe to retry?</p>
+<textarea id="ans-rest-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>An operation is idempotent if doing it once or many times leaves the same state. GET, PUT and DELETE are idempotent; POST isn't, so a retried 'charge ₹500' after a timeout could charge twice. Fix: the client generates a unique <b>Idempotency-Key</b> per payment attempt and sends it in a header. The server stores the key with the request hash and the response. On a repeat with the same key it returns the stored response instead of charging again; if the same key arrives with a different body, it rejects it. Keys expire after a window (e.g. 24 hours). This is how Stripe does it.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i4" data-topic="rest" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How would you paginate a list endpoint that has millions of rows and new items arriving constantly?</p>
+<textarea id="ans-rest-4" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Use <b>cursor (keyset) pagination</b>. Return items ordered by a stable, unique key (e.g. <code>created_at, id</code>) and a <code>next_cursor</code> that encodes the last item's key. The next query is <code>WHERE (created_at, id) &lt; (:c, :id) ORDER BY created_at DESC, id DESC LIMIT 20</code>, which uses an index and stays fast. Offset pagination would get slower with deep pages (the DB still walks skipped rows) and shows duplicates or skips when rows are inserted. Include <code>has_more</code> and cap <code>limit</code>.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i5" data-topic="rest" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How do you version a REST API without breaking existing clients?</p>
+<textarea id="ans-rest-5" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Prefer <b>additive, backward-compatible changes</b>: add optional fields, never remove or rename fields, never change types. When a breaking change is unavoidable, introduce a new version (<code>/v2/…</code> in the path is the most visible; headers like Stripe's dated version are another option), run both versions side by side, mark the old one deprecated (e.g. <code>Deprecation</code> and <code>Sunset</code> headers), publish a migration guide, watch traffic to the old version, and remove it only after usage drops.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i6" data-topic="rest" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How does HTTP caching work for a REST API?</p>
+<textarea id="ans-rest-6" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The server controls caching with headers. <code>Cache-Control: max-age=60</code> lets browsers and CDNs reuse a response for 60 seconds; <code>private</code> keeps per-user data out of shared caches; <code>no-store</code> forbids storing. For cheap revalidation the server sends an <code>ETag</code> (a version hash). The client later sends <code>If-None-Match: "abc"</code>; if nothing changed the server replies <code>304 Not Modified</code> with no body. GET responses are easy to cache; POST generally isn't.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i7" data-topic="rest" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Design the REST API for a simple e-commerce order flow. What endpoints and status codes?</p>
+<textarea id="ans-rest-7" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Resources: <code>products</code>, <code>carts</code>, <code>orders</code>, <code>payments</code>. Endpoints: <code>GET /products?category=…&amp;cursor=…</code> (200); <code>POST /carts</code> (201 + Location); <code>PUT /carts/{id}/items/{productId}</code> to set quantity (200/204, idempotent); <code>POST /orders</code> with the cart id and an <b>Idempotency-Key</b> (201, or 409 if stock changed, 422 for invalid data); <code>GET /orders/{id}</code> (200/404, 403 for other users' orders); <code>POST /orders/{id}/cancellation</code> to model the action as a resource (202 if async). Payment confirmation arrives via a signed <b>webhook</b>. Auth with bearer tokens, rate limiting with 429 + Retry-After, versioning under <code>/v1</code>, and a consistent error body <code>{code, message, details}</code>.</div><div class="fb" hidden></div></div><div class="iq" data-iq="rest:i8" data-topic="rest" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">REST</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">When would you NOT choose REST?</p>
+<textarea id="ans-rest-8" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>When many clients need very different shapes of related data (mobile vs web dashboards), GraphQL avoids over- and under-fetching. For high-volume internal service-to-service calls or streaming, gRPC is faster and gives typed contracts. For real-time two-way updates (chat, collaboration), WebSockets fit better; for event notifications to third parties, webhooks. REST remains the best default for public APIs because of tooling, caching and familiarity.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-rest" data-proj="rest" data-steps="10" style="--sc:#2347C9;--sc-bg:#E6ECFC"><div class="proj-h"><div><div class="lab">REST · practice project</div><h3>Build a Tasks REST API with Express and PostgreSQL</h3><p class="stack">Node.js · Express · PostgreSQL (pg) · Jest + Supertest</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A production-shaped REST API for a to-do app, covering resources, status codes, validation, pagination, idempotency and rate limiting.</p><a class="btn-s solid" href="projects.html#proj-rest">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="rest"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="2"><p class="qt">1. Which request is idempotent?</p><div class="opts"><button type="button">None of them</button><button type="button">POST /orders</button><button type="button">DELETE /orders/7</button><button type="button">POST /orders/7/pay</button></div><div class="why" hidden>Deleting order 7 twice leaves the same state as deleting it once.</div></div><div class="qq" data-a="0"><p class="qt">2. A logged-in user tries to open another user's invoice. Best status code?</p><div class="opts"><button type="button">403 Forbidden</button><button type="button">200 with an error message</button><button type="button">401 Unauthorized</button><button type="button">500</button></div><div class="why" hidden>The server knows who they are, but they lack permission: 403. (Some APIs return 404 to hide existence.)</div></div><div class="qq" data-a="2"><p class="qt">3. Which URL is RESTful?</p><div class="opts"><button type="button">POST /deleteUser/3</button><button type="button">GET /user-fetch/3</button><button type="button">GET /users/3</button><button type="button">GET /getUser?id=3</button></div><div class="why" hidden>Plural noun plus id; the method says what to do.</div></div></section><section class="mynotes" id="my-notes" data-notes="rest">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>19 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="rest">Add to my review deck</button><a class="btn-s" href="review.html#practice-rest">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-rest" class="visually-hidden">My notes for REST</label><textarea id="note-rest" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="api-communication-protocols.html"><div class="dir">← Previous</div><div class="nm">API Communication Protocols</div></a><a class="next" href="graphql.html"><div class="dir">Next →</div><div class="nm">GraphQL</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL</a><a class="chip" href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC</a><a class="chip" href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a><a class="chip" href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-01">6 API Design examples</a>. Ready to test yourself? <a href="test-01.html">Take the API Design section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards, interview questions, case studies and project added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#rest-representational-state-transfer">REST (Representational State Transfer)</a></li><li><a href="#core-principles-of-rest">Core Principles of REST</a></li><li><a href="#components-of-a-restful-system">Components of a RESTful System</a></li><li><a href="#idempotency">Idempotency</a></li><li><a href="#hateoas">HATEOAS</a></li><li><a href="#rest-vs-soap">REST vs SOAP</a></li><li><a href="#content-negotiation">Content Negotiation</a></li><li><a href="#authentication-and-authorization">Authentication and Authorization</a></li><li><a href="#rate-limiting">Rate Limiting</a></li><li><a href="#pagination-filtering-and-sorting">Pagination, Filtering, and Sorting</a></li><li><a href="#creating-a-restful-api">Creating a RESTful API</a></li><li><a href="#common-commands-with-curl">Common Commands with curl</a></li><li><a href="#best-practices-for-rest-api-design">Best Practices for REST API Design</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

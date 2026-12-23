@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network Communications · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="network-communications" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details open style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications" class="cur" aria-current="page"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-02" class="sec-pill">02 · Network Communications</a><span>/</span><span>Topic 1 of 5</span></nav><h1 class="title">Network Communications</h1><p class="desc">Fundamentals of network communication</p><div class="meta"><span><b>14</b> min read</span><span><b>11</b> sections</span><span><b>10</b> flashcards</span></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">Every backend request travels through layers: physical links carry bits, IP routes packets between machines, TCP or UDP delivers them to the right program, and application protocols like HTTP give them meaning. Around that sit DNS for finding servers, load balancers and proxies for spreading traffic, TLS for security, and patterns like retries and timeouts for reliability.</p><p class="ana"><b>Think of it like</b>Sending a parcel: the road network (IP), the courier service that guarantees delivery (TCP) or just drops it off (UDP), the address book (DNS), and the letter inside written in a shared language (HTTP).</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Think in layers: link → network (IP) → transport (TCP/UDP) → application (HTTP, gRPC…).</span></li><li><span>DNS turns names into IP addresses; service discovery does the same inside your cluster.</span></li><li><span>Timeouts, retries with backoff and circuit breakers stop one slow service taking everything down.</span></li><li><span>TLS sits between TCP and HTTP to encrypt and authenticate traffic.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>From URL to response</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "From URL to response", "n": [["b", "Browser", 75, 150, "client"], ["d", "DNS", 230, 45, "dns"], ["lb", "Load balancer", 290, 170, "lb"], ["a", "App server", 480, 170, "server"]], "s": [{"c": "Resolve the name: <b>api.shop.in<\/b> → 203.0.113.10.", "m": [["b", "d", "A api.shop.in?"], ["d", "b", "203.0.113.10", "g"]]}, {"c": "Open a TCP connection with a three-way handshake.", "m": [["b", "lb", "SYN"], ["lb", "b", "SYN-ACK", "g"], ["b", "lb", "ACK"]]}, {"c": "TLS handshake: agree keys and check the certificate.", "m": [["b", "lb", "ClientHello"], ["lb", "b", "cert + key share", "g"]]}, {"c": "Send the HTTP request; the load balancer forwards it to an app server.", "m": [["b", "lb", "GET /products"], ["lb", "a", "GET /products"]]}, {"c": "The response travels back the same way.", "m": [["a", "lb", "200", "g"], ["lb", "b", "200 JSON", "g"]]}, {"c": "Keep-alive: the next request reuses the open connection, with no new handshakes.", "m": [["b", "lb", "GET /cart"], ["lb", "b", "200", "g"]], "st": {"b": "reused connection"}}], "id": "networkcommunications"}</script></figure></section><details class="toc-inline"><summary>On this page (17)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-layered-perspective">The Layered Perspective</a></li><li><a href="#transport-layer-choices">Transport Layer Choices</a></li><li><a href="#tcp-vs-udp">TCP vs UDP</a></li><li><a href="#application-layer-protocols">Application Layer Protocols</a></li><li><a href="#name-resolution-and-service-discovery">Name Resolution and Service Discovery</a></li><li><a href="#middleware-load-balancing-and-reverse-proxies">Middleware, Load Balancing, and Reverse Proxies</a></li><li><a href="#concurrency-and-scaling">Concurrency and Scaling</a></li><li><a href="#security-layers">Security Layers</a></li><li><a href="#data-formats-and-transmission-efficiency">Data Formats and Transmission Efficiency</a></li><li><a href="#reliability-patterns-for-networked-backends">Reliability Patterns for Networked Backends</a></li><li><a href="#common-network-communication-patterns-in-backends">Common Network Communication Patterns in Backends</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Network communications in a backend context involve the flow of data between clients and server-side systems. A client might be a browser, a mobile app, another backend service, an API gateway, or a scheduled job. The server might be a REST API, GraphQL API, gRPC service, WebSocket server, database, cache, or message broker.</p>
+<p>This process spans multiple layers. At the lower levels, data moves over cables, fiber, or wireless signals. At the transport level, protocols such as TCP and UDP define how data is delivered. At the application level, protocols such as HTTP, WebSockets, and gRPC define how software systems structure requests, responses, and messages.</p>
+<p>Understanding these layers helps backend developers build systems that are scalable, secure, and reliable. A slow DNS lookup, overloaded load balancer, missing timeout, or inefficient serialization format can affect the entire user experience, even if the application code itself is correct.</p>
+<h2 id="the-layered-perspective">The Layered Perspective<a class="hd-anchor" href="#the-layered-perspective" aria-label="Link to this section">#</a></h2>
+<p>Networking concepts are often explained using layered models. The OSI model has seven layers, while the simplified TCP/IP model usually uses four layers. Backend developers do not always need to work with every low-level detail, but they do need to understand how data moves from the application down through the network and back again.</p>
+<p>From a backend point of view, the <strong>transport layer</strong> and <strong>application layer</strong> are especially important. The transport layer handles delivery behavior through protocols such as TCP and UDP. The application layer defines higher-level communication patterns such as HTTP requests, gRPC calls, WebSocket messages, and API responses.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+-------------------------------------------------+
+|         Application Layer (HTTP, gRPC, etc.)    |
++-------------------------------------------------+
+|         Transport Layer (TCP, UDP)              |
++-------------------------------------------------+
+|         Internet Layer (IP)                     |
++-------------------------------------------------+
+|         Network Access Layer (Ethernet, Wi-Fi)  |
++-------------------------------------------------+</pre></div>
+<p>Example application request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/posts</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json</code></pre></div>
+<p>Example application response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-prolog">{
+  <span class="hljs-string">&quot;posts&quot;</span>: [
+    {
+      <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Understanding Network Layers&quot;</span>
+    }
+  ]
+}</span></code></pre></div>
+<p>The application sees an HTTP request and response, but underneath that exchange the data is split into packets, routed across networks, delivered through TCP or another transport protocol, and reconstructed by the receiving system. The layered model helps separate these responsibilities so developers can reason about where problems may occur.</p>
+<h2 id="transport-layer-choices">Transport Layer Choices<a class="hd-anchor" href="#transport-layer-choices" aria-label="Link to this section">#</a></h2>
+<p>The transport layer determines how data is delivered between systems. Two common transport protocols are <strong>TCP</strong> and <strong>UDP</strong>. They make different trade-offs between reliability, ordering, and speed.</p>
+<p>Backend applications frequently rely on TCP for requests that require reliable delivery, such as web pages, JSON APIs, database connections, and gRPC calls. UDP is often used where low latency matters more than guaranteed delivery, such as live audio, video, gaming, telemetry, DNS, or protocols built on top of UDP such as QUIC.</p>
+<h2 id="tcp-vs-udp">TCP vs UDP<a class="hd-anchor" href="#tcp-vs-udp" aria-label="Link to this section">#</a></h2>
+<p><strong>TCP</strong>, or Transmission Control Protocol, is connection-oriented. Before data is sent, the client and server establish a connection. TCP guarantees that data arrives in order and without corruption. If packets are lost, TCP retransmits them.</p>
+<p><strong>UDP</strong>, or User Datagram Protocol, is connectionless. It sends packets without establishing a formal connection and does not guarantee delivery or ordering. This makes UDP lighter and faster in some situations, but the application must handle missing or out-of-order data if that matters.</p>
+<p><strong>TCP</strong></p>
+<ul>
+<li>Connection-oriented.</li>
+<li>Guarantees ordered delivery and data integrity.</li>
+<li>Uses flow control and congestion control to optimize throughput.</li>
+</ul>
+<p><strong>UDP</strong></p>
+<ul>
+<li>Connectionless.</li>
+<li>No built-in overhead for acknowledgments or retransmissions.</li>
+<li>Well-suited for cases where low latency is more important than guaranteed delivery.</li>
+</ul>
+<p>Example TCP-style exchange:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client → Server: SYN
+Server → Client: SYN-ACK
+Client → Server: ACK
+Client → Server: HTTP request
+Server → Client: HTTP response</pre></div>
+<p>Example UDP-style exchange:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client → Server: Datagram 1
+Client → Server: Datagram 2
+Client → Server: Datagram 3</pre></div>
+<p>Example output comparison:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;tcp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;delivery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;reliable&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ordering&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;guaranteed&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;typicalUses&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;HTTP APIs&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;databases&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;gRPC&quot;</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;udp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;delivery&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;best effort&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ordering&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;not guaranteed&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;typicalUses&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;streaming&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;gaming&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;DNS&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;QUIC&quot;</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>TCP is usually the safer default for backend APIs because most business operations require reliable delivery. UDP is useful when applications can tolerate some packet loss or when another protocol built on top of UDP provides reliability in a different way.</p>
+<h2 id="application-layer-protocols">Application Layer Protocols<a class="hd-anchor" href="#application-layer-protocols" aria-label="Link to this section">#</a></h2>
+<p>Application layer protocols define how software systems communicate at a higher level. They determine request structure, response format, connection behavior, headers, message framing, and sometimes authentication patterns.</p>
+<p>Common backend protocols include HTTP-based APIs, WebSockets, and gRPC. Each protocol is designed for different communication needs.</p>
+<h3 id="http-based-apis-rest-and-graphql">HTTP-Based APIs: REST and GraphQL<a class="hd-anchor" href="#http-based-apis-rest-and-graphql" aria-label="Link to this section">#</a></h3>
+<p>REST and GraphQL APIs commonly use HTTP. The server listens on a port, usually <code>80</code> for HTTP or <code>443</code> for HTTPS. The client sends a request with headers and sometimes a body. The server processes the request and returns a response with a status code, headers, and body.</p>
+<p>REST usually maps operations to URLs and HTTP methods. GraphQL usually sends a query or mutation document to a single endpoint, often <code>/graphql</code>.</p>
+<p>An example flow for a REST request looks like this:</p>
+<ol>
+<li><strong>DNS Lookup</strong>: The client resolves <code>api.example.com</code> to an IP address.</li>
+<li><strong>TCP Handshake</strong>: The client and server establish a TCP connection.</li>
+<li><strong>TLS Handshake</strong>: If HTTPS is used, encryption parameters are negotiated.</li>
+<li><strong>HTTP Request</strong>: The client sends request headers and an optional body.</li>
+<li><strong>Application Logic</strong>: The server processes the request and may call databases or other services.</li>
+<li><strong>HTTP Response</strong>: The server sends a status code, headers, and response body.</li>
+</ol>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client (Browser / Mobile)        Server (HTTP/HTTPS Listener)
+             |                                  |
+   1. DNS     |---------------------------------&gt; (DNS resolves hostname)
+             |                                  |
+   2. TCP     |------------------ SYN ----------&gt; (Connection attempt)
+   3. Hand-   |&lt;----------- SYN-ACK ------------ (Server acknowledges)
+      shake   |------------------ ACK ----------&gt; (Connection established)
+             |                                  |
+   4. TLS     |&lt;==== Key Exchange, if HTTPS ===&gt;|
+             |                                  |
+   5. HTTP    |------ GET /api/posts HTTP/1.1 --&gt;|
+   Request    |                                  |
+             |         6. Internal Logic        |
+             |          (Database calls, etc.)  |
+   7. HTTP    |&lt;-- 200 OK + JSON in body --------|
+   Response   |                                  |</pre></div>
+<p>Example REST request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/posts</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=60
+
+<span class="language-prolog">{
+  <span class="hljs-string">&quot;posts&quot;</span>: [
+    {
+      <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Network Communication Basics&quot;</span>
+    },
+    {
+      <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>,
+      <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Scaling Backend APIs&quot;</span>
+    }
+  ]
+}</span></code></pre></div>
+<p>This response includes a successful HTTP status code, response headers, and a JSON body. The client can parse the JSON and display the posts in the application.</p>
+<h3 id="websockets">WebSockets<a class="hd-anchor" href="#websockets" aria-label="Link to this section">#</a></h3>
+<p>WebSockets enable persistent, two-way communication over a single TCP connection. The client begins with an HTTP request that asks the server to upgrade the connection. If the server accepts, the connection switches from normal HTTP request-response behavior to WebSocket message exchange.</p>
+<p>WebSockets are useful when the server needs to push updates to the client without waiting for the client to repeatedly poll. Real-time chat, multiplayer games, collaboration tools, dashboards, and notifications often use WebSockets.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>+--------------------------+                +--------------------------+
+|   WebSocket Client       |                |   WebSocket Server       |
+| (Browser, etc.)          |                |  (Backend Service)       |
++--------------------------+                +-----------+--------------+
+            |                                     ^
+            | 1. HTTP handshake with upgrade       |
+            |-------------------------------------&gt;|
+            |                                     |
+            | 2. Connection upgraded to WS        |
+            |&lt;-------------------------------------|
+            |                                     |
+            | 3. Bi-directional communication      |
+            |&lt;---------------&gt;                     |
+            |                                     |</pre></div>
+<p>Example WebSocket subscription message:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;subscribe&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat-room-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;token&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eyJhbGciOiJIUzI1NiIs...&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example output from server:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;message&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;chat-room-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello everyone!&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server can send this message immediately when the event occurs. The client does not need to make a new HTTP request to check whether a new message is available.</p>
+<p>WebSockets can introduce operational complexity because servers may need to track open connections, user subscriptions, authentication state, reconnects, and message delivery behavior.</p>
+<h3 id="grpc">gRPC<a class="hd-anchor" href="#grpc" aria-label="Link to this section">#</a></h3>
+<p>gRPC is an RPC framework that runs on top of HTTP/2 and commonly uses Protocol Buffers as its data format. Instead of designing endpoints around resources, developers define services and methods in <code>.proto</code> files. Generated client and server code then allows clients to call remote methods in a type-safe way.</p>
+<p>gRPC supports unary request-response calls, server streaming, client streaming, and bidirectional streaming. This makes it useful for internal microservices, high-performance backend communication, and systems that need strongly defined contracts.</p>
+<p>Example <code>.proto</code> service:</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">service </span><span class="hljs-title class_">Bookstore</span> {
+  <span class="hljs-function"><span class="hljs-keyword">rpc</span> GetBook(GetBookRequest) <span class="hljs-keyword">returns</span> (Book)</span>;
+}</code></pre></div>
+<p>Example grpcurl request:</p>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">grpcurl -plaintext -d <span class="hljs-string">&#x27;{&quot;id&quot;:&quot;123&quot;}&#x27;</span> localhost:50051 bookstore.Bookstore/GetBook</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A Sample Book&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;An Author&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Although tools like <code>grpcurl</code> display data as JSON for readability, the actual gRPC communication usually uses compact binary Protobuf messages over HTTP/2.</p>
+<h2 id="name-resolution-and-service-discovery">Name Resolution and Service Discovery<a class="hd-anchor" href="#name-resolution-and-service-discovery" aria-label="Link to this section">#</a></h2>
+<p>Before most application traffic can flow, the client needs to know where to send the request. Humans usually use names such as <code>api.example.com</code>, but computers communicate using IP addresses. Name resolution converts a hostname into an address.</p>
+<p>Public traffic commonly depends on DNS records such as <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, and <code>MX</code>. Internal backend systems may also use service discovery systems, load balancer hostnames, Kubernetes service names, Consul, or cloud provider discovery mechanisms.</p>
+<ul>
+<li><strong>Recursive DNS resolution</strong> walks from root servers to top-level domain servers and finally to an authoritative server.</li>
+<li><strong>Caching with TTLs</strong> reduces repeated lookups and lowers latency.</li>
+<li><strong>Service discovery</strong> gives backend systems stable names even when individual instance IPs change.</li>
+</ul>
+<p>Example DNS lookup result:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>api.example.com → 203.0.113.10
+TTL: 300 seconds</pre></div>
+<p>Example Kubernetes-style service name:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>bookstore-service.default.svc.cluster.local</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;service&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bookstore-service&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;resolvedTargets&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;10.0.1.15&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;10.0.1.16&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;10.0.1.17&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ttlSeconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>If name resolution is slow, stale, or incorrect, the rest of the request path suffers. Backend teams often monitor DNS latency, cache hit rates, and TTL choices alongside application metrics.</p>
+<h2 id="middleware-load-balancing-and-reverse-proxies">Middleware, Load Balancing, and Reverse Proxies<a class="hd-anchor" href="#middleware-load-balancing-and-reverse-proxies" aria-label="Link to this section">#</a></h2>
+<p>Backend systems often use load balancers and reverse proxies to manage incoming traffic. A load balancer distributes requests across multiple backend instances. A reverse proxy receives requests from clients and forwards them to the appropriate internal service.</p>
+<p>Middleware sits in the request path and handles cross-cutting concerns such as authentication, logging, rate limiting, compression, tracing, request validation, and error handling.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>       Internet
+          |
+          |  Inbound Traffic (User Requests)
+          v
++---------------------+
+|   Load Balancer /   |
+|   Reverse Proxy     |
++---------+-----------+
+          |
+          | Requests distributed
+          |
++---------v---------------------+
+|    Pool of Server Instances   |
+|  e.g., multiple Docker nodes  |
++------------------------------+</pre></div>
+<p>Example incoming request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/posts</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">X-Request-ID</span><span class="hljs-punctuation">: </span>req-123</code></pre></div>
+<p>Example proxy-forwarded request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/posts</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>posts-service.internal
+<span class="hljs-attribute">X-Request-ID</span><span class="hljs-punctuation">: </span>req-123
+<span class="hljs-attribute">X-Forwarded-For</span><span class="hljs-punctuation">: </span>198.51.100.25
+<span class="hljs-attribute">X-Forwarded-Proto</span><span class="hljs-punctuation">: </span>https</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;handledBy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;posts-service-2&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;req-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Reverse proxies such as Nginx, HAProxy, Envoy, or cloud load balancers may terminate TLS, apply routing rules, compress responses, enforce rate limits, and forward traffic to internal services.</p>
+<h2 id="concurrency-and-scaling">Concurrency and Scaling<a class="hd-anchor" href="#concurrency-and-scaling" aria-label="Link to this section">#</a></h2>
+<p>Scalability depends on how effectively a backend handles many requests at the same time. In a blocking server model, the maximum number of in-flight requests is often limited by the number of available workers, threads, or connections. Throughput depends on how quickly each request finishes.</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Max_In_Flight_Requests ≈ Available_Workers
+Throughput ≈ Max_In_Flight_Requests / Average_Req_Duration</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Available_Workers = 200
+Average_Req_Duration = 0.1 seconds
+
+Throughput ≈ 200 / 0.1
+Throughput ≈ 2,000 requests per second</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated throughput: 2,000 requests per second</pre></div>
+<p>This is a simplified formula, but it shows the relationship between concurrency and request duration. If each request takes longer, fewer requests can be completed per second. If the server can handle more concurrent work efficiently, throughput can increase.</p>
+<p>When load becomes too high, teams may scale horizontally by adding more instances. Some runtimes and frameworks use asynchronous I/O to handle many connections efficiently. Node.js, Go, Java asynchronous frameworks, and Python async frameworks can support large numbers of concurrent network operations when used correctly.</p>
+<p>Example scaling output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;instancesBefore&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;instancesAfter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;averageCpuBefore&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;85%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;averageCpuAfter&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;48%&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This example shows horizontal scaling: more instances are added, and traffic is distributed across a larger pool.</p>
+<h2 id="security-layers">Security Layers<a class="hd-anchor" href="#security-layers" aria-label="Link to this section">#</a></h2>
+<p>Network security protects data, infrastructure, and users. Security is usually applied at multiple layers, including encrypted transport, firewall rules, authentication, authorization, and monitoring.</p>
+<h3 id="tls-ssl">TLS/SSL<a class="hd-anchor" href="#tls-ssl" aria-label="Link to this section">#</a></h3>
+<p>Most production APIs use HTTPS, which is HTTP over TLS. TLS encrypts traffic between the client and server so attackers cannot easily read or tamper with data in transit.</p>
+<p>Certificates are issued by Certificate Authorities. During the TLS handshake, the client verifies the server’s certificate and negotiates encryption parameters.</p>
+<p>Example HTTPS request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/profile</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;email&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;alice@example.com&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The request and response may look like normal HTTP at the application level, but on the network they are encrypted. This is especially important for credentials, personal data, payment data, session cookies, and API tokens.</p>
+<h3 id="firewalls-and-security-groups">Firewalls and Security Groups<a class="hd-anchor" href="#firewalls-and-security-groups" aria-label="Link to this section">#</a></h3>
+<p>Backend infrastructure is often protected by firewalls, security groups, network ACLs, or private networking rules. These controls restrict which systems can connect to which ports.</p>
+<p>For example, a public load balancer may accept traffic on port <code>443</code>, while application servers accept traffic only from the load balancer. A database may accept connections only from application servers.</p>
+<p>Example security rule:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Allow inbound TCP 443 from 0.0.0.0/0 to Load Balancer
+Allow inbound TCP 8080 from Load Balancer to App Servers
+Allow inbound TCP 5432 from App Servers to Database
+Deny all other inbound traffic</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requestToLoadBalancer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;allowed&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;directRequestToDatabase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;blocked&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This limits the attack surface by preventing public clients from connecting directly to internal services.</p>
+<h3 id="authentication-and-authorization">Authentication and Authorization<a class="hd-anchor" href="#authentication-and-authorization" aria-label="Link to this section">#</a></h3>
+<p>Authentication verifies who the caller is. Authorization verifies what the caller is allowed to do. Backend APIs often use JWTs, OAuth2 access tokens, API keys, or session cookies.</p>
+<p>Example authenticated request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/admin/users</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...</code></pre></div>
+<p>Example unauthorized output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Permission denied&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PERMISSION_DENIED&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>In this example, the caller may be authenticated but not authorized to access the admin endpoint. Both checks are necessary for secure networked systems.</p>
+<h2 id="data-formats-and-transmission-efficiency">Data Formats and Transmission Efficiency<a class="hd-anchor" href="#data-formats-and-transmission-efficiency" aria-label="Link to this section">#</a></h2>
+<p>Backend systems need to choose formats that balance readability, performance, compatibility, and size. Common formats include JSON, XML, and Protocol Buffers.</p>
+<h3 id="json-xml-and-protocol-buffers">JSON, XML, and Protocol Buffers<a class="hd-anchor" href="#json-xml-and-protocol-buffers" aria-label="Link to this section">#</a></h3>
+<p>JSON is widely used because it is human-readable and easy to work with in web applications. XML is still common in some enterprise and legacy systems. Protocol Buffers are common in gRPC and internal microservices where compact binary messages and strong contracts are useful.</p>
+<p>Example JSON:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Network Efficiency&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example XML:</p>
+<div class="blk code"><div class="blk-h"><span>xml</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">Post</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Id</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">Id</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Title</span>&gt;</span>Network Efficiency<span class="hljs-tag">&lt;/<span class="hljs-name">Title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Post</span>&gt;</span></code></pre></div>
+<p>Example Protobuf schema:</p>
+<div class="blk code"><div class="blk-h"><span>proto</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">message </span><span class="hljs-title class_">Post</span> {
+  <span class="hljs-type">int32</span> id = <span class="hljs-number">1</span>;
+  <span class="hljs-type">string</span> title = <span class="hljs-number">2</span>;
+}</code></pre></div>
+<p>Example output comparison:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;json&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;human-readable and widely supported&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;xml&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;structured but verbose&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;protobuf&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;compact and efficient but not directly human-readable&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The best choice depends on the clients, tooling, performance needs, and whether the API is public or internal.</p>
+<h3 id="compression-and-caching">Compression and Caching<a class="hd-anchor" href="#compression-and-caching" aria-label="Link to this section">#</a></h3>
+<p>Compression reduces payload size by encoding responses more efficiently. Common options include gzip and Brotli. Caching reduces repeated network calls by storing responses temporarily at the client, proxy, CDN, or server layer.</p>
+<p>Example compressed request header:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Accept-Encoding</span><span class="hljs-punctuation">: </span>gzip, br</code></pre></div>
+<p>Example cacheable response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=300
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;post-123-v1&quot;
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">123</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cached Response Example&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example cached output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">304</span> Not Modified
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;post-123-v1&quot;</code></pre></div>
+<p>In this example, the client can avoid downloading the full response again if the resource has not changed. Compression saves bandwidth, while caching can reduce latency and server load.</p>
+<h2 id="reliability-patterns-for-networked-backends">Reliability Patterns for Networked Backends<a class="hd-anchor" href="#reliability-patterns-for-networked-backends" aria-label="Link to this section">#</a></h2>
+<p>Real networks are imperfect. Requests may time out, packets may be dropped, services may become overloaded, and dependencies may fail. Production backends add defensive patterns on top of transport protocols to handle these conditions.</p>
+<ul>
+<li><strong>Timeouts</strong> prevent requests from waiting forever.</li>
+<li><strong>Retries with backoff and jitter</strong> recover from short-lived failures without overwhelming the target.</li>
+<li><strong>Circuit breakers</strong> stop sending traffic to unhealthy dependencies.</li>
+<li><strong>Idempotency keys</strong> make retries safer for write operations.</li>
+</ul>
+<p>These patterns matter because TCP alone does not solve application-level reliability. TCP can retransmit dropped packets, but it cannot decide whether a payment request should be retried, cancelled, or blocked to avoid duplicate charges.</p>
+<p>Example request with idempotency key:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">POST</span> <span class="hljs-string">/orders</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Idempotency-Key</span><span class="hljs-punctuation">: </span>order-request-abc123
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;itemId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example first output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;created&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example retry output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;already_created_from_same_idempotency_key&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The idempotency key allows the server to recognize that a retried request is the same operation, not a new order. This is especially important for payments, order creation, and other write operations.</p>
+<p>Example circuit breaker output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;dependency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;payment-service&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;circuitState&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;open&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Requests temporarily blocked because the dependency is unhealthy.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This protects the system from repeatedly calling a failing dependency and making the failure worse.</p>
+<h2 id="common-network-communication-patterns-in-backends">Common Network Communication Patterns in Backends<a class="hd-anchor" href="#common-network-communication-patterns-in-backends" aria-label="Link to this section">#</a></h2>
+<p>Backend systems use several common communication patterns. The right pattern depends on whether the system needs a direct response, real-time updates, background processing, or continuous streams.</p>
+<ul>
+<li><strong>Request-Response</strong>: The client sends a request and waits for a response.</li>
+<li><strong>Pub/Sub</strong>: Publishers send messages to topics, and subscribers receive them.</li>
+<li><strong>Streaming</strong>: Long-lived connections send continuous data.</li>
+<li><strong>Fail-Fast Dependency Calls</strong>: Timeouts, retries, and circuit breakers prevent cascading failures.</li>
+</ul>
+<p>Example request-response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/users/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example pub/sub event:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;UserCreated&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;userId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-04-25T12:00:00Z&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example streaming output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>event: order.updated
+data: {&quot;orderId&quot;:&quot;order-1&quot;,&quot;status&quot;:&quot;processing&quot;}
+
+event: order.updated
+data: {&quot;orderId&quot;:&quot;order-1&quot;,&quot;status&quot;:&quot;shipped&quot;}</pre></div>
+<p>Request-response is simple and common for APIs. Pub/sub is useful for decoupling services. Streaming is useful for live data. Fail-fast patterns protect systems when dependencies are slow or unavailable.</p>
+<p>Together, these communication patterns give backend systems the flexibility to support normal API calls, real-time updates, asynchronous workflows, and resilient service-to-service communication.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Cloudflare</div><h3>Anycast puts every server behind one IP</h3><p>Cloudflare announces the same IP addresses from data centres all over the world using <b>anycast</b>. Internet routing (BGP) delivers each user's packets to the topologically nearest location, so a visitor in Kochi and one in Chicago hit different machines behind the same IP. It also spreads DDoS traffic across the whole network instead of one site.</p><p class="takeaway"><b>Takeaway:</b> Routing decisions below HTTP can do load distribution and failover before your application sees a single packet.</p></div><div class="case"><div class="lab">Kubernetes</div><h3>DNS-based service discovery</h3><p>Inside a Kubernetes cluster, every Service gets a DNS name such as <code>orders.shop.svc.cluster.local</code>. Pods call <code>http://orders</code> and the cluster DNS resolves it to a stable virtual IP that load-balances across healthy pods, even as pods come and go with new IPs.</p><p class="takeaway"><b>Takeaway:</b> Address services by name, not IP: names stay stable while instances churn.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-network-communications">All interview questions →</a></p><div class="iq" data-iq="network-communications:i0" data-topic="network-communications" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Network Communications</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What happens, at the network level, when you type a URL and press Enter?</p>
+<textarea id="ans-network-communications-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>The browser parses the URL, resolves the hostname through <b>DNS</b> (cache, OS resolver, recursive resolver, authoritative server), opens a <b>TCP</b> connection (three-way handshake) or QUIC for HTTP/3, performs the <b>TLS</b> handshake, sends the <b>HTTP</b> request, and the server (often via a load balancer or reverse proxy) returns a response. The browser then parses HTML and fetches more resources, reusing connections where it can.</div><div class="fb" hidden></div></div><div class="iq" data-iq="network-communications:i1" data-topic="network-communications" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">Network Communications</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Explain the layers of the network model in your own words.</p>
+<textarea id="ans-network-communications-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Physical/link layers move bits and frames on a local network (Ethernet, Wi-Fi). The <b>network layer</b> (IP) routes packets between networks by address. The <b>transport layer</b> (TCP, UDP) gets data between processes via ports, with or without reliability. The <b>application layer</b> (HTTP, DNS, SMTP) defines what the bytes mean. Each layer only relies on the one below, which is why HTTP works unchanged over Wi-Fi or fibre.</div><div class="fb" hidden></div></div><div class="iq" data-iq="network-communications:i2" data-topic="network-communications" data-sec="02" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">Network Communications</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Users in one region report slow API responses while others are fine. How do you investigate?</p>
+<textarea id="ans-network-communications-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Narrow it down by layer. Check <b>DNS</b> (are they resolved to a far region?), <b>latency</b> (traceroute/mtr from that region, synthetic probes), <b>TLS</b> handshake time, and <b>server time</b> from traces (is the backend slow or the network?). Compare CDN/edge logs by region, look for packet loss or a bad ISP route, and confirm whether a regional deployment or dependency is degraded.</div><div class="fb" hidden></div></div><div class="iq" data-iq="network-communications:i3" data-topic="network-communications" data-sec="02" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">Network Communications</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">How does service discovery work in a microservices system, and what are the trade-offs between DNS-based and registry-based approaches?</p>
+<textarea id="ans-network-communications-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>DNS-based</b> (Kubernetes Services, Consul DNS): clients resolve a name to healthy addresses. Simple and language-agnostic, but DNS caching and TTLs delay updates. <b>Registry-based</b> (Consul, Eureka, etcd): services register with heartbeats and clients or sidecars query the registry for live instances, enabling client-side load balancing and faster updates, at the cost of a critical dependency and client libraries. Service meshes push this into sidecar proxies so apps just call localhost.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-02" data-proj="sec-02" data-steps="10" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><div class="proj-h"><div><div class="lab">Network Communications · practice project</div><h3>Observe a real-time API: WebSockets, health checks and Prometheus metrics</h3><p class="stack">Node.js · Express · ws · prom-client · Prometheus · Grafana (Docker Compose)</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A small live-chat service you instrument properly: request metrics, connection gauges, latency histograms, a dashboard and one useful alert.</p><a class="btn-s solid" href="projects.html#proj-sec-02">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="network-communications"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="0"><p class="qt">1. Which layer decides which program on a machine gets the data?</p><div class="opts"><button type="button">Transport (ports in TCP/UDP)</button><button type="button">Physical</button><button type="button">Network (IP)</button><button type="button">Presentation</button></div><div class="why" hidden>IP gets the packet to the machine; the port number at the transport layer picks the process.</div></div><div class="qq" data-a="0"><p class="qt">2. What does DNS do?</p><div class="opts"><button type="button">Maps names like api.example.com to IP addresses</button><button type="button">Compresses packets</button><button type="button">Balances load</button><button type="button">Encrypts traffic</button></div><div class="why" hidden>It's the internet's phone book.</div></div><div class="qq" data-a="3"><p class="qt">3. What is a circuit breaker for?</p><div class="opts"><button type="button">Speeding up DNS</button><button type="button">Splitting packets</button><button type="button">Generating TLS certificates</button><button type="button">Stopping calls to a failing service for a while so it can recover</button></div><div class="why" hidden>After repeated failures it 'opens' and fails fast instead of piling on more requests.</div></div></section><section class="mynotes" id="my-notes" data-notes="network-communications">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="network-communications">Add to my review deck</button><a class="btn-s" href="review.html#practice-network-communications">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-network-communications" class="visually-hidden">My notes for Network Communications</label><textarea id="note-network-communications" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="data-transmission.html"><div class="dir">← Previous</div><div class="nm">Data Transmission</div></a><a class="next" href="tcp-and-udp.html"><div class="dir">Next →</div><div class="nm">TCP vs UDP</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="http-protocol.html" data-slug-link="http-protocol"><span class="tick"></span>HTTP Protocol<span class="lsn" title="Interactive lesson">★</span></a><a class="chip" href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-02">5 Network Communications examples</a>. Ready to test yourself? <a href="test-02.html">Take the Network Communications section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#the-layered-perspective">The Layered Perspective</a></li><li><a href="#transport-layer-choices">Transport Layer Choices</a></li><li><a href="#tcp-vs-udp">TCP vs UDP</a></li><li><a href="#application-layer-protocols">Application Layer Protocols</a></li><li><a href="#name-resolution-and-service-discovery">Name Resolution and Service Discovery</a></li><li><a href="#middleware-load-balancing-and-reverse-proxies">Middleware, Load Balancing, and Reverse Proxies</a></li><li><a href="#concurrency-and-scaling">Concurrency and Scaling</a></li><li><a href="#security-layers">Security Layers</a></li><li><a href="#data-formats-and-transmission-efficiency">Data Formats and Transmission Efficiency</a></li><li><a href="#reliability-patterns-for-networked-backends">Reliability Patterns for Networked Backends</a></li><li><a href="#common-network-communication-patterns-in-backends">Common Network Communication Patterns in Backends</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

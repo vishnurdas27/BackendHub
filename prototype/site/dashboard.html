@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="" data-page="dashboard">
+<header class="topbar"><div class="topbar-in wrap">
+
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" aria-current="page" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="page wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Dashboard</span></nav><h1>Your dashboard</h1><p class="desc">Where you are, what's due, and what deserves another look.</p>
+<div class="tiles" data-tiles></div>
+<h2 class="grp-h">Activity · last 16 weeks</h2><div class="heat-wrap"><div class="heat" data-heat role="img" aria-label="Daily study activity"></div><div class="heat-legend"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div></div>
+<div class="dash-grid">
+<section><h2 class="grp-h">Progress by section</h2><div class="sec-table" data-sec-table></div></section>
+<section><h2 class="grp-h">Needs another look</h2><div data-weak></div><h2 class="grp-h">Interview readiness</h2><div data-ivr></div><h2 class="grp-h">Projects</h2><div data-projs></div><h2 class="grp-h">API Lab</h2><div data-labdash></div><p class="muted-p" style="margin-top:6px"><a href="lab.html">Open the API Lab →</a></p></section>
+</div></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

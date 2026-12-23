@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTTP Protocol · Backend Hub</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="hub.css"></head>
+<body data-slug="http-protocol" data-page="topic">
+<header class="topbar"><div class="topbar-in wrap">
+<button class="menu-btn" type="button" aria-label="Show all topics">Topics</button>
+<a class="brand" href="index.html"><span class="mark">BE</span><span class="txt">Backend Hub</span></a>
+<nav class="tnav" aria-label="Study tools"><a href="dashboard.html" class="">Dashboard</a><a href="review.html" class="keep">Review <span class="due" data-due hidden></span></a><a href="lab.html" class="keep lab-nav">API Lab</a><a href="interview.html" class="">Interview</a><a href="glossary.html" class="">Glossary</a></nav>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hub-search" type="search" placeholder="Search 67 topics…  ( / )" aria-label="Search topics" autocomplete="off"><div class="results" hidden></div></div>
+<span class="prog-chip" title="Your progress"><span class="mini"><i data-pct-bar></i></span><span><b data-pct>0</b>%</span><span class="sync" data-sync title="Progress is saved on this device">●</span></span>
+</div></header><div class="layout wrap" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><aside class="side" aria-label="All topics"><div class="quick"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="review.html">Flashcard review</a><a href="interview.html">Interview prep</a><a href="test-01.html">Section test · API Design</a><a href="projects.html">Practice projects</a><a href="lab.html">API Lab: write APIs</a><a href="glossary.html">Glossary</a><a href="labs.html">Hands-on labs</a><a href="code.html">Code examples</a></div><details style="--sc:#2347C9;--sc-bg:#E6ECFC"><summary><span class="num">01</span>API Design<span class="cnt" data-sec-count="01">0/6</span></summary><ol><li><a href="api-communication-protocols.html" data-slug-link="api-communication-protocols"><span class="tick"></span>API Communication Protocols</a></li><li><a href="rest.html" data-slug-link="rest"><span class="tick"></span>REST<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="graphql.html" data-slug-link="graphql"><span class="tick"></span>GraphQL<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="grpc.html" data-slug-link="grpc"><span class="tick"></span>gRPC<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="state-management.html" data-slug-link="state-management"><span class="tick"></span>Stateful vs Stateless</a></li><li><a href="data-transmission.html" data-slug-link="data-transmission"><span class="tick"></span>Data Transmission</a></li></ol></details><details open style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><summary><span class="num">02</span>Network Communications<span class="cnt" data-sec-count="02">0/5</span></summary><ol><li><a href="network-communications.html" data-slug-link="network-communications"><span class="tick"></span>Network Communications</a></li><li><a href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="http-protocol.html" data-slug-link="http-protocol" class="cur" aria-current="page"><span class="tick"></span>HTTP Protocol</a></li><li><a href="web-sockets.html" data-slug-link="web-sockets"><span class="tick"></span>WebSockets</a></li><li><a href="metrics-and-analysis.html" data-slug-link="metrics-and-analysis"><span class="tick"></span>Metrics and Analysis</a></li></ol></details><details style="--sc:#6B4FD8;--sc-bg:#EEEAFC"><summary><span class="num">03</span>Web Servers<span class="cnt" data-sec-count="03">0/8</span></summary><ol><li><a href="web-server-overview.html" data-slug-link="web-server-overview"><span class="tick"></span>Web Server Overview</a></li><li><a href="static-dynamic-content.html" data-slug-link="static-dynamic-content"><span class="tick"></span>Static &amp; Dynamic Content</a></li><li><a href="tomcat.html" data-slug-link="tomcat"><span class="tick"></span>Tomcat</a></li><li><a href="apache.html" data-slug-link="apache"><span class="tick"></span>Apache</a></li><li><a href="nginx.html" data-slug-link="nginx"><span class="tick"></span>Nginx</a></li><li><a href="forward-proxies.html" data-slug-link="forward-proxies"><span class="tick"></span>Forward Proxies</a></li><li><a href="reverse-proxies.html" data-slug-link="reverse-proxies"><span class="tick"></span>Reverse Proxies</a></li><li><a href="load-balancing.html" data-slug-link="load-balancing"><span class="tick"></span>Load Balancing<span class="lsn" title="Interactive lesson">★</span></a></li></ol></details><details style="--sc:#B46A00;--sc-bg:#FBF0DC"><summary><span class="num">04</span>Databases<span class="cnt" data-sec-count="04">0/7</span></summary><ol><li><a href="types-of-databases.html" data-slug-link="types-of-databases"><span class="tick"></span>Types of Databases</a></li><li><a href="transactions.html" data-slug-link="transactions"><span class="tick"></span>Transactions</a></li><li><a href="indexes.html" data-slug-link="indexes"><span class="tick"></span>Indexes<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="isolation-levels.html" data-slug-link="isolation-levels"><span class="tick"></span>Isolation Levels<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="data-warehousing.html" data-slug-link="data-warehousing"><span class="tick"></span>Data Warehousing</a></li><li><a href="replication.html" data-slug-link="replication"><span class="tick"></span>Replication</a></li><li><a href="halloween-problem.html" data-slug-link="halloween-problem"><span class="tick"></span>Halloween Problem</a></li></ol></details><details style="--sc:#C2373B;--sc-bg:#FBE6E6"><summary><span class="num">05</span>Caching<span class="cnt" data-sec-count="05">0/8</span></summary><ol><li><a href="caching-strategies.html" data-slug-link="caching-strategies"><span class="tick"></span>Caching Strategies<span class="lsn" title="Interactive lesson">★</span></a></li><li><a href="redis.html" data-slug-link="redis"><span class="tick"></span>Redis</a></li><li><a href="content-delivery-networks.html" data-slug-link="content-delivery-networks"><span class="tick"></span>Content Delivery Networks</a></li><li><a href="database-caching.html" data-slug-link="database-caching"><span class="tick"></span>Database Caching</a></li><li><a href="memcached.html" data-slug-link="memcached"><span class="tick"></span>Memcached</a></li><li><a href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></li><li><a href="application-level-caching.html" data-slug-link="application-level-caching"><span class="tick"></span>Application-Level Caching</a></li><li><a href="memory-map.html" data-slug-link="memory-map"><span class="tick"></span>Memory Map</a></li></ol></details><details style="--sc:#16865A;--sc-bg:#E2F4EB"><summary><span class="num">06</span>Data Processing<span class="cnt" data-sec-count="06">0/7</span></summary><ol><li><a href="pub-sub-vs-queue.html" data-slug-link="pub-sub-vs-queue"><span class="tick"></span>Pub/Sub vs Queue</a></li><li><a href="messaging-system-integration.html" data-slug-link="messaging-system-integration"><span class="tick"></span>Messaging System Integration</a></li><li><a href="batch-processing.html" data-slug-link="batch-processing"><span class="tick"></span>Batch Processing</a></li><li><a href="stream-processing.html" data-slug-link="stream-processing"><span class="tick"></span>Stream Processing</a></li><li><a href="etl-and-pipelines.html" data-slug-link="etl-and-pipelines"><span class="tick"></span>ETL and ELT Pipelines</a></li><li><a href="lambda-and-kappa-architecture.html" data-slug-link="lambda-and-kappa-architecture"><span class="tick"></span>Lambda and Kappa Architecture</a></li><li><a href="workflow-orchestration.html" data-slug-link="workflow-orchestration"><span class="tick"></span>Workflow Orchestration</a></li></ol></details><details style="--sc:#8A5A2B;--sc-bg:#F5ECE2"><summary><span class="num">07</span>Data Formats<span class="cnt" data-sec-count="07">0/4</span></summary><ol><li><a href="protocol-buffers.html" data-slug-link="protocol-buffers"><span class="tick"></span>Protocol Buffers</a></li><li><a href="xml.html" data-slug-link="xml"><span class="tick"></span>XML</a></li><li><a href="json.html" data-slug-link="json"><span class="tick"></span>JSON</a></li><li><a href="yaml.html" data-slug-link="yaml"><span class="tick"></span>YAML</a></li></ol></details><details style="--sc:#B0127A;--sc-bg:#FBE4F2"><summary><span class="num">08</span>Security<span class="cnt" data-sec-count="08">0/8</span></summary><ol><li><a href="auth.html" data-slug-link="auth"><span class="tick"></span>Authentication</a></li><li><a href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a></li><li><a href="security-vulnerabilities.html" data-slug-link="security-vulnerabilities"><span class="tick"></span>Security Vulnerabilities</a></li><li><a href="security-best-practices-and-measures.html" data-slug-link="security-best-practices-and-measures"><span class="tick"></span>Security Best Practices</a></li><li><a href="third-party-cookies-vulnerabilities.html" data-slug-link="third-party-cookies-vulnerabilities"><span class="tick"></span>Third-Party Cookies</a></li><li><a href="secure-containers.html" data-slug-link="secure-containers"><span class="tick"></span>Secure Containers</a></li><li><a href="credentials-management.html" data-slug-link="credentials-management"><span class="tick"></span>Credentials Management</a></li><li><a href="supply-chain-attacks.html" data-slug-link="supply-chain-attacks"><span class="tick"></span>Supply Chain Attacks</a></li></ol></details><details style="--sc:#3D6B1F;--sc-bg:#EAF2E1"><summary><span class="num">09</span>Deployment<span class="cnt" data-sec-count="09">0/7</span></summary><ol><li><a href="centos-digital-ocean.html" data-slug-link="centos-digital-ocean"><span class="tick"></span>CentOS on DigitalOcean</a></li><li><a href="static-python-website-netlify.html" data-slug-link="static-python-website-netlify"><span class="tick"></span>Static Python Website</a></li><li><a href="docker.html" data-slug-link="docker"><span class="tick"></span>Docker</a></li><li><a href="kubernetes.html" data-slug-link="kubernetes"><span class="tick"></span>Kubernetes</a></li><li><a href="ci-cd.html" data-slug-link="ci-cd"><span class="tick"></span>CI/CD Pipelines</a></li><li><a href="deployment-strategies.html" data-slug-link="deployment-strategies"><span class="tick"></span>Deployment Strategies</a></li><li><a href="infrastructure-as-code.html" data-slug-link="infrastructure-as-code"><span class="tick"></span>Infrastructure as Code</a></li></ol></details><details style="--sc:#1F4E79;--sc-bg:#E3ECF5"><summary><span class="num">10</span>Distributed Systems<span class="cnt" data-sec-count="10">0/7</span></summary><ol><li><a href="coordination-services.html" data-slug-link="coordination-services"><span class="tick"></span>Coordination Services</a></li><li><a href="gossip-protocol.html" data-slug-link="gossip-protocol"><span class="tick"></span>Gossip Protocol</a></li><li><a href="linearizability.html" data-slug-link="linearizability"><span class="tick"></span>Linearizability</a></li><li><a href="concurrent-writes.html" data-slug-link="concurrent-writes"><span class="tick"></span>Concurrent Writes</a></li><li><a href="operational-transform.html" data-slug-link="operational-transform"><span class="tick"></span>Operational Transform</a></li><li><a href="algorithms-summary.html" data-slug-link="algorithms-summary"><span class="tick"></span>Algorithms Summary</a></li><li><a href="optimistic-vs-pessimistic-locking.html" data-slug-link="optimistic-vs-pessimistic-locking"><span class="tick"></span>Optimistic vs Pessimistic Locking</a></li></ol></details></aside><main class="main" id="top"><nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#sec-02" class="sec-pill">02 · Network Communications</a><span>/</span><span>Topic 3 of 5</span></nav><h1 class="title">HTTP Protocol</h1><p class="desc">Hypertext Transfer Protocol deep dive</p><div class="meta"><span><b>17</b> min read</span><span><b>17</b> sections</span><span><b>10</b> flashcards</span></div><div class="prereq"><span class="lab">Builds on</span><div class="chips"><a class="chip" href="tcp-and-udp.html" data-slug-link="tcp-and-udp"><span class="tick"></span>TCP vs UDP<span class="lsn" title="Interactive lesson">★</span></a></div></div><div class="lesson-banner"><p><b>Interactive lesson: TCP & HTTP Lab</b>Simulations you can click, then a short quiz.</p><a href="tcp-http-lesson.html">Open the lesson</a></div><section class="primer" aria-label="Beginner primer"><div class="primer-h"><span>Start here · the 2-minute version</span></div><div class="primer-b"><div><p class="sum">HTTP is the request/response protocol of the web. A client sends a method, path, headers and optional body; the server replies with a status code, headers and body. HTTP/1.1 added keep-alive connections, HTTP/2 multiplexes many requests over one connection, and HTTP/3 moves to QUIC over UDP.</p><p class="ana"><b>Think of it like</b>A conversation at a counter: you hand over a form (request line and headers), the clerk stamps it with a result code and hands back what you asked for.</p></div><div><div class="lab">Key takeaways</div><ul><li><span>Methods: GET reads, POST creates, PUT replaces, PATCH edits, DELETE removes.</span></li><li><span>Headers carry metadata: content type, caching rules, auth, cookies.</span></li><li><span>HTTP/2 multiplexes streams and compresses headers; HTTP/3 avoids TCP head-of-line blocking.</span></li><li><span>HTTPS = HTTP over TLS. Only retry idempotent requests automatically.</span></li></ul></div></div></section><section class="viz-wrap" id="viz" aria-label="Animated walkthrough"><figure class="viz" data-viz tabindex="0"><div class="viz-h"><span class="lab">See it in motion</span><b>HTTP/1.1 vs HTTP/2</b><span class="viz-n"></span></div><div class="viz-stage"></div><figcaption class="viz-cap" aria-live="polite"></figcaption><div class="viz-ctl"><button type="button" class="vbtn" data-v="restart" aria-label="Restart">↺</button><button type="button" class="vbtn" data-v="prev" aria-label="Previous step">←</button><button type="button" class="btn-s solid vplay" data-v="play" aria-pressed="false">Play</button><button type="button" class="vbtn" data-v="next" aria-label="Next step">→</button><div class="viz-dots"></div></div><script type="application/json">{"t": "HTTP/1.1 vs HTTP/2", "n": [["b", "Browser", 90, 125, "client"], ["s", "Server", 460, 125, "server"]], "s": [{"c": "A request is a method, a path and headers (and maybe a body).", "m": [["b", "s", "GET /cart HTTP/1.1"]]}, {"c": "A response is a status code, headers and a body.", "m": [["s", "b", "200 OK", "g"]]}, {"c": "HTTP/1.1: one response at a time per connection, so a slow one holds up the next.", "m": [["b", "s", "GET /a.css"], ["s", "b", "…slow", "w"], ["b", "s", "GET /b.js"]]}, {"c": "HTTP/2: many streams multiplexed on one connection, answered in any order.", "m": [["b", "s", "stream 1"], ["b", "s", "stream 3", "a", "p"], ["b", "s", "stream 5", "a", "p"], ["s", "b", "resp 3", "g"], ["s", "b", "resp 1", "g", "p"], ["s", "b", "resp 5", "g", "p"]]}, {"c": "Redirects: <b>301/308<\/b> permanent, <b>302/307<\/b> temporary.", "m": [["b", "s", "GET /old"], ["s", "b", "308 → /new", "w"]]}, {"c": "A conditional GET returns <b>304<\/b> when nothing changed.", "m": [["b", "s", "If-None-Match"], ["s", "b", "304", "g"]]}], "id": "httpprotocol"}</script></figure></section><details class="toc-inline"><summary>On this page (23)</summary><ol><li><a href="#viz">See it in motion</a></li><li><a href="#historical-context-and-versions">Historical Context and Versions</a></li><li><a href="#core-http-concepts">Core HTTP Concepts</a></li><li><a href="#http-request-structure">HTTP Request Structure</a></li><li><a href="#http-response-structure">HTTP Response Structure</a></li><li><a href="#common-http-methods">Common HTTP Methods</a></li><li><a href="#http-status-codes">HTTP Status Codes</a></li><li><a href="#headers-and-caching">Headers and Caching</a></li><li><a href="#keep-alive-and-persistent-connections">Keep-Alive and Persistent Connections</a></li><li><a href="#chunked-transfer-encoding">Chunked Transfer Encoding</a></li><li><a href="#http-2-multiplexing-and-performance">HTTP/2: Multiplexing and Performance</a></li><li><a href="#http-3-quic-protocol">HTTP/3: QUIC Protocol</a></li><li><a href="#security-with-https-and-tls">Security with HTTPS and TLS</a></li><li><a href="#http-performance-and-capacity">HTTP Performance and Capacity</a></li><li><a href="#timeouts-retries-and-idempotency">Timeouts, Retries, and Idempotency</a></li><li><a href="#example-usage-with-curl">Example Usage with curl</a></li><li><a href="#get-request">GET Request</a></li><li><a href="#best-practices-and-modern-patterns">Best Practices and Modern Patterns</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></details><p class="hl-tip">Tip: select any text in the notes to highlight it. Dotted words open a glossary definition.</p><article class="notes"><p>Hypertext Transfer Protocol, or <strong>HTTP</strong>, is the foundational communication protocol of the World Wide Web. It defines how clients and servers exchange messages, how requests are structured, and how responses are returned. A client might be a browser, mobile app, command-line tool, or backend service. A server might be a website, REST API, GraphQL API, file server, or reverse proxy.</p>
+<p>HTTP was originally designed for fetching hypertext documents such as HTML pages, but it now transports many kinds of data, including JSON, XML, images, videos, files, and API responses. Modern backend systems rely heavily on HTTP because it is simple, widely supported, and flexible enough for many communication patterns.</p>
+<p>HTTP usually follows a <strong>client-server request-response model</strong>. The client sends a request, the server processes it, and the server returns a response. HTTP itself is stateless, meaning each request is independent unless the application adds state through cookies, sessions, tokens, or other mechanisms.</p>
+<h2 id="historical-context-and-versions">Historical Context and Versions<a class="hd-anchor" href="#historical-context-and-versions" aria-label="Link to this section">#</a></h2>
+<p>HTTP began as a simple protocol for retrieving documents from web servers. Early versions were minimal and focused mainly on transferring basic HTML pages. Over time, HTTP evolved to support persistent connections, better caching, compression, multiplexing, security, and improved performance.</p>
+<p>Each major HTTP version was created to solve limitations in earlier versions. HTTP/1.1 improved connection reuse and caching. HTTP/2 improved performance by allowing multiple streams over a single connection. HTTP/3 changed the transport layer by using QUIC over UDP instead of TCP.</p>
+<ul>
+<li><strong>HTTP/0.9 and HTTP/1.0</strong>: Early forms of HTTP. They generally used one request per TCP connection and had limited support for persistent connections.</li>
+<li><strong>HTTP/1.1</strong>: Introduced persistent connections by default, chunked transfer encoding, caching directives, and improved header handling.</li>
+<li><strong>HTTP/2</strong>: Added multiplexing, header compression, and binary framing to improve performance.</li>
+<li><strong>HTTP/3</strong>: Uses QUIC over UDP to reduce latency and improve behavior when packet loss occurs.</li>
+</ul>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>          Timeline
+     HTTP/0.9  ----&gt; HTTP/1.0  ----&gt; HTTP/1.1  ----&gt; HTTP/2  ----&gt; HTTP/3
+        ^               ^            (Chunking,        ^         (QUIC)
+        |               |            persistent         |
+        |               |            connections)       |
+        |               |                              (Multiplexing,
+        |               |                              header compression)
+        |               |
+      Early Web    Basic request/response model</pre></div>
+<p>Example version comparison output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;HTTP/1.1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;connectionReuse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;multiplexing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;HTTP/2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;connectionReuse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;multiplexing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TCP&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;HTTP/3&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;connectionReuse&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;multiplexing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUIC over UDP&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This comparison shows how HTTP has evolved from simple request-response behavior into a more efficient protocol family that supports modern web and API workloads.</p>
+<h2 id="core-http-concepts">Core HTTP Concepts<a class="hd-anchor" href="#core-http-concepts" aria-label="Link to this section">#</a></h2>
+<p>HTTP is based on a simple request-response cycle. A client sends a request message to a server. The server reads the request, determines what resource or action is being requested, runs the necessary application logic, and returns a response message.</p>
+<p>A request usually includes a method, path, headers, and sometimes a body. A response usually includes a status code, headers, and sometimes a body. The response body might contain HTML, JSON, XML, binary data, or another content type.</p>
+<p>HTTP is stateless by design. This means the protocol does not automatically remember earlier requests. However, applications can build stateful behavior using cookies, sessions, JWTs, or database-backed user records.</p>
+<h3 id="request-response-lifecycle">Request-Response Lifecycle<a class="hd-anchor" href="#request-response-lifecycle" aria-label="Link to this section">#</a></h3>
+<p>The request-response lifecycle shows the typical path of an HTTP exchange. Before the HTTP request is sent, the client may need to establish a TCP connection and negotiate TLS if HTTPS is being used.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre> Client (Browser/App)                      Server (HTTP Listener)
+          |                                             |
+   1. TCP handshake if needed (and TLS if HTTPS)        |
+          |                                             |
+          | 2. HTTP Request (Method, Path, Headers, Body)
+          |---------------------------------------------&gt;|
+          |                                             |
+          |                  3. Process Request          |
+          |                    Locate Resource           |
+          |                    Possibly query DB         |
+          |                                             |
+          | 4. HTTP Response (Status Code, Headers, Body)
+          |&lt;---------------------------------------------|
+          |                                             |
+          |                5. Client reads response      |</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/api/posts/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Understanding HTTP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;published&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>In this example, the client requests one post from the server. The server returns a <code>200 OK</code> status and a JSON response body. The client can then parse the JSON and display the post.</p>
+<p>When HTTPS is used, the HTTP data is encrypted inside a TLS-protected connection. This prevents attackers from easily reading or modifying the request and response while they travel across the network.</p>
+<h2 id="http-request-structure">HTTP Request Structure<a class="hd-anchor" href="#http-request-structure" aria-label="Link to this section">#</a></h2>
+<p>An HTTP request includes a <strong>start-line</strong>, zero or more headers, and an optional message body. The start-line tells the server what action the client wants to perform and which resource is being targeted.</p>
+<p>The general HTTP/1.1 request layout looks like this:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Method SP Request-URI SP HTTP-Version CRLF
+Header1: Value1 CRLF
+Header2: Value2 CRLF
+...
+HeaderN: ValueN CRLF
+CRLF
+[Optional Message Body]</pre></div>
+<ul>
+<li><strong>Method</strong>: Indicates the action, such as <code>GET</code>, <code>POST</code>, <code>PUT</code>, or <code>DELETE</code>.</li>
+<li><strong>Request-URI</strong>: Identifies the target resource, such as <code>/index.html</code> or <code>/api/users/1</code>.</li>
+<li><strong>HTTP-Version</strong>: Indicates the protocol version, such as <code>HTTP/1.1</code>.</li>
+<li><strong>Headers</strong>: Provide metadata such as host, content type, accepted formats, authentication, and caching preferences.</li>
+<li><strong>Body</strong>: Optional data sent with the request, often used with methods like <code>POST</code>, <code>PUT</code>, and <code>PATCH</code>.</li>
+</ul>
+<h3 id="example-http-1-1-get-request">Example HTTP/1.1 GET Request<a class="hd-anchor" href="#example-http-1-1-get-request" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/index.html</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>www.example.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0
+<span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>84
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive
+
+<span class="language-css">&lt;<span class="hljs-selector-tag">html</span>&gt;
+  &lt;<span class="hljs-selector-tag">body</span>&gt;
+    &lt;<span class="hljs-selector-tag">h1</span>&gt;Welcome <span class="hljs-selector-tag">to</span> example<span class="hljs-selector-class">.com</span>&lt;/<span class="hljs-selector-tag">h1</span>&gt;
+  &lt;/<span class="hljs-selector-tag">body</span>&gt;
+&lt;/<span class="hljs-selector-tag">html</span>&gt;</span></code></pre></div>
+<p>In this request, the client asks for <code>/index.html</code> from <code>www.example.com</code>. The <code>Accept: text/html</code> header tells the server that the client prefers an HTML response. The <code>Connection: keep-alive</code> header indicates that the client would like to reuse the connection for future requests.</p>
+<p>A <code>GET</code> request usually does not include a body. It is mainly used to retrieve information from the server.</p>
+<h2 id="http-response-structure">HTTP Response Structure<a class="hd-anchor" href="#http-response-structure" aria-label="Link to this section">#</a></h2>
+<p>An HTTP response includes a <strong>status line</strong>, headers, and an optional body. The status line tells the client whether the request succeeded, failed, redirected, or requires some other action.</p>
+<p>The general HTTP/1.1 response layout looks like this:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>HTTP-Version SP Status-Code SP Reason-Phrase CRLF
+Header1: Value1 CRLF
+Header2: Value2 CRLF
+...
+HeaderN: ValueN CRLF
+CRLF
+[Optional Message Body]</pre></div>
+<p>The status code is especially important because it gives the client a quick summary of the outcome. For example, <code>200</code> means success, <code>404</code> means the resource was not found, and <code>500</code> means the server encountered an internal error.</p>
+<h3 id="example-http-1-1-response">Example HTTP/1.1 Response<a class="hd-anchor" href="#example-http-1-1-response" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>129
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Hello World<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    This is a minimal HTML response.
+  <span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></span></code></pre></div>
+<p>Example output interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;statusCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;meaning&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The request succeeded.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contentType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text/html&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;connection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;keep-alive&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server indicates that the request succeeded with <code>200 OK</code>. The <code>Content-Type</code> header tells the client that the body contains HTML. The <code>Content-Length</code> header tells the client how many bytes are in the response body.</p>
+<p>If the resource does not exist, the server might return a different response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">404</span> Not Found
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Resource not found&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>This tells the client that the server understood the request, but no matching resource was found.</p>
+<h2 id="common-http-methods">Common HTTP Methods<a class="hd-anchor" href="#common-http-methods" aria-label="Link to this section">#</a></h2>
+<p>HTTP methods describe the intended action for the target resource. APIs use methods to make interactions more predictable. For example, <code>GET</code> usually retrieves data, while <code>POST</code> usually submits data or creates something new.</p>
+<ol>
+<li><strong>GET</strong>: Retrieves a resource. Usually does not include a request body.</li>
+<li><strong>POST</strong>: Sends data to the server, often creating a new resource or triggering an action.</li>
+<li><strong>PUT</strong>: Replaces a resource entirely with the request payload.</li>
+<li><strong>DELETE</strong>: Removes the specified resource.</li>
+<li><strong>HEAD</strong>: Like <code>GET</code>, but returns only headers and no response body.</li>
+<li><strong>OPTIONS</strong>: Asks the server which methods or options are available.</li>
+<li><strong>PATCH</strong>: Partially modifies a resource.</li>
+</ol>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>GET /resource        -&gt; Requests resource
+POST /resource       -&gt; Sends data to create or modify resource
+PUT /resource        -&gt; Replaces resource
+PATCH /resource      -&gt; Modifies partially
+DELETE /resource     -&gt; Deletes resource</pre></div>
+<p>Example method outputs:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">GET /posts/1</code></pre></div>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Existing Post&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">POST /posts
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+{
+  &quot;title&quot;: &quot;New Post&quot;
+}</code></pre></div>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;New Post&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;created&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">DELETE /posts/2</code></pre></div>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">204</span> No Content</code></pre></div>
+<p>These examples show how the method communicates the client’s intent. The same resource path can behave differently depending on the HTTP method used.</p>
+<h2 id="http-status-codes">HTTP Status Codes<a class="hd-anchor" href="#http-status-codes" aria-label="Link to this section">#</a></h2>
+<p>HTTP status codes tell the client what happened to the request. The first digit indicates the general category of the response.</p>
+<ul>
+<li><strong>1xx Informational</strong>: The request was received and processing is continuing.</li>
+<li><strong>2xx Successful</strong>: The request succeeded.</li>
+<li><strong>3xx Redirection</strong>: The client needs to take further action, often by following another URL.</li>
+<li><strong>4xx Client Error</strong>: The request has a problem, such as invalid syntax or missing permissions.</li>
+<li><strong>5xx Server Error</strong>: The server failed while trying to process a valid request.</li>
+</ul>
+<div class="tbl"><table><thead><tr>
+<th align="right">Code</th>
+<th>Meaning</th>
+</tr>
+</thead><tbody><tr>
+<td align="right">200</td>
+<td>OK</td>
+</tr>
+<tr>
+<td align="right">201</td>
+<td>Created</td>
+</tr>
+<tr>
+<td align="right">301</td>
+<td>Moved Permanently</td>
+</tr>
+<tr>
+<td align="right">302</td>
+<td>Found</td>
+</tr>
+<tr>
+<td align="right">400</td>
+<td>Bad Request</td>
+</tr>
+<tr>
+<td align="right">401</td>
+<td>Unauthorized</td>
+</tr>
+<tr>
+<td align="right">403</td>
+<td>Forbidden</td>
+</tr>
+<tr>
+<td align="right">404</td>
+<td>Not Found</td>
+</tr>
+<tr>
+<td align="right">500</td>
+<td>Internal Server Error</td>
+</tr>
+<tr>
+<td align="right">503</td>
+<td>Service Unavailable</td>
+</tr>
+</tbody></table></div>
+<p>Example success response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example client error response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">400</span> Bad Request
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Missing required field: email&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example server error response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">500</span> Internal Server Error
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Unexpected server error&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Clients should use status codes to decide what to do next. A <code>400</code> response usually means the client should fix the request. A <code>500</code> response usually means something went wrong on the server side.</p>
+<h2 id="headers-and-caching">Headers and Caching<a class="hd-anchor" href="#headers-and-caching" aria-label="Link to this section">#</a></h2>
+<p>HTTP headers carry metadata about the request or response. Request headers can describe what the client accepts, who the client is, what credentials are being sent, or what cached version the client already has. Response headers can describe the returned content, caching rules, security policies, cookies, and server behavior.</p>
+<p>Examples of request headers include <code>Accept</code>, <code>Authorization</code>, <code>User-Agent</code>, and <code>If-None-Match</code>. Examples of response headers include <code>Content-Type</code>, <code>Cache-Control</code>, <code>ETag</code>, <code>Set-Cookie</code>, and <code>Content-Encoding</code>.</p>
+<p>Caching is one of the most important uses of HTTP headers. Proper caching can reduce latency, save bandwidth, and lower server load.</p>
+<h3 id="example-of-caching-control">Example of Caching Control<a class="hd-anchor" href="#example-of-caching-control" aria-label="Link to this section">#</a></h3>
+<p><code>Cache-Control</code> tells clients and proxies how long a response can be reused.</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=3600
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cacheable Post&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example output interpretation:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cacheable&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;maxAgeSeconds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3600</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;meaning&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;The response may be reused for up to one hour.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p><code>ETag</code> provides a version identifier for a resource. The client can later send <code>If-None-Match</code> to ask the server whether the resource has changed.</p>
+<p>Example first response:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;post-1-v1&quot;
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Hello&quot;</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example later request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/posts/1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">If-None-Match</span><span class="hljs-punctuation">: </span>&quot;post-1-v1&quot;</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">304</span> Not Modified
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;post-1-v1&quot;</code></pre></div>
+<p>The <code>304 Not Modified</code> response tells the client that its cached copy is still valid, so the server does not need to send the full response body again.</p>
+<p>A formula for effective load reduction might be:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Effective_Load = Original_Load * (1 - Cache_Hit_Rate)</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Original_Load = 10,000 requests
+Cache_Hit_Rate = 0.70
+
+Effective_Load = 10,000 * (1 - 0.70)
+Effective_Load = 3,000 requests</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Only 3,000 requests reach the origin server when the cache hit rate is 70%.</pre></div>
+<p>This shows why caching can be so valuable for high-traffic APIs and websites.</p>
+<h2 id="keep-alive-and-persistent-connections">Keep-Alive and Persistent Connections<a class="hd-anchor" href="#keep-alive-and-persistent-connections" aria-label="Link to this section">#</a></h2>
+<p>Before persistent connections became common, each HTTP request often required a new TCP connection. Opening a TCP connection takes time because it requires a handshake. If HTTPS is used, a TLS handshake may also be needed.</p>
+<p>HTTP/1.1 introduced persistent connections by default. This allows multiple requests and responses to reuse the same TCP connection. Reusing connections reduces latency and connection overhead.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client (HTTP/1.1)        Server
+     |    (Open TCP Connection)  
+     |---- GET /page1 ----------&gt;  
+     |&lt;--- 200 OK  --------------  
+     |---- GET /page2 ----------&gt;  
+     |&lt;--- 200 OK  --------------  
+     |    (Close TCP Connection)</pre></div>
+<p>Example request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/page1</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>example.com
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive
+
+<span class="language-apache"><span class="hljs-section">&lt;html&gt;</span><span class="hljs-attribute">Page</span> <span class="hljs-number">1</span>&lt;/html&gt;</span></code></pre></div>
+<p>Example second request over the same connection:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/page2</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>example.com
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>keep-alive
+
+<span class="language-apache"><span class="hljs-section">&lt;html&gt;</span><span class="hljs-attribute">Page</span> <span class="hljs-number">2</span>&lt;/html&gt;</span></code></pre></div>
+<p>If the client or server wants to close the connection after the current exchange, it can use:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-attribute">Connection</span><span class="hljs-punctuation">: </span>close</code></pre></div>
+<p>Persistent connections improve performance because the cost of connection setup is spread across multiple requests.</p>
+<h2 id="chunked-transfer-encoding">Chunked Transfer Encoding<a class="hd-anchor" href="#chunked-transfer-encoding" aria-label="Link to this section">#</a></h2>
+<p>Sometimes a server cannot know the final response size before it starts sending data. This can happen when the response is generated dynamically, streamed from another source, or produced gradually.</p>
+<p>Chunked transfer encoding allows the server to send the response in pieces. Each chunk begins with its size, followed by the chunk data. A final chunk of size <code>0</code> indicates the end of the response.</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Transfer-Encoding</span><span class="hljs-punctuation">: </span>chunked
+
+4
+Wiki
+5
+pedia
+0</code></pre></div>
+<p>Example reconstructed output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Wikipedia</pre></div>
+<p>In this example, the server sends two chunks: <code>&quot;Wiki&quot;</code> and <code>&quot;pedia&quot;</code>. The client combines them into the final response body, <code>&quot;Wikipedia&quot;</code>.</p>
+<p>Chunked transfer is useful for streaming data or dynamically generated responses. The client can begin receiving data before the server has finished generating the entire response.</p>
+<h2 id="http-2-multiplexing-and-performance">HTTP/2: Multiplexing and Performance<a class="hd-anchor" href="#http-2-multiplexing-and-performance" aria-label="Link to this section">#</a></h2>
+<p>HTTP/2 introduced a binary framing layer that allows multiple request-response streams to share one TCP connection. This is called <strong>multiplexing</strong>. It reduces the need to open many separate connections and helps make better use of a single connection.</p>
+<p>HTTP/2 also includes header compression, which reduces repeated header overhead. This is useful because HTTP headers can become large, especially when cookies, authorization headers, and custom metadata are included.</p>
+<p>Key HTTP/2 features include:</p>
+<ol>
+<li><strong>Multiplexing</strong>: Multiple streams can be active on one connection.</li>
+<li><strong>Header Compression</strong>: Repeated headers are compressed to reduce overhead.</li>
+<li><strong>Server Push</strong>: The server can proactively send resources it expects the client to need.</li>
+</ol>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>   HTTP/2 Connection (Single TCP)
+   +----------+----------+----------+
+   | Stream 1 | Stream 3 | Stream 5 |   -- streams can be interleaved
+   |          |          |          |
+   +----------+----------+----------+
+   | Stream 2 | Stream 4 | Stream 6 |   -- data frames arrive in any order
+   +----------+----------+----------+</pre></div>
+<p>Example conceptual output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;connection&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;single TCP connection&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;streams&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/index.html&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/styles.css&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;request&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/app.js&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>HTTP/2 reduces much of the application-layer blocking found in older HTTP/1.1 patterns. However, because HTTP/2 still runs over TCP, packet loss at the TCP layer can affect all streams sharing that connection.</p>
+<h2 id="http-3-quic-protocol">HTTP/3: QUIC Protocol<a class="hd-anchor" href="#http-3-quic-protocol" aria-label="Link to this section">#</a></h2>
+<p>HTTP/3 uses QUIC instead of TCP. QUIC runs over UDP and includes transport-level features such as encryption, congestion control, stream multiplexing, and improved recovery from packet loss.</p>
+<p>The main advantage of HTTP/3 is that independent streams can recover from packet loss without blocking all other streams in the same way TCP-based multiplexing can. This can improve performance on unreliable networks, such as mobile or high-latency connections.</p>
+<p>Example conceptual flow:</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>HTTP/3 over QUIC
+├── Stream 1: /index.html
+├── Stream 2: /style.css
+└── Stream 3: /app.js
+
+Packet loss on Stream 2 does not fully block Stream 1 and Stream 3.</pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;protocol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTTP/3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;transport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUIC over UDP&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;benefits&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;Lower connection setup latency&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;Improved packet loss recovery&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;Independent stream handling&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>HTTP/3 is designed to improve performance in modern network conditions. From an API design perspective, the request and response model remains familiar, but the underlying transport behaves differently.</p>
+<h2 id="security-with-https-and-tls">Security with HTTPS and TLS<a class="hd-anchor" href="#security-with-https-and-tls" aria-label="Link to this section">#</a></h2>
+<p>HTTPS is HTTP over TLS. TLS provides encryption, authentication, and integrity. Encryption helps prevent attackers from reading sensitive data. Authentication helps clients verify they are communicating with the correct server. Integrity helps detect tampering.</p>
+<p>Most production APIs and websites should use HTTPS. This is especially important for login forms, payment data, personal information, API tokens, cookies, and private user data.</p>
+<div class="blk diagram"><div class="blk-h"><span>Diagram</span><button class="copy" type="button">Copy</button></div><pre>Client                             Server
+   |-- TCP 3-Way Handshake ---------&gt;|
+   |&lt;-------------------------------|
+   |-- TLS Handshake (Key Exchange)-&gt;|
+   |&lt;-------------------------------|
+   |-- HTTP Request (Encrypted) ----&gt;|
+   |&lt;-- HTTP Response (Encrypted) --|</pre></div>
+<p>Example HTTPS request at the application level:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">GET</span> <span class="hljs-string">/account</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Authorization</span><span class="hljs-punctuation">: </span>Bearer eyJhbGciOiJIUzI1NiIs...</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;accountId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acct_123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;user&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Alice&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;active&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Although the request and response look readable in application code, they are encrypted while traveling across the network. This protects the user’s account data and authorization token from being exposed in transit.</p>
+<h2 id="http-performance-and-capacity">HTTP Performance and Capacity<a class="hd-anchor" href="#http-performance-and-capacity" aria-label="Link to this section">#</a></h2>
+<p>HTTP performance depends on many factors, including connection reuse, request size, response size, server processing time, database latency, caching, compression, concurrency, and network conditions.</p>
+<p>A useful mental model is to separate concurrency from throughput:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Max_In_Flight_Requests ≈ Available_Workers
+Throughput ≈ Max_In_Flight_Requests / Avg_Request_Processing_Time</pre></div>
+<p>Example calculation:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Available_Workers = 200
+Avg_Request_Processing_Time = 0.1 seconds
+
+Throughput ≈ 200 / 0.1
+Throughput ≈ 2,000 requests per second</pre></div>
+<p>Example output:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Estimated throughput: 2,000 requests per second</pre></div>
+<p>This formula is simplified, but it shows the basic relationship. If each request takes longer, throughput drops. If the system can handle more concurrent work efficiently, throughput can increase.</p>
+<p>Non-blocking I/O, connection pooling, caching, database optimization, and horizontal scaling can all improve performance. Administrators often monitor requests per second, error rates, p95 latency, p99 latency, CPU usage, memory usage, and connection counts.</p>
+<p>Example monitoring output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;requestsPerSecond&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1850</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;p95LatencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">120</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;p99LatencyMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">280</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;errorRate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.4%&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;activeConnections&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">430</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This kind of data helps teams detect slow endpoints, overloaded servers, or failing dependencies.</p>
+<h2 id="timeouts-retries-and-idempotency">Timeouts, Retries, and Idempotency<a class="hd-anchor" href="#timeouts-retries-and-idempotency" aria-label="Link to this section">#</a></h2>
+<p>Real HTTP systems need clear failure-handling policies. Networks fail, servers become overloaded, and downstream dependencies can become slow. Without timeouts and retry strategies, one slow service can cause a chain reaction of delays.</p>
+<ul>
+<li><strong>Timeouts</strong> prevent clients from waiting forever.</li>
+<li><strong>Retries with backoff</strong> help recover from temporary failures.</li>
+<li><strong>Idempotency</strong> helps make retries safer, especially for write operations.</li>
+</ul>
+<p>A <code>GET</code> request is usually safe to retry because it normally only retrieves data. A <code>POST</code> request may create something new, so retrying it without protection could create duplicates. Idempotency keys help the server recognize repeated attempts as the same operation.</p>
+<p>Example request with timeout concept:</p>
+<div class="blk plain"><div class="blk-h"><span>Text</span><button class="copy" type="button">Copy</button></div><pre>Client timeout: 2 seconds
+Request: GET /inventory/book-1
+Result: fail if no response arrives within 2 seconds</pre></div>
+<p>Example timeout output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Request timed out&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TIMEOUT&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example idempotent write request:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">POST</span> <span class="hljs-string">/orders</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>api.example.com
+<span class="hljs-attribute">Idempotency-Key</span><span class="hljs-punctuation">: </span>order-abc123
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+
+<span class="language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;productId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;book-1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;quantity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span>
+<span class="hljs-punctuation">}</span></span></code></pre></div>
+<p>Example first output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;created&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Example retry output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;orderId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;order-789&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;already_created_from_same_idempotency_key&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>This prevents duplicate orders when a client retries after a timeout or temporary network failure.</p>
+<h2 id="example-usage-with-curl">Example Usage with curl<a class="hd-anchor" href="#example-usage-with-curl" aria-label="Link to this section">#</a></h2>
+<p><code>curl</code> is a common command-line tool for testing HTTP requests. It can send different methods, headers, and request bodies, making it useful for debugging APIs.</p>
+<h2 id="get-request">GET Request<a class="hd-anchor" href="#get-request" aria-label="Link to this section">#</a></h2>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X GET http://example.com</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>html</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Example Domain<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>Example website content.<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>Explanation: The server returns an HTML page. The status code is typically <code>200 OK</code> if the request succeeds. A <code>GET</code> request is used to retrieve data without modifying server state.</p>
+<h3 id="post-with-json-data">POST with JSON Data<a class="hd-anchor" href="#post-with-json-data" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -X POST -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{&quot;username&quot;:&quot;alice&quot;,&quot;password&quot;:&quot;secret&quot;}&#x27;</span> \
+http://example.com/login</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;logged_in&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;session&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;abc123&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Explanation: The client sends JSON data to the server. The <code>Content-Type: application/json</code> header tells the server how to interpret the request body. If the login succeeds, the response may include session information, a token, or a cookie.</p>
+<h3 id="head-request">HEAD Request<a class="hd-anchor" href="#head-request" aria-label="Link to this section">#</a></h3>
+<div class="blk code"><div class="blk-h"><span>bash</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs">curl -I http://example.com/index.html</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>128
+<span class="hljs-attribute">Last-Modified</span><span class="hljs-punctuation">: </span>Sat, 25 Apr 2026 10:00:00 GMT</code></pre></div>
+<p>Explanation: A <code>HEAD</code> request returns headers without the response body. This is useful for checking whether a resource exists, how large it is, what type it is, or when it was last modified.</p>
+<h2 id="best-practices-and-modern-patterns">Best Practices and Modern Patterns<a class="hd-anchor" href="#best-practices-and-modern-patterns" aria-label="Link to this section">#</a></h2>
+<p>Good HTTP API design focuses on security, performance, reliability, and clarity. Even though HTTP is simple at its core, production systems need careful handling of headers, caching, retries, compression, and observability.</p>
+<ol>
+<li>Use <strong>HTTPS</strong> to secure data in transit.</li>
+<li>Employ <strong>caching headers</strong> such as <code>Cache-Control</code> and <code>ETag</code> to reduce bandwidth and latency.</li>
+<li>Prefer <strong>HTTP/2</strong> or <strong>HTTP/3</strong> in modern environments for multiplexing and better performance.</li>
+<li>Use <strong>content negotiation</strong> with <code>Accept</code> headers when serving multiple response formats.</li>
+<li>Monitor logs and metrics such as status codes, latency, and error rates.</li>
+<li>Implement structured <strong>rate limiting</strong> or <strong>throttling</strong> to protect against excessive requests.</li>
+<li>Keep payloads minimal and use <strong>gzip or Brotli</strong> compression for large responses.</li>
+</ol>
+<p>Example best-practice response headers:</p>
+<div class="blk code"><div class="blk-h"><span>http</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-meta">HTTP/1.1</span> <span class="hljs-number">200</span> OK
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">Cache-Control</span><span class="hljs-punctuation">: </span>max-age=300
+<span class="hljs-attribute">ETag</span><span class="hljs-punctuation">: </span>&quot;users-v1&quot;
+<span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>br
+<span class="hljs-attribute">Strict-Transport-Security</span><span class="hljs-punctuation">: </span>max-age=31536000
+<span class="hljs-attribute">X-Request-ID</span><span class="hljs-punctuation">: </span>req-123</code></pre></div>
+<p>Example output:</p>
+<div class="blk code"><div class="blk-h"><span>json</span><button class="copy" type="button">Copy</button></div><pre><code class="hljs"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;success&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;requestId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;req-123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Response returned securely and efficiently.&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>These headers support caching, compression, security, and traceability. Together, they make HTTP APIs easier to operate, debug, and scale.</p>
+</article><section class="extra" id="real-world"><h2>In the real world</h2><div class="cases"><div class="case"><div class="lab">Google and Cloudflare</div><h3>HTTP/2 Rapid Reset (2023)</h3><p>In October 2023 Google, Cloudflare and AWS disclosed the <b>HTTP/2 Rapid Reset</b> attack (CVE-2023-44487). Attackers opened streams and immediately cancelled them with RST_STREAM frames, which let one connection generate enormous request rates; Google reported a peak of about 398 million requests per second. Servers patched by limiting how fast clients may open and reset streams.</p><p class="takeaway"><b>Takeaway:</b> Protocol features like multiplexing need per-connection limits, or they become attack amplifiers.</p></div><div class="case"><div class="lab">Most web APIs</div><h3>Keep-alive and connection reuse</h3><p>HTTP/1.1 made persistent connections the default: many requests reuse one TCP connection instead of a new handshake each time. Node's HTTP agents, browsers and API gateways all pool connections, and misconfigured idle timeouts between a load balancer and a backend are a classic source of intermittent 502 errors.</p><p class="takeaway"><b>Takeaway:</b> Connections are expensive; reuse them, and make timeouts agree across every hop.</p></div></div></section><section class="extra" id="interview"><h2>Interview questions</h2><p class="sub">Try answering before revealing the model answer. Tick "I can answer this" once you're confident; your answers are saved. <a href="interview.html#t-http-protocol">All interview questions →</a></p><div class="iq" data-iq="http-protocol:i0" data-topic="http-protocol" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">HTTP Protocol</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What are the parts of an HTTP request and response?</p>
+<textarea id="ans-http-protocol-0" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>Request: a <b>start line</b> (method, path, version), <b>headers</b> (Host, Authorization, Content-Type…), a blank line, and an optional <b>body</b>. Response: a <b>status line</b> (version, status code, reason), headers (Content-Type, Cache-Control, Set-Cookie…), a blank line, and the body. HTTP/2 and HTTP/3 carry the same semantics in binary frames.</div><div class="fb" hidden></div></div><div class="iq" data-iq="http-protocol:i1" data-topic="http-protocol" data-sec="02" data-level="Basic"><div class="iq-h"><span class="lvl lvl-basic">Basic</span><span class="iq-t">HTTP Protocol</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Which HTTP methods are safe and which are idempotent?</p>
+<textarea id="ans-http-protocol-1" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div><b>Safe</b> (no side effects): GET, HEAD, OPTIONS. <b>Idempotent</b> (repeating has the same effect as once): GET, HEAD, OPTIONS, PUT, DELETE. <b>POST</b> is neither by default, and PATCH depends on the operation. Clients and proxies may retry idempotent requests automatically, which is why using the right method matters.</div><div class="fb" hidden></div></div><div class="iq" data-iq="http-protocol:i2" data-topic="http-protocol" data-sec="02" data-level="Intermediate"><div class="iq-h"><span class="lvl lvl-intermediate">Intermediate</span><span class="iq-t">HTTP Protocol</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">What changed from HTTP/1.1 to HTTP/2, and what didn't?</p>
+<textarea id="ans-http-protocol-2" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>HTTP/2 kept the semantics (methods, status codes, headers) but changed the wire format: <b>binary framing</b>, <b>multiplexed streams</b> over one connection, <b>HPACK</b> header compression and stream prioritisation. Server push was added but has since been removed from Chrome. The result: no need for domain sharding or sprite hacks, fewer connections, but TCP-level head-of-line blocking remained, which HTTP/3 addresses.</div><div class="fb" hidden></div></div><div class="iq" data-iq="http-protocol:i3" data-topic="http-protocol" data-sec="02" data-level="Advanced"><div class="iq-h"><span class="lvl lvl-advanced">Advanced</span><span class="iq-t">HTTP Protocol</span><label class="conf"><input type="checkbox" data-conf> I can answer this</label></div>
+<p class="iq-q">Clients intermittently get 502s from your load balancer in front of Node. What could cause it?</p>
+<textarea id="ans-http-protocol-3" placeholder="Answer out loud or type it here first. Your answer is saved." rows="3" aria-label="Your answer"></textarea>
+<div class="iq-b"><button type="button" class="btn-s" data-show>Show model answer</button><button type="button" class="btn-s ai" data-fb hidden>Get feedback from Claude</button></div>
+<div class="model" hidden><div class="lab">Model answer</div>A classic cause is the <b>keep-alive timeout mismatch</b>: the backend closes an idle connection just as the load balancer reuses it. Node's default <code>server.keepAliveTimeout</code> is 5 s, while AWS ALB's idle timeout defaults to 60 s; set the backend's keep-alive (and <code>headersTimeout</code>) longer than the LB's. Other causes: backend crashes or restarts during deploys without draining, health checks passing while workers are saturated, or responses larger than proxy buffers.</div><div class="fb" hidden></div></div></section><section class="extra" id="project"><h2>Practice project</h2><article class="proj" id="proj-sec-02" data-proj="sec-02" data-steps="10" style="--sc:#0D7A8A;--sc-bg:#E0F3F5"><div class="proj-h"><div><div class="lab">Network Communications · practice project</div><h3>Observe a real-time API: WebSockets, health checks and Prometheus metrics</h3><p class="stack">Node.js · Express · ws · prom-client · Prometheus · Grafana (Docker Compose)</p></div><div class="proj-p"><b data-proj-count>0</b>/10 steps<div class="st-bar"><i data-proj-bar></i></div></div></div><p>A small live-chat service you instrument properly: request metrics, connection gauges, latency histograms, a dashboard and one useful alert.</p><a class="btn-s solid" href="projects.html#proj-sec-02">Open the project checklist →</a></article></section><section class="quiz" id="quiz" data-quiz="http-protocol"><h2>Check yourself</h2><p class="sub">Tap an answer to see the explanation. <span class="score" data-score>0 / 3</span> <span data-best></span></p><div class="qq" data-a="2"><p class="qt">1. What did HTTP/2 add over HTTP/1.1?</p><div class="opts"><button type="button">The GET method</button><button type="button">Cookies</button><button type="button">Many requests multiplexed on one connection</button><button type="button">Status codes</button></div><div class="why" hidden>Streams share one TCP connection, so a page no longer needs six parallel connections.</div></div><div class="qq" data-a="0"><p class="qt">2. A 503 status means…</p><div class="opts"><button type="button">Service temporarily unavailable</button><button type="button">Bad request</button><button type="button">Moved permanently</button><button type="button">Not found</button></div><div class="why" hidden>The server is overloaded or down for maintenance; try again later.</div></div><div class="qq" data-a="1"><p class="qt">3. Which request is safe to retry automatically after a timeout?</p><div class="opts"><button type="button">PATCH counter +1</button><button type="button">GET /products/5</button><button type="button">POST /payments</button><button type="button">POST /emails/send</button></div><div class="why" hidden>GET is safe and idempotent; repeating it changes nothing.</div></div></section><section class="mynotes" id="my-notes" data-notes="http-protocol">
+<div class="deckbox"><div><div class="lab">Flashcards</div><p><b>10 cards</b> for this topic. Add them to your deck and they'll come back for review on a spaced schedule (1, 3, 7, 16 days…).</p></div><div class="deck-b"><button type="button" class="btn-s solid" data-deck="http-protocol">Add to my review deck</button><a class="btn-s" href="review.html#practice-http-protocol">Practise these now</a></div></div>
+<div class="lab" style="margin-top:18px">My notes</div><label for="note-http-protocol" class="visually-hidden">My notes for HTTP Protocol</label><textarea id="note-http-protocol" class="note-ta" rows="5" placeholder="Write it in your own words: what clicked, what confused you, examples from your own projects…"></textarea><div class="note-meta" data-note-status>Saved automatically.</div>
+<div class="lab" style="margin-top:14px">My highlights</div><ul class="hl-list" data-hl-list><li class="empty">Select text in the notes above and press <b>Highlight</b>.</li></ul></section><div class="finish"><p>Finished reading? Marking it also adds this topic's flashcards to your review deck.</p><button class="btn-done" type="button" data-done-btn aria-pressed="false">Mark as studied</button></div><nav class="pager" aria-label="Previous and next topic"><a href="tcp-and-udp.html"><div class="dir">← Previous</div><div class="nm">TCP vs UDP</div></a><a class="next" href="web-sockets.html"><div class="dir">Next →</div><div class="nm">WebSockets</div></a></nav><div class="prereq" style="margin-top:22px"><span class="lab">Related topics</span><div class="chips"><a class="chip" href="rest.html" data-slug-link="rest"><span class="tick"></span>REST</a><a class="chip" href="tls.html" data-slug-link="tls"><span class="tick"></span>TLS</a><a class="chip" href="http-caching.html" data-slug-link="http-caching"><span class="tick"></span>HTTP Caching</a></div></div><p class="related">Runnable code for this section: <a href="code.html#sec-02">5 Network Communications examples</a>. Ready to test yourself? <a href="test-02.html">Take the Network Communications section test</a>.</p><p class="credit">Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener">Backend Engineer's Guide</a> by Adam Djellouli (MIT). Primer, quiz, flashcards added for study.</p></main><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#viz">See it in motion</a></li><li><a href="#historical-context-and-versions">Historical Context and Versions</a></li><li><a href="#core-http-concepts">Core HTTP Concepts</a></li><li><a href="#http-request-structure">HTTP Request Structure</a></li><li><a href="#http-response-structure">HTTP Response Structure</a></li><li><a href="#common-http-methods">Common HTTP Methods</a></li><li><a href="#http-status-codes">HTTP Status Codes</a></li><li><a href="#headers-and-caching">Headers and Caching</a></li><li><a href="#keep-alive-and-persistent-connections">Keep-Alive and Persistent Connections</a></li><li><a href="#chunked-transfer-encoding">Chunked Transfer Encoding</a></li><li><a href="#http-2-multiplexing-and-performance">HTTP/2: Multiplexing and Performance</a></li><li><a href="#http-3-quic-protocol">HTTP/3: QUIC Protocol</a></li><li><a href="#security-with-https-and-tls">Security with HTTPS and TLS</a></li><li><a href="#http-performance-and-capacity">HTTP Performance and Capacity</a></li><li><a href="#timeouts-retries-and-idempotency">Timeouts, Retries, and Idempotency</a></li><li><a href="#example-usage-with-curl">Example Usage with curl</a></li><li><a href="#get-request">GET Request</a></li><li><a href="#best-practices-and-modern-patterns">Best Practices and Modern Patterns</a></li><li><a href="#real-world">In the real world</a></li><li><a href="#interview">Interview questions</a></li><li><a href="#project">Practice project</a></li><li><a href="#quiz">Check yourself</a></li><li><a href="#my-notes">Flashcards &amp; my notes</a></li></ol></nav></div><button type="button" class="hl-btn" hidden>Highlight</button><div class="gl-pop" role="dialog" aria-label="Definition" hidden></div>
+<script src="hub-data.js"></script><script src="hub.js"></script>
+</body></html>

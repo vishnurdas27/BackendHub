@@ -1,0 +1,14 @@
+.fc { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.fc:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.fc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.fc-top .lab { margin: 0; }
+.fc-card { display: flex; flex-direction: column; gap: 10px; width: 100%; min-height: 170px; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; cursor: pointer; }
+.fc-card:hover { border-color: var(--sc, var(--accent)); }
+.fc-card.flipped { background: var(--paper); border-color: var(--sc, var(--accent)); }
+.fc-side { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--sc, var(--accent)); font-weight: 600; }
+.fc-front { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+.fc-back { font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+.fc-back b { color: var(--ink); }
+.fc-hint { margin-top: auto; font-size: 13.5px; color: var(--muted); }
+.fc-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.fc-nav .btn-s:disabled { opacity: .4; cursor: default; }

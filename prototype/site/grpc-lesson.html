@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<div style="position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #DCE2EC;font:600 14px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:10px max(16px, env(safe-area-inset-left, 0px));display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)))"><a href="index.html" style="color:#152033;text-decoration:none;font-weight:800">← Backend Hub</a><span style="color:#5A6678">Interactive lesson</span><a href="grpc.html" style="margin-left:auto;color:#2347C9">Full gRPC notes, interview questions &amp; project</a></div>
+<title>gRPC Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: same study-notebook system as the REST and GraphQL lessons. gRPC accent is teal; call types and wire bytes carry their own colors */
+:root{
+  color-scheme: light;
+  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
+  --accent:#0B7A75; --accent-soft:#DDF2F0;
+  --c1:#2347C9; --c1-bg:#E3E9FB; --c2:#16865A; --c2-bg:#E2F4EB; --c3:#B46A00; --c3-bg:#FBEFD9; --c4:#7A3FC4; --c4-bg:#F0E7FB;
+  --bad:#C2373B; --bad-bg:#FBE4E4;
+  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#7FD8D2; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:32px 80px}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+.rail{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14px}
+.rail h2{font-family:var(--f-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px}
+.rail a:hover{background:var(--tint)}
+.rail a .tick{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.rail a.done .tick{background:var(--c2);border-color:var(--c2)}
+.progress{margin-top:16px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.bar{height:6px;background:var(--tint);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--c2);width:0;transition:width .3s}
+@media (max-width:900px){.rail{position:static;max-height:none;margin-bottom:24px}.rail details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}}
+.rail summary{cursor:pointer;font-weight:700}
+@media (min-width:901px){.rail summary{display:none}}
+main{min-width:0}
+.hero{padding-block:8px 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.3em 0 .35em;text-wrap:balance}
+.lede{font-size:1.15rem;max-width:62ch;margin:0}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+section{padding-block:36px;border-bottom:1px solid var(--line)}
+section > *{max-width:72ch}
+section > .wide{max-width:none}
+h2.sec{font-family:var(--f-display);font-weight:700;font-size:1.85rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2.sec .n{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);font-weight:400}
+h3{font-family:var(--f-display);font-size:1.25rem;margin:1.6em 0 .4em}
+p{margin:.6em 0}
+.done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.done-btn[aria-pressed="true"]{background:var(--c2-bg);border-color:var(--c2);color:var(--c2);font-weight:700}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.pill{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.p1{color:var(--c1);background:var(--c1-bg)} .p2{color:var(--c2);background:var(--c2-bg)} .p3{color:var(--c3);background:var(--c3-bg)} .p4{color:var(--c4);background:var(--c4-bg)} .pa{color:var(--accent);background:var(--accent-soft)}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.analogy,.tip,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.98rem}
+.analogy{background:var(--paper);border:1px solid var(--line)}
+b.lbl{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.analogy b.lbl{color:var(--accent)}
+.tip{background:var(--c2-bg)} .tip b.lbl{color:var(--c2)}
+.warn{background:var(--c3-bg)} .warn b.lbl{color:var(--c3)}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.k{color:var(--code-key)} .s{color:var(--code-str)} .num{color:var(--code-num)} .c{color:var(--code-dim)}
+.codehead{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 -8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pair > div{min-width:0}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;background:var(--tint);font-size:14px}
+tr:last-child td{border-bottom:none}
+figure{margin:20px 0}
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .mono{font-family:var(--f-mono)}
+svg .box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+svg .box-a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .box-1{fill:var(--c1-bg);stroke:var(--c1);stroke-width:1.5}
+svg .box-2{fill:var(--c2-bg);stroke:var(--c2);stroke-width:1.5}
+svg .box-3{fill:var(--c3-bg);stroke:var(--c3);stroke-width:1.5}
+svg .box-4{fill:var(--c4-bg);stroke:var(--c4);stroke-width:1.5}
+svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+svg .ln-a{stroke:var(--accent);stroke-width:2;fill:none}
+svg .muted{fill:var(--muted)} svg .acc{fill:var(--accent)} svg .red{fill:var(--bad)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.pcard h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 4px}
+.pcard p{margin:0;font-size:.95rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tabs button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.lab{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+/* proto explorer */
+.proto{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.proto{grid-template-columns:minmax(0,1fr)}}
+.proto pre{margin:0}
+.proto [data-tip]{cursor:pointer;border-radius:4px;outline:1px dashed rgba(127,216,210,.45);outline-offset:1px}
+.proto [data-tip]:hover,.proto [data-tip].on{background:rgba(127,216,210,.22);outline-style:solid}
+.explain{background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-size:.97rem;min-height:120px}
+.explain b{font-family:var(--f-display);font-size:1.05rem;display:block;margin-bottom:4px}
+/* wire */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:13px;font-family:var(--f-mono);color:var(--muted)}
+.form input{font-family:var(--f-mono);font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+.bytes{display:flex;flex-wrap:wrap;gap:3px;font-family:var(--f-mono);font-size:12px;margin:10px 0}
+.bytes span{padding:3px 5px;border-radius:4px;background:var(--tint)}
+.bytes .t{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.sizes > div{background:var(--bg);border-radius:10px;padding:12px 14px}
+.big{font-family:var(--f-display);font-weight:800;font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.sbar{height:10px;border-radius:5px;background:var(--tint);overflow:hidden;margin-top:6px}
+.sbar i{display:block;height:100%;transition:width .3s}
+/* call sim */
+.lanes{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.lanes svg{display:block;width:100%;min-width:520px;height:auto}
+.log{font-family:var(--f-mono);font-size:12.5px;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:10px 12px;min-height:80px;margin-top:10px;white-space:pre-wrap}
+/* deadline */
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:14px}
+.ctrl label{display:flex;gap:8px;align-items:center}
+.ctrl input[type=range]{accent-color:var(--accent);width:150px}
+.ctrl b{font-family:var(--f-mono);min-width:56px;display:inline-block}
+.verdict{font-family:var(--f-mono);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px}
+.ok{background:var(--c2-bg);color:var(--c2)} .no{background:var(--bad-bg);color:var(--bad)}
+/* codes */
+.code-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.code-row:last-child{border-bottom:none}
+.code-row .n{font-family:var(--f-mono);font-weight:600;text-align:center;border-radius:6px;padding:3px 0;background:var(--tint)}
+.code-row b{font-family:var(--f-mono);font-size:14px}
+.code-row span.d{display:block;font-size:.93rem;color:var(--muted)}
+.code-row .r{font-size:12px;font-family:var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.choose{display:grid;gap:10px}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sc p.q{margin:0 0 8px;font-weight:700}
+.sc .opts{display:flex;flex-wrap:wrap;gap:6px}
+.sc button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sc button.right{border-color:var(--c2);background:var(--c2-bg)} .sc button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.sc .why{font-size:.93rem;color:var(--muted);margin-top:8px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.q p.qt{font-weight:700;margin:0 0 10px}
+.q .opts{display:grid;gap:6px}
+.q button{font:inherit;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button.right{border-color:var(--c2);background:var(--c2-bg)} .q button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.q .why{font-size:.93rem;color:var(--muted);margin-top:8px}
+ul.clean{padding-left:1.2em} ul.clean li{margin:.3em 0}
+footer{color:var(--muted);font-size:14px;padding-top:28px}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <details open>
+      <summary>Contents</summary>
+      <h2>Contents</h2>
+      <ol id="toc"></ol>
+      <div class="progress"><div style="font-size:13px"><b id="pct">0</b>% studied</div><div class="bar"><i id="barfill"></i></div></div>
+    </details>
+  </aside>
+  <main>
+    <header class="hero">
+      <div class="eyebrow">Interactive lesson · API Design · Beginner friendly</div>
+      <h1>gRPC: call a function on another machine</h1>
+      <p class="lede">gRPC lets one service call a method on another as if it were a local function, using a typed contract and compact binary messages over HTTP/2. Encode real protobuf bytes, watch the four call types run, and see how deadlines protect a chain of services.</p>
+      <div class="strip"><span class="pill p1">unary</span><span class="pill p2">server streaming</span><span class="pill p3">client streaming</span><span class="pill p4">bidirectional</span></div>
+    </header>
+
+    <section id="what" data-title="What is gRPC?">
+      <h2 class="sec"><span class="n">01</span>What is gRPC?</h2>
+      <p><b>RPC</b> means <i>remote procedure call</i>: calling a function that runs on a different machine. Google ran an internal RPC system called Stubby for over a decade, then released a redesigned, open version as <b>gRPC</b> in 2015. It's now a Cloud Native Computing Foundation project used by Netflix, Square, Kubernetes, etcd and Envoy, among many others.</p>
+      <p>With REST you think "which URL and HTTP verb?". With gRPC you think "which method do I call?": <code>bookstore.GetBook({id: "1"})</code>. Generated code hides the network.</p>
+      <div class="analogy"><b class="lbl">Analogy · the office extension</b>REST is posting a letter to a department's address and hoping it's understood. gRPC is dialling a colleague's extension with a script you both agreed on: you say "GetBook, id 1" in a compressed code only you two understand, and they answer in the same code.</div>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 230" role="img" aria-label="Client code calls a generated stub, which sends protobuf over HTTP/2 to the server stub, which calls the service implementation">
+            <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker>
+            <marker id="gm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <text x="150" y="22" text-anchor="middle" font-weight="700">CLIENT SERVICE</text>
+            <text x="670" y="22" text-anchor="middle" font-weight="700">SERVER SERVICE</text>
+            <rect x="20" y="40" width="260" height="56" rx="10" class="box"/><text x="150" y="64" text-anchor="middle" font-size="13" font-weight="700">Your code</text><text x="150" y="84" text-anchor="middle" class="mono" font-size="11">client.getBook({ id: "1" })</text>
+            <rect x="20" y="130" width="260" height="70" rx="10" class="box-a"/><text x="150" y="154" text-anchor="middle" font-size="13" font-weight="700">Generated client stub</text><text x="150" y="174" text-anchor="middle" font-size="11">serialize to protobuf bytes</text><text x="150" y="190" text-anchor="middle" font-size="11" class="muted">adds deadline, metadata</text>
+            <rect x="540" y="130" width="260" height="70" rx="10" class="box-a"/><text x="670" y="154" text-anchor="middle" font-size="13" font-weight="700">Generated server stub</text><text x="670" y="174" text-anchor="middle" font-size="11">deserialize, route to method</text><text x="670" y="190" text-anchor="middle" font-size="11" class="muted">interceptors run here</text>
+            <rect x="540" y="40" width="260" height="56" rx="10" class="box"/><text x="670" y="64" text-anchor="middle" font-size="13" font-weight="700">Your implementation</text><text x="670" y="84" text-anchor="middle" class="mono" font-size="11">getBook(call) → Book</text>
+            <path d="M150 96 L150 126" class="ln" marker-end="url(#gm)"/><path d="M670 126 L670 100" class="ln" marker-end="url(#gm)"/>
+            <path d="M280 150 L536 150" class="ln-a" marker-end="url(#ga)"/><path d="M540 182 L284 182" class="ln-a" marker-end="url(#ga)"/>
+            <text x="410" y="140" text-anchor="middle" font-size="12" class="acc" font-weight="700">HTTP/2 · POST /bookstore.Bookstore/GetBook</text>
+            <text x="410" y="200" text-anchor="middle" font-size="12" class="acc" font-weight="700">binary Book + status OK</text>
+            <circle r="6" class="acc"><animateMotion dur="2.4s" repeatCount="indefinite" path="M280 150 L536 150"/></circle>
+          </svg>
+        </div>
+        <figcaption>Under the hood every gRPC call is an HTTP/2 POST to <code>/package.Service/Method</code>. The stubs, generated from the .proto file, do the serializing.</figcaption>
+      </figure>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="proto" data-title="The .proto contract">
+      <h2 class="sec"><span class="n">02</span>The contract: a .proto file</h2>
+      <p>Everything starts with a schema file. It defines the <b>messages</b> (data shapes) and the <b>service</b> (methods). Click any highlighted part to see what it means.</p>
+      <div class="proto wide">
+<pre id="protoSrc"><code><span data-tip="syntax"><span class="k">syntax</span> = <span class="s">"proto3"</span>;</span>
+<span data-tip="package"><span class="k">package</span> bookstore;</span>
+
+<span data-tip="message"><span class="k">message</span> Book</span> {
+  <span data-tip="scalar"><span class="k">string</span></span> id     = <span data-tip="tag"><span class="num">1</span></span>;
+  <span class="k">string</span> title  = <span class="num">2</span>;
+  <span class="k">string</span> author = <span class="num">3</span>;
+  <span class="k">int32</span>  year   = <span class="num">4</span>;
+  <span data-tip="bool"><span class="k">bool</span></span>   in_stock = <span class="num">5</span>;
+}
+
+<span class="k">message</span> GetBookRequest { <span class="k">string</span> id = <span class="num">1</span>; }
+<span class="k">message</span> BookList { <span data-tip="repeated"><span class="k">repeated</span></span> Book books = <span class="num">1</span>; }
+
+<span data-tip="service"><span class="k">service</span> Bookstore</span> {
+  <span data-tip="unary"><span class="k">rpc</span> GetBook(GetBookRequest) <span class="k">returns</span> (Book);</span>
+  <span data-tip="sstream"><span class="k">rpc</span> ListBooks(Empty) <span class="k">returns</span> (<span class="k">stream</span> Book);</span>
+  <span data-tip="cstream"><span class="k">rpc</span> AddBooks(<span class="k">stream</span> Book) <span class="k">returns</span> (BookList);</span>
+  <span data-tip="bidi"><span class="k">rpc</span> Chat(<span class="k">stream</span> Book) <span class="k">returns</span> (<span class="k">stream</span> Book);</span>
+}</code></pre>
+        <div class="explain" id="explain" aria-live="polite"><b>Click a highlighted part</b>Each piece of the file has a job. Start with <code>= 1</code> next to <code>id</code>: it's the most important idea in Protobuf.</div>
+      </div>
+      <div class="warn"><b class="lbl">The golden rule</b>Once a field number is in use, never change it and never reuse it for something else. Rename fields freely, add new numbers freely, and mark removed numbers as <code>reserved</code>.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="wire" data-title="Try it: real protobuf bytes">
+      <h2 class="sec"><span class="n">03</span>Try it: see the actual bytes on the wire</h2>
+      <p>Edit the book. This page encodes it the way Protobuf really does, byte by byte, and compares it with the same data as JSON. Clear a field or set it to 0 / false and watch it disappear: proto3 doesn't send default values at all.</p>
+      <div class="panel wide">
+        <div class="form">
+          <label for="w-id">id (field 1, string)<input id="w-id" value="42"></label>
+          <label for="w-title">title (field 2, string)<input id="w-title" value="gRPC Fundamentals"></label>
+          <label for="w-author">author (field 3, string)<input id="w-author" value="Jane Smith"></label>
+          <label for="w-year">year (field 4, int32)<input id="w-year" type="number" min="0" max="100000" value="2024"></label>
+          <label for="w-stock">in_stock (field 5, bool)<input id="w-stock" value="true" list="tf"></label>
+          <datalist id="tf"><option value="true"><option value="false"></datalist>
+        </div>
+        <div class="sizes">
+          <div><div class="lab">JSON</div><div class="big" id="jsonSize">0</div><div style="font-size:13px;color:var(--muted)">bytes</div><div class="sbar"><i id="jsonBar" style="background:var(--c3)"></i></div></div>
+          <div><div class="lab">Protobuf</div><div class="big" id="pbSize" style="color:var(--accent)">0</div><div style="font-size:13px;color:var(--muted)">bytes · <b id="pbPct"></b> smaller</div><div class="sbar"><i id="pbBar" style="background:var(--accent)"></i></div></div>
+        </div>
+        <div class="lab" style="margin-top:14px">Protobuf bytes (hex)</div>
+        <div class="bytes" id="bytes"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>tag byte = field number + wire type</span><span><i style="background:var(--c3)"></i>length</span><span><i style="background:var(--tint);outline:1px solid var(--line)"></i>value</span></div>
+        <div class="lab" style="margin-top:14px">Same data as JSON</div>
+        <pre id="jsonOut" style="margin:0;white-space:pre-wrap;word-break:break-all"></pre>
+      </div>
+      <h3>How to read a tag byte</h3>
+      <p>Each field starts with one tag byte: <code>(field_number &lt;&lt; 3) | wire_type</code>. For <code>title = 2</code> with wire type 2 (length-delimited), that's <code>(2 × 8) + 2 = 18 = 0x12</code>. Numbers use <b>varints</b>: small numbers take one byte, and 2024 takes two (<code>e8 0f</code>). Field names never travel, which is why renaming a field is safe and renumbering it is not.</p>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Wire type</th><th>Meaning</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>0</code></td><td>Varint</td><td>int32, int64, bool, enum</td></tr>
+          <tr><td><code>1</code></td><td>Fixed 64-bit</td><td>double, fixed64</td></tr>
+          <tr><td><code>2</code></td><td>Length-delimited</td><td>string, bytes, nested messages, packed repeated</td></tr>
+          <tr><td><code>5</code></td><td>Fixed 32-bit</td><td>float, fixed32</td></tr>
+        </tbody>
+      </table></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="calls" data-title="The four call types">
+      <h2 class="sec"><span class="n">04</span>The four call types</h2>
+      <p>REST is always one request, one response. gRPC adds streaming in either direction. Pick a type and press <b>Run</b> to watch the messages flow.</p>
+      <div class="tabs wide" id="ctabs" role="tablist"></div>
+      <div class="panel wide">
+        <p id="cdesc" style="margin-top:0"></p>
+        <div class="lanes"><svg id="lane" viewBox="0 0 640 300" role="img" aria-label="Message sequence between client and server"></svg></div>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn" type="button" id="crun">Run</button><span id="cuse" style="font-size:14px;color:var(--muted);align-self:center"></span></div>
+        <div class="log" id="clog"></div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="http2" data-title="Why HTTP/2 matters">
+      <h2 class="sec"><span class="n">05</span>Why HTTP/2 matters</h2>
+      <p>gRPC needs HTTP/2. HTTP/1.1 sends one request at a time per connection, so clients open many connections. HTTP/2 splits each call into small frames tagged with a <b>stream id</b>, and interleaves many calls on one long-lived connection. That's also what makes streaming possible.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 220" role="img" aria-label="HTTP/1.1 sends calls one after another; HTTP/2 interleaves frames from several streams on one connection">
+            <text x="20" y="28" font-weight="700" font-size="14">HTTP/1.1 · one connection</text>
+            <rect x="20" y="40" width="200" height="34" rx="6" class="box-1"/><text x="120" y="62" text-anchor="middle" font-size="12">GetBook #1</text>
+            <rect x="226" y="40" width="200" height="34" rx="6" class="box-2"/><text x="326" y="62" text-anchor="middle" font-size="12">GetBook #2 (waits)</text>
+            <rect x="432" y="40" width="200" height="34" rx="6" class="box-3"/><text x="532" y="62" text-anchor="middle" font-size="12">GetBook #3 (waits)</text>
+            <text x="650" y="62" font-size="12" class="muted">total ≈ 3 × latency</text>
+            <text x="20" y="118" font-weight="700" font-size="14">HTTP/2 · one connection, many streams</text>
+            <g font-size="11" text-anchor="middle">
+              <rect x="20" y="130" width="62" height="34" rx="5" class="box-1"/><text x="51" y="151">s1 HDR</text>
+              <rect x="86" y="130" width="62" height="34" rx="5" class="box-2"/><text x="117" y="151">s3 HDR</text>
+              <rect x="152" y="130" width="62" height="34" rx="5" class="box-1"/><text x="183" y="151">s1 DATA</text>
+              <rect x="218" y="130" width="62" height="34" rx="5" class="box-3"/><text x="249" y="151">s5 HDR</text>
+              <rect x="284" y="130" width="62" height="34" rx="5" class="box-2"/><text x="315" y="151">s3 DATA</text>
+              <rect x="350" y="130" width="62" height="34" rx="5" class="box-3"/><text x="381" y="151">s5 DATA</text>
+            </g>
+            <text x="430" y="151" font-size="12" class="muted">total ≈ 1 × latency</text>
+            <text x="20" y="200" font-size="12" class="muted">Frames from three calls share one TCP connection. Headers are compressed (HPACK), so repeated metadata costs almost nothing.</text>
+          </svg>
+        </div>
+      </figure>
+      <div class="warn"><b class="lbl">Real-world gotcha · load balancing</b>Because one HTTP/2 connection carries every call, a classic layer-4 (TCP) load balancer sends <i>all</i> of a client's calls to the same backend. New servers sit idle. Use a layer-7 proxy that understands HTTP/2 (Envoy, Linkerd, NGINX with grpc_pass) or client-side load balancing.</div>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 180" role="img" aria-label="Layer 4 balancer pins one connection to one server; layer 7 spreads individual calls">
+            <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="muted"/></marker></defs>
+            <text x="200" y="20" text-anchor="middle" font-weight="700" font-size="13">L4 balancer (per connection)</text>
+            <rect x="20" y="70" width="90" height="40" rx="8" class="box-a"/><text x="65" y="95" text-anchor="middle" font-size="12">client</text>
+            <rect x="150" y="70" width="90" height="40" rx="8" class="box"/><text x="195" y="95" text-anchor="middle" font-size="12">L4 LB</text>
+            <rect x="290" y="30" width="90" height="34" rx="8" class="box-3"/><text x="335" y="52" text-anchor="middle" font-size="12">100% load</text>
+            <rect x="290" y="76" width="90" height="34" rx="8" class="box"/><text x="335" y="98" text-anchor="middle" font-size="12" class="muted">idle</text>
+            <rect x="290" y="122" width="90" height="34" rx="8" class="box"/><text x="335" y="144" text-anchor="middle" font-size="12" class="muted">idle</text>
+            <path d="M110 90 L146 90 M240 85 L286 50" class="ln" marker-end="url(#m5)"/>
+            <text x="610" y="20" text-anchor="middle" font-weight="700" font-size="13">L7 proxy (per call)</text>
+            <rect x="430" y="70" width="90" height="40" rx="8" class="box-a"/><text x="475" y="95" text-anchor="middle" font-size="12">client</text>
+            <rect x="560" y="70" width="90" height="40" rx="8" class="box"/><text x="605" y="95" text-anchor="middle" font-size="12">Envoy</text>
+            <rect x="700" y="30" width="100" height="34" rx="8" class="box-2"/><text x="750" y="52" text-anchor="middle" font-size="12">33%</text>
+            <rect x="700" y="76" width="100" height="34" rx="8" class="box-2"/><text x="750" y="98" text-anchor="middle" font-size="12">33%</text>
+            <rect x="700" y="122" width="100" height="34" rx="8" class="box-2"/><text x="750" y="144" text-anchor="middle" font-size="12">33%</text>
+            <path d="M520 90 L556 90 M650 85 L696 50 M650 90 L696 93 M650 95 L696 136" class="ln" marker-end="url(#m5)"/>
+          </svg>
+        </div>
+      </figure>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="codegen" data-title="Code generation (Node.js)">
+      <h2 class="sec"><span class="n">06</span>From .proto to working code</h2>
+      <p>The compiler <code>protoc</code> (with a gRPC plugin) turns the .proto file into message classes, a client stub and a server interface, in Go, Java, Python, C#, Kotlin, Node and more. In Node you can also load the .proto at runtime with <code>@grpc/proto-loader</code>, which is the quickest way to start.</p>
+      <div class="codehead">server.js · npm i @grpc/grpc-js @grpc/proto-loader</div>
+<pre data-lang="js"><code>const grpc = require('@grpc/grpc-js');
+const loader = require('@grpc/proto-loader');
+
+const def = loader.loadSync('bookstore.proto', { keepCase: true });
+const { bookstore } = grpc.loadPackageDefinition(def);
+
+const books = { '1': { id: '1', title: 'gRPC Fundamentals', author: 'Jane Smith' } };
+
+const server = new grpc.Server();
+server.addService(bookstore.Bookstore.service, {
+  GetBook(call, callback) {
+    const book = books[call.request.id];
+    if (!book) return callback({ code: grpc.status.NOT_FOUND, message: 'book not found' });
+    callback(null, book);                       // status OK
+  },
+  ListBooks(call) {                             // server streaming
+    Object.values(books).forEach(b => call.write(b));
+    call.end();
+  },
+});
+
+server.bindAsync('0.0.0.0:50051', grpc.ServerCredentials.createInsecure(), () => {
+  console.log('gRPC server listening on 50051');
+});</code></pre>
+      <div class="codehead">client.js</div>
+<pre data-lang="js"><code>const client = new bookstore.Bookstore('localhost:50051', grpc.credentials.createInsecure());
+
+const deadline = new Date(Date.now() + 2000);    // always set a deadline
+client.GetBook({ id: '1' }, { deadline }, (err, book) => {
+  if (err) return console.error(err.code, err.details);   // e.g. 5 'book not found'
+  console.log(book.title);
+});
+
+const stream = client.ListBooks({});
+stream.on('data', b => console.log('got', b.title));
+stream.on('end', () => console.log('done'));</code></pre>
+      <div class="tip"><b class="lbl">Test without writing a client</b><code>grpcurl -plaintext -d '{"id":"1"}' localhost:50051 bookstore.Bookstore/GetBook</code> works like curl for gRPC. Turn on server reflection so it can discover your services.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="deadlines" data-title="Try it: deadlines">
+      <h2 class="sec"><span class="n">07</span>Try it: deadlines across a chain of services</h2>
+      <p>A deadline is an absolute "finish by" time that travels with the call. Service A passes the <i>remaining</i> budget to Service B, so B stops working the moment the original caller has given up. Move the sliders to break it.</p>
+      <div class="panel wide">
+        <div class="ctrl">
+          <label for="dl">Client deadline <input type="range" id="dl" min="100" max="1500" step="50" value="800"><b id="dlv"></b></label>
+          <label for="da">Service A work <input type="range" id="da" min="0" max="800" step="25" value="150"><b id="dav"></b></label>
+          <label for="db">Service B work <input type="range" id="db" min="0" max="1200" step="25" value="300"><b id="dbv"></b></label>
+        </div>
+        <div class="lanes" style="margin-top:12px"><svg id="dsvg" viewBox="0 0 680 190" role="img" aria-label="Timeline of a call through two services against a deadline"></svg></div>
+        <p style="margin:10px 0 0;font-size:15px"><span id="dverdict" class="verdict ok"></span> <span id="dtext"></span></p>
+      </div>
+      <div class="warn"><b class="lbl">No deadline = infinite wait</b>Many gRPC libraries default to no deadline. If B hangs, A's threads pile up waiting, then A's callers pile up, and the failure cascades. Set a deadline on every call.</div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="status" data-title="Status codes">
+      <h2 class="sec"><span class="n">08</span>Status codes: when to retry</h2>
+      <p>Every call ends with a gRPC status, not an HTTP code. The most useful question about each is: <b>is it safe to retry?</b></p>
+      <div class="tabs wide" id="stabs" role="tablist"></div>
+      <div class="panel wide" id="slist"></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="interceptors" data-title="Metadata & interceptors">
+      <h2 class="sec"><span class="n">09</span>Metadata and interceptors</h2>
+      <p><b>Metadata</b> is gRPC's version of HTTP headers: key-value pairs like <code>authorization</code> or <code>x-request-id</code>. <b>Interceptors</b> are middleware: functions that wrap every call, so auth, logging, metrics and tracing live in one place instead of in every method.</p>
+      <figure class="wide">
+        <div class="diagram">
+          <svg viewBox="0 0 820 130" role="img" aria-label="A call passes through auth, logging and metrics interceptors before reaching the handler">
+            <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="acc"/></marker></defs>
+            <g text-anchor="middle" font-size="12">
+              <rect x="10" y="40" width="120" height="50" rx="10" class="box-a"/><text x="70" y="62" font-weight="700">Incoming call</text><text x="70" y="79" class="mono" font-size="10">authorization: Bearer…</text>
+              <rect x="170" y="40" width="130" height="50" rx="10" class="box-3"/><text x="235" y="62" font-weight="700">Auth</text><text x="235" y="79" font-size="11">bad token → UNAUTHENTICATED</text>
+              <rect x="340" y="40" width="130" height="50" rx="10" class="box-1"/><text x="405" y="62" font-weight="700">Logging</text><text x="405" y="79" font-size="11">method, duration</text>
+              <rect x="510" y="40" width="130" height="50" rx="10" class="box-4"/><text x="575" y="62" font-weight="700">Metrics / tracing</text><text x="575" y="79" font-size="11">latency, status</text>
+              <rect x="680" y="40" width="130" height="50" rx="10" class="box-2"/><text x="745" y="62" font-weight="700">Handler</text><text x="745" y="79" class="mono" font-size="10">GetBook()</text>
+            </g>
+            <path d="M130 65 L166 65 M300 65 L336 65 M470 65 L506 65 M640 65 L676 65" class="ln-a" marker-end="url(#m6)"/>
+            <text x="410" y="118" text-anchor="middle" font-size="12" class="muted">Each interceptor can reject early, add data to the context, or record what happened after the handler returns.</text>
+          </svg>
+        </div>
+      </figure>
+      <div class="codehead">A logging interceptor in Go (from the notes)</div>
+<pre data-lang="go"><code>func loggingInterceptor(ctx context.Context, req interface{},
+    info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (interface{}, error) {
+    start := time.Now()
+    resp, err := handler(ctx, req)                 // run the actual method
+    log.Printf("%s took %v err=%v", info.FullMethod, time.Since(start), err)
+    return resp, err
+}
+grpc.NewServer(grpc.UnaryInterceptor(loggingInterceptor))</code></pre>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="health" data-title="Health & browsers">
+      <h2 class="sec"><span class="n">10</span>Health checks and browsers</h2>
+      <h3>Health checking</h3>
+      <p>gRPC has a standard health service, <code>grpc.health.v1.Health</code>, with <code>Check</code> (current status) and <code>Watch</code> (a stream of changes). Kubernetes supports gRPC readiness and liveness probes against it, and load balancers use it to stop routing to a server that reports <code>NOT_SERVING</code>.</p>
+      <h3>Talking to browsers</h3>
+      <p>Browsers can't control HTTP/2 frames and trailers directly, so they can't speak native gRPC. Three common answers:</p>
+      <div class="grid2 wide">
+        <div class="pcard"><h4>gRPC-Web</h4><p>A browser-friendly variant, translated by a proxy such as Envoy. Supports unary and server streaming.</p></div>
+        <div class="pcard"><h4>gRPC-Gateway / transcoding</h4><p>Generates a REST + JSON facade from annotations in the .proto file, so the same service has a public REST API.</p></div>
+        <div class="pcard"><h4>BFF</h4><p>A backend-for-frontend (often REST or GraphQL) that calls internal gRPC services. Common in microservices.</p></div>
+      </div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="compare" data-title="gRPC vs REST vs GraphQL">
+      <h2 class="sec"><span class="n">11</span>gRPC vs REST vs GraphQL</h2>
+      <div class="tbl wide"><table>
+        <thead><tr><th>Aspect</th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead>
+        <tbody>
+          <tr><td>Contract</td><td>Optional (OpenAPI)</td><td>Required schema (SDL)</td><td>Required .proto</td></tr>
+          <tr><td>Payload</td><td>JSON text</td><td>JSON text</td><td>Protobuf binary</td></tr>
+          <tr><td>Transport</td><td>HTTP/1.1 or 2</td><td>HTTP (usually POST)</td><td>HTTP/2 only</td></tr>
+          <tr><td>Streaming</td><td>Needs SSE / WebSockets</td><td>Subscriptions</td><td>Built in, both directions</td></tr>
+          <tr><td>Browser support</td><td>Native</td><td>Native</td><td>Needs gRPC-Web or a gateway</td></tr>
+          <tr><td>Who shapes the response</td><td>Server</td><td>Client</td><td>Server (fixed message types)</td></tr>
+          <tr><td>Debugging</td><td>curl, browser</td><td>GraphiQL</td><td>grpcurl, needs the schema</td></tr>
+          <tr><td>Sweet spot</td><td>Public APIs, simple CRUD</td><td>Complex UIs, varied clients</td><td>Internal microservices, high volume, streaming</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Which would you pick?</h3>
+      <div class="choose wide" id="choose"></div>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <section id="quiz" data-title="Quick quiz">
+      <h2 class="sec"><span class="n">12</span>Check yourself</h2>
+      <div id="quizBox" class="wide"></div>
+      <p><b>Score: <span id="score">0</span> / 7</b></p>
+      <button class="done-btn" type="button" aria-pressed="false">Mark as studied</button>
+    </section>
+
+    <footer>Built from your gRPC study notes, with extra examples, diagrams and interactive demos added.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const RX=/(\/\/[^\n]*|#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`[^`]*`)|(\b(?:const|let|return|if|require|new|func|package|import|interface|error|nil)\b)|(\b\d+\b|\btrue\b|\bfalse\b|\bnull\b)/g;
+  function hl(src){let out='',last=0;src.replace(RX,(m,c,s,k,n,i)=>{out+=esc(src.slice(last,i));out+='<span class="'+(c?'c':s?'s':k?'k':'num')+'">'+esc(m)+'</span>';last=i+m.length;return m});return out+esc(src.slice(last))}
+  document.querySelectorAll('pre[data-lang] code').forEach(c=>c.innerHTML=hl(c.textContent));
+
+  // ---------- toc + progress ----------
+  const sections=[...document.querySelectorAll('main section')],toc=$('toc');
+  let done={};try{done=JSON.parse(localStorage.getItem('grpc-done')||'{}')}catch(e){}
+  sections.forEach(s=>{const li=document.createElement('li');li.innerHTML='<a href="#'+s.id+'"><span class="tick"></span>'+s.dataset.title+'</a>';toc.appendChild(li);
+    const b=s.querySelector('.done-btn');if(b)b.onclick=()=>{done[s.id]=!done[s.id];try{localStorage.setItem('grpc-done',JSON.stringify(done))}catch(e){}render()}});
+  function render(){let n=0;sections.forEach(s=>{const on=!!done[s.id];if(on)n++;toc.querySelector('a[href="#'+s.id+'"]').classList.toggle('done',on);const b=s.querySelector('.done-btn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Studied':'Mark as studied'}});
+    const p=Math.round(n/sections.length*100);$('pct').textContent=p;$('barfill').style.width=p+'%'}
+  render();
+
+  // ---------- proto explorer ----------
+  const TIPS={
+    syntax:['syntax = "proto3"','Says which version of the Protobuf language this file uses. proto3 is the current default: every field is optional and missing fields read as their default value (empty string, 0, false).'],
+    package:['package','A namespace, like a folder name. It becomes part of the method path on the wire: <code>/bookstore.Bookstore/GetBook</code>, and prevents name clashes between teams.'],
+    message:['message','A data shape, like a class or a TypeScript interface. Code generators turn each message into a real class or struct in your language.'],
+    scalar:['string (a scalar type)','Built-in types include <code>string</code>, <code>bytes</code>, <code>bool</code>, <code>int32</code>, <code>int64</code>, <code>double</code>, <code>float</code> and enums. Types are fixed: sending a number where a string is expected fails at compile time, not in production.'],
+    tag:['= 1 (the field number)','The field number is what actually travels on the wire, not the name <code>id</code>. That makes messages small, and it means: never change or reuse a number once clients use it. Numbers 1–15 encode in one byte, so give them to your most frequent fields.'],
+    bool:['bool','Encoded as a varint: true is <code>01</code>. False is the default, so in proto3 a false field isn\'t sent at all. Try it in the next section.'],
+    repeated:['repeated','A list. <code>repeated Book books</code> is an array of Book messages, like <code>Book[]</code>.'],
+    service:['service','A group of callable methods: the gRPC equivalent of a REST controller. The generator creates a client stub you call and a server interface you implement.'],
+    unary:['Unary RPC','One request, one response. The everyday case, like a REST GET or POST.'],
+    sstream:['Server streaming · returns (stream Book)','The client sends one request and the server sends back many Book messages over time, then ends the stream. Good for large result sets or live feeds.'],
+    cstream:['Client streaming · (stream Book)','The client sends many messages, then the server replies once. Good for uploads and batch inserts.'],
+    bidi:['Bidirectional streaming','Both sides send messages independently on the same call until they\'re done. Good for chat, live collaboration and real-time control.']
+  };
+  document.querySelectorAll('#protoSrc [data-tip]').forEach(el=>{
+    el.tabIndex=0;el.setAttribute('role','button');
+    const go=()=>{document.querySelectorAll('#protoSrc .on').forEach(x=>x.classList.remove('on'));el.classList.add('on');const t=TIPS[el.dataset.tip];$('explain').innerHTML='<b>'+t[0]+'</b>'+t[1]};
+    el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+
+  // ---------- protobuf encoder ----------
+  const te=new TextEncoder();
+  function varint(n){const o=[];n=Math.max(0,Math.floor(n));while(n>127){o.push((n&127)|128);n=Math.floor(n/128)}o.push(n);return o}
+  function enc(){
+    const id=$('w-id').value,title=$('w-title').value,author=$('w-author').value,year=parseInt($('w-year').value||'0',10)||0,stockRaw=$('w-stock').value.trim().toLowerCase(),stock=stockRaw==='true'||stockRaw==='1';
+    const segs=[]; // {cls, bytes, label}
+    const str=(num,name,v)=>{if(!v)return;const b=[...te.encode(v)];segs.push({k:'t',b:[(num<<3)|2],l:name+' tag'});segs.push({k:'l',b:varint(b.length),l:'length '+b.length});segs.push({k:'v',b,l:name})};
+    str(1,'id',id);str(2,'title',title);str(3,'author',author);
+    if(year){segs.push({k:'t',b:[(4<<3)|0],l:'year tag'});segs.push({k:'v',b:varint(year),l:'year varint'})}
+    if(stock){segs.push({k:'t',b:[(5<<3)|0],l:'in_stock tag'});segs.push({k:'v',b:[1],l:'true'})}
+    const pb=segs.reduce((a,s)=>a+s.b.length,0);
+    const obj={};if(id)obj.id=id;obj.title=title;obj.author=author;obj.year=year;obj.inStock=stock;
+    const full={id:id,title:title,author:author,year:year,inStock:stock};
+    const js=JSON.stringify(full),jb=te.encode(js).length;
+    $('jsonOut').textContent=js;$('jsonSize').textContent=jb;$('pbSize').textContent=pb;
+    $('pbPct').textContent=jb?Math.round((1-pb/jb)*100)+'%':'—';
+    $('jsonBar').style.width='100%';$('pbBar').style.width=(jb?pb/jb*100:0)+'%';
+    const col={t:'background:var(--accent);color:#fff',l:'background:var(--c3);color:#fff',v:''};
+    $('bytes').innerHTML=segs.length?segs.map(s=>s.b.map(x=>'<span class="'+(s.k==='t'?'t':'')+'" style="'+col[s.k]+'" title="'+esc(s.l)+'">'+x.toString(16).padStart(2,'0')+'</span>').join('')).join(''):'<span>(empty message: 0 bytes)</span>';
+  }
+  ['w-id','w-title','w-author','w-year','w-stock'].forEach(i=>$(i).addEventListener('input',enc));enc();
+
+  // ---------- call type simulator ----------
+  const CALLS={
+    unary:{name:'Unary',cls:'p1',color:'var(--c1)',desc:'<b>One request, one response.</b> The client waits for a single reply, exactly like a function call.',use:'Use for: fetch a book, create an order, check a status.',
+      ev:[['c','GetBookRequest {id:"1"}'],['s','Book {title:"gRPC Fundamentals"}'],['end','status OK']]},
+    sstream:{name:'Server streaming',cls:'p2',color:'var(--c2)',desc:'<b>One request, many responses.</b> The server keeps writing messages until it closes the stream.',use:'Use for: big result lists, live price feeds, log tailing.',
+      ev:[['c','ListBooks {}'],['s','Book #1 gRPC Fundamentals'],['s','Book #2 Protobuf in Practice'],['s','Book #3 Streaming APIs'],['end','status OK (stream closed)']]},
+    cstream:{name:'Client streaming',cls:'p3',color:'var(--c3)',desc:'<b>Many requests, one response.</b> The client streams messages, says it\'s done, and the server answers once.',use:'Use for: file upload in chunks, batch inserts, sensor readings.',
+      ev:[['c','Book #1'],['c','Book #2'],['c','Book #3'],['c','(client done)'],['s','BookList {count: 3}'],['end','status OK']]},
+    bidi:{name:'Bidirectional',cls:'p4',color:'var(--c4)',desc:'<b>Both sides stream independently</b> on one call. Neither has to wait for the other.',use:'Use for: chat, multiplayer, live collaboration, control channels.',
+      ev:[['c','Chat: "Draft Book"'],['s','ack "Draft Book"'],['c','Chat: "Another Draft"'],['s','typing…'],['s','ack "Another Draft"'],['c','(client done)'],['end','status OK']]}
+  };
+  let cur='unary',timer=null;
+  const ct=$('ctabs');
+  Object.keys(CALLS).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=CALLS[k].name;b.onclick=()=>{cur=k;showCall(false)};ct.appendChild(b)});
+  function lane(n,color){
+    const ev=CALLS[cur].ev;
+    let s='<defs><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+color+'"/></marker></defs>';
+    s+='<text x="110" y="22" text-anchor="middle" font-weight="700">Client</text><text x="530" y="22" text-anchor="middle" font-weight="700">Server</text>';
+    s+='<line x1="110" y1="32" x2="110" y2="292" class="ln"/><line x1="530" y1="32" x2="530" y2="292" class="ln"/>';
+    const step=Math.min(40,250/ev.length);
+    ev.slice(0,n).forEach((e,i)=>{const y=52+i*step;
+      if(e[0]==='end'){s+='<text x="320" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--c2)">'+esc(e[1])+'</text>';return}
+      const x1=e[0]==='c'?110:530,x2=e[0]==='c'?526:114;
+      s+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+color+'" stroke-width="2" marker-end="url(#cm)"/>';
+      s+='<rect x="'+(320-110)+'" y="'+(y-16)+'" width="220" height="15" fill="var(--paper)"/><text x="320" y="'+(y-5)+'" text-anchor="middle" font-size="12" class="mono">'+esc(e[1])+'</text>';
+    });
+    $('lane').innerHTML=s;
+  }
+  function showCall(run){
+    clearInterval(timer);const c=CALLS[cur];
+    [...ct.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===c.name));
+    $('cdesc').innerHTML='<span class="pill '+c.cls+'">'+c.name+'</span> '+c.desc;$('cuse').textContent=c.use;
+    if(!run){lane(c.ev.length,c.color);$('clog').textContent='Press Run to replay the call.';return}
+    let n=0;$('clog').textContent='';lane(0,c.color);
+    timer=setInterval(()=>{n++;lane(n,c.color);const e=c.ev[n-1];$('clog').textContent+=(e[0]==='c'?'client → server  ':e[0]==='s'?'server → client  ':'                  ')+e[1]+'\n';if(n>=c.ev.length)clearInterval(timer)},650);
+  }
+  $('crun').onclick=()=>showCall(true);showCall(false);
+
+  // ---------- deadline sim ----------
+  function dsim(){
+    const D=+$('dl').value,A=+$('da').value,B=+$('db').value,hop=25;
+    $('dlv').textContent=D+' ms';$('dav').textContent=A+' ms';$('dbv').textContent=B+' ms';
+    const tB=hop+A/2+hop;               // when B receives the call (A does half its work first)
+    const remB=D-tB;
+    const bEnd=tB+B;
+    const total=bEnd+hop+A/2+hop;
+    let verdict,ok;
+    if(remB<=0){ok=false;verdict='A ran out of time before calling B. A returns DEADLINE_EXCEEDED; B is never called.'}
+    else if(B>remB){ok=false;verdict='B received only '+Math.round(remB)+' ms of budget. B is cancelled at the deadline, so it stops wasting work; the client gets DEADLINE_EXCEEDED.'}
+    else if(total>D){ok=false;verdict='B finished, but the trip back took too long. The client gets DEADLINE_EXCEEDED at '+D+' ms.'}
+    else {ok=true;verdict='Finished in '+Math.round(total)+' ms, within the '+D+' ms deadline. B received '+Math.round(remB)+' ms of remaining budget.'}
+    $('dverdict').className='verdict '+(ok?'ok':'no');$('dverdict').textContent=ok?'OK':'DEADLINE_EXCEEDED';$('dtext').textContent=verdict;
+    const scale=600/Math.max(D,total,100)*0.92,X=t=>40+t*scale;
+    let s='';
+    const row=(y,label,a,b,color)=>{s+='<text x="36" y="'+(y+14)+'" text-anchor="end" font-size="12">'+label+'</text>';if(b>a)s+='<rect x="'+X(a)+'" y="'+y+'" width="'+Math.max(2,(b-a)*scale)+'" height="20" rx="4" fill="'+color+'"/>'};
+    row(30,'Client',0,Math.min(total,D),'var(--accent-soft)');
+    row(70,'A',hop,Math.min(tB-hop,D),'var(--c1-bg)');row(70,'',Math.min(bEnd+hop,D),Math.min(total-hop,D),'var(--c1-bg)');
+    if(remB>0)row(110,'B',tB,Math.min(bEnd,D),B>remB?'var(--bad-bg)':'var(--c2-bg)');
+    s+='<line x1="'+X(D)+'" y1="16" x2="'+X(D)+'" y2="150" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/><text x="'+X(D)+'" y="168" text-anchor="middle" font-size="12" class="red" font-weight="700">deadline '+D+' ms</text>';
+    s+='<text x="40" y="184" font-size="11" class="muted">0 ms</text>';
+    $('dsvg').innerHTML=s;
+  }
+  ['dl','da','db'].forEach(i=>$(i).addEventListener('input',dsim));dsim();
+
+  // ---------- status codes ----------
+  const ST={
+    'Retry with backoff':['ok',[[14,'UNAVAILABLE','Server is down or restarting, or the connection dropped. The classic retryable code.','HTTP 503'],[8,'RESOURCE_EXHAUSTED','Rate limit or quota hit. Retry later, slowly.','HTTP 429'],[10,'ABORTED','Concurrency conflict, e.g. a transaction aborted. Retry the whole read-modify-write.','HTTP 409']]],
+    'Fix the request':['no',[[3,'INVALID_ARGUMENT','The request itself is wrong. Retrying sends the same bad data.','HTTP 400'],[5,'NOT_FOUND','The thing doesn\'t exist.','HTTP 404'],[6,'ALREADY_EXISTS','Create failed because it exists already.','HTTP 409'],[9,'FAILED_PRECONDITION','System isn\'t in the right state (e.g. deleting a non-empty folder).','HTTP 400'],[16,'UNAUTHENTICATED','No or invalid credentials. Get a new token first.','HTTP 401'],[7,'PERMISSION_DENIED','Known caller, not allowed.','HTTP 403'],[12,'UNIMPLEMENTED','Method doesn\'t exist on this server (often a version mismatch).','HTTP 501']]],
+    'Depends / careful':['maybe',[[4,'DEADLINE_EXCEEDED','Ran out of time. The work may have happened anyway, so only retry idempotent calls, and with a fresh deadline.','HTTP 504'],[1,'CANCELLED','The caller gave up. Usually nothing to do.','HTTP 499'],[2,'UNKNOWN','An error with no better code. Investigate.','HTTP 500'],[13,'INTERNAL','A bug or broken invariant on the server. Don\'t hammer it.','HTTP 500'],[0,'OK','Success.','HTTP 200']]]
+  };
+  const stb=$('stabs');
+  Object.keys(ST).forEach(k=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>showS(k);stb.appendChild(b)});
+  function showS(k){[...stb.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));const [r,rows]=ST[k];
+    const lab={ok:['Retry','ok'],no:['Don\'t retry','no'],maybe:['It depends','pa']}[r];
+    $('slist').innerHTML=rows.map(x=>'<div class="code-row"><div class="n">'+x[0]+'</div><div><b>'+x[1]+'</b><span class="d">'+x[2]+'</span></div><span class="r '+lab[1]+'">'+lab[0]+' · '+x[3]+'</span></div>').join('')}
+  showS('Retry with backoff');
+
+  // ---------- scenario picker ----------
+  const SC=[
+    ['Your Kubernetes services call each other 50,000 times a second.','gRPC','Internal, high volume, both ends share the contract: binary messages and HTTP/2 shine here.'],
+    ['Third-party developers will build integrations against your public API.','REST','Everyone knows REST, it works from any language and curl, and JSON is easy to debug.'],
+    ['A React dashboard needs nested data from users, orders and reviews on one screen.','GraphQL','One query, exactly the fields the screen needs, without three REST round trips.'],
+    ['A pricing service must push live price changes to five internal consumers.','gRPC','Server streaming over one long-lived HTTP/2 connection per consumer.']
+  ];
+  $('choose').innerHTML=SC.map((s,i)=>'<div class="sc" data-a="'+s[1]+'"><p class="q">'+s[0]+'</p><div class="opts">'+['REST','GraphQL','gRPC'].map(o=>'<button type="button">'+o+'</button>').join('')+'</div><div class="why" hidden>'+s[2]+'</div></div>').join('');
+  document.querySelectorAll('#choose .sc').forEach(sc=>sc.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(sc.dataset.done)return;sc.dataset.done=1;const ok=b.textContent===sc.dataset.a;b.classList.add(ok?'right':'wrong');if(!ok)[...sc.querySelectorAll('button')].find(x=>x.textContent===sc.dataset.a).classList.add('right');const w=sc.querySelector('.why');w.hidden=false;w.textContent=(ok?'Yes. ':'Best fit: '+sc.dataset.a+'. ')+w.textContent}));
+
+  // ---------- quiz ----------
+  const Q=[
+    ['What actually identifies a field in protobuf bytes?',['Its name','Its field number','Its position in the file','Its type name'],1,'Only the number travels. That\'s why renaming is safe and renumbering breaks clients.'],
+    ['A message has in_stock = false. How many bytes does that field take in proto3?',['1','2','0','8'],2,'Default values are not sent at all.'],
+    ['Which call type fits uploading a large file in chunks?',['Unary','Server streaming','Client streaming','None'],2,'Many messages from the client, one final response.'],
+    ['Your L4 load balancer sends all gRPC traffic to one of three servers. Why?',['gRPC is single-threaded','One long-lived HTTP/2 connection carries every call','Protobuf is too small','TLS pins the server'],1,'Balance per call with an L7 proxy (Envoy) or client-side load balancing.'],
+    ['Which status code is generally safe to retry with backoff?',['INVALID_ARGUMENT','PERMISSION_DENIED','UNAVAILABLE','NOT_FOUND'],2,'The server or connection was temporarily down; the request itself was fine.'],
+    ['Client sets a 1 s deadline. Service A spends 900 ms, then calls B. What should B get?',['A fresh 1 s','About 100 ms of remaining budget','No deadline','10 s'],1,'Deadlines propagate the remaining time so B stops when the caller gives up.'],
+    ['Why can\'t a browser call a gRPC server directly?',['Browsers can\'t do HTTPS','Browser APIs don\'t expose HTTP/2 frames and trailers that gRPC needs','gRPC only works in Go','Protobuf is illegal in JS'],1,'Use gRPC-Web through a proxy, or a REST/GraphQL gateway.']
+  ];
+  let score=0;
+  Q.forEach((q,qi)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p class="qt">'+(qi+1)+'. '+esc(q[0])+'</p><div class="opts"></div><div class="why" hidden></div>';const o=d.querySelector('.opts');
+    q[1].forEach((t,oi)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;if(oi===q[2]){b.classList.add('right');score++;$('score').textContent=score}else{b.classList.add('wrong');o.children[q[2]].classList.add('right')}const w=d.querySelector('.why');w.textContent=q[3];w.hidden=false};o.appendChild(b)});
+    $('quizBox').appendChild(d)});
+})();
+</script>
+
+</body></html>

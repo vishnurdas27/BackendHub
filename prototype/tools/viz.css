@@ -1,0 +1,57 @@
+
+/* ---------- topic animations ---------- */
+.viz-wrap{margin:28px 0 8px}
+.viz{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.viz:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.viz-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px 6px}
+.viz-h .lab{color:var(--accent)}
+.viz-h b{font-family:var(--f-display);font-size:1.05rem}
+.viz-n{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.viz-stage{background:var(--diag-bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 4px}
+.viz-stage svg{display:block;width:100%;height:auto;max-height:340px;font-family:var(--f-body)}
+.vz-edge{stroke:var(--diag-line);stroke-width:1.5;stroke-dasharray:4 4}
+.vz-node .vz-body{fill:var(--paper);stroke:var(--diag-line);stroke-width:1.6;transition:stroke .25s,fill .25s}
+.vz-node .vz-line{stroke:var(--diag-line);stroke-width:1.4}
+.vz-db .vz-body{fill:#F4F7FC}
+.vz-cache .vz-body{fill:#FFF4F4}
+.vz-queue .vz-body,.vz-broker .vz-body{fill:#F2FAF6}
+.vz-lb .vz-body,.vz-proxy .vz-body,.vz-cdn .vz-body{fill:#F3F0FD}
+.vz-client .vz-body,.vz-user .vz-body{fill:#EEF6FD}
+.vz-kind{font-family:var(--f-mono);font-size:9px;letter-spacing:.08em;fill:var(--muted)}
+.vz-lab{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.vz-st{font-family:var(--f-mono);font-size:11px;fill:var(--accent);font-weight:600}
+.vz-node.on .vz-body{stroke:var(--accent);stroke-width:2.6;fill:var(--accent-soft)}
+.vz-node.down .vz-body{stroke:var(--bad);stroke-width:2.4;fill:var(--bad-bg);stroke-dasharray:5 3}
+.vz-node.down .vz-lab{fill:var(--bad)}
+.vz-node.dim{opacity:.35}
+.vz-arrow{stroke-width:2.2;stroke-linecap:round;fill:none}
+.vz-pill text,.vz-pl{font-family:var(--f-mono);font-size:11px;font-weight:600;fill:#fff}
+.vz-lost{font-family:var(--f-mono);font-size:11px;font-weight:700;fill:var(--bad)}
+.viz-cap{padding:12px 16px 4px;min-height:3.4em;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.viz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 16px 14px}
+.vbtn{width:36px;height:34px;border:1.5px solid var(--line);background:var(--paper);border-radius:9px;cursor:pointer;color:var(--ink);font-size:16px;display:grid;place-items:center}
+.vbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.vbtn:disabled{opacity:.4;cursor:default}
+.vplay{min-width:78px}
+.viz-dots{display:flex;gap:5px;margin-left:6px;flex-wrap:wrap}
+.viz-dots button{width:22px;height:8px;border-radius:99px;border:none;background:var(--line);cursor:pointer;padding:0}
+.viz-dots button.past{background:#A9B7D8}
+.viz-dots button.on{background:var(--accent)}
+@media (max-width:560px){.viz-cap{font-size:15px}.viz-stage{padding:2px 0}.vz-kind{display:none}.vz-lab{font-size:17px}.vz-st{font-size:14px}.vz-pill text,.vz-pl,.vz-lost{font-size:13.5px}}
+/* interview page filters */
+.iv-secs{flex-wrap:wrap}
+.iv-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px}
+.iv-sel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--muted)}
+.iv-sel select{font:inherit;font-size:14.5px;font-weight:400;color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--paper);max-width:62vw}
+.iv-todo{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-2)}
+.iv-sec{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.5rem;margin:38px 0 4px;padding-top:14px;border-top:2px solid var(--sc)}
+.iv-sec .num{font-family:var(--f-mono);font-size:13px;color:var(--sc);background:var(--sc-bg);border-radius:6px;padding:2px 8px}
+h3.grp-h a{color:inherit;text-decoration:none}
+h3.grp-h a:hover{text-decoration:underline}
+.iv-empty{color:var(--muted);padding:20px 0}
+.proj-nav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px}
+.proj-nav a{font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;color:var(--ink-2)}
+.proj-nav a:hover{border-color:var(--accent);color:var(--accent)}
+/* bold text inside case studies and model answers stays inline (the .extra b rule is for home-page cards) */
+section.extra .case p b,section.extra .model b,section.extra .iq-q b,.iq .model b{font-family:inherit;font-size:inherit;display:inline;margin:0;font-weight:700}
+/* ---------- end topic animations ---------- */
