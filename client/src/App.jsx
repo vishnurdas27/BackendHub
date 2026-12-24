@@ -26,6 +26,8 @@ import Library from './pages/Library/Library';
 import LabHome from './pages/Lab/LabHome';
 import LabRoute from './pages/Lab/LabRoute';
 import ImportPage from './pages/Import/Import';
+import Privacy from './pages/Legal/Privacy';
+import Terms from './pages/Legal/Terms';
 import './styles/globals.css';
 import './styles/content.css';
 
@@ -61,6 +63,8 @@ export default function App() {
                   <Route path="lessons" element={<Lessons />} />
                   <Route path="lessons/:name" element={<Lesson />} />
                   <Route path="login" element={<LoginPage />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="terms" element={<Terms />} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
               </Routes>

@@ -59,3 +59,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes wake { from { opacity: .35; } to { opacity: 1; } }
 @media (max-width: 760px) { .wake-note { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
 
+/* Under every page: what the site is, and the privacy policy and terms
+   (Google's sign-in setup needs the home page to link to the policy). */
+.site-foot { border-top: 1px solid var(--line); margin-top: 24px; color: var(--muted); font-size: 14.5px; }
+.site-foot .wrap { max-width: 1180px; margin: 0 auto; padding-block: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.site-foot nav { display: flex; gap: 18px; }
+.site-foot a { color: var(--ink-2); text-decoration: none; }
+.site-foot a:hover { color: var(--accent); text-decoration: underline; }
+.account-pop .ap-priv { display: block; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.account-pop .ap-priv:hover { color: var(--accent); }
+

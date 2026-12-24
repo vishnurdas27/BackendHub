@@ -1,0 +1,29 @@
+/* Privacy policy and terms of use: one readable column. */
+.legal { max-width: 720px; margin: 0 auto; padding-block: 32px 80px; color: var(--ink-2); }
+.legal h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); margin: 10px 0 .3em; }
+.legal .lede { font-size: 1.1rem; margin: 0; max-width: 62ch; }
+.legal .lg-date { font-size: 14.5px; color: var(--muted); margin: 8px 0 0; }
+
+.legal section { margin-top: 34px; scroll-margin-top: calc(var(--topbar-h) + 16px); }
+.legal h2 { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; color: var(--ink); margin: 0 0 10px; }
+.legal p, .legal li, .legal dd { line-height: 1.6; max-width: 66ch; }
+.legal p { margin: 0 0 12px; }
+.legal ul { margin: 0 0 12px; padding-left: 1.25em; display: grid; gap: 8px; }
+.legal ul ul { margin-top: 8px; }
+.legal b, .legal dt { color: var(--ink); }
+.legal dl { margin: 0; display: grid; gap: 4px; }
+.legal dt { font-weight: 700; margin-top: 10px; }
+.legal dt:first-child { margin-top: 0; }
+.legal dd { margin: 0; }
+.legal a { color: var(--accent); }
+
+/* Deleting the account. */
+.legal .lg-danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.legal .lg-danger.solid { background: var(--bad); border-color: var(--bad); color: var(--on-ink); }
+.legal .lg-danger:disabled { opacity: .6; cursor: default; }
+.lg-confirm { background: var(--bad-bg); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); border-radius: 14px; padding: 16px 18px; }
+.lg-confirm p { margin: 0 0 12px; color: var(--ink); }
+.lg-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.lg-error { color: var(--bad); font-weight: 700; margin: 12px 0 0 !important; }
+.lg-note { color: var(--muted); }
+.lg-done { background: var(--good-bg); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-weight: 700; }

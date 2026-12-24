@@ -66,6 +66,12 @@ export default function LoginPage() {
         )}
         {notice && <p className="login-note" role="status">{notice}</p>}
         {error && <p className="login-error" role="alert">{error}</p>}
+        {canSignIn && (
+          <p className="login-legal">
+            By signing in you agree to the <Link to="/terms">terms of use</Link>. The <Link to="/privacy">privacy
+            policy</Link> says what's saved.
+          </p>
+        )}
         <Link to={next} className="login-skip">Keep reading without signing in</Link>
       </div>
     </main>

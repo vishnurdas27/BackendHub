@@ -1,4 +1,4 @@
-const { withUser } = require('../lib/db');
+const { pool, withUser } = require('../lib/db');
 
 function toProfile(row) {
   return {
@@ -27,4 +27,13 @@ async function getMe(user) {
   });
 }
 
-module.exports = { getMe };
+// Deletes the Supabase account itself. Every table of ours references
+// auth.users with "on delete cascade", so the person's progress, cards,
+// notes, answers, results, lab work and usage go with it, in one statement.
+// This runs as the API's own database role, not as the user: people can't
+// delete rows of auth.users themselves.
+async function deleteAccount(user) {
+  await pool.query('delete from auth.users where id = $1', [user.id]);
+}
+
+module.exports = { getMe, deleteAccount };

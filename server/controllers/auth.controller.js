@@ -10,4 +10,13 @@ const getMe = async (req, res, next) => {
   }
 };
 
-module.exports = { getMe };
+const deleteMe = async (req, res, next) => {
+  try {
+    await profileService.deleteAccount(req.user);
+    return res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { getMe, deleteMe };

@@ -10,6 +10,7 @@ import { useReviewDue } from '../../utils/review';
 import { useUsagePing } from '../../utils/useUsagePing';
 import { setTheme, useTheme } from '../../utils/theme';
 import { useServerWaking } from '../../api/axios';
+import SignInPrompt from '../SignInPrompt/SignInPrompt';
 import './AppLayout.css';
 
 // The places to go. The phone tab bar adds Home; the brand does that job in
@@ -126,6 +127,7 @@ function Account() {
             {user.isAdmin && <Link className="btn-s" to="/admin">Site usage</Link>}
             <button type="button" className="btn-s" onClick={signOut}>Sign out</button>
           </div>
+          <Link className="ap-priv" to="/privacy#delete">Your data and deleting your account</Link>
         </div>
       )}
     </div>
@@ -172,6 +174,16 @@ export default function AppLayout() {
       </header>
 
       <div id="main" className="al-main"><Outlet /></div>
+      <footer className="site-foot">
+        <div className="wrap">
+          <span>Backend Hub: learn backend engineering one topic at a time.</span>
+          <nav aria-label="About this site">
+            <Link to="/privacy">Privacy policy</Link>
+            <Link to="/terms">Terms of use</Link>
+          </nav>
+        </div>
+      </footer>
+      <SignInPrompt />
       {waking && (
         <div className="wake-note" role="status">
           <span className="wake-dot" aria-hidden="true" />

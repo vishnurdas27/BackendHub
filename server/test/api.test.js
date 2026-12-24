@@ -189,3 +189,28 @@ test('requests run as the user, and the role ends with the request', async () =>
 
   await assert.rejects(t.withUser("x'; drop table public.profiles; --", async () => {}), /uuid/);
 });
+
+test('deleting an account removes it and everything saved to it, and nothing else', async () => {
+  const CAROL = '33333333-3333-4333-8333-333333333333';
+  await t.createUser(CAROL, { email: 'carol@example.com', name: 'Carol' });
+  const carol = await t.tokenFor(CAROL, { email: 'carol@example.com' });
+  assert.equal((await t.request('PUT', '/progress/topics/rest', { token: carol, body: { studied: true, today } })).status, 200);
+  assert.equal((await t.request('PUT', '/notes/rest', { token: carol, body: { body: 'mine' } })).status, 200);
+
+  assert.equal((await t.request('DELETE', '/auth/me')).status, 401);
+  assert.equal((await t.request('DELETE', '/auth/me', { token: carol })).status, 204);
+
+  const left = (await t.pool.query(
+    `select (select count(*)::int from auth.users where id = $1) as users,
+            (select count(*)::int from public.profiles where id = $1) as profiles,
+            (select count(*)::int from public.topic_progress where user_id = $1) as progress,
+            (select count(*)::int from public.topic_notes where user_id = $1) as notes,
+            (select count(*)::int from public.study_days where user_id = $1) as days`,
+    [CAROL],
+  )).rows[0];
+  assert.deepEqual(left, { users: 0, profiles: 0, progress: 0, notes: 0, days: 0 });
+
+  const others = (await t.pool.query('select count(*)::int as n from auth.users where id = any($1)', [[ALICE, BOB]])).rows[0];
+  assert.equal(others.n, 2);
+});
+
