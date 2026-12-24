@@ -106,6 +106,12 @@ function buildLessons() {
   });
 
   hub.allLessons = all.map(({ original, ...l }) => l);
+  // Each topic's lesson address, from its page's lesson banner (one lesson can
+  // serve two topics: TCP & HTTP).
+  hub.topics.forEach((topic) => {
+    const href = readJson(path.join(OUT, 'topics', `${topic.slug}.json`)).lesson?.href;
+    if (href) topic.lesson = href;
+  });
   writeJson(path.join(OUT, 'hub.json'), hub);
   return { built: sources.length, total: all.length };
 }

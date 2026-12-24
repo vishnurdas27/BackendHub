@@ -12,23 +12,12 @@ import ComingSoon from './pages/ComingSoon/ComingSoon';
 import NotFound from './pages/NotFound/NotFound';
 import Lesson from './pages/Lesson/Lesson';
 import Lessons from './pages/Lessons/Lessons';
+import Topics from './pages/Topics/Topics';
+import RoadmapPage from './pages/Roadmap/RoadmapPage';
+import Review from './pages/Review/Review';
+import { COMING_SOON } from './utils/routes';
 import './styles/globals.css';
 import './styles/content.css';
-
-// Pages of the original site that are still being rebuilt in React. Each
-// route already exists so links from the notes land somewhere sensible.
-const COMING_SOON = [
-  ['review', 'Flashcard review'],
-  ['dashboard', 'Dashboard'],
-  ['interview', 'Interview prep'],
-  ['glossary', 'Glossary'],
-  ['projects', 'Practice projects'],
-  ['code', 'Code examples'],
-  ['labs', 'Hands-on labs'],
-  ['tests/:id', 'Section test'],
-  ['lab', 'API Lab'],
-  ['lab/:id', 'API Lab exercise'],
-];
 
 export default function App() {
   return (
@@ -41,11 +30,15 @@ export default function App() {
                 <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/" element={<AppLayout />}>
                   <Route index element={<Home />} />
+                  <Route path="topics" element={<Topics />} />
                   <Route path="topics/:slug" element={<Topic />} />
+                  <Route path="roadmap" element={<RoadmapPage />} />
+                  <Route path="review" element={<Review />} />
                   <Route path="lessons" element={<Lessons />} />
                   <Route path="lessons/:name" element={<Lesson />} />
                   <Route path="login" element={<LoginPage />} />
-                  {COMING_SOON.map(([path, title]) => (
+                  {/* Not rebuilt yet: links inside the notes still land somewhere sensible. */}
+                  {COMING_SOON.map(({ path, title }) => (
                     <Route key={path} path={path} element={<ComingSoon title={title} />} />
                   ))}
                   <Route path="*" element={<NotFound />} />

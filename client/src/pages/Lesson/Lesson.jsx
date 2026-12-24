@@ -5,6 +5,7 @@ import { useContent } from '../../context/ContentContext';
 import { createKit } from '../../lessons/kit';
 import { LESSON_SCRIPTS } from '../../lessons/registry';
 import { sectionStyle } from '../../utils/helpers';
+import { isBuilt } from '../../utils/routes';
 import NotFound from '../NotFound/NotFound';
 import '../../components/VizPlayer/VizPlayer.css';
 import '../../lessons/lessons.css';
@@ -149,29 +150,31 @@ export default function Lesson() {
   }
 
   const topic = topicsBySlug.get(lesson.topic);
-  const crumb = (
-    <nav className="crumb" aria-label="Breadcrumb">
-      <Link to="/">Home</Link><span>/</span>
-      <Link to={`/topics/${lesson.topic}`}>{topic?.title || 'Notes'}</Link><span>/</span>
-      <span>Interactive lesson</span>
-    </nav>
+  const section = sectionsById.get(lesson.section);
+  // Where this lesson sits, and the way to its topic's notes.
+  const bar = (
+    <>
+      <nav className="crumb" aria-label="Breadcrumb">
+        <Link to="/lessons">Lessons</Link><span>/</span>
+        {section && <Link to={`/lessons#ls-${section.id}`} className="sec-pill">{section.name}</Link>}
+      </nav>
+      <Link className="lsn-notes" to={`/topics/${lesson.topic}`}>Read the {topic?.title || 'topic'} notes</Link>
+    </>
   );
 
   if (lesson.kind === 'notebook') {
     return (
-      <div className="lesson-nb">
-        <div className="nb-bar wrap">
-          {crumb}
-          <Link className="nb-notes" to={`/topics/${lesson.topic}`}>{lesson.notesLabel}</Link>
-        </div>
+      <div className="lesson-nb" style={sectionStyle(section)}>
+        <div className="lsn-bar wrap">{bar}</div>
         <LessonBody key={name} name={name} html={lesson.html} className={`lsx-${name}`} />
       </div>
     );
   }
 
+  const endLinks = lesson.endLinks.filter((l) => isBuilt(l.href));
   return (
-    <main className="lsn-page wrap" style={sectionStyle(sectionsById.get(lesson.section))}>
-      {crumb}
+    <main className="lsn-page wrap" style={sectionStyle(section)}>
+      <div className="lsn-bar">{bar}</div>
       <header className="lsn-hero">
         <p className="eyebrow">{lesson.eyebrow}</p>
         <h1>{lesson.title}</h1>
@@ -184,7 +187,7 @@ export default function Lesson() {
       </header>
       <LessonBody key={name} name={name} html={lesson.html} />
       <div className="lsn-end">
-        {lesson.endLinks.map((l, i) => (
+        {endLinks.map((l, i) => (
           <Link key={l.href} className={`btn-s${i === 0 ? ' pri' : ''}`} to={l.href}>{l.label}</Link>
         ))}
       </div>

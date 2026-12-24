@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import './InterviewQuestions.css';
 
 // A topic's interview questions. Try answering first, then reveal the model
@@ -12,7 +11,7 @@ export default function InterviewQuestions({ title, questions }) {
   return (
     <section className="extra" id="interview">
       <h2>Interview questions</h2>
-      <p className="sub">Answer out loud or on paper before revealing the model answer. <Link to="/interview">All interview questions →</Link></p>
+      <p className="sub">Answer out loud or on paper before revealing the model answer.</p>
       {questions.map((q) => {
         const level = (q.level || 'Basic').toLowerCase();
         const shown = Boolean(open[q.id]);

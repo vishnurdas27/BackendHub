@@ -1,0 +1,27 @@
+/* The topic list: two columns of rows on wide screens. The whole row opens
+   the topic (the title link is stretched over it); the Lesson link sits on top. */
+.tp-prog { margin-left: auto; flex: none; display: grid; gap: 4px; justify-items: end; font-size: 13.5px; color: var(--muted); font-weight: 700; padding-top: 4px; }
+.tp-prog div { width: 96px; height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
+.tp-prog i { display: block; height: 100%; background: var(--sc); }
+
+.tp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 8px; }
+.tp-list li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px 11px 14px; transition: border-color .15s, background .15s; }
+.tp-list li:hover, .tp-list li:focus-within { border-color: var(--sc); background: color-mix(in srgb, var(--sc-bg) 40%, var(--paper)); }
+.tp-main { display: grid; min-width: 0; }
+.tp-t { font-weight: 700; font-size: 16px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.tp-t::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.tp-t:focus-visible { outline: none; }
+.tp-t:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tp-s { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-min { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tp-lsn { position: relative; z-index: 1; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--sc); background: var(--sc-bg); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.tp-lsn:hover { background: var(--sc); color: #fff; }
+.tp-list .tick { width: 16px; height: 16px; }
+.tp-list li.is-done .tick { background: var(--good); border-color: var(--good); }
+
+@media (max-width: 560px) {
+  .tp-list li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tp-min { display: none; }
+  .tp-s { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tp-prog div { width: 64px; }
+}

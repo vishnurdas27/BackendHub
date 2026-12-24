@@ -5,25 +5,16 @@ import { useProgress } from '../../context/ProgressContext';
 import { sectionStyle } from '../../utils/helpers';
 import './TopicSidebar.css';
 
-// Left column on topic pages: quick links, then every topic by section with
-// the current section open. Hidden on phones, where the Menu does this job.
+// Left column on topic pages: every topic by section, with the current
+// section open. Hidden on narrow screens, where the Topics tab does this job.
 export default function TopicSidebar({ currentSlug, currentSection }) {
   const { hub, topicsBySection } = useContent();
   const { user } = useAuth();
   const { isStudied } = useProgress();
-  const test = hub.tests.find((t) => t.id === currentSection);
-  const sectionName = hub.sections.find((s) => s.id === currentSection)?.name;
 
   return (
     <aside className="side" aria-label="All topics">
-      <div className="quick">
-        <Link to="/">Home</Link>
-        <Link to="/review">Flashcard review</Link>
-        <Link to="/interview">Interview prep</Link>
-        {test && <Link to={`/tests/${test.id}`}>Section test · {sectionName}</Link>}
-        <Link to="/lab">API Lab: write APIs</Link>
-        <Link to="/glossary">Glossary</Link>
-      </div>
+      <Link className="side-all" to="/topics">All topics</Link>
       {hub.sections.map((s) => {
         const topics = topicsBySection.get(s.id) || [];
         const done = topics.filter((t) => isStudied(t.slug)).length;

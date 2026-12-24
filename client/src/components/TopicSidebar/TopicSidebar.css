@@ -1,7 +1,7 @@
 .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h) + 20px); align-self: start; max-height: calc(100vh - var(--topbar-h) - 40px); overflow: auto; font-size: 14px; padding-right: 4px; }
-.side .quick { display: grid; gap: 2px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.side .quick a { text-decoration: none; color: var(--ink); padding: 6px 8px; border-radius: 7px; font-weight: 700; }
-.side .quick a:hover { background: var(--tint); }
+.side-all { display: block; text-decoration: none; color: var(--ink-2); font-weight: 700; font-size: 14px; padding: 6px 8px; margin-bottom: 8px; border-radius: 7px; }
+.side-all::before { content: "‹"; margin-right: 8px; font-size: 1.1em; }
+.side-all:hover { background: var(--tint); color: var(--ink); }
 .side details { margin-bottom: 4px; }
 .side summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; font-family: var(--f-display); font-weight: 700; font-size: 14.5px; }
 .side summary::-webkit-details-marker { display: none; }

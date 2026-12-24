@@ -15,6 +15,7 @@ const authRoutes = require('./routes/auth');
 const contentRoutes = require('./routes/content');
 const progressRoutes = require('./routes/progress');
 const notesRoutes = require('./routes/notes');
+const reviewRoutes = require('./routes/review');
 
 // Builds the Express app without starting it, so tests can run it on any port
 // and swap in their own token checker.
@@ -54,6 +55,7 @@ function createApp({ verifyToken } = {}) {
   app.use('/api/content', contentRoutes);
   app.use('/api/progress', progressRoutes);
   app.use('/api/notes', notesRoutes);
+  app.use('/api/review', reviewRoutes);
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 

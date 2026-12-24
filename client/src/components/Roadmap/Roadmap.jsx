@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
 import { percent, sectionStyle } from '../../utils/helpers';
+import { isBuilt } from '../../utils/routes';
 import './Roadmap.css';
 
 // Eight phases from the first Express route to interview-ready. A phase's
-// progress counts its core topics marked studied. (Lab exercises join the
-// count once the API Lab is rebuilt.)
+// progress counts its core topics marked studied. (Its API Lab exercises join
+// once the API Lab is rebuilt; until then each phase points to its lessons.)
 export default function Roadmap() {
-  const { hub, topicsBySlug, sectionsById } = useContent();
+  const { hub, topicsBySlug, sectionsById, lessonsByHref } = useContent();
   const { isStudied } = useProgress();
 
   const phases = hub.roadmap.map((phase, index) => {
@@ -21,7 +22,12 @@ export default function Roadmap() {
   const [picked, setPicked] = useState(null);
   const shown = phases[picked ?? currentIndex];
   const nextTopic = shown.core.find((slug) => !isStudied(slug));
-  const labTitle = new Map(hub.lab.exercises.map((e) => [e.id, e.title]));
+  const lessons = [...new Set(shown.core.map((slug) => topicsBySlug.get(slug)?.lesson).filter(Boolean))]
+    .map((href) => lessonsByHref.get(href)).filter(Boolean);
+  const checks = shown.checks.filter((c) => isBuilt(c.href) && !c.href.startsWith('/lessons/'));
+  if (!checks.length) {
+    shown.core.slice(0, 3).forEach((slug) => checks.push({ href: `/topics/${slug}#quiz`, label: `${topicsBySlug.get(slug)?.title} quiz` }));
+  }
 
   const chip = (slug) => {
     const t = topicsBySlug.get(slug);
@@ -79,19 +85,19 @@ export default function Roadmap() {
             )}
           </div>
           <div>
-            <h4>Build in the API Lab</h4>
-            {shown.labs.length ? (
-              <ul className="rm-labs">
-                {shown.labs.map((id) => (
-                  <li key={id}><Link to={`/lab/${id}`}><i /><span>{labTitle.get(id) || id}</span></Link></li>
-                ))}
-              </ul>
-            ) : <p className="rm-none">No lab exercises in this phase.</p>}
+            <h4>Try it</h4>
+            <ul className="rm-labs">
+              {lessons.map((l) => (
+                <li key={l.href}>
+                  <Link to={l.href} style={sectionStyle(sectionsById.get(l.section))}><i /><span>{l.title}</span></Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h4>Check yourself</h4>
             <ul className="rm-chk">
-              {shown.checks.map((c) => <li key={c.href}><Link to={c.href}>{c.label}</Link></li>)}
+              {checks.map((c) => <li key={c.href}><Link to={c.href}>{c.label}</Link></li>)}
             </ul>
           </div>
         </div>

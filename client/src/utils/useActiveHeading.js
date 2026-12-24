@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-// Which of the given headings is being read: the first one inside the top
-// third of the screen.
-export function useActiveHeading(ids) {
+// Which of the given element ids is being read: the first one in the band
+// just below the sticky bars. `top` is how far down that band starts.
+export function useActiveHeading(ids, { top = 70 } = {}) {
   const [active, setActive] = useState(null);
 
   useEffect(() => {
@@ -13,10 +13,10 @@ export function useActiveHeading(ids) {
       entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
       const first = els.find((el) => visible.get(el.id));
       if (first) setActive(first.id);
-    }, { rootMargin: '-70px 0px -65% 0px' });
+    }, { rootMargin: `-${top}px 0px -65% 0px` });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [ids]);
+  }, [ids, top]);
 
   return active;
 }

@@ -16,12 +16,22 @@ follows them to every device.
 - **Topic pages.** A 2-minute primer, a step-by-step animated walkthrough,
   the full notes with code and diagrams, real-world case studies, interview
   questions with model answers, and a short quiz.
-- **Flashcards and notes.** 698 cards; add a topic's cards to your review
-  deck, practise them, and keep your own notes for each topic.
+- **Flashcard review.** 698 cards on a spaced schedule at `/review`: each
+  day brings the cards that are due, plus up to 20 new ones from your deck.
+  Answer Again, Hard, Good or Easy (keys 1 to 4, Space shows the answer);
+  a card you know comes back after 1, 3, 7, 16, 35, then 90 days, and one
+  you miss comes back in 10 minutes. Topics you mark studied join your
+  deck, or tick them on the review page. Any topic's cards can also be
+  practised without changing the schedule. The top bar shows how many
+  cards are due.
+- **Notes.** Keep your own notes for each topic.
 - **Progress.** Mark topics studied, keep your best quiz score, and build a
   daily study streak.
-- **Search and menu.** Search every topic, glossary term, lab and lesson
-  (press `/`), or open the full site menu (press `M`).
+- **Simple navigation.** The top bar (a tab bar on phones) has four
+  places: Topics (`/topics`, every topic by section), Lessons, Review and
+  the Roadmap (`/roadmap`). Search finds any topic or lesson (press `/`).
+  Tools still being rebuilt are listed once, as coming soon, instead of
+  being linked from the menus.
 - **Interactive lessons.** One for every topic: 66 lessons, listed by
   section at `/lessons`, each at `/lessons/:name`. The original eight (REST,
   GraphQL and gRPC field guides, and labs for caching, indexes, load
@@ -31,8 +41,8 @@ follows them to every device.
   leader elections and SQL injection.
 - Light theme, readable fonts, and a layout that works down to 390px phones.
 
-Still being rebuilt from the original static site: flashcard review,
-dashboard, interview prep, section tests, projects and the API Lab. See
+Still being rebuilt from the original static site: the dashboard,
+interview prep, section tests, projects and the API Lab. See
 [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md).
 
 ## Tech stack
@@ -72,9 +82,9 @@ dashboard, interview prep, section tests, projects and the API Lab. See
 BackendHub/
   client/            React + Vite frontend
     src/
-      pages/         Home, Topic, Lessons, Lesson, Login, AuthCallback,
-                     ComingSoon, NotFound
-      components/    Layout, menu, search, roadmap, animated walkthrough,
+      pages/         Home, Topics, Topic, Lessons, Lesson, Review, Roadmap,
+                     Login, AuthCallback, ComingSoon, NotFound
+      components/    Layout, search, section bar, roadmap, animated walkthrough,
                      quiz, flashcards, notes, Google sign-in button
       lessons/       Each interactive lesson's script (and styles), loaded
                      when the lesson opens, plus the kit they share
@@ -125,6 +135,9 @@ Then open <http://localhost:5173>.
 | PUT | `/api/progress/topics/:slug` | signed in | Mark studied, add to deck, record a quiz score |
 | PUT | `/api/progress/last` | signed in | Remember the last topic opened |
 | GET, PUT | `/api/notes/:slug` | signed in | Your notes for a topic |
+| GET | `/api/content/cards/:slug` | anyone | One topic's flashcards, for practice |
+| GET | `/api/review` | signed in | Today's cards: due ones, then new ones (up to 20 a day) |
+| POST | `/api/review/cards/:cardId` | signed in | Answer a card (grade 0 to 3) and schedule it |
 
 Signed-in requests send the Supabase access token as `Authorization: Bearer`.
 

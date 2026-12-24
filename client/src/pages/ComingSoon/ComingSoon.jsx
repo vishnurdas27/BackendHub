@@ -1,22 +1,25 @@
 import { Link } from 'react-router-dom';
-import { useContent } from '../../context/ContentContext';
+import { COMING_SOON } from '../../utils/routes';
 import './ComingSoon.css';
 
 // Placeholder for parts of the original site that are still being rebuilt in
-// React (see docs/MIGRATION-PLAN.md). Links from the notes land here.
+// React (see docs/MIGRATION-PLAN.md). Links inside the notes land here.
 export default function ComingSoon({ title }) {
-  const { hub } = useContent();
+  const later = COMING_SOON.filter((c) => !c.hidden && c.title !== title);
 
   return (
     <main className="soon wrap">
-      <p className="eyebrow">Being rebuilt in React</p>
+      <span className="soon-tag">Coming soon</span>
       <h1>{title}</h1>
-      <p>This part of Backend Hub moves over in the next phase of the rebuild.</p>
-      <p className="soon-note">Every topic page and all interactive lessons, one for every topic, already work: notes, animated walkthroughs, simulators, quizzes, flashcards and your own notes, with progress saved to your account.</p>
+      <p>This study tool is still moving over from the original site. Every topic and every interactive lesson works today.</p>
       <div className="soon-cta">
-        <Link className="btn primary" to="/">Back to the roadmap</Link>
-        <Link className="btn ghost" to={`/topics/${hub?.topics[0]?.slug || ''}`}>Start reading</Link>
+        <Link className="btn primary" to="/topics">Browse topics</Link>
+        <Link className="btn ghost" to="/lessons">Open a lesson</Link>
       </div>
+      <h2>Also on the way</h2>
+      <ul className="soon-list">
+        {later.map((c) => <li key={c.path}><b>{c.title}</b><span>{c.text}</span></li>)}
+      </ul>
     </main>
   );
 }

@@ -22,11 +22,12 @@ progress to Supabase through the Express API.
 
 ## Phase 2: study tools
 
-Needs migration `002` for card reviews, test results, interview answers and
-project steps.
+Migration `002_card_reviews` holds each person's card schedule. Test results,
+interview answers and project steps will need migrations of their own.
 
 - Flashcard review with spaced repetition (intervals 1, 3, 7, 16, 35, 90 days;
-  20 new cards a day), as on the original `review.html`.
+  20 new cards a day), as on the original `review.html`: done, at `/review`.
+  The schedule is worked out on the server (`server/utils/srs.js`).
 - Dashboard: progress by section, quiz scores, activity heatmap, weak spots.
 - Interview prep: all 283 questions, saved answers, "I can answer this".
 - Section tests (10), practice projects (12) with step checklists, glossary,

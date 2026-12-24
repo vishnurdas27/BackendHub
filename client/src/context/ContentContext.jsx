@@ -23,7 +23,8 @@ export function ContentProvider({ children }) {
     const sectionsById = new Map((hub?.sections || []).map((s) => [s.id, s]));
     const topicsBySlug = new Map((hub?.topics || []).map((t) => [t.slug, t]));
     const topicsBySection = new Map((hub?.sections || []).map((s) => [s.id, hub.topics.filter((t) => t.section === s.id)]));
-    return { hub, error: state.error, loading: !hub && !state.error, reload, sectionsById, topicsBySlug, topicsBySection };
+    const lessonsByHref = new Map((hub?.allLessons || []).map((l) => [l.href, l]));
+    return { hub, error: state.error, loading: !hub && !state.error, reload, sectionsById, topicsBySlug, topicsBySection, lessonsByHref };
   }, [state.hub, state.error, reload]);
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;

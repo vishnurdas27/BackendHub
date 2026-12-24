@@ -1,0 +1,87 @@
+/* Flashcard review: the card column, then the deck below. */
+.rv { max-width: 1180px; margin: 0 auto; padding-block: 36px 90px; }
+.rv-head h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 .3em; }
+.rv-head .lede { font-size: 1.1rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+.rv-main { max-width: 760px; margin-top: 26px; }
+.rv-skel { height: 320px; border-radius: 18px; }
+.rv-sum { margin: 0 0 12px; color: var(--ink-2); font-size: 15.5px; }
+.rv-sum b { color: var(--ink); }
+.rv-prac-h a { font-weight: 700; white-space: nowrap; }
+
+/* ---------- the card ---------- */
+.rv-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px 22px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgba(21, 32, 51, .35); overflow: hidden; animation: rv-in .22s ease-out; }
+.rv-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--sc, var(--accent)); }
+.rv-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 2px; }
+.rv-topic { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--sc, var(--accent)); text-decoration: none; min-width: 0; }
+.rv-topic:hover { text-decoration: underline; }
+.rv-topic i { width: 8px; height: 8px; border-radius: 50%; background: var(--sc, var(--accent)); flex: none; }
+.rv-count { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.rv-bar { height: 3px; border-radius: 2px; background: var(--tint); margin: 12px 0 22px; overflow: hidden; }
+.rv-bar i { display: block; height: 100%; background: var(--sc, var(--accent)); transition: width .3s; }
+
+.rv-q { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.35rem, 3.4vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; min-height: 2.5em; text-wrap: pretty; }
+.rv-a { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--line); font-size: 17px; line-height: 1.6; color: var(--ink-2); animation: rv-reveal .18s ease-out; }
+.rv-a b { color: var(--ink); }
+.rv-q code, .rv-a code { font-size: .88em; }
+
+.rv-actions { margin-top: 24px; }
+.rv-show { display: inline-flex; align-items: center; gap: 12px; font: inherit; font-weight: 700; font-size: 16px; color: #fff; background: var(--ink); border: none; border-radius: 12px; padding: 12px 18px; cursor: pointer; }
+.rv-show:hover { background: var(--ink-2); }
+.rv-show kbd { font-family: var(--f-mono); font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, .16); border-radius: 5px; padding: 1px 7px; }
+
+.rv-grades { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
+.rv-g { --g: var(--accent); --g-bg: var(--accent-soft); position: relative; display: grid; justify-items: start; gap: 1px; font: inherit; text-align: left; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: border-color .12s, background .12s; }
+.rv-g b { font-size: 16px; color: var(--g); }
+.rv-g small { font-size: 13px; color: var(--muted); }
+.rv-g kbd { position: absolute; top: 9px; right: 10px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; line-height: 1.5; }
+.rv-g:hover, .rv-g:focus-visible { border-color: var(--g); background: var(--g-bg); }
+.g-again { --g: var(--bad); --g-bg: var(--bad-bg); }
+.g-hard { --g: var(--warn); --g-bg: var(--warn-bg); }
+.g-good { --g: var(--good); --g-bg: var(--good-bg); }
+.g-easy { --g: var(--accent); --g-bg: var(--accent-soft); }
+
+/* ---------- empty, finished, signed out ---------- */
+.rv-done { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+.rv-done.is-clear { border-left: 5px solid var(--good); }
+.rv-done h2 { font-family: var(--f-display); font-size: 1.45rem; margin: 0 0 6px; }
+.rv-done p { margin: 0 0 16px; color: var(--ink-2); max-width: 62ch; }
+.rv-done-b { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- the deck ---------- */
+.dk { margin-top: 20px; }
+.dk-secs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 10px; align-items: start; }
+.dk-sec { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.dk-sec summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; border-radius: 14px; }
+.dk-sec summary::-webkit-details-marker { display: none; }
+.dk-sec summary::after { content: "+"; margin-left: 8px; color: var(--muted); font-weight: 700; }
+.dk-sec[open] summary::after { content: "–"; }
+.dk-sec summary:hover { background: var(--tint); }
+.dk-sec summary i { width: 9px; height: 9px; border-radius: 50%; background: var(--sc); flex: none; }
+.dk-sec summary b { font-size: 15.5px; }
+.dk-sec summary span { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.dk-tools { display: flex; gap: 6px; padding: 0 14px 8px; }
+.dk-tools .btn-s { font-size: 13px; padding: 4px 10px; }
+.dk-list { list-style: none; margin: 0; padding: 0 6px 8px; }
+.dk-list li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 9px; }
+.dk-list li:hover { background: var(--tint); }
+.dk-list input { width: 18px; height: 18px; accent-color: var(--sc); flex: none; margin: 0; cursor: pointer; }
+.dk-n { display: grid; min-width: 0; flex: 1; line-height: 1.3; }
+.dk-n a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+.dk-n a:hover { text-decoration: underline; }
+.dk-n small { font-size: 13px; color: var(--muted); }
+.dk-due { color: var(--warn); font-weight: 700; }
+.dk-prac { flex: none; font-size: 13.5px; font-weight: 700; color: var(--sc); text-decoration: none; padding: 3px 10px; border-radius: 999px; background: var(--sc-bg); }
+.dk-prac:hover { background: var(--sc); color: #fff; }
+
+@keyframes rv-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rv-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 560px) {
+  .rv { padding-top: 26px; }
+  /* Mid-review, the card and its answers come first on a small screen. */
+  .rv:has(.rv-card) .rv-head .lede { display: none; }
+  .rv-card { padding: 18px 16px; border-radius: 16px; }
+  .rv-grades { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); }
+  .rv-g kbd, .rv-show kbd { display: none; }
+  .rv-done { padding: 18px 16px; }
+}

@@ -12,10 +12,13 @@
 .lsn-page .btn-s { line-height: inherit; }   /* the app's buttons set 1.4 */
 .lsn-page .tiles { margin-top: 18px; }       /* the original's .tiles had it */
 
-/* Notebook lessons (REST, GraphQL, gRPC) brought their own small top bar; the
-   app's top bar replaces it, and this row keeps its breadcrumb and notes link. */
-.lesson-nb .nb-bar { max-width: 1180px; margin: 0 auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
-.lesson-nb .nb-notes { font-weight: 700; font-size: 14.5px; color: var(--accent); }
+/* The row above every lesson: where it sits, and the way to its notes.
+   (Notebook lessons, REST, GraphQL and gRPC, brought their own small top bar;
+   the app's top bar and this row replace it.) */
+.lsn-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.lesson-nb .lsn-bar { max-width: 1180px; margin: 0 auto; padding-top: 18px; }
+.lsn-notes { font-weight: 700; font-size: 14.5px; color: var(--sc, var(--accent)); text-decoration: none; }
+.lsn-notes:hover { text-decoration: underline; }
 .lesson-nb .lesson-body { background: var(--bg); }
 /* Their contents rail stuck to the top of the window; keep it below the app's
    top bar instead. */

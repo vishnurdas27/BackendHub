@@ -1,0 +1,8 @@
+.secnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h)); z-index: 15; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; background: var(--bg); padding: 10px 0; margin-top: 22px; border-bottom: 1px solid var(--line); }
+.secnav::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.secnav a:hover, .secnav a.on { background: var(--sc-bg); color: var(--sc); }
+.secnav i { width: 8px; height: 8px; border-radius: 50%; background: var(--sc); }
+.secnav small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+/* Section blocks land just below this bar, not just below the top bar. */
+.secnav-target { --anchor-gap: 68px; }

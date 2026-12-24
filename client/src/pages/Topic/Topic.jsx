@@ -110,7 +110,7 @@ export default function Topic() {
       <main className="page-state">
         <h1>Topic not found</h1>
         <p>There's no topic at this address. It may have been renamed.</p>
-        <Link className="btn primary" to="/">See all topics</Link>
+        <Link className="btn primary" to="/topics">See all topics</Link>
       </main>
     );
   }
@@ -136,7 +136,6 @@ export default function Topic() {
   const siblings = topicsBySection.get(topic.section) || [];
   const position = siblings.findIndex((t) => t.slug === topic.slug) + 1;
   const studied = isStudied(topic.slug);
-  const test = hub.tests.find((t) => t.id === topic.section);
 
   const toggleStudied = () => {
     // Marking a topic studied also puts its flashcards in the review deck.
@@ -149,8 +148,8 @@ export default function Topic() {
 
       <main className="main" id="top">
         <nav className="crumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link><span>/</span>
-          <Link to={`/#sec-${section.id}`} className="sec-pill">{section.id} · {section.name}</Link><span>/</span>
+          <Link to="/topics">Topics</Link><span>/</span>
+          <Link to={`/topics#sec-${section.id}`} className="sec-pill">{section.name}</Link><span>/</span>
           <span>Topic {position} of {siblings.length}</span>
         </nav>
         <h1 className="title">{topic.title}</h1>
@@ -209,7 +208,7 @@ export default function Topic() {
                 <div className="proj-p"><b>{topic.project.steps}</b> steps</div>
               </div>
               <p>{topic.project.summary}</p>
-              <Link className="btn-s solid" to={`/projects#proj-${topic.project.key}`}>Open the project checklist →</Link>
+              <p className="proj-soon">The step-by-step checklist comes with Practice projects, which are still moving over from the original site.</p>
             </article>
           </section>
         )}
@@ -244,11 +243,6 @@ export default function Topic() {
         </nav>
 
         <TopicChips label="Related topics" slugs={topic.related} />
-        {test && (
-          <p className="related">
-            Ready to test yourself? <Link to={`/tests/${test.id}`}>Take the {section.name} section test</Link>.
-          </p>
-        )}
         <p className="credit">
           Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener noreferrer">Backend Engineer's Guide</a> by
           Adam Djellouli (MIT). Primer, quiz, flashcards, interview questions, case studies and project added for study.

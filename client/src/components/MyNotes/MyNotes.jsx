@@ -73,6 +73,7 @@ export default function MyNotes({ slug, title, cards }) {
               {inDeck ? '✓ In your review deck' : 'Add to my review deck'}
             </button>
           )}
+          {inDeck && <Link className="btn-s" to="/review">Open review</Link>}
           <button type="button" className="btn-s" onClick={() => setPractising((p) => !p)} aria-expanded={practising}>
             {practising ? 'Hide cards' : 'Practise these now'}
           </button>

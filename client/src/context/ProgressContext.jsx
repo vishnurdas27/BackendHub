@@ -6,10 +6,19 @@ import { localDay } from '../utils/helpers';
 
 const ProgressContext = createContext(null);
 
-const EMPTY = { topics: {}, lastSlug: null, activity: {}, streak: 0 };
+const EMPTY = { topics: {}, lastSlug: null, activity: {}, streak: 0, review: { newToday: 0, newPerDay: 20 } };
 
-// The signed-in person's progress: topics studied, review deck, quiz bests,
-// streak. Changes show at once and are saved to the API; if saving fails the
+// Today's activity count goes up by one; the streak starts or grows if this is
+// the first activity today.
+function withActivity(progress) {
+  const today = localDay();
+  const activity = { ...progress.activity, [today]: (progress.activity[today] || 0) + 1 };
+  const streak = progress.activity[today] ? progress.streak : progress.streak + 1;
+  return { ...progress, activity, streak };
+}
+
+// The signed-in person's progress: topics studied, review deck (and how many
+// of each topic's flashcards are seen, due and mastered), quiz bests, streak. Changes show at once and are saved to the API; if saving fails the
 // change is undone and a message says so. Signed-out visitors have none.
 export function ProgressProvider({ children }) {
   const { user } = useAuth();
@@ -48,13 +57,7 @@ export function ProgressProvider({ children }) {
     try {
       const { data } = await api.put(`/progress/topics/${slug}`, { ...changes, today: localDay() });
       patchTopic(slug, data);
-      setState((s) => {
-        if (!s.progress) return s;
-        const today = localDay();
-        const activity = { ...s.progress.activity, [today]: (s.progress.activity[today] || 0) + 1 };
-        const streak = s.progress.activity[today] ? s.progress.streak : s.progress.streak + 1;
-        return { ...s, progress: { ...s.progress, activity, streak } };
-      });
+      setState((s) => (s.progress ? { ...s, progress: withActivity(s.progress) } : s));
       return data;
     } catch (err) {
       patchTopic(slug, previous || { studied: false, inDeck: false });
@@ -62,6 +65,22 @@ export function ProgressProvider({ children }) {
       return null;
     }
   }, [userId, state.progress, patchTopic, showToast]);
+
+  // After a flashcard answer is saved (POST /review/cards/:id): the topic's
+  // card counts and today's new-card count, as the server now has them.
+  const recordReview = useCallback(({ topic, newToday }) => {
+    setState((s) => {
+      if (!s.progress) return s;
+      const { slug, ...counts } = topic;
+      const before = s.progress.topics[slug] || { studied: false, inDeck: false, quizBest: null, quizTotal: null };
+      const progress = {
+        ...s.progress,
+        topics: { ...s.progress.topics, [slug]: { ...before, ...counts } },
+        review: { ...s.progress.review, newToday },
+      };
+      return { ...s, progress: withActivity(progress) };
+    });
+  }, []);
 
   const setLastTopic = useCallback((slug) => {
     if (!userId) return;
@@ -80,9 +99,10 @@ export function ProgressProvider({ children }) {
       isStudied: (slug) => Boolean(p.topics[slug]?.studied),
       topicState: (slug) => p.topics[slug] || null,
       updateTopic,
+      recordReview,
       setLastTopic,
     };
-  }, [progress, current.error, updateTopic, setLastTopic]);
+  }, [progress, current.error, updateTopic, recordReview, setLastTopic]);
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

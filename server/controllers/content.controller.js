@@ -35,4 +35,16 @@ const getLesson = (req, res, next) => {
   }
 };
 
-module.exports = { getHub, getTopic, getLesson };
+// One topic's flashcards alone, for practising them on the review page.
+const getCards = (req, res, next) => {
+  try {
+    const cards = contentService.getCards(req.params.slug);
+    if (!cards) return res.status(404).json({ error: 'Topic not found' });
+    res.set('Cache-Control', CACHE);
+    return res.json({ slug: req.params.slug, cards });
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { getHub, getTopic, getLesson, getCards };

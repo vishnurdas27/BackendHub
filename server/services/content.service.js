@@ -48,4 +48,26 @@ function getLesson(name) {
   return lessonCache.get(name);
 }
 
-module.exports = { getHub, getTopic, hasTopic, getLesson };
+// Every flashcard, read once from the topic files: id -> { id, slug, front,
+// back }, in hub order (section, then topic, then the topic's own order), so
+// new cards come up in reading order.
+let cardIndex = null;
+function cardsById() {
+  if (!cardIndex) {
+    cardIndex = new Map();
+    for (const { slug } of loadHub().topics) {
+      for (const { id, front, back } of getTopic(slug).cards) cardIndex.set(id, { id, slug, front, back });
+    }
+  }
+  return cardIndex;
+}
+
+function getCard(id) {
+  return cardsById().get(id) || null;
+}
+
+function getCards(slug) {
+  return hasTopic(slug) ? getTopic(slug).cards : null;
+}
+
+module.exports = { getHub, getTopic, hasTopic, getLesson, cardsById, getCard, getCards };
