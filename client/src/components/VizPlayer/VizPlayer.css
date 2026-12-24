@@ -16,12 +16,12 @@
 /* nodes */
 .vz-node .vz-body { fill: var(--paper); stroke: var(--diag-line); stroke-width: 1.6; transition: stroke .3s, fill .3s, stroke-width .3s; filter: drop-shadow(0 1.5px 1.5px rgba(21, 32, 51, .08)); }
 .vz-node .vz-line { stroke: var(--diag-line); stroke-width: 1.4; }
-.vz-db .vz-body { fill: #F4F7FC; }
-.vz-cache .vz-body { fill: #FFF4F4; }
-.vz-queue .vz-body, .vz-broker .vz-body { fill: #F2FAF6; }
-.vz-lb .vz-body, .vz-proxy .vz-body, .vz-cdn .vz-body { fill: #F3F0FD; }
-.vz-client .vz-body, .vz-user .vz-body { fill: #EEF6FD; }
-.vz-worker .vz-body, .vz-ci .vz-body { fill: #FFF8EC; }
+.vz-db .vz-body { fill: light-dark(#F4F7FC, #1B2638); }
+.vz-cache .vz-body { fill: light-dark(#FFF4F4, #2E1C22); }
+.vz-queue .vz-body, .vz-broker .vz-body { fill: light-dark(#F2FAF6, #172B25); }
+.vz-lb .vz-body, .vz-proxy .vz-body, .vz-cdn .vz-body { fill: light-dark(#F3F0FD, #221E38); }
+.vz-client .vz-body, .vz-user .vz-body { fill: light-dark(#EEF6FD, #172537); }
+.vz-worker .vz-body, .vz-ci .vz-body { fill: light-dark(#FFF8EC, #2C2416); }
 .vz-ico path { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
 .vz-kind { font-family: var(--f-mono); font-size: 9px; letter-spacing: .08em; fill: var(--muted); }
 .vz-lab { font-size: 13.5px; font-weight: 700; fill: var(--ink); }
@@ -42,7 +42,7 @@
 .vz-arrow { stroke-width: 2.2; stroke-linecap: round; fill: none; }
 .vz-glow { stroke-width: 7; stroke-linecap: round; fill: none; opacity: .14; }
 .vz-pill rect { filter: drop-shadow(0 2px 3px rgba(21, 32, 51, .22)); }
-.vz-pill text, .vz-pl { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: #fff; }
+.vz-pill text, .vz-pl { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: var(--on-fill); }
 .vz-dropped .vz-pill > * { animation: vz-drop .7s cubic-bezier(.5, 0, .9, .5) forwards; transform-box: fill-box; }
 .vz-dropped .vz-arrow { stroke-dasharray: 4 4; }
 @keyframes vz-drop { 0% { transform: none; opacity: 1; } 25% { transform: translate(-3px, -2px) rotate(-6deg); } 100% { transform: translateY(16px) rotate(8deg); opacity: .35; } }
@@ -63,11 +63,11 @@
 .viz-body { padding: 12px 16px 2px; }
 .viz-chips { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .viz-chips li { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 4px 2px 9px; opacity: .45; transition: opacity .25s, border-color .25s, color .25s; }
-.viz-chips li b { color: #fff; background: var(--c); border-radius: 99px; padding: 1px 7px; font-weight: 600; }
+.viz-chips li b { color: var(--on-fill); background: var(--c); border-radius: 99px; padding: 1px 7px; font-weight: 600; }
 .viz-chips li.on { opacity: 1; color: var(--ink-2); border-color: var(--c); }
 .viz-chips li.lost b { text-decoration: line-through; }
 .viz-chips .vc-a { --c: var(--vz); } .viz-chips .vc-g { --c: var(--good); } .viz-chips .vc-b { --c: var(--bad); }
-.viz-chips .vc-w { --c: var(--warn); } .viz-chips .vc-k { --c: var(--ink-2); } .viz-chips .vc-p { --c: #7A3FC4; }
+.viz-chips .vc-w { --c: var(--warn); } .viz-chips .vc-k { --c: var(--ink-2); } .viz-chips .vc-p { --c: var(--purple); }
 .viz-cap { padding: 0; min-height: 3.2em; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
 
 /* controls */
@@ -79,7 +79,7 @@
 .viz-speed { display: inline-flex; margin-left: auto; border: 1.5px solid var(--line); border-radius: 9px; overflow: hidden; }
 .viz-speed button { font: inherit; font-family: var(--f-mono); font-size: 12px; font-weight: 600; border: none; border-right: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 7px 9px; cursor: pointer; line-height: 1; }
 .viz-speed button:last-child { border-right: none; }
-.viz-speed button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.viz-speed button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 
 @media (max-width: 560px) {
   .viz-cap { font-size: 15px; }

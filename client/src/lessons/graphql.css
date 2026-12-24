@@ -2,15 +2,14 @@
    rule limited to .lsx-graphql (the lesson's own element). */
 /* Layout: same study-notebook system as the REST guide — sticky contents rail, one readable column; operation types (query / mutation / subscription) carry their own colors */
 .lsx-graphql{
-  color-scheme: light;
-  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
-  --accent:#B0127A; --accent-soft:#FBE3F1;
-  --q:#16865A; --q-bg:#E2F4EB;
-  --mu:#B46A00; --mu-bg:#FBEFD9;
-  --sub:#7A3FC4; --sub-bg:#F0E7FB;
-  --blue:#2347C9; --blue-bg:#E3E9FB;
-  --bad:#C2373B; --bad-bg:#FBE4E4;
-  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#F39AD3; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --bg:light-dark(#F5F7FB, #0F1521); --paper:light-dark(#FFFFFF, #171F2D); --ink:light-dark(#152033, #E7ECF4); --muted:light-dark(#5A6678, #94A1B6); --line:light-dark(#DCE2EC, #2B3648); --tint:light-dark(#EEF2FA, #1E2839);
+  --accent:light-dark(#B0127A, #F07CC4); --accent-soft:light-dark(#FBE3F1, #3A1830);
+  --q:light-dark(#16865A, #4CC38A); --q-bg:light-dark(#E2F4EB, #13301F);
+  --mu:light-dark(#B46A00, #E9A440); --mu-bg:light-dark(#FBEFD9, #352710);
+  --sub:light-dark(#7A3FC4, #B998F0); --sub-bg:light-dark(#F0E7FB, #2A2142);
+  --blue:light-dark(#2347C9, #8EA6FF); --blue-bg:light-dark(#E3E9FB, #233057);
+  --bad:light-dark(#C2373B, #F27A7D); --bad-bg:light-dark(#FBE4E4, #3B1B1F);
+  --code-bg:light-dark(#1B2433, #0B111B); --code-ink:#E6ECF5; --code-key:#F39AD3; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -52,7 +51,7 @@
 .lsx-graphql p{margin:.6em 0}
 .lsx-graphql .done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 .lsx-graphql .done-btn[aria-pressed="true"]{background:var(--q-bg);border-color:var(--q);color:var(--q);font-weight:700}
-.lsx-graphql .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.lsx-graphql .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:var(--on-fill);cursor:pointer}
 .lsx-graphql .op{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;white-space:nowrap}
 .lsx-graphql .op.q{color:var(--q);background:var(--q-bg)} .lsx-graphql .op.mu{color:var(--mu);background:var(--mu-bg)} .lsx-graphql .op.sub{color:var(--sub);background:var(--sub-bg)}
 .lsx-graphql .op.rest{color:var(--blue);background:var(--blue-bg)}

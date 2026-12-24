@@ -1,0 +1,67 @@
+/* The API Lab on the dark theme. lab/lab.css is generated from the original
+   site by server/scripts/build-lab.js and has only the light colours, so the
+   dark ones live here, loaded after it, and survive a rebuild. */
+:root[data-theme="dark"] .labx {
+  --m-get: #4CC38A; --m-post: #8EA6FF; --m-put: #B998F0; --m-patch: #E9A440; --m-delete: #F27A7D; --m-other: #94A1B6;
+  --ed-bg: #121A27; --ed-gutter: #161F2D; --ed-sel: #2A3A63;
+}
+
+/* The code editor (CodeMirror) */
+:root[data-theme="dark"] .labx .CodeMirror { color: #D8E0EC; }
+:root[data-theme="dark"] .labx .CodeMirror-scrollbar-filler,
+:root[data-theme="dark"] .labx .CodeMirror-gutter-filler { background-color: var(--ed-bg); }
+:root[data-theme="dark"] .labx .CodeMirror-linenumber { color: #66748A; }
+:root[data-theme="dark"] .labx .CodeMirror-activeline-background { background: #1A2435; }
+:root[data-theme="dark"] .labx .cm-searching { background-color: rgba(255, 214, 0, .22); }
+:root[data-theme="dark"] .labx .cm-s-default .cm-keyword,
+:root[data-theme="dark"] .labx .j-b { color: #D19CF5; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-def { color: #8EA6FF; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-variable { color: #D8E0EC; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-variable-2 { color: #7FC4F0; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-variable-3,
+:root[data-theme="dark"] .labx .cm-s-default .cm-type,
+:root[data-theme="dark"] .labx .cm-s-default .cm-property,
+:root[data-theme="dark"] .labx .j-k { color: #6FD3CF; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-string,
+:root[data-theme="dark"] .labx .cm-s-default .cm-string-2,
+:root[data-theme="dark"] .labx .j-s { color: #F0B27A; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-number,
+:root[data-theme="dark"] .labx .cm-s-default .cm-atom,
+:root[data-theme="dark"] .labx .j-n { color: #7FD8A6; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-comment { color: #7E8BA1; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-operator,
+:root[data-theme="dark"] .labx .cm-s-default .cm-meta,
+:root[data-theme="dark"] .labx .cm-s-default .cm-qualifier { color: #94A1B6; }
+:root[data-theme="dark"] .labx .cm-s-default .cm-builtin,
+:root[data-theme="dark"] .labx .cm-s-default .cm-tag,
+:root[data-theme="dark"] .labx .cm-s-default .cm-attribute { color: #8EA6FF; }
+:root[data-theme="dark"] .labx div.CodeMirror span.CodeMirror-matchingbracket { color: #7FD8A6; }
+:root[data-theme="dark"] .labx .cm-err-line { background: #3B1B1F; }
+
+/* Messages and notes */
+:root[data-theme="dark"] .labx .co { color: #F3C27A; background: #352710; border-color: #5C4420; }
+:root[data-theme="dark"] .labx .asked { border-color: #5C4420; background: #2A2113; }
+:root[data-theme="dark"] .labx .asked b,
+:root[data-theme="dark"] .labx .dberr,
+:root[data-theme="dark"] .labx .rs-warn { color: #F3C27A; }
+:root[data-theme="dark"] .labx .dberr { border-bottom-color: #5C4420; }
+:root[data-theme="dark"] .labx .ed-msg,
+:root[data-theme="dark"] .labx .rs-err,
+:root[data-theme="dark"] .labx .ts-err { color: #F7B3B5; }
+:root[data-theme="dark"] .labx .pass { border-color: #2F6B4E; color: #9BE3BF; }
+:root[data-theme="dark"] .labx .exc.done { border-color: #2F6B4E; }
+:root[data-theme="dark"] .labx .ts.ok .ts-h i,
+:root[data-theme="dark"] .labx .ts.bad .ts-h i { color: var(--on-fill); }
+
+/* The request log and database views */
+:root[data-theme="dark"] .labx .lg { border-bottom-color: var(--line); }
+:root[data-theme="dark"] .labx .lg-warn { background: #2A2113; }
+:root[data-theme="dark"] .labx .lg-error,
+:root[data-theme="dark"] .labx .lg-bad { background: #2E1C22; }
+:root[data-theme="dark"] .labx .grid .null { color: #7D8AA0; }
+:root[data-theme="dark"] .labx .flow-step.react { border-color: #2E6F80; background: #10262E; }
+:root[data-theme="dark"] .labx .flow-step.pg { border-color: #45607E; background: #15202E; }
+
+/* Selected buttons are filled with --ink, which is light on this theme */
+:root[data-theme="dark"] .labx .filters button.on,
+:root[data-theme="dark"] .labx .lab-mtabs button.on { color: var(--on-ink); }

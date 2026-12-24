@@ -56,7 +56,7 @@ function step(dt){
   if((now / 250 | 0) !== ((now - dt) / 250 | 0)) paintSlots();
 }
 function paintSlots(){
-  slotEls.forEach(function(el, k){ var e = cache.get(k), on = e && e.exp > now; el.style.background = on ? (e.v < ver[k] ? 'var(--warn)' : 'var(--sc)') : 'var(--tint)'; el.style.color = on ? '#fff' : 'var(--muted)'; });
+  slotEls.forEach(function(el, k){ var e = cache.get(k), on = e && e.exp > now; el.style.background = on ? (e.v < ver[k] ? 'var(--warn)' : 'var(--sc)') : 'var(--tint)'; el.style.color = on ? 'var(--on-fill)' : 'var(--muted)'; });
 }
 function tile(id, txt, cls){ var t = $(id); t.className = 'tile2' + (cls ? ' ' + cls : ''); $('b', t).innerHTML = txt; }
 function draw(){

@@ -21,7 +21,18 @@ export function createKit(root) {
   L.byId = (id) => root.querySelector(`#${CSS.escape(id)}`);
   L.reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Read from the lesson's element, so section colours set on it count too.
-  L.css = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+  // Theme colours are light-dark(…) or color-mix(…), which a canvas can't
+  // use, so those are resolved to the colour the theme shows now.
+  L.css = (name) => {
+    const raw = getComputedStyle(root).getPropertyValue(name).trim();
+    if (!/^(light-dark|color-mix)\(/.test(raw)) return raw;
+    const probe = document.createElement('i');
+    probe.style.cssText = `display:none;color:var(${name})`;
+    root.appendChild(probe);
+    const colour = getComputedStyle(probe).color;
+    probe.remove();
+    return colour;
+  };
   L.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   L.fmt = (n, d) => {
     if (!isFinite(n)) return '–';

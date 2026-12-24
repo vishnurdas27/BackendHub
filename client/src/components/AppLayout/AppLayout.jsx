@@ -3,11 +3,13 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
-import { getInitials, percent } from '../../utils/helpers';
+import { getInitials, percent, themedColor } from '../../utils/helpers';
 import Search from '../Search/Search';
 import { useSignInPath } from '../../utils/useSignInPath';
 import { useReviewDue } from '../../utils/review';
 import { useUsagePing } from '../../utils/useUsagePing';
+import { setTheme, useTheme } from '../../utils/theme';
+import { useServerWaking } from '../../api/axios';
 import './AppLayout.css';
 
 // The places to go. The phone tab bar adds Home; the brand does that job in
@@ -35,7 +37,7 @@ function ReadingLine() {
   const [, kind, name] = pathname.split('/');
   const sectionId = kind === 'topics' ? topicsBySlug.get(name)?.section
     : kind === 'lessons' ? lessonsByHref.get(`/lessons/${name}`)?.section : null;
-  const colour = sectionsById.get(sectionId)?.color;
+  const colour = themedColor(sectionsById.get(sectionId)?.color);
 
   useEffect(() => {
     if (!colour) return undefined;
@@ -58,6 +60,21 @@ function ReadingLine() {
 
   if (!colour) return null;
   return <div className="readline" ref={bar} style={{ background: colour }} aria-hidden="true" />;
+}
+
+function ThemeButton() {
+  const theme = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
+  const label = `Switch to ${next} theme`;
+  return (
+    <button type="button" className="theme-btn" aria-label={label} title={label} onClick={() => setTheme(next)}>
+      {theme === 'dark' ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg>
+      )}
+    </button>
+  );
 }
 
 function Account() {
@@ -118,6 +135,7 @@ function Account() {
 export default function AppLayout() {
   const location = useLocation();
   const { authError, user } = useAuth();
+  const waking = useServerWaking();
   useUsagePing(user?.id);
   // Practice also lights up on the pages it leads to.
   const navClass = (n) => ({ isActive }) => (
@@ -146,6 +164,7 @@ export default function AppLayout() {
             {NAV.map((n) => <NavLink key={n.to} to={n.to} className={navClass(n)}>{n.label}{n.due && <DueBadge />}</NavLink>)}
           </nav>
           <Search />
+          <ThemeButton />
           <Account />
         </div>
         <ReadingLine />
@@ -153,6 +172,12 @@ export default function AppLayout() {
       </header>
 
       <div id="main" className="al-main"><Outlet /></div>
+      {waking && (
+        <div className="wake-note" role="status">
+          <span className="wake-dot" aria-hidden="true" />
+          Starting the server. After a quiet spell this can take up to a minute.
+        </div>
+      )}
 
       <nav className="tabbar" aria-label="Main">
         <NavLink to="/" end>

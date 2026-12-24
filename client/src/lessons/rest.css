@@ -2,15 +2,14 @@
    rule limited to .lsx-rest (the lesson's own element). */
 /* Layout: study notebook — sticky contents rail on the left, one readable column, HTTP-method colors as the visual language */
 .lsx-rest{
-  color-scheme: light;
-  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
-  --accent:#2347C9; --accent-soft:#E3E9FB;
-  --get:#16865A; --get-bg:#E2F4EB;
-  --post:#2347C9; --post-bg:#E3E9FB;
-  --put:#B46A00; --put-bg:#FBEFD9;
-  --patch:#7A3FC4; --patch-bg:#F0E7FB;
-  --del:#C2373B; --del-bg:#FBE4E4;
-  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#8FB4FF; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --bg:light-dark(#F5F7FB, #0F1521); --paper:light-dark(#FFFFFF, #171F2D); --ink:light-dark(#152033, #E7ECF4); --muted:light-dark(#5A6678, #94A1B6); --line:light-dark(#DCE2EC, #2B3648); --tint:light-dark(#EEF2FA, #1E2839);
+  --accent:light-dark(#2347C9, #8EA6FF); --accent-soft:light-dark(#E3E9FB, #233057);
+  --get:light-dark(#16865A, #4CC38A); --get-bg:light-dark(#E2F4EB, #13301F);
+  --post:light-dark(#2347C9, #8EA6FF); --post-bg:light-dark(#E3E9FB, #233057);
+  --put:light-dark(#B46A00, #E9A440); --put-bg:light-dark(#FBEFD9, #352710);
+  --patch:light-dark(#7A3FC4, #B998F0); --patch-bg:light-dark(#F0E7FB, #2A2142);
+  --del:light-dark(#C2373B, #F27A7D); --del-bg:light-dark(#FBE4E4, #3B1B1F);
+  --code-bg:light-dark(#1B2433, #0B111B); --code-ink:#E6ECF5; --code-key:#8FB4FF; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -134,7 +133,7 @@
 .lsx-rest .sim select,.lsx-rest .sim input,.lsx-rest .sim textarea{font-family:var(--f-mono);font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .lsx-rest .sim input{flex:1 1 200px;min-width:0}
 .lsx-rest .sim textarea{width:100%;min-height:70px;resize:vertical}
-.lsx-rest .sim .send{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer}
+.lsx-rest .sim .send{font:inherit;font-weight:700;background:var(--accent);color:var(--on-fill);border:none;border-radius:8px;padding:9px 18px;cursor:pointer}
 .lsx-rest .sim .presets{display:flex;flex-wrap:wrap;gap:6px}
 .lsx-rest .sim .presets button{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--tint);color:var(--ink);border-radius:6px;padding:4px 8px;cursor:pointer}
 .lsx-rest .sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -147,7 +146,7 @@
 /* pagination visual */
 .lsx-rest .pages{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
 .lsx-rest .pages span{width:26px;height:26px;border-radius:5px;background:var(--tint);font-family:var(--f-mono);font-size:11px;display:grid;place-items:center;color:var(--muted)}
-.lsx-rest .pages span.on{background:var(--accent);color:#fff}
+.lsx-rest .pages span.on{background:var(--accent);color:var(--on-fill)}
 .lsx-rest .pages span.skip{background:var(--line);color:var(--muted);text-decoration:line-through}
 .lsx-rest .ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
 .lsx-rest .ctrl input[type=range]{accent-color:var(--accent)}

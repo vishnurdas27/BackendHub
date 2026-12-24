@@ -10,7 +10,7 @@
 .rm-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--paper); }
 .rm-ring b { position: relative; font-family: var(--f-display); font-size: 1.05rem; }
 .rm-track li.done .rm-ring::before { background: var(--good); }
-.rm-track li.done .rm-ring b { color: #fff; }
+.rm-track li.done .rm-ring b { color: var(--on-fill); }
 .rm-track li.cur .rm-ring { box-shadow: 0 0 0 4px var(--accent-soft); }
 .rm-track li.cur .rm-ring b { color: var(--accent); }
 .rm-t { font-weight: 700; font-size: 13.5px; line-height: 1.25; text-align: center; text-wrap: balance; }

@@ -47,7 +47,7 @@ export default function mount(lessonRoot, LSN) {
         if (charged) { dups++; cells.push('dup'); } else cells.push('retry');
       } else { errors++; cells.push('bad'); }
     }
-    const COL = { good: 'var(--good)', retry: 'var(--warn)', bad: 'var(--bad)', dup: '#7A3FC4' };
+    const COL = { good: 'var(--good)', retry: 'var(--warn)', bad: 'var(--bad)', dup: 'var(--purple)' };
     // one cell per request is too many to read: show 0.5 s buckets, coloured by the worst outcome in each
     const rank = { good: 0, retry: 1, bad: 2, dup: 3 };
     const buckets = [];

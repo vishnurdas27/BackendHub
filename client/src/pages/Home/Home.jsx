@@ -123,11 +123,6 @@ export default function Home() {
           </Link>
         ))}
       </div>
-
-      <p className="credit">
-        Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener noreferrer">Backend Engineer's Guide</a> by
-        Adam Djellouli, MIT License. Primers, quizzes, flashcards, interview questions, projects, interactive lessons and this hub were added for study.
-      </p>
     </main>
   );
 }

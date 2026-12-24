@@ -78,8 +78,8 @@ changes so one no longer applies, the script stops with an error.
 
 Hosting for the API (Node 22) and the client (static files), production
 `.env` values, the Supabase redirect URLs and Google OAuth origins for the
-real domain, and `ADMIN_EMAILS`: the checklist is
-[DEPLOY.md](DEPLOY.md). It needs a host chosen first.
+real domain, and `ADMIN_EMAILS`. The host is Render's free plan
+(`render.yaml`); the steps are in [DEPLOY.md](DEPLOY.md).
 
 ## Phase 4: interactive lessons (done)
 

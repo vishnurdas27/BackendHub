@@ -2,7 +2,7 @@
 // and the interactive lessons' flow diagrams (lessons/kit.js).
 
 export const NS = 'http://www.w3.org/2000/svg';
-export const COLOURS = { a: 'var(--sc, var(--accent))', g: 'var(--good)', b: 'var(--bad)', w: 'var(--warn)', k: 'var(--ink-2)', p: '#7A3FC4' };
+export const COLOURS = { a: 'var(--sc, var(--accent))', g: 'var(--good)', b: 'var(--bad)', w: 'var(--warn)', k: 'var(--ink-2)', p: 'var(--purple)' };
 export const KIND = { client: 'CLIENT', user: 'USER', server: 'SERVER', api: 'API', db: 'DATABASE', cache: 'CACHE', queue: 'QUEUE', lb: 'LOAD BAL.', proxy: 'PROXY', cdn: 'CDN', dns: 'DNS', worker: 'WORKER', broker: 'BROKER', node: 'NODE', store: 'STORE', ci: 'PIPELINE', task: 'TASK', box: '' };
 
 export function svgEl(name, attrs, parent) {

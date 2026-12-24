@@ -244,10 +244,6 @@ export default function Topic() {
         </nav>
 
         <TopicChips label="Related topics" slugs={topic.related} />
-        <p className="credit">
-          Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener noreferrer">Backend Engineer's Guide</a> by
-          Adam Djellouli (MIT). Primer, quiz, flashcards, interview questions, case studies and project added for study.
-        </p>
       </main>
 
       <Toc items={tocItems} active={active} />

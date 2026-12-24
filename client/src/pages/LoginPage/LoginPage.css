@@ -1,6 +1,6 @@
 .login { display: grid; place-items: center; min-height: calc(100vh - var(--topbar-h) - 40px); padding-block: 40px; }
 .login-card { width: min(440px, 100%); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; text-align: center; box-shadow: 0 12px 40px rgba(21, 32, 51, .06); }
-.login-card .mark { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ink); color: #fff; font-family: var(--f-display); font-weight: 800; }
+.login-card .mark { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--ink); color: var(--on-ink); font-family: var(--f-display); font-weight: 800; }
 .login-card h1 { font-family: var(--f-display); font-size: 1.7rem; margin: 14px 0 6px; letter-spacing: -.01em; }
 .login-card p { color: var(--ink-2); margin: 0 0 22px; font-size: 15.5px; }
 .google-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; font: inherit; font-weight: 700; font-size: 16px; padding: 12px 18px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }

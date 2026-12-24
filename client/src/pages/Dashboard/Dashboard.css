@@ -81,7 +81,7 @@
 .look-t:hover { text-decoration: underline; }
 .look li span { font-size: 13.5px; color: var(--muted); }
 .look-a { flex: none; font-size: 13.5px; font-weight: 700; color: var(--sc, var(--accent)); text-decoration: none; padding: 4px 10px; border-radius: 999px; background: var(--sc-bg, var(--accent-soft)); white-space: nowrap; }
-.look-a:hover { background: var(--sc, var(--accent)); color: #fff; }
+.look-a:hover { background: var(--sc, var(--accent)); color: var(--on-fill); }
 
 .missed li { padding: 10px 12px; border-radius: 10px; background: var(--bg); border-left: 3px solid var(--sc, var(--accent)); }
 .missed-q { font-weight: 700; font-size: 15.5px; line-height: 1.4; }

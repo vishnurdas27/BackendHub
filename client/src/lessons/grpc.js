@@ -60,7 +60,7 @@ export default function mount(lessonRoot, LSN) {
     $('jsonOut').textContent=js;$('jsonSize').textContent=jb;$('pbSize').textContent=pb;
     $('pbPct').textContent=jb?Math.round((1-pb/jb)*100)+'%':'—';
     $('jsonBar').style.width='100%';$('pbBar').style.width=(jb?pb/jb*100:0)+'%';
-    const col={t:'background:var(--accent);color:#fff',l:'background:var(--c3);color:#fff',v:''};
+    const col={t:'background:var(--accent);color:var(--on-fill)',l:'background:var(--c3);color:var(--on-fill)',v:''};
     $('bytes').innerHTML=segs.length?segs.map(s=>s.b.map(x=>'<span class="'+(s.k==='t'?'t':'')+'" style="'+col[s.k]+'" title="'+esc(s.l)+'">'+x.toString(16).padStart(2,'0')+'</span>').join('')).join(''):'<span>(empty message: 0 bytes)</span>';
   }
   ['w-id','w-title','w-author','w-year','w-stock'].forEach(i=>$(i).addEventListener('input',enc));enc();

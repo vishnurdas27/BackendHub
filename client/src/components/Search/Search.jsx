@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useContent } from '../../context/ContentContext';
+import { themedColor } from '../../utils/helpers';
 import './Search.css';
 
 const MAX_RESULTS = 10;
@@ -138,7 +139,7 @@ export default function Search() {
                 onMouseEnter={() => setSelected(i)}
                 onClick={(e) => { e.preventDefault(); go(r); }}
               >
-                <i className="r-dot" style={{ background: sectionsById.get(r.section)?.color }} aria-hidden="true" />
+                <i className="r-dot" style={{ background: themedColor(sectionsById.get(r.section)?.color) }} aria-hidden="true" />
                 <span className="r-t"><Highlight text={r.title} query={q} /></span>
                 <span className="r-s">{r.sub}</span>
               </a>

@@ -14,6 +14,7 @@ import { useLab } from '../../utils/lab';
 import { fetchOnce } from '../../utils/practice';
 import '../../lab/lab.css';
 import './Lab.css';
+import './LabDark.css';
 
 // The lab engine looks for CodeMirror 5 on window, as it did on the old site.
 window.CodeMirror = CodeMirror;

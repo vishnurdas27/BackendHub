@@ -6,6 +6,7 @@ import { useLab } from '../../utils/lab';
 import { fetchOnce } from '../../utils/practice';
 import '../../lab/lab.css';
 import './Lab.css';
+import './LabDark.css';
 
 // Marks each exercise card with the person's result, applies the filter, and
 // fills the counts and the "Continue" link, on the home page's markup from

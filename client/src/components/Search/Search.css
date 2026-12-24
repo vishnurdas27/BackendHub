@@ -8,14 +8,14 @@
 .search-box input:focus ~ .search-kbd { display: none; }
 .search-toggle, .search-cancel { display: none; }
 
-.results { position: absolute; top: calc(100% + 8px); right: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 36px rgba(21, 32, 51, .16); max-height: 70vh; overflow: auto; padding: 6px; z-index: 40; }
+.results { position: absolute; top: calc(100% + 8px); right: 0; width: min(440px, calc(100vw - 32px)); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 36px var(--shadow); max-height: 70vh; overflow: auto; padding: 6px; z-index: 40; }
 .r-group { font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 8px 10px 2px; }
 .results a { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 9px; text-decoration: none; color: var(--ink); }
 .results a.sel { background: var(--tint); }
 .r-dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; grid-row: 1 / 3; }
 .r-t { font-weight: 700; font-size: 15px; }
 .r-s { grid-column: 2; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.results mark { background: #FFE9A8; color: inherit; border-radius: 2px; }
+.results mark { background: light-dark(#FFE9A8, #5B4A16); color: inherit; border-radius: 2px; }
 .results .empty { padding: 10px; color: var(--muted); font-size: 14px; }
 
 /* Phones: a search button; the box opens over the top bar. */

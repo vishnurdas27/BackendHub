@@ -7,8 +7,16 @@ export function localDay(date = new Date()) {
 }
 
 // Inline CSS variables that colour a page or card in its section's colour.
+// A section's colour for the current theme: as designed on the light theme,
+// lifted towards white on the dark one so text and marks in it stay readable.
+export function themedColor(color) {
+  return color && `light-dark(${color}, color-mix(in oklab, ${color} 55%, #fff))`;
+}
+
 export function sectionStyle(section) {
-  return section ? { '--sc': section.color, '--sc-bg': section.bg } : undefined;
+  return section
+    ? { '--sc': themedColor(section.color), '--sc-bg': `light-dark(${section.bg}, color-mix(in oklab, ${section.color} 24%, #171F2D))` }
+    : undefined;
 }
 
 export function percent(part, total) {

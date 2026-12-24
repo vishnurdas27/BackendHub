@@ -2,12 +2,11 @@
    rule limited to .lsx-grpc (the lesson's own element). */
 /* Layout: same study-notebook system as the REST and GraphQL lessons. gRPC accent is teal; call types and wire bytes carry their own colors */
 .lsx-grpc{
-  color-scheme: light;
-  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
-  --accent:#0B7A75; --accent-soft:#DDF2F0;
-  --c1:#2347C9; --c1-bg:#E3E9FB; --c2:#16865A; --c2-bg:#E2F4EB; --c3:#B46A00; --c3-bg:#FBEFD9; --c4:#7A3FC4; --c4-bg:#F0E7FB;
-  --bad:#C2373B; --bad-bg:#FBE4E4;
-  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#7FD8D2; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --bg:light-dark(#F5F7FB, #0F1521); --paper:light-dark(#FFFFFF, #171F2D); --ink:light-dark(#152033, #E7ECF4); --muted:light-dark(#5A6678, #94A1B6); --line:light-dark(#DCE2EC, #2B3648); --tint:light-dark(#EEF2FA, #1E2839);
+  --accent:light-dark(#0B7A75, #4FC9C1); --accent-soft:light-dark(#DDF2F0, #12302F);
+  --c1:light-dark(#2347C9, #8EA6FF); --c1-bg:light-dark(#E3E9FB, #233057); --c2:light-dark(#16865A, #4CC38A); --c2-bg:light-dark(#E2F4EB, #13301F); --c3:light-dark(#B46A00, #E9A440); --c3-bg:light-dark(#FBEFD9, #352710); --c4:light-dark(#7A3FC4, #B998F0); --c4-bg:light-dark(#F0E7FB, #2A2142);
+  --bad:light-dark(#C2373B, #F27A7D); --bad-bg:light-dark(#FBE4E4, #3B1B1F);
+  --code-bg:light-dark(#1B2433, #0B111B); --code-ink:#E6ECF5; --code-key:#7FD8D2; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
   --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -49,7 +48,7 @@
 .lsx-grpc p{margin:.6em 0}
 .lsx-grpc .done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 .lsx-grpc .done-btn[aria-pressed="true"]{background:var(--c2-bg);border-color:var(--c2);color:var(--c2);font-weight:700}
-.lsx-grpc .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.lsx-grpc .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:var(--on-fill);cursor:pointer}
 .lsx-grpc .btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
 .lsx-grpc .pill{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;white-space:nowrap}
 .lsx-grpc .p1{color:var(--c1);background:var(--c1-bg)} .lsx-grpc .p2{color:var(--c2);background:var(--c2-bg)} .lsx-grpc .p3{color:var(--c3);background:var(--c3-bg)} .lsx-grpc .p4{color:var(--c4);background:var(--c4-bg)} .lsx-grpc .pa{color:var(--accent);background:var(--accent-soft)}

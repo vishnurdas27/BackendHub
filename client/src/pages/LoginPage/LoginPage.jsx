@@ -13,6 +13,7 @@ export default function LoginPage() {
   const next = safeNextPath(params.get('next'));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   if (authLoading) return null;
   if (user) return <Navigate to={next} replace />;
@@ -30,6 +31,13 @@ export default function LoginPage() {
     }
   };
 
+  // Google's button needs a popup window; when the browser blocks it, go to
+  // Google's sign-in page in this tab instead.
+  const popupBlocked = () => {
+    setNotice("This browser blocked Google's sign-in window, so Google's sign-in page opens here instead.");
+    startRedirect();
+  };
+
   return (
     <main className="login wrap">
       <div className="login-card">
@@ -40,7 +48,7 @@ export default function LoginPage() {
           <p className="login-note">Sign-in isn't set up on this copy yet: add the Supabase keys to <code>client/.env</code> (see <code>docs/SETUP.md</code>). You can still read everything.</p>
         ) : googleClientId ? (
           <>
-            <GoogleButton />
+            <GoogleButton onPopupBlocked={popupBlocked} />
             <button type="button" className="login-alt" onClick={startRedirect} disabled={busy}>
               {busy ? 'Opening Google…' : 'Button not working? Sign in another way'}
             </button>
@@ -56,6 +64,7 @@ export default function LoginPage() {
             {busy ? 'Opening Google…' : 'Continue with Google'}
           </button>
         )}
+        {notice && <p className="login-note" role="status">{notice}</p>}
         {error && <p className="login-error" role="alert">{error}</p>}
         <Link to={next} className="login-skip">Keep reading without signing in</Link>
       </div>

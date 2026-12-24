@@ -25,9 +25,9 @@
 .rv-q code, .rv-a code { font-size: .88em; }
 
 .rv-actions { margin-top: 24px; }
-.rv-show { display: inline-flex; align-items: center; gap: 12px; font: inherit; font-weight: 700; font-size: 16px; color: #fff; background: var(--ink); border: none; border-radius: 12px; padding: 12px 18px; cursor: pointer; }
+.rv-show { display: inline-flex; align-items: center; gap: 12px; font: inherit; font-weight: 700; font-size: 16px; color: var(--on-ink); background: var(--ink); border: none; border-radius: 12px; padding: 12px 18px; cursor: pointer; }
 .rv-show:hover { background: var(--ink-2); }
-.rv-show kbd { font-family: var(--f-mono); font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, .16); border-radius: 5px; padding: 1px 7px; }
+.rv-show kbd { font-family: var(--f-mono); font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--on-ink) 16%, transparent); border-radius: 5px; padding: 1px 7px; }
 
 .rv-grades { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 8px; }
 .rv-g { --g: var(--accent); --g-bg: var(--accent-soft); position: relative; display: grid; justify-items: start; gap: 1px; font: inherit; text-align: left; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: border-color .12s, background .12s; }
@@ -71,7 +71,7 @@
 .dk-n small { font-size: 13px; color: var(--muted); }
 .dk-due { color: var(--warn); font-weight: 700; }
 .dk-prac { flex: none; font-size: 13.5px; font-weight: 700; color: var(--sc); text-decoration: none; padding: 3px 10px; border-radius: 999px; background: var(--sc-bg); }
-.dk-prac:hover { background: var(--sc); color: #fff; }
+.dk-prac:hover { background: var(--sc); color: var(--on-fill); }
 
 @keyframes rv-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes rv-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }

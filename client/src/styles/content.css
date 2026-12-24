@@ -60,7 +60,7 @@ h2:hover .hd-anchor, h3:hover .hd-anchor { opacity: 1; }
 .tbl th, .tbl td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tbl th { font-family: var(--f-display); font-weight: 700; background: var(--tint); font-size: 14px; white-space: nowrap; }
 .tbl tr:last-child td { border-bottom: none; }
-.tbl tbody tr:nth-child(even) td { background: #FAFBFD; }
+.tbl tbody tr:nth-child(even) td { background: light-dark(#FAFBFD, #1A2232); }
 
 /* ---------- mermaid (shown as text until rendered) ---------- */
 pre.mermaid { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; text-align: left; font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: pre; }
@@ -75,17 +75,17 @@ pre.mermaid { background: var(--paper); border: 1px solid var(--line); border-ra
 .diagram svg .box-a { fill: var(--sc-bg, var(--accent-soft)); stroke: var(--sc, var(--accent)); stroke-width: 1.5; }
 .diagram svg .box-g { fill: var(--good-bg); stroke: var(--good); stroke-width: 1.5; }
 .diagram svg .box-p, .diagram svg .box-o { fill: var(--warn-bg); stroke: var(--warn); stroke-width: 1.5; }
-.diagram svg .box-b { fill: #E3E9FB; stroke: #2347C9; stroke-width: 1.5; }
+.diagram svg .box-b { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
 .diagram svg .ln { stroke: var(--muted); stroke-width: 1.6; fill: none; }
 .diagram svg .ln-a { stroke: var(--sc, var(--accent)); stroke-width: 2; fill: none; }
 .diagram svg .ln-g { stroke: var(--good); stroke-width: 2; fill: none; }
-.diagram svg .ln-b { stroke: #2347C9; stroke-width: 2; fill: none; }
+.diagram svg .ln-b { stroke: var(--accent); stroke-width: 2; fill: none; }
 .diagram svg .muted { fill: var(--muted); }
 .diagram svg .acc, .diagram svg .flowdot { fill: var(--sc, var(--accent)); }
 .diagram svg .grn { fill: var(--good); }
 .diagram svg .org { fill: var(--warn); }
 .diagram svg .red { fill: var(--bad); }
-.diagram svg .blu { fill: #2347C9; }
+.diagram svg .blu { fill: var(--accent); }
 .orig { margin-top: 6px; font-size: 13.5px; }
 .orig summary { cursor: pointer; color: var(--muted); }
 .orig pre { background: var(--diag-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font-family: var(--f-mono); font-size: 12px; line-height: 1.45; }

@@ -41,14 +41,13 @@
 
 /* ---------- featured lessons ---------- */
 .lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
-.lesson { display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--paper); background: var(--ink); border-radius: 16px; padding: 18px; position: relative; overflow: hidden; transition: transform .15s; }
+.lesson { display: grid; gap: 6px; align-content: start; text-decoration: none; color: #fff; background: light-dark(#152033, #24314B); border-radius: 16px; padding: 18px; position: relative; overflow: hidden; transition: transform .15s; }
 .lesson:hover { transform: translateY(-2px); }
 .lesson .k { font-size: 13px; color: #9FB0CC; font-weight: 700; }
 .lesson b { font-family: var(--f-display); font-size: 1.35rem; line-height: 1.15; }
 .lesson p { margin: 0; color: #C9D3E3; font-size: 14.5px; position: relative; }
 .lesson svg { position: absolute; right: -10px; bottom: -10px; width: 110px; height: 110px; opacity: .16; }
 
-.credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 
 @media (max-width: 1060px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } .place:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .home .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } }

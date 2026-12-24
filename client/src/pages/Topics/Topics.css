@@ -15,7 +15,7 @@
 .tp-s { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tp-min { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .tp-lsn { position: relative; z-index: 1; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--sc); background: var(--sc-bg); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
-.tp-lsn:hover { background: var(--sc); color: #fff; }
+.tp-lsn:hover { background: var(--sc); color: var(--on-fill); }
 .tp-list .tick { width: 16px; height: 16px; }
 .tp-list li.is-done .tick { background: var(--good); border-color: var(--good); }
 

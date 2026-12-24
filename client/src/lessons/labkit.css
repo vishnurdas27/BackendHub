@@ -56,8 +56,8 @@
 .lsn-page .tag.good { background: var(--good-bg); color: var(--good); } .lsn-page .tag.bad { background: var(--bad-bg); color: var(--bad); } .lsn-page .tag.warn { background: var(--warn-bg); color: var(--warn); }
 .lsn-page .cells { display: flex; flex-wrap: wrap; gap: 4px; }
 .lsn-page .cell { min-width: 34px; height: 30px; padding: 0 6px; border-radius: 7px; background: var(--tint); display: grid; place-items: center; font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--ink-2); transition: background .25s, color .25s, transform .25s; }
-.lsn-page .cell.on { background: var(--sc, var(--accent)); color: #fff; }
-.lsn-page .cell.good { background: var(--good); color: #fff; } .lsn-page .cell.bad { background: var(--bad); color: #fff; } .lsn-page .cell.warn { background: var(--warn); color: #fff; }
+.lsn-page .cell.on { background: var(--sc, var(--accent)); color: var(--on-fill); }
+.lsn-page .cell.good { background: var(--good); color: var(--on-fill); } .lsn-page .cell.bad { background: var(--bad); color: var(--on-fill); } .lsn-page .cell.warn { background: var(--warn); color: var(--on-fill); }
 .lsn-page .cell.pop { transform: scale(1.12); }
 @media (prefers-reduced-motion: reduce) {
   .lsn-page .lg-r, .lsn-page .ord-done li, .lsn-page .srt-card, .lsn-page .ord-pool button.no { animation: none; }
@@ -80,12 +80,12 @@
 .lsn-page .tl-dot.late { background: var(--bad); }
 .lsn-page .tl-win { position: absolute; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--sc, var(--accent)) 14%, transparent); border: 1.5px solid color-mix(in srgb, var(--sc, var(--accent)) 55%, transparent); font-family: var(--f-mono); font-size: 11px; font-weight: 600; color: var(--ink-2); display: grid; place-items: center; overflow: hidden; white-space: nowrap; animation: cell-in .3s ease-out; }
 .lsn-page .tl-axis { position: absolute; bottom: 2px; font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); transform: translateX(-50%); }
-.lsn-page .vz-task .vz-body { fill: #F5F3FF; }
+.lsn-page .vz-task .vz-body { fill: light-dark(#F5F3FF, #221E38); }
 
 /* byte rows (wire formats) */
 .lsn-page .brow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .lsn-page .brow:last-child { border-bottom: none; }
 .lsn-page .brow small { color: var(--muted); font-size: 13px; }
-.lsn-page .cell.k { background: var(--ink); color: #fff; }
+.lsn-page .cell.k { background: var(--ink); color: var(--on-ink); }
 .lsn-page .bin { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; }
 .lsn-page .bin i { font-style: normal; color: var(--bad); font-weight: 700; }

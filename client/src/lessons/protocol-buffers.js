@@ -14,8 +14,8 @@ export default function mount(lessonRoot, LSN) {
     } while (v);
     return out;
   };
-  const COL = ['var(--sc, var(--accent))', 'var(--good)', '#7A3FC4'];
-  const cells = (bytes, colour, tagCount = 1) => bytes.map((b, i) => `<span class="cell${i < tagCount ? ' k' : ''}"${i >= tagCount ? ` style="background:${colour};color:#fff"` : ''}>${hex(b)}</span>`).join('');
+  const COL = ['var(--sc, var(--accent))', 'var(--good)', 'var(--purple)'];
+  const cells = (bytes, colour, tagCount = 1) => bytes.map((b, i) => `<span class="cell${i < tagCount ? ' k' : ''}"${i >= tagCount ? ` style="background:${colour};color:var(--on-fill)"` : ''}>${hex(b)}</span>`).join('');
 
   // ── Live encoding ──
   function encode() {

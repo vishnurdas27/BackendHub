@@ -72,7 +72,9 @@ them to every device.
   original site. The other 58 add simulators, step-through animations and a
   quiz for every remaining topic, from Redis commands and cache stampedes to
   leader elections and SQL injection.
-- Light theme, readable fonts, and a layout that works down to 390px phones.
+- Light and dark themes: the site follows your system setting until you
+  pick one with the button in the top bar. Readable fonts, and a layout
+  that works down to 390px phones.
 
 Everything from the original static site has been rebuilt; see
 [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) for how, and what's left
@@ -159,8 +161,8 @@ cd server; npm install; npm run db:migrate; npm run dev
 cd client; npm install; npm run dev
 ```
 
-Then open <http://localhost:5173>. To put it online, follow
-[docs/DEPLOY.md](docs/DEPLOY.md).
+Then open <http://localhost:5173>. To put it online (on Render's free plan,
+set up by `render.yaml`), follow [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## API
 

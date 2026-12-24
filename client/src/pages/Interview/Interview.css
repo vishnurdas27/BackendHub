@@ -18,7 +18,7 @@
 .iv-filters select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .iv-seg { display: inline-flex; background: var(--tint); border-radius: 10px; padding: 3px; gap: 2px; }
 .iv-seg button { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-2); background: none; border: 0; border-radius: 8px; padding: 7px 11px; cursor: pointer; }
-.iv-seg button[aria-checked="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(21, 32, 51, .12); }
+.iv-seg button[aria-checked="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px var(--shadow); }
 .iv-seg button:focus-visible { outline: 2px solid var(--accent); }
 .iv-todo { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; padding-bottom: 8px; }
 .iv-todo input { width: 18px; height: 18px; accent-color: var(--good); }

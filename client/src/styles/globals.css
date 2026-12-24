@@ -1,18 +1,31 @@
-/* Backend Hub — study-notebook look shared by every page. Light theme only
-   (the owner asked for it). Colours come from these variables; each section
-   sets its own --sc / --sc-bg (see sectionStyle in utils/helpers.js). */
+/* Backend Hub — study-notebook look shared by every page, in a light and a
+   dark theme. <html data-theme> (src/utils/theme.js) sets color-scheme, and
+   every colour is light-dark(light value, dark value), so nothing else has to
+   change when the theme does. Each section sets its own --sc / --sc-bg (see
+   sectionStyle in utils/helpers.js). */
 :root {
   color-scheme: light;
-  --bg: #F5F7FB; --paper: #FFFFFF; --ink: #152033; --ink-2: #2B374A; --muted: #5A6678; --line: #DCE2EC; --tint: #EEF2FA;
-  --accent: #2347C9; --accent-soft: #E3E9FB;
-  --good: #16865A; --good-bg: #E2F4EB; --warn: #B46A00; --warn-bg: #FBEFD9; --bad: #C2373B; --bad-bg: #FBE4E4;
-  --code-bg: #1B2433; --code-ink: #E6ECF5;
-  --diag-bg: #FBFCFE; --diag-line: #C9D3E3;
+  --bg: light-dark(#F5F7FB, #0F1521); --paper: light-dark(#FFFFFF, #171F2D);
+  --ink: light-dark(#152033, #E7ECF4); --ink-2: light-dark(#2B374A, #C3CCDA); --muted: light-dark(#5A6678, #94A1B6);
+  --line: light-dark(#DCE2EC, #2B3648); --tint: light-dark(#EEF2FA, #1E2839);
+  --accent: light-dark(#2347C9, #8EA6FF); --accent-soft: light-dark(#E3E9FB, #233057);
+  --good: light-dark(#16865A, #4CC38A); --good-bg: light-dark(#E2F4EB, #13301F);
+  --warn: light-dark(#B46A00, #E9A440); --warn-bg: light-dark(#FBEFD9, #352710);
+  --bad: light-dark(#C2373B, #F27A7D); --bad-bg: light-dark(#FBE4E4, #3B1B1F);
+  --purple: light-dark(#7A3FC4, #B998F0);
+  /* Text on a filled --ink button, and on a filled colour (accent, status,
+     section): white on the light theme's dark fills, dark on the dark
+     theme's light ones. */
+  --on-ink: light-dark(#FFFFFF, #0F1521); --on-fill: light-dark(#FFFFFF, #0F1521);
+  --code-bg: light-dark(#1B2433, #0B111B); --code-ink: #E6ECF5;
+  --diag-bg: light-dark(#FBFCFE, #131B28); --diag-line: light-dark(#C9D3E3, #3A475E);
+  --shadow: light-dark(rgba(21, 32, 51, .16), rgba(0, 0, 0, .5));
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --topbar-h: 58px;
 }
+:root[data-theme="dark"] { color-scheme: dark; scrollbar-color: #3A475E transparent; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -40,11 +53,11 @@ code { font-family: var(--f-mono); font-size: .86em; background: var(--tint); pa
 
 /* ---------- buttons ---------- */
 .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--ink); cursor: pointer; font-size: 16px; line-height: 1.4; }
-.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--on-ink); }
 .btn.ghost { background: var(--paper); color: var(--ink); }
 .btn-s { display: inline-block; text-decoration: none; font: inherit; font-size: 14px; font-weight: 700; padding: 7px 13px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; line-height: 1.4; }
 .btn-s:hover { border-color: var(--sc, var(--accent)); }
-.btn-s.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-s.solid { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 .btn-s[disabled] { opacity: .55; cursor: wait; }
 .lnk-btn { background: none; border: none; padding: 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
@@ -72,7 +85,7 @@ code { font-family: var(--f-mono); font-size: .86em; background: var(--tint); pa
 .page-state { max-width: 640px; margin: 60px auto; padding: 0 16px; text-align: center; color: var(--muted); }
 .page-state h1 { font-family: var(--f-display); color: var(--ink); font-size: 1.8rem; margin: 0 0 8px; }
 .page-state .btn { margin-top: 16px; }
-.skeleton { background: linear-gradient(90deg, var(--tint), #F7F9FC, var(--tint)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: 10px; }
+.skeleton { background: linear-gradient(90deg, var(--tint), light-dark(#F7F9FC, #273247), var(--tint)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: 10px; }
 @keyframes shimmer { to { background-position: -200% 0; } }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 80; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 15px; box-shadow: 0 10px 30px rgba(21, 32, 51, .25); max-width: calc(100vw - 32px); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 80; background: var(--ink); color: var(--on-ink); padding: 10px 16px; border-radius: 10px; font-size: 15px; box-shadow: 0 10px 30px var(--shadow); max-width: calc(100vw - 32px); }
 @media (max-width: 760px) { .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); } }
