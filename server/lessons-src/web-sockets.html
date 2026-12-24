@@ -1,0 +1,53 @@
+<!--
+title: WebSocket Lab
+topic: web-sockets
+desc: Compute a real Sec-WebSocket-Accept with SHA-1, build the exact bytes of a masked or unmasked frame, send chat messages across two servers with and without Redis pub/sub, and restart a server with 10,000 clients to compare fixed retries, exponential backoff and backoff with jitter.
+blurb: Compute the handshake, build frame bytes, fan out with pub/sub, and survive a reconnect storm.
+-->
+<section id="handshake" title="The upgrade handshake">
+<p>A WebSocket starts as an HTTP request asking to switch protocols. The server proves it understood by hashing the client's random key with a fixed GUID. This is computed for real with your browser's SHA-1.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Sec-WebSocket-Key</span><input type="text" id="h-key" value="dGhlIHNhbXBsZSBub25jZQ==" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:13px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:250px"></div>
+<div class="btns"><button class="btn-s" id="h-new" type="button">New random key</button></div>
+</div>
+<div class="wd-body"><div class="grid2"><pre class="codebox" id="h-req"></pre><pre class="codebox" id="h-res"></pre></div><p class="note" id="h-math"></p></div>
+</div>
+</section>
+
+<section id="frames" title="Inside a frame">
+<p>After the upgrade, data travels in frames with a 2–14 byte header instead of a full HTTP request. Frames from the browser must be <b>masked</b> with a random 4-byte key (so proxies cannot be tricked into caching attacker-chosen bytes).</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Message</span><input type="text" id="f-msg" value="Hello" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:220px"></div>
+<div class="ctl"><span>Direction</span><div class="seg" id="f-dir"><button data-v="c" aria-pressed="true">Browser → server (masked)</button><button data-v="s">Server → browser</button></div></div>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows" id="f-tbl"></table></div><div class="verdict" id="f-res"></div></div>
+</div>
+</section>
+
+<section id="fanout" title="Chat across two servers">
+<p>Ana and Ben are connected to ws-1; Chen and Dara to ws-2. A socket lives on one server, so a message has to reach the <i>other</i> server somehow.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="o-redis"> Redis pub/sub between servers</label>
+<div class="btns"><button class="btn-s pri" id="o-ana" type="button">Ana sends "hi all"</button><button class="btn-s" id="o-dara" type="button">Dara sends "hey"</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="o-flow"></div><div class="verdict" id="o-res" hidden></div></div>
+</div>
+</section>
+
+<section id="storm" title="Reconnect storm">
+<p>A server restarts and 10,000 clients lose their socket at once. It can accept 1,500 new connections a second. How should clients retry? (Backoff doubles from 1 s up to a cap of 8 s.)</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Retry policy</span><div class="seg" id="r-pol"><button data-v="fixed" aria-pressed="true">Every 1 s</button><button data-v="exp">Exponential backoff</button><button data-v="jit">Backoff + full jitter</button></div></div>
+</div>
+<div class="wd-body">
+<canvas class="chart" id="r-chart" aria-label="Connection attempts per second after the restart"></canvas>
+<div class="legend"><span><i style="background:var(--sc, var(--accent))"></i>attempts per second</span><span><i style="background:var(--bad)"></i>server capacity</span></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="r-t-back"><span>Everyone reconnected</span><b>–</b></div><div class="tile2" id="r-t-peak"><span>Peak attempts / s</span><b>–</b></div><div class="tile2" id="r-t-fail"><span>Rejected attempts</span><b>–</b></div></div>
+<div class="verdict" id="r-res"></div>
+</div>
+</div>
+</section>

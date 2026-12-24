@@ -1,0 +1,40 @@
+<!--
+title: Coordination Lab: Elections and Locks
+topic: coordination-services
+desc: Elect a leader with ephemeral sequential nodes, kill it and count how many clients wake up with and without watching only your predecessor, see a lock holder's GC pause corrupt data and fencing tokens stop it, and find out how many ensemble members can fail before writes stop.
+blurb: Elect and kill leaders, stop a paused lock holder with fencing tokens, and size a quorum.
+-->
+<section id="election" title="Leader election with ephemeral sequential nodes">
+<p>Each worker creates an <b>ephemeral sequential</b> node under <code>/election</code>. The lowest number is the leader. Ephemeral nodes vanish when their owner's session dies, so a crashed leader steps down by itself. The question is who gets woken up when that happens.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Each worker watches</span><div class="seg" id="e-watch"><button data-v="pred" aria-pressed="true">The node just before its own</button><button data-v="all">/election (all children)</button></div></div>
+<div class="ctl"><span class="lbl">Workers <output for="e-n"></output></span><input type="range" id="e-n" min="3" max="12" value="5"></div>
+<div class="btns"><button class="btn-s pri" id="e-kill" type="button">Kill the leader</button><button class="btn-s" id="e-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="e-nodes"></div>
+<div class="lg" id="e-log" style="margin-top:10px"></div>
+<div class="verdict" id="e-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="fencing" title="A lock is not enough: fencing tokens">
+<p>Client A holds a lock with a 10-second lease, then freezes in a long garbage-collection pause. The lease expires, client B gets the lock and writes. Then A wakes up, still believing it holds the lock.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="f-fence"> Storage rejects writes with an older fencing token</label>
+<div class="btns"><button class="btn-s pri" id="f-go" type="button">Play it</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="f-flow"></div><div class="verdict" id="f-res" hidden></div></div>
+</div>
+</section>
+
+<section id="quorum" title="How many members can fail?">
+<p>ZooKeeper and etcd only accept a write when a <b>majority</b> of the ensemble agrees. Click members to take them down.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="ctl"><span>Ensemble size</span><div class="seg" id="q-size"><button data-v="3" aria-pressed="true">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="7">7</button></div></div></div>
+<div class="wd-body"><div class="cells" id="q-nodes"></div><div class="verdict" id="q-res"></div></div>
+</div>
+</section>

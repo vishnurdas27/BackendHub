@@ -1,0 +1,47 @@
+<!--
+title: Lambda vs Kappa Lab
+topic: lambda-and-kappa-architecture
+desc: Send events through a Lambda architecture (batch + speed layers) and a Kappa one (one stream job), answer a live query, then fix a bug in history and compare how long each takes.
+blurb: Run events through both architectures, then fix a bug in history and time the recovery.
+-->
+<section id="arch" title="Two ways to answer &quot;how many views today?&quot;">
+<p>You want counts that are both <b>fresh</b> (include the last few seconds) and <b>correct</b> over all history. Lambda runs two pipelines and merges them. Kappa keeps one streaming pipeline and treats history as a log it can replay.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Architecture</span><div class="seg" id="a-arch"><button data-v="lambda" aria-pressed="true">Lambda</button><button data-v="kappa">Kappa</button></div></div>
+<div class="btns"><button class="btn-s pri" id="a-events" type="button">Events arrive</button><button class="btn-s" id="a-batch" type="button">Nightly batch run</button><button class="btn-s" id="a-query" type="button">Query the dashboard</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="a-flow"></div>
+<p class="note" id="a-note"></p>
+</div>
+</div>
+<div class="concepts">
+<div class="concept"><b>Lambda: batch layer</b><p>Recomputes views from the full, immutable master dataset on a schedule. Slow, but simple and exactly right.</p></div>
+<div class="concept"><b>Lambda: speed layer</b><p>A stream job that covers only the data since the last batch run. Fast, approximate, thrown away when the next batch view lands.</p></div>
+<div class="concept"><b>Kappa: one stream job</b><p>Everything is a stream. To recompute, replay the retained log through a new version of the same job.</p></div>
+</div>
+</section>
+
+<section id="fix" title="A bug in history: how long to fix it?">
+<p>You discover the view counter double-counted bot traffic. You ship a fix; now every past result must be recomputed. Lambda reruns its batch code over the master dataset (and you fix the bug in <b>both</b> codebases). Kappa starts a v2 stream job that replays the log from the start, then switches the dashboard over when it has caught up.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">History to fix <output for="f-days"></output></span><input type="range" id="f-days" min="1" max="365" value="30"></div>
+<div class="ctl"><span class="lbl">Replay speed <output for="f-speed"></output></span><input type="range" id="f-speed" min="10" max="500" step="10" value="100"></div>
+<div class="ctl"><span class="lbl">Log retention <output for="f-ret"></output></span><input type="range" id="f-ret" min="7" max="365" value="90"></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="f-t-l"><span>Lambda: codebases to change</span><b>2</b></div>
+<div class="tile2" id="f-t-k"><span>Kappa: codebases to change</span><b>1</b></div>
+</div>
+<div id="f-bars"></div>
+<p class="note" id="f-note"></p>
+</div>
+</div>
+</section>
+
+<section id="pick" title="Lambda or Kappa?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

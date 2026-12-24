@@ -1,0 +1,49 @@
+<!--
+title: Kubernetes Lab
+topic: kubernetes
+desc: Kill pods and whole nodes and watch the Deployment controller put things back, roll out a new version pod by pod, ship a crashing image and see the rollout stall safely, then push traffic at a Horizontal Pod Autoscaler.
+blurb: Kill pods and nodes, roll out (and roll back) a version, and drive the autoscaler.
+-->
+<section id="heal" title="Desired state and the control loop">
+<p>You never start pods by hand. You declare <b>what you want</b> (3 replicas of shop:v1) and a controller compares that with what is running, again and again, fixing any difference. Break things and watch it react.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">replicas: <output for="k-rep"></output></span><input type="range" id="k-rep" min="1" max="9" value="3"></div>
+<div class="btns"><button class="btn-s" id="k-kill" type="button">Delete a pod</button><button class="btn-s pri" id="k-v2" type="button">Roll out next version</button><button class="btn-s" id="k-bad" type="button">Roll out a crashing image</button><button class="btn-s" id="k-undo" type="button">kubectl rollout undo</button></div>
+</div>
+<div class="wd-body">
+<pre class="plan" id="k-spec" style="margin-bottom:10px"></pre>
+<div class="cols" id="k-nodes"></div>
+<p class="note" id="k-svc" style="margin-top:8px"></p>
+<div class="lg" id="k-log"></div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Take a node down: its pods are recreated on the others. (A real cluster waits about five minutes before giving up on a node.)</li>
+<li>Roll out a crashing image: the new pod never becomes Ready, so no old pod is removed and users never notice. Then undo.</li>
+</ol></div>
+</section>
+
+<section id="hpa" title="The Horizontal Pod Autoscaler">
+<p>The HPA checks average CPU every 15 seconds and sets <code>replicas = ceil(current × actual / target)</code>. Push traffic up and down. Each pod handles about 200 requests per second at 100% CPU and takes two checks to start.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Traffic <output for="h-rps"></output></span><input type="range" id="h-rps" min="0" max="2000" step="50" value="300"></div>
+<div class="btns"><button class="btn-s pri" id="h-go" type="button">Run</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="h-t-cpu"><span>Average CPU (target 60%)</span><b>–</b></div>
+<div class="tile2" id="h-t-rep"><span>Replicas (min 2, max 10)</span><b>–</b></div>
+<div class="tile2" id="h-t-calc"><span>Last decision</span><b>–</b></div>
+</div>
+<div class="cells" id="h-pods" style="margin:10px 0"></div>
+<canvas class="chart" id="h-chart" aria-label="Average CPU over time"></canvas>
+<div class="legend"><span><i style="background:var(--sc,var(--accent))"></i>average CPU %</span><span><i style="background:var(--muted)"></i>target 60%</span></div>
+</div>
+</div>
+</section>
+
+<section id="objects" title="Which object does that?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

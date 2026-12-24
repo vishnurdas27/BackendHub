@@ -1,0 +1,39 @@
+<!--
+title: Server Architecture Lab
+topic: web-server-overview
+desc: Scale the web, app and database tiers of a three-tier system against rising traffic to find the bottleneck and the cost, then run a month of steady, daily-peak and launch-spike traffic on a dedicated server, a VPS and autoscaling cloud servers to compare bills and dropped requests.
+blurb: Find the bottleneck tier as traffic grows, then price a month on dedicated, VPS and cloud.
+-->
+<section id="tiers" title="Scale the tiers">
+<p>In a three-tier system each tier scales on its own. Every request passes through a web server, then an app server, which makes 2 database queries (85% of them reads). Raise the traffic and add machines where they are needed.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Traffic <output for="t-rps"></output></span><input type="range" id="t-rps" min="200" max="10000" step="200" value="600"></div>
+</div>
+<div class="wd-body">
+<div class="scroll"><table class="rows" id="t-tbl"></table></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="t-t-served"><span>Requests served</span><b>–</b></div><div class="tile2" id="t-t-bot"><span>Bottleneck</span><b>–</b></div><div class="tile2" id="t-t-cost"><span>Cost per month</span><b>–</b></div></div>
+<div class="verdict" id="t-res"></div>
+</div>
+</div>
+</section>
+
+<section id="hosting" title="Dedicated, VPS or cloud?">
+<p>One month of traffic, hour by hour. A dedicated server is cheap per unit of capacity but fixed; a VPS is small and cheap; cloud servers cost more per hour but can be added and removed as traffic changes.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Traffic</span><div class="seg" id="h-load"><button data-v="steady" aria-pressed="true">Steady</button><button data-v="daily">Daily peaks</button><button data-v="spike">Launch spike</button></div></div>
+<div class="ctl"><span>Hosting</span><div class="seg" id="h-host"><button data-v="ded" aria-pressed="true">Dedicated</button><button data-v="vps">VPS</button><button data-v="cloud">Cloud, autoscaling</button></div></div>
+</div>
+<div class="wd-body">
+<canvas class="chart" id="h-chart" aria-label="Traffic and capacity over 30 days"></canvas>
+<div class="legend"><span><i style="background:var(--sc, var(--accent))"></i>traffic</span><span><i style="background:var(--good)"></i>capacity</span></div>
+<div class="scroll" style="margin-top:10px"><table class="rows sumtbl" id="h-tbl"></table></div>
+<div class="verdict" id="h-res"></div>
+</div>
+</div>
+</section>
+
+<section id="which" title="Which tier?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

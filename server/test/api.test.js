@@ -57,6 +57,34 @@ test('content is public', async () => {
   assert.equal(missing.status, 404);
 });
 
+test('every lesson can be opened, and every topic has one', async () => {
+  const hub = await t.request('GET', '/content/hub');
+  const all = hub.body.allLessons;
+  assert.equal(hub.body.lessons.length, 8);
+  for (const { href } of hub.body.lessons) assert.ok(all.some((l) => l.href === href), `featured ${href} is listed`);
+  assert.equal(new Set(all.map((l) => l.name)).size, all.length);
+  for (const { name, href, topic, section } of all) {
+    assert.equal(href, `/lessons/${name}`);
+    const lesson = await t.request('GET', `/content/lessons/${name}`);
+    assert.equal(lesson.status, 200, name);
+    assert.equal(lesson.body.name, name);
+    assert.equal(lesson.body.topic, topic, name);
+    assert.equal(lesson.body.section, section, name);
+    assert.ok(['lab', 'notebook'].includes(lesson.body.kind), name);
+    assert.ok(hub.body.topics.some((tp) => tp.slug === topic), `${name}: topic ${topic}`);
+    assert.ok(lesson.body.html.length > 1000, name);
+    assert.doesNotMatch(lesson.body.html, /<script/i, name);
+  }
+  // A lesson can cover two topics (TCP & HTTP), so check the topics' own links.
+  for (const { slug, hasLesson } of hub.body.topics) {
+    assert.ok(hasLesson, `${slug} has a lesson`);
+    const topic = await t.request('GET', `/content/topics/${slug}`);
+    assert.ok(all.some((l) => l.href === topic.body.lesson?.href), `${slug}: banner points at a real lesson`);
+  }
+  assert.equal((await t.request('GET', '/content/lessons/not-a-lesson')).status, 404);
+  assert.equal((await t.request('GET', '/content/lessons/..%2Fhub')).status, 404);
+});
+
 test('signed-in routes need a valid Supabase token', async () => {
   assert.equal((await t.request('GET', '/auth/me')).status, 401);
   assert.equal((await t.request('GET', '/auth/me', { token: 'not-a-jwt' })).status, 401);
@@ -144,4 +172,20 @@ test('row-level security hides other people\'s rows even without a where clause'
     t.withUser(BOB, (db) => db.query("insert into public.topic_notes (user_id, slug, body) values ($1, 'rest', 'x')", [ALICE])),
     /row-level security/,
   );
+});
+
+test('requests run as the user, and the role ends with the request', async () => {
+  const inside = await t.withUser(ALICE, async (db) => (await db.query('select current_user as role, auth.uid() as uid')).rows[0]);
+  assert.deepEqual(inside, { role: 'authenticated', uid: ALICE });
+
+  // The test pool has one connection, so these reuse the connection above.
+  const after = (await t.pool.query('select current_user as role, auth.uid() as uid')).rows[0];
+  assert.notEqual(after.role, 'authenticated');
+  assert.equal(after.uid, null);
+
+  await assert.rejects(t.withUser(ALICE, (db) => db.query('select no_such_column from public.profiles')));
+  const afterError = (await t.pool.query('select current_user as role')).rows[0];
+  assert.notEqual(afterError.role, 'authenticated');
+
+  await assert.rejects(t.withUser("x'; drop table public.profiles; --", async () => {}), /uuid/);
 });

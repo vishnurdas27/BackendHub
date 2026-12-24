@@ -8,7 +8,8 @@
     "start": "node index.js",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
     "db:migrate": "node scripts/migrate.js",
-    "content:extract": "node scripts/extract-content.js"
+    "content:extract": "node scripts/extract-content.js",
+    "lessons:build": "node scripts/build-lessons.js"
   },
   "engines": {
     "node": ">=22.12"

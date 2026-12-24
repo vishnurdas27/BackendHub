@@ -1,0 +1,33 @@
+<!--
+title: Defence in Depth Lab
+topic: security-best-practices-and-measures
+desc: Switch security controls on and off and launch five real-world attacks to see which layer stops each one, why detection matters as much as prevention, and the order of incident response.
+blurb: Toggle security layers, launch five attacks, and see which layer stops each one.
+-->
+<section id="layers" title="Layers of defence">
+<p>No single control stops everything. <b>Defence in depth</b> stacks independent layers so an attack that slips past one meets the next, and good logging means you find out either way. Choose your controls, then launch an attack.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Controls in place</span><div class="btns" id="l-ctl"></div></div>
+<div class="ctl"><span>Launch an attack</span><div class="btns" id="l-atk"></div></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="l-path" style="gap:6px"></div>
+<div class="verdict" id="l-res" hidden></div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Turn everything off and launch each attack. Then add one control at a time.</li>
+<li>Notice how <b>logging and alerts</b> never stop an attack, yet decide whether you learn about it in minutes or months.</li>
+</ol></div>
+</section>
+
+<section id="ir" title="An incident happens: what first?">
+<p>An alert fires: an API key is being used from an unknown country. Put the incident response steps in order.</p>
+<div class="wd"><div class="wd-body" id="o-order"></div></div>
+</section>
+
+<section id="types" title="Prevent, detect or correct?">
+<p>Controls do different jobs: <b>preventive</b> ones stop an attack, <b>detective</b> ones notice it, <b>corrective</b> ones limit damage and restore service afterwards.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

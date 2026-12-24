@@ -1,0 +1,32 @@
+<!--
+title: Linearizability Lab
+topic: linearizability
+desc: Choose what each read returned in a concurrent history and let a checker search every ordering for a valid linearization, then watch a lagging follower show Bob an older score than Alice already saw and compare the cost of leader reads and ReadIndex.
+blurb: Check histories for linearizability and see why follower reads can go back in time.
+-->
+<section id="checker" title="Is this history linearizable?">
+<p>A system is linearizable if it behaves as if there were <b>one copy</b> of the data and every operation took effect at a single instant somewhere between its start and its end. Each bar is an operation on register <code>x</code> (initially 0). Click a read to change what it returned.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="btns" id="h-presets"><button class="btn-s" type="button" data-p="0,1,1,2">Fresh reads</button><button class="btn-s" type="button" data-p="1,0,1,2">Read goes back in time</button><button class="btn-s" type="button" data-p="0,1,2,1">Old value after a newer one</button><button class="btn-s" type="button" data-p="2,1,1,2">Value from the future</button></div></div>
+<div class="wd-body">
+<div id="h-timeline"></div>
+<div class="verdict" id="h-res"></div>
+</div>
+</div>
+</section>
+
+<section id="followers" title="Reading from a follower">
+<p>The final score is written to the leader. Alice refreshes and sees it, then shouts it to Bob, who refreshes a second later. Bob's request happens to hit a follower that is behind.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Reads go to</span><div class="seg" id="f-mode"><button data-v="follower" aria-pressed="true">Any follower</button><button data-v="leader">The leader</button><button data-v="readindex">Follower with ReadIndex</button></div></div>
+<div class="ctl"><span class="lbl">Follower lag <output for="f-lag"></output></span><input type="range" id="f-lag" min="0" max="3000" step="250" value="1500"></div>
+<div class="btns"><button class="btn-s pri" id="f-go" type="button">Final whistle</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="f-flow"></div>
+<div class="tiles"><div class="tile2" id="f-t-lat"><span>Bob's read latency</span><b>–</b></div><div class="tile2" id="f-t-seen"><span>Bob sees</span><b>–</b></div></div>
+<div class="verdict" id="f-res" hidden></div>
+</div>
+</div>
+</section>

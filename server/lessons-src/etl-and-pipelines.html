@@ -1,0 +1,64 @@
+<!--
+title: ETL Pipeline Lab
+topic: etl-and-pipelines
+desc: Push messy rows through extract, transform and load with validation and a quarantine table, then compare full and incremental loads and make reruns safe with upserts.
+blurb: Clean messy rows into a warehouse, quarantine bad ones, and make nightly reruns safe.
+-->
+<section id="run" title="Run a pipeline on messy data">
+<p>Real source data is messy: stray spaces, mixed date formats, duplicates, impossible values. Choose which transform rules your pipeline applies, then run it. Rows that fail validation go to a <b>quarantine</b> table instead of silently polluting the warehouse.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="e-norm" checked> Normalise (trim, lowercase emails, ISO dates)</label>
+<label class="chk"><input type="checkbox" id="e-dedupe"> Remove duplicate ids</label>
+<label class="chk"><input type="checkbox" id="e-valid"> Quarantine invalid rows</label>
+<div class="btns"><button class="btn-s pri" id="e-run" type="button">Run the pipeline</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="e-t-x"><span>Extracted</span><b>–</b></div>
+<div class="tile2" id="e-t-l"><span>Loaded</span><b>–</b></div>
+<div class="tile2" id="e-t-q"><span>Quarantined</span><b>–</b></div>
+<div class="tile2" id="e-t-bad"><span>Problems in the warehouse</span><b>–</b></div>
+</div>
+<div class="grid2">
+<div><p class="note" style="margin:0 0 4px"><b>Source: signups.csv</b></p><div class="scroll"><table class="rows" id="e-src"></table></div></div>
+<div><p class="note" style="margin:0 0 4px"><b>Warehouse: dim_customer</b></p><div class="scroll"><table class="rows" id="e-dst"></table></div>
+<p class="note" style="margin:10px 0 4px"><b>Quarantine</b></p><div class="scroll"><table class="rows" id="e-q"></table></div></div>
+</div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Run with only normalising on. Count the problems that reach the warehouse: a duplicate, a row with no email, a negative amount, a date nobody can parse.</li>
+<li>Turn on the other two rules. Every bad row is caught, with the reason, and the good rows still load.</li>
+</ol></div>
+</section>
+
+<section id="incr" title="Full vs incremental loads, and safe reruns">
+<p>The source table has 1 million rows, and about 2,000 change each day (1,500 updated, 500 new). A <b>full</b> load copies everything every night. An <b>incremental</b> load reads only rows with <code>updated_at</code> after the last run's watermark. And every pipeline fails sometimes, so a rerun must not double anything.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Read</span><div class="seg" id="i-read"><button data-v="full">Full reload</button><button data-v="inc" aria-pressed="true">Incremental</button></div></div>
+<div class="ctl"><span>Write</span><div class="seg" id="i-write"><button data-v="insert" aria-pressed="true">INSERT</button><button data-v="upsert">UPSERT (MERGE on id)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="i-night" type="button">Run tonight</button><button class="btn-s" id="i-crash" type="button">Crash halfway, then rerun</button><button class="btn-s" id="i-reset" type="button">Reset</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="i-t-read"><span>Rows read last run</span><b>–</b></div>
+<div class="tile2" id="i-t-time"><span>Run time</span><b>–</b></div>
+<div class="tile2" id="i-t-rows"><span>Warehouse rows</span><b>–</b></div>
+<div class="tile2" id="i-t-dup"><span>Duplicate rows</span><b>–</b></div>
+</div>
+<div class="lg" id="i-log"></div>
+</div>
+</div>
+<p>The safe combination is <b>incremental + upsert</b>, with the new watermark saved in the same transaction as the data. Then a rerun reads the same changes and merges them again, which changes nothing: the load is <b>idempotent</b>.</p>
+</section>
+
+<section id="order" title="An idempotent incremental load, in order">
+<div class="wd"><div class="wd-body" id="o-order"></div></div>
+</section>
+
+<section id="pick" title="ETL or ELT?">
+<p>ETL transforms data before loading it. ELT loads raw data into a powerful warehouse and transforms it there (often with dbt). Which fits each situation?</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

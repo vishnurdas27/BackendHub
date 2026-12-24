@@ -1,0 +1,46 @@
+<!--
+title: Memory-Mapped Files Lab: Faults, Copies and Sharing
+topic: memory-map
+desc: Map a 128-page file and read it sequentially, randomly or through a small hot set, with the kernel's read-around, sequential or random readahead hints, and count major faults, wasted disk reads and wait time; compare read() and mmap for several processes sharing a 1 GB file; and write to MAP_SHARED and MAP_PRIVATE mappings to see copy-on-write, writeback and SIGBUS.
+blurb: Count page faults under three readahead hints, compare read() with mmap, and trigger copy-on-write and SIGBUS.
+-->
+<section id="faults" title="Touching a mapped file">
+<p>A 512 KB file (128 pages of 4 KB) is mapped into memory. Nothing is read at <code>mmap()</code> time: the first touch of each page <b>faults</b>, and the kernel reads it from disk (a <i>major</i> fault) or, if it is already in the page cache, just maps it (a <i>minor</i> fault). <code>madvise()</code> tells the kernel how much to read around each miss.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Access pattern</span><div class="seg" id="f-pat"><button data-v="seq" aria-pressed="true">Sequential scan</button><button data-v="rand">Random lookups</button><button data-v="hot">Small hot set</button></div></div>
+<div class="ctl"><span>madvise hint</span><div class="seg" id="f-adv"><button data-v="normal" aria-pressed="true">NORMAL (read 8 around)</button><button data-v="seq">SEQUENTIAL (read 16 ahead)</button><button data-v="rand">RANDOM (no readahead)</button></div></div>
+<label class="chk"><input type="checkbox" id="f-warm"> File already in the page cache</label>
+<div class="btns"><button class="btn-s pri" id="f-go" type="button">Replay</button></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="f-cells" style="gap:3px"></div>
+<div class="legend" id="f-leg" style="margin-top:6px"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="f-t-maj"><span>Major faults (disk reads)</span><b>–</b></div><div class="tile2" id="f-t-min"><span>Minor faults</span><b>–</b></div><div class="tile2" id="f-t-waste"><span>Pages read but never used</span><b>–</b></div><div class="tile2" id="f-t-time"><span>Time waiting on faults</span><b>–</b></div></div>
+<div class="verdict" id="f-res"></div>
+</div>
+</div>
+</section>
+
+<section id="readvsmmap" title="read() or mmap()?">
+<p>Several processes each need the whole of the same 1 GB file and keep it around for lookups. Either each reads it into its own buffer with <code>read()</code>, or each maps it.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Method</span><div class="seg" id="r-m"><button data-v="r4">read(), 4 KB buffer</button><button data-v="r1m" aria-pressed="true">read(), 1 MB buffer</button><button data-v="mmap">mmap()</button></div></div>
+<div class="ctl"><span class="lbl">Processes <output for="r-n"></output></span><input type="range" id="r-n" min="1" max="8" value="3"></div>
+<div class="btns"><button class="btn-s pri" id="r-go" type="button">Load the file</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="r-flow"></div><div class="tiles"><div class="tile2" id="r-t-sys"><span>System calls (all processes)</span><b>–</b></div><div class="tile2" id="r-t-copy"><span>Bytes copied into process memory</span><b>–</b></div><div class="tile2" id="r-t-ram"><span>RAM holding the data</span><b>–</b></div></div><div class="verdict" id="r-res"></div></div>
+</div>
+</section>
+
+<section id="cow" title="Shared, private, and SIGBUS">
+<p>Processes A and B map the same 4-page config file. A writes to page 2. What do B, the page cache and the file see?</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Both map it with</span><div class="seg" id="w-m"><button data-v="shared" aria-pressed="true">MAP_SHARED</button><button data-v="private">MAP_PRIVATE</button></div></div>
+<div class="btns"><button class="btn-s pri" id="w-write" type="button">A writes page 2</button><button class="btn-s" id="w-sync" type="button">Writeback (msync)</button><button class="btn-s" id="w-trunc" type="button">Another program truncates the file, then A reads page 3</button><button class="btn-s" id="w-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows" id="w-tbl"></table></div><div class="verdict" id="w-res"></div></div>
+</div>
+</section>

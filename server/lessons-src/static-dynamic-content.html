@@ -1,0 +1,27 @@
+<!--
+title: Rendering Strategy Lab
+topic: static-dynamic-content
+desc: Serve a product page for 60 seconds as a static build, server-side rendering, SSR behind a long CDN cache, incremental static regeneration and client-side rendering, change the price mid-way, and compare speed, server work and how many visitors saw the old price.
+blurb: Serve one page five ways, change the price, and count stale views and server work.
+-->
+<section id="render" title="One product page, five strategies">
+<p>A product page gets 20 visits a second. At second 23 the price changes in the database. Pick a strategy to watch one request travel, then compare all five over the full minute.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Strategy</span><div class="seg" id="r-mode"><button data-v="static" aria-pressed="true">Static build</button><button data-v="ssr">SSR</button><button data-v="cdn">SSR + CDN (5 min)</button><button data-v="isr">ISR (10 s)</button><button data-v="csr">Client-side</button></div></div>
+<label class="chk"><input type="checkbox" id="r-hook"> Rebuild on change (webhook, build takes 15 s)</label>
+<div class="btns"><button class="btn-s pri" id="r-go" type="button">Send one request</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="r-flow"></div>
+<div id="r-time" style="margin-top:10px"></div>
+<div class="legend"><span><i style="background:var(--good)"></i>new price</span><span><i style="background:var(--line)"></i>old price, correct</span><span><i style="background:var(--warn)"></i>old price, stale</span><span><i style="background:var(--sc, var(--accent))"></i>server rendered this second</span></div>
+<div class="scroll" style="margin-top:10px"><table class="rows sumtbl" id="r-tbl"></table></div>
+<div class="verdict" id="r-res"></div>
+</div>
+</div>
+</section>
+
+<section id="sort" title="Static, dynamic or hybrid?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

@@ -6,12 +6,15 @@
 //   content/topics/<slug>.json  one topic page: primer, animation, notes,
 //                               real-world cases, interview questions, quiz,
 //                               flashcards
+//   content/lessons/<name>.json one interactive lesson's markup (its styles
+//                               and behaviour live in client/src/lessons/)
 // Links between pages are rewritten to the React app's routes. Re-run it after
 // changing the prototype; the output is committed so the API needs no build.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { parse } = require('node-html-parser');
+const { buildLessons } = require('./build-lessons');
 
 const SITE = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'prototype', 'site'));
 const OUT = path.join(__dirname, '..', 'content');
@@ -192,10 +195,75 @@ function extractHome() {
   return { lessons, tools, blurbs };
 }
 
+// ── Interactive lessons ─────────────────────────────────────────────────────────
+//
+// Two kinds, as on the original site:
+//   lab       caching, indexes, load-balancing, isolation-levels, tcp-http.
+//             Hub look (lessons.css): a hero with contents chips, then numbered
+//             sections of simulators, then links to the notes, the section
+//             test and the next lesson.
+//   notebook  rest, graphql, grpc. Self-contained pages with their own styles
+//             and a contents rail that tracks which sections you've studied.
+// Only the markup is extracted. The client keeps each lesson's styles and
+// script (client/src/lessons/<name>/), which find their elements by id.
+
+function sectionOf(topicSlug) {
+  const t = HUB.topics.find((x) => x.s === topicSlug);
+  return t ? t.sec : null;
+}
+
+function extractLesson(card) {
+  const name = card.href.replace('/lessons/', '');
+  const root = parse(fs.readFileSync(path.join(SITE, `${name}-lesson.html`), 'utf8'));
+
+  const page = root.querySelector('div.lsn-page');
+  if (page) {
+    const topic = route(page.querySelectorAll('nav.crumb a')[1].getAttribute('href')).replace('/topics/', '');
+    const hero = page.querySelector('header.lsn-hero');
+    const toc = hero.querySelectorAll('.lsn-toc a').map((a) => {
+      const n = text(a.querySelector('i'));
+      return { id: a.getAttribute('href').slice(1), n, title: text(a).slice(n.length).trim() };
+    });
+    const endLinks = page.querySelector('div.lsn-end').querySelectorAll('a').map((a) => ({
+      href: route(a.getAttribute('href')),
+      label: text(a),
+    }));
+    for (const el of [page.querySelector('nav.crumb'), hero, page.querySelector('div.lsn-end')]) el.remove();
+    return {
+      name,
+      kind: 'lab',
+      title: text(hero.querySelector('h1')),
+      eyebrow: text(hero.querySelector('.eyebrow')),
+      desc: text(hero.querySelector('h1 + p')),
+      topic,
+      section: sectionOf(topic),
+      toc,
+      endLinks,
+      html: html(page),
+    };
+  }
+
+  const shell = root.querySelector('div.shell');
+  if (!shell) throw new Error(`${name}-lesson.html has neither div.lsn-page nor div.shell`);
+  // The page's own little top bar links to the topic's full notes.
+  const notes = root.querySelectorAll('a').find((a) => TOPIC_SLUGS.has((a.getAttribute('href') || '').replace(/\.html$/, '')));
+  const topic = notes.getAttribute('href').replace(/\.html$/, '');
+  return {
+    name,
+    kind: 'notebook',
+    title: text(root.querySelector('title')),
+    topic,
+    section: sectionOf(topic),
+    notesLabel: text(notes),
+    html: rewriteLinks(shell).outerHTML,
+  };
+}
+
 // ── Write everything ────────────────────────────────────────────────────────────
 
 function main() {
   fs.mkdirSync(path.join(OUT, 'topics'), { recursive: true });
+  fs.mkdirSync(path.join(OUT, 'lessons'), { recursive: true });
 
   const topics = HUB.topics.map((t, i) => {
     const full = extractTopic(t, i);
@@ -213,6 +281,10 @@ function main() {
   });
 
   const { lessons, tools, blurbs } = extractHome();
+  for (const card of lessons) {
+    const lesson = extractLesson(card);
+    fs.writeFileSync(path.join(OUT, 'lessons', `${lesson.name}.json`), JSON.stringify(lesson));
+  }
   const roadmap = loadRoadmap().map((p) => ({
     title: p.t,
     weeks: p.w,
@@ -244,8 +316,10 @@ function main() {
   fs.writeFileSync(path.join(OUT, 'hub.json'), JSON.stringify(hub));
 
   const size = (f) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
-  console.log(`Wrote content/hub.json (${size('hub.json')}) and ${topics.length} topics to content/topics/.`);
+  console.log(`Wrote content/hub.json (${size('hub.json')}), ${topics.length} topics to content/topics/ and ${lessons.length} lessons to content/lessons/.`);
   console.log(`Cards: ${topics.reduce((n, t) => n + t.cardCount, 0)} · quiz questions: ${topics.reduce((n, t) => n + t.quizCount, 0)} · lessons: ${lessons.length} · roadmap phases: ${roadmap.length}`);
+  const built = buildLessons();
+  console.log(`Built ${built.built} topic lessons from lessons-src/; ${built.total} lessons in all.`);
   if (unknownLinks.size) console.warn(`Links left as they were (no matching route): ${[...unknownLinks].join(', ')}`);
 }
 

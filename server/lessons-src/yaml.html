@@ -1,0 +1,72 @@
+<!--
+title: YAML Lab
+topic: yaml
+desc: Parse YAML live and watch indentation decide the structure, catch the Norway problem and other type surprises in YAML 1.1 vs 1.2, and expand anchors and merge keys.
+blurb: Parse YAML live, catch the Norway problem, and expand anchors and merge keys.
+-->
+<section id="indent" title="Indentation is the structure">
+<p>YAML has no braces: <b>indentation</b> decides what belongs to what. Edit the Compose file, or load a broken one, and watch the parsed result (shown as JSON) change.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns" id="y-bad"><button class="btn-s" type="button" data-k="ok">Valid</button><button class="btn-s" type="button" data-k="shallow">ports too shallow</button><button class="btn-s" type="button" data-k="tab">Tab indent</button><button class="btn-s" type="button" data-k="space">No space after colon</button><button class="btn-s" type="button" data-k="uneven">Uneven indent</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<textarea class="codebox" id="y-src" spellcheck="false" style="min-height:240px"></textarea>
+<div><div class="verdict" id="y-verdict" style="margin-top:0"></div><pre class="plan" id="y-out" style="margin-top:10px;max-height:300px;overflow:auto"></pre></div>
+</div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li><b>ports too shallow</b>: still valid YAML, but <code>ports</code> now belongs to <code>services</code>, not to <code>web</code>. Docker would complain about a service called "ports". The parser cannot catch this; a schema can.</li>
+<li><b>Tab indent</b>: YAML forbids tabs for indentation. Configure your editor to insert spaces.</li>
+</ol></div>
+</section>
+
+<section id="types" title="The Norway problem: when values change type">
+<p>Plain (unquoted) values get a type guessed from how they look. YAML 1.1, still used by PyYAML and many tools, guesses far more aggressively than YAML 1.2. Switch versions and compare.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Parse as</span><div class="seg" id="t-ver"><button data-v="11" aria-pressed="true">YAML 1.1 (PyYAML)</button><button data-v="12">YAML 1.2 (core)</button></div></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<textarea class="codebox" id="t-src" spellcheck="false" style="min-height:220px">country: NO
+quoted_country: "NO"
+python: 3.10
+permissions: 0755
+meeting: 12:30
+ssh_ports: 22:22
+dark_mode: on
+nothing: ~
+answer: 42</textarea>
+<div class="scroll"><table class="rows" id="t-out"></table></div>
+</div>
+<p class="note">The fix is always the same: <b>quote</b> anything that must stay a string, such as <code>"NO"</code>, <code>"3.10"</code> and <code>"22:22"</code>.</p>
+</div>
+</div>
+</section>
+
+<section id="anchors" title="Anchors, aliases and merge keys">
+<p><code>&amp;name</code> labels a value, <code>*name</code> reuses it, and the merge key <code>&lt;&lt;: *name</code> copies a mapping's keys into another, where local keys win. Edit the overrides and see the expanded result.</p>
+<div class="wd">
+<div class="wd-body">
+<div class="grid2">
+<textarea class="codebox" id="a-src" spellcheck="false" style="min-height:260px">x-defaults: &amp;defaults
+  restart: always
+  logging: json-file
+  memory: 512m
+
+services:
+  api:
+    &lt;&lt;: *defaults
+    image: shop/api:2.4
+    memory: 1g
+  worker:
+    &lt;&lt;: *defaults
+    image: shop/worker:2.4</textarea>
+<div><div class="verdict" id="a-verdict" style="margin-top:0"></div><pre class="plan" id="a-out" style="margin-top:10px;max-height:300px;overflow:auto"></pre></div>
+</div>
+</div>
+</div>
+</section>

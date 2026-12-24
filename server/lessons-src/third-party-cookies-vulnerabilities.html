@@ -1,0 +1,39 @@
+<!--
+title: Cookie Security Lab
+topic: third-party-cookies-vulnerabilities
+desc: Build a Set-Cookie header and see exactly when the browser sends it (XSS reads, plain HTTP, links, cross-site forms, embeds), then follow an ad tracker across three sites and stop it by blocking or partitioning third-party cookies.
+blurb: Build a Set-Cookie header, test it against CSRF and XSS, and watch a tracker follow you across sites.
+-->
+<section id="attrs" title="Build a cookie, then attack it">
+<p>Your bank sets a session cookie. Its attributes decide when the browser sends it and who can read it. Toggle them and check each situation.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="k-secure" checked> Secure</label>
+<label class="chk"><input type="checkbox" id="k-http"> HttpOnly</label>
+<div class="ctl"><span>SameSite</span><div class="seg" id="k-same"><button data-v="Strict">Strict</button><button data-v="Lax" aria-pressed="true">Lax</button><button data-v="None">None</button></div></div>
+</div>
+<div class="wd-body">
+<pre class="plan" id="k-hdr"></pre>
+<div class="scroll" style="margin-top:10px"><table class="rows sumtbl" id="k-tbl"></table></div>
+</div>
+</div>
+</section>
+
+<section id="track" title="How a third-party cookie follows you around">
+<p>Three unrelated sites all embed an ad script from <code>ads.tracker.example</code>. Each time it loads, the browser can send the tracker's own cookie. Visit the sites and watch what the tracker learns.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Browser</span><div class="seg" id="t-mode"><button data-v="allow" aria-pressed="true">Third-party cookies allowed</button><button data-v="block">Blocked</button><button data-v="part">Partitioned (CHIPS)</button></div></div>
+<div class="btns" id="t-visit"><button class="btn-s" type="button" data-s="news">Visit news.example</button><button class="btn-s" type="button" data-s="shop">Visit shoes.example</button><button class="btn-s" type="button" data-s="health">Visit clinic.example</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="t-flow"></div>
+<div class="verdict" id="t-prof"></div>
+</div>
+</div>
+</section>
+
+<section id="pick" title="First-party or third-party?">
+<p>A cookie is first-party when it belongs to the site in the address bar, and third-party when it belongs to some other domain whose content is embedded in the page.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

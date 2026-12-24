@@ -1,0 +1,37 @@
+<!--
+title: Warehouse Lab: Columns and Stars
+topic: data-warehousing
+desc: Run "total sales in March" over 500 million rows and switch between row and column storage, monthly partitions and compression to see the bytes scanned, the time and the bill drop; then slice a real star schema of 2,000 sales by month, category and region, with the SQL it would take.
+blurb: Cut a scan from 96 GB to megabytes with columns and partitions, then pivot a star schema.
+-->
+<section id="scan" title="Why warehouses store columns">
+<p>A <code>sales</code> table holds 500 million rows over three years, 24 columns each (about 96 GB). The analyst asks: <code>SELECT SUM(amount) FROM sales WHERE sale_date IN March 2026</code>. Highlighted cells are what the engine has to read.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="w-col"> Column storage</label>
+<label class="chk"><input type="checkbox" id="w-part"> Partitioned by month</label>
+<label class="chk"><input type="checkbox" id="w-zip"> Compression</label>
+</div>
+<div class="wd-body">
+<div id="w-grid" style="display:grid;grid-template-columns:repeat(12,1fr);gap:2px;max-width:420px"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="w-t-gb"><span>Data scanned</span><b>–</b></div><div class="tile2" id="w-t-s"><span>Time at 2 GB/s</span><b>–</b></div><div class="tile2" id="w-t-usd"><span>Cost at $6.25 per TB scanned</span><b>–</b></div></div>
+<div class="verdict" id="w-res"></div>
+</div>
+</div>
+</section>
+
+<section id="star" title="Slice a star schema">
+<p>One fact table (each sale: date, product, store, units, revenue) and three dimension tables describing dates, products and stores. Every question is "join the facts to some dimensions and group by their attributes".</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Rows</span><div class="seg" id="s-rows"><button data-v="month" aria-pressed="true">Month</button><button data-v="category">Product category</button><button data-v="store">Store</button></div></div>
+<div class="ctl"><span>Columns</span><div class="seg" id="s-cols"><button data-v="region" aria-pressed="true">Region</button><button data-v="channel">Channel</button><button data-v="none">None</button></div></div>
+<div class="ctl"><span>Measure</span><div class="seg" id="s-meas"><button data-v="rev" aria-pressed="true">Revenue</button><button data-v="units">Units</button></div></div>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows sumtbl" id="s-tbl"></table></div><pre class="codebox" id="s-sql" style="font-size:12px;margin-top:10px"></pre></div>
+</div>
+</section>
+
+<section id="sort" title="Fact or dimension?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

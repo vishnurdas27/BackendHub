@@ -1,0 +1,43 @@
+<!--
+title: Metrics Lab: Percentiles, Nines and Queues
+topic: metrics-and-analysis
+desc: Add a slow tail to 2,000 requests and watch the average hide it while p95 and p99 don't, see how often a page calling many services hits a p99, multiply availabilities along a request path and add redundancy, and push a server toward 100% utilisation to watch latency explode (with Little's law).
+blurb: Watch averages hide a slow tail, multiply nines along a path, and push a queue to its limit.
+-->
+<section id="pct" title="Averages lie: percentiles">
+<p>2,000 requests: most take about 40 ms, but some hit a garbage-collection pause or a cold cache. Add a slow tail and compare the average with the percentiles.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Slow requests <output for="p-tail"></output></span><input type="range" id="p-tail" min="0" max="10" step="0.5" value="2"></div>
+<div class="ctl"><span class="lbl">Backend calls per page <output for="p-fan"></output></span><input type="range" id="p-fan" min="1" max="100" value="1"></div>
+</div>
+<div class="wd-body">
+<canvas class="chart" id="p-chart" aria-label="Histogram of request latency with average and percentile marks"></canvas>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="p-t-avg"><span>Average</span><b>–</b></div><div class="tile2" id="p-t-50"><span>p50</span><b>–</b></div><div class="tile2" id="p-t-95"><span>p95</span><b>–</b></div><div class="tile2" id="p-t-99"><span>p99</span><b>–</b></div></div>
+<div class="verdict" id="p-res"></div>
+</div>
+</div>
+</section>
+
+<section id="nines" title="Availability multiplies">
+<p>A checkout request passes through every component below. If any one is down, the request fails, so their availabilities multiply. A second instance of a component only fails if <i>both</i> are down.</p>
+<div class="wd">
+<div class="wd-body">
+<div class="scroll"><table class="rows" id="n-tbl"></table></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="n-t-av"><span>Checkout availability</span><b>–</b></div><div class="tile2" id="n-t-yr"><span>Downtime per year</span><b>–</b></div><div class="tile2" id="n-t-mo"><span>Downtime per month</span><b>–</b></div></div>
+<div class="verdict" id="n-res"></div>
+</div>
+</div>
+</section>
+
+<section id="queue" title="Utilisation and the latency cliff">
+<p>A server handles one request in 20 ms on average, so it can do 50 a second. As traffic approaches that limit, requests start queueing, and latency does not rise gently.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="ctl"><span class="lbl">Traffic <output for="q-rate"></output></span><input type="range" id="q-rate" min="5" max="49" value="30"></div></div>
+<div class="wd-body">
+<canvas class="chart" id="q-chart" aria-label="Average latency against utilisation"></canvas>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="q-t-u"><span>Utilisation</span><b>–</b></div><div class="tile2" id="q-t-w"><span>Average latency</span><b>–</b></div><div class="tile2" id="q-t-l"><span>Requests in the system (L = λW)</span><b>–</b></div></div>
+<div class="verdict" id="q-res"></div>
+</div>
+</div>
+</section>

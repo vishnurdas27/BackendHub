@@ -22,11 +22,18 @@ follows them to every device.
   daily study streak.
 - **Search and menu.** Search every topic, glossary term, lab and lesson
   (press `/`), or open the full site menu (press `M`).
+- **Interactive lessons.** One for every topic: 66 lessons, listed by
+  section at `/lessons`, each at `/lessons/:name`. The original eight (REST,
+  GraphQL and gRPC field guides, and labs for caching, indexes, load
+  balancing, isolation levels and TCP & HTTP) look and behave as on the
+  original site. The other 58 add simulators, step-through animations and a
+  quiz for every remaining topic, from Redis commands and cache stampedes to
+  leader elections and SQL injection.
 - Light theme, readable fonts, and a layout that works down to 390px phones.
 
 Still being rebuilt from the original static site: flashcard review,
-dashboard, interview prep, section tests, projects, the API Lab and the
-interactive lessons. See [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md).
+dashboard, interview prep, section tests, projects and the API Lab. See
+[docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md).
 
 ## Tech stack
 
@@ -35,7 +42,7 @@ interactive lessons. See [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md).
 - React 19 with React Router 7
 - Vite (build tool and dev server)
 - Axios for HTTP requests
-- Supabase JS client for Google sign-in
+- Google's own sign-in button (Google Identity Services), handed to the Supabase JS client
 - Mermaid (loaded only on pages with diagrams)
 - Plain CSS with custom properties
 
@@ -65,9 +72,12 @@ interactive lessons. See [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md).
 BackendHub/
   client/            React + Vite frontend
     src/
-      pages/         Home, Topic, Login, AuthCallback, ComingSoon, NotFound
+      pages/         Home, Topic, Lessons, Lesson, Login, AuthCallback,
+                     ComingSoon, NotFound
       components/    Layout, menu, search, roadmap, animated walkthrough,
-                     quiz, flashcards, notes
+                     quiz, flashcards, notes, Google sign-in button
+      lessons/       Each interactive lesson's script (and styles), loaded
+                     when the lesson opens, plus the kit they share
       context/       Auth, Content, Progress, Toast providers
       api/           Axios instance (adds the sign-in token)
       lib/           Supabase client
@@ -79,7 +89,8 @@ BackendHub/
     middleware/      Auth, validation, rate limiting, errors
     db/migrations/   Numbered SQL migrations
     content/         Study content as JSON (generated)
-    scripts/         Migrate, extract content from the static site
+    lessons-src/     The topic lessons' markup, one HTML file per topic
+    scripts/         Migrate, extract content, build the topic lessons
     test/            API tests
   prototype/         The original static site the content comes from
   docs/              Setup guide and rebuild plan
@@ -108,6 +119,7 @@ Then open <http://localhost:5173>.
 | GET | `/api/health` | anyone | Server and database status |
 | GET | `/api/content/hub` | anyone | Sections, topic list, roadmap, lessons, search index |
 | GET | `/api/content/topics/:slug` | anyone | One topic's full content |
+| GET | `/api/content/lessons/:name` | anyone | One interactive lesson's markup |
 | GET | `/api/auth/me` | signed in | Your profile |
 | GET | `/api/progress` | signed in | Topics studied, deck, quiz bests, activity, streak |
 | PUT | `/api/progress/topics/:slug` | signed in | Mark studied, add to deck, record a quiz score |
@@ -124,6 +136,9 @@ In `server/`:
 - `npm test`: API tests (no network or Supabase needed)
 - `npm run db:migrate`: apply new SQL migrations
 - `npm run content:extract`: rebuild `content/` from `prototype/site`
+  (it builds the topic lessons at the end)
+- `npm run lessons:build`: rebuild only the topic lessons from
+  `lessons-src/` (restart the API afterwards: it caches the hub)
 
 In `client/`:
 

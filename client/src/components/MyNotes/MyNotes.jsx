@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api, { errorMessage } from '../../api/axios';
 import { useAuth } from '../../context/AuthContext';
 import { useProgress } from '../../context/ProgressContext';
 import Flashcards from '../Flashcards/Flashcards';
+import { useSignInPath } from '../../utils/useSignInPath';
 import './MyNotes.css';
 
 const SAVE_DELAY = 800;
@@ -10,7 +12,8 @@ const SAVE_DELAY = 800;
 // Flashcards (add to review deck, practise now) and the learner's own notes
 // for the topic. Notes save themselves a moment after typing stops.
 export default function MyNotes({ slug, title, cards }) {
-  const { user, canSignIn, signIn } = useAuth();
+  const { user, canSignIn } = useAuth();
+  const signInPath = useSignInPath();
   const { topicState, updateTopic } = useProgress();
   const [practising, setPractising] = useState(false);
   const [note, setNote] = useState({ slug: null, body: '', status: '' });
@@ -96,7 +99,7 @@ export default function MyNotes({ slug, title, cards }) {
       ) : (
         <p className="notes-signin">
           {canSignIn
-            ? <><button type="button" className="lnk-btn" onClick={() => signIn().catch(() => {})}>Sign in with Google</button> to keep your own notes for each topic, saved to your account.</>
+            ? <><Link className="lnk-btn" to={signInPath}>Sign in with Google</Link> to keep your own notes for each topic, saved to your account.</>
             : 'Your own notes for each topic are saved to your account once sign-in is set up.'}
         </p>
       )}

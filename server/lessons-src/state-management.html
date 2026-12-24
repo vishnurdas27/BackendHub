@@ -1,0 +1,25 @@
+<!--
+title: Session State Lab
+topic: state-management
+desc: Put shopping-cart sessions in server memory, add sticky sessions, move them to Redis or into a signed token, then send traffic through a load balancer, restart a server and scale out to see which users lose their cart.
+blurb: Keep carts in memory, sticky sessions, Redis or tokens, then restart and scale out.
+-->
+<section id="sessions" title="Where does the cart live?">
+<p>Six users add items to their carts. A load balancer spreads their requests over the app servers. Choose where session state is kept, send traffic, then break things.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Session state in</span><div class="seg" id="s-store"><button data-v="mem" aria-pressed="true">Server memory</button><button data-v="sticky">Memory + sticky sessions</button><button data-v="redis">Shared Redis</button><button data-v="jwt">Signed token (client)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="s-send" type="button">Each user adds an item</button><button class="btn-s" id="s-restart" type="button">Deploy: restart server 2</button><button class="btn-s" id="s-scale" type="button">Scale out: add a server</button><button class="btn-s" id="s-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body">
+<div class="cols" id="s-servers"></div>
+<div class="scroll" style="margin-top:10px"><table class="rows sumtbl" id="s-users"></table></div>
+<div class="verdict" id="s-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="which" title="Stateful or stateless?">
+<p>A stateless service keeps nothing between requests: each request carries everything needed, or the state lives in a shared store. Sort these components.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

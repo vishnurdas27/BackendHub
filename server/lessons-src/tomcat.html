@@ -1,0 +1,34 @@
+<!--
+title: Tomcat Lab: Threads and Mapping
+topic: tomcat
+desc: Run 200 requests a second through Tomcat's thread pool, slow the payment API to 5 seconds and watch every page fail, then fix it with a timeout or a bulkhead; and follow a URL through Connector, Engine, Host, Context and servlet mapping.
+blurb: Exhaust the thread pool with one slow dependency, then route URLs to servlets.
+-->
+<section id="threads" title="One slow dependency, every page down">
+<p>Tomcat gives each request a thread from a pool (<code>maxThreads</code>, default 200). When all are busy, new connections wait in the accept queue (<code>acceptCount</code>, 100), then get refused. 200 requests a second arrive; 30% of them call a payment API. At second 10, that API slows down to 5 seconds.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">maxThreads <output for="t-max"></output></span><input type="range" id="t-max" min="25" max="600" step="25" value="200"></div>
+<label class="chk"><input type="checkbox" id="t-timeout"> 1 s timeout on the payment call</label>
+<label class="chk"><input type="checkbox" id="t-bulk"> Bulkhead: at most 30 threads may wait on payments</label>
+</div>
+<div class="wd-body">
+<canvas class="chart" id="t-chart" aria-label="Busy threads and queued requests over 60 seconds"></canvas>
+<div class="legend"><span><i style="background:var(--sc, var(--accent))"></i>busy threads</span><span><i style="background:var(--warn)"></i>waiting in accept queue</span><span><i style="background:var(--bad)"></i>maxThreads</span></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="t-t-ok"><span>Other pages served OK</span><b>–</b></div><div class="tile2" id="t-t-lat"><span>Other pages, slowest second</span><b>–</b></div><div class="tile2" id="t-t-ref"><span>Connections refused</span><b>–</b></div><div class="tile2" id="t-t-pay"><span>Payment calls failed (timeout or bulkhead)</span><b>–</b></div></div>
+<div class="verdict" id="t-res"></div>
+</div>
+</div>
+</section>
+
+<section id="mapping" title="Which servlet gets this URL?">
+<p>Tomcat is a tree of containers: a <b>Connector</b> accepts the connection, the <b>Engine</b> picks a <b>Host</b> by name, the Host picks a <b>Context</b> (one web app) by the longest path prefix, and the Context picks a servlet using the Servlet spec's mapping rules.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Host</span><div class="seg" id="m-host"><button data-v="shop.example.com" aria-pressed="true">shop.example.com</button><button data-v="admin.example.com">admin.example.com</button></div></div>
+<div class="ctl"><span>Path</span><input type="text" id="m-path" value="/api/v1/orders/77" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:220px"></div>
+<div class="btns" id="m-ex"><button class="btn-s" type="button">/api/v1/orders/77</button><button class="btn-s" type="button">/api/v1/users</button><button class="btn-s" type="button">/apiary/bees</button><button class="btn-s" type="button">/products/42</button><button class="btn-s" type="button">/cart.jsp</button><button class="btn-s" type="button">/css/site.css</button></div>
+</div>
+<div class="wd-body"><div class="grid2"><div id="m-steps"></div><pre class="codebox" id="m-conf" style="font-size:12px"></pre></div></div>
+</div>
+</section>

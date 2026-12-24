@@ -1,0 +1,31 @@
+<!--
+title: CDN Lab: Distance and Cache Keys
+topic: content-delivery-networks
+desc: Load a page from eight regions with the origin in Virginia, then put a CDN in front and change the hit ratio to see latency and origin load fall; then design a cache key for real-looking requests with tracking parameters, colour variants and cookies, and see hits, misses and the wrong variant served.
+blurb: Bring content closer to eight regions, then design a cache key that hits without serving the wrong page.
+-->
+<section id="distance" title="Distance is latency">
+<p>Your origin server is in Virginia, USA. A new visitor needs about three round trips (TCP, TLS, request) before the first byte. A CDN answers from an edge server in their own region and only goes to the origin on a cache miss.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="d-cdn"> Use a CDN</label>
+<div class="ctl"><span class="lbl">Cache hit ratio <output for="d-hit"></output></span><input type="range" id="d-hit" min="0" max="99" value="90"></div>
+</div>
+<div class="wd-body">
+<div class="bars" id="d-bars"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="d-t-avg"><span>Average first byte</span><b>–</b></div><div class="tile2" id="d-t-org"><span>Requests reaching the origin</span><b>–</b></div><div class="tile2" id="d-t-in"><span>Visitors in India wait</span><b>–</b></div></div>
+<div class="verdict" id="d-res"></div>
+</div>
+</div>
+</section>
+
+<section id="keys" title="Design the cache key">
+<p>Twelve requests arrive for the same product page. The CDN caches one copy per <i>cache key</i>. Too specific and every request misses; too loose and someone gets the wrong page.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Query string in the key</span><div class="seg" id="k-qs"><button data-v="full" aria-pressed="true">All of it</button><button data-v="clean">Drop utm_* and ref</button><button data-v="none">Ignore it</button></div></div>
+<label class="chk"><input type="checkbox" id="k-cookie"> Include cookies in the key</label>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows" id="k-tbl"></table></div><div class="tiles" style="margin-top:10px"><div class="tile2" id="k-t-hit"><span>Hit ratio</span><b>–</b></div><div class="tile2" id="k-t-wrong"><span>Wrong page served</span><b>–</b></div></div><div class="verdict" id="k-res"></div></div>
+</div>
+</section>

@@ -39,7 +39,6 @@ export default function TopicSidebar({ currentSlug, currentSection }) {
                   <Link to={`/topics/${t.slug}`} className={`${t.slug === currentSlug ? 'cur' : ''}${isStudied(t.slug) ? ' is-done' : ''}`}
                     aria-current={t.slug === currentSlug ? 'page' : undefined}>
                     <span className="tick" />{t.title}
-                    {t.hasLesson && <span className="lsn" title="Interactive lesson">★</span>}
                   </Link>
                 </li>
               ))}

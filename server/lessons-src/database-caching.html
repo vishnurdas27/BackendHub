@@ -1,0 +1,35 @@
+<!--
+title: Database Caching Lab: Stampedes and Stale Data
+topic: database-caching
+desc: Expire a hot cached query that 2,000 requests a second depend on and watch the stampede melt the database, then compare a single-flight lock, early refresh and stale-while-revalidate; and step through the classic cache-aside races where updating or deleting the cache on write still leaves stale data, and how leases fix them.
+blurb: Melt the database with one expired key, then step through the races that leave stale cache data.
+-->
+<section id="stampede" title="One hot key expires">
+<p>The home page's "top products" query takes 800 ms and is cached for 60 s. 2,000 requests a second read it. The database copes with about 50 of these queries at once; beyond that every query slows down. Press the button when the key expires.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Strategy</span><div class="seg" id="s-mode"><button data-v="none" aria-pressed="true">Plain cache-aside</button><button data-v="lock">Single-flight lock</button><button data-v="early">Early refresh</button><button data-v="swr">Stale-while-revalidate</button></div></div>
+<div class="btns"><button class="btn-s pri" id="s-go" type="button">The key expires</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="s-flow"></div>
+<div class="scroll"><table class="rows sumtbl" id="s-tbl"></table></div>
+<div class="verdict" id="s-res"></div>
+</div>
+</div>
+</section>
+
+<section id="race" title="Stale data that never goes away">
+<p>Product 7 costs ₹100 in the database and nothing is cached yet. Two things happen at almost the same moment. Step through the order in which their operations reach the cache and the database.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>On write, the app…</span><div class="seg" id="r-mode"><button data-v="update" aria-pressed="true">updates the cache</button><button data-v="delete">deletes the cache key</button><button data-v="lease">deletes + uses leases</button></div></div>
+<div class="btns"><button class="btn-s pri" id="r-step" type="button">Next step</button><button class="btn-s" id="r-all" type="button">Play all</button><button class="btn-s" id="r-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="r-state"></div>
+<div id="r-log" style="margin-top:8px"></div>
+<div class="verdict" id="r-res" hidden></div>
+</div>
+</div>
+</section>

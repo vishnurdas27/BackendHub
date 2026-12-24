@@ -6,13 +6,15 @@ import { useProgress } from '../../context/ProgressContext';
 import { getInitials, percent } from '../../utils/helpers';
 import Search from '../Search/Search';
 import SiteMenu from '../SiteMenu/SiteMenu';
+import { useSignInPath } from '../../utils/useSignInPath';
 import './AppLayout.css';
 
 const isTyping = (el) => /input|textarea|select/i.test(el?.tagName || '') || el?.isContentEditable;
 
 export default function AppLayout() {
   const location = useLocation();
-  const { user, canSignIn, signIn, signOut, authError } = useAuth();
+  const { user, canSignIn, signOut, authError } = useAuth();
+  const signInPath = useSignInPath();
   const { hub } = useContent();
   const { studiedCount } = useProgress();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,9 +48,10 @@ export default function AppLayout() {
   }, []);
 
   // A new page starts at the top, or at the #section in its address. (Topic
-  // pages do this themselves once their content has loaded.)
+  // and lesson pages go to the #section themselves once their content has
+  // loaded, and links inside them scroll the page on their own.)
   useEffect(() => {
-    if (location.pathname.startsWith('/topics/')) return;
+    if (/^\/(topics|lessons)\//.test(location.pathname)) return;
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -65,8 +68,6 @@ export default function AppLayout() {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [accountOpen]);
-
-  const signInNow = () => signIn().catch(() => {});
 
   return (
     <div className="al-shell">
@@ -107,7 +108,7 @@ export default function AppLayout() {
                 )}
               </>
             ) : canSignIn ? (
-              <button type="button" className="btn-s solid signin-btn" onClick={signInNow}>Sign in</button>
+              <Link className="btn-s solid signin-btn" to={signInPath}>Sign in</Link>
             ) : null}
           </div>
         </div>

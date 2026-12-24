@@ -1,0 +1,45 @@
+<!--
+title: Supply Chain Lab
+topic: supply-chain-attacks
+desc: Watch npm install pick an attacker's package through dependency confusion and stop it with scoped registries and lockfiles, check package names for typosquats by edit distance, verify a real SHA-512 integrity hash, and match famous incidents to their attack vectors.
+blurb: Fall for dependency confusion, catch typosquats, and verify a real integrity hash.
+-->
+<section id="confusion" title="Dependency confusion">
+<p>Your company has an internal package, <code>acme-billing@1.4.2</code>, on a private registry. An attacker notices the name in a leaked <code>package.json</code> and publishes <code>acme-billing@99.0.0</code> on the public registry. What does <code>npm install</code> fetch?</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Registry setup</span><div class="seg" id="c-reg"><button data-v="both" aria-pressed="true">Proxy that merges both</button><button data-v="scope">Scoped name @acme/* pinned to private</button></div></div>
+<div class="ctl"><span>Install with</span><div class="seg" id="c-cmd"><button data-v="install" aria-pressed="true">npm install (no lockfile)</button><button data-v="ci">npm ci (lockfile + integrity)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="c-go" type="button">Run the install</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="c-flow"></div><div class="verdict" id="c-res" hidden></div></div>
+</div>
+</section>
+
+<section id="typo" title="Is this a typosquat?">
+<p>Attackers publish packages whose names are one slip away from popular ones and wait for typos. Type a package name: the checker measures its <b>edit distance</b> to well-known packages.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>npm install</span><input type="text" id="t-name" value="expresss" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:220px"></div>
+<div class="btns" id="t-quick"><button class="btn-s" type="button">lodahs</button><button class="btn-s" type="button">crossenv</button><button class="btn-s" type="button">reqeusts</button><button class="btn-s" type="button">react-dom</button><button class="btn-s" type="button">axois</button><button class="btn-s" type="button">left-pad</button></div>
+</div>
+<div class="wd-body"><div id="t-out"></div></div>
+</div>
+</section>
+
+<section id="hash" title="Lockfile integrity: the hash must match">
+<p>A lockfile records the <b>SHA-512 hash</b> of every package tarball. On install, npm hashes what it downloaded and refuses anything that does not match, so a swapped package on a compromised mirror is caught. This hash is computed for real in your browser.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="btns"><button class="btn-s" id="h-tamper" type="button">Mirror serves a tampered copy</button><button class="btn-s" id="h-reset" type="button">Restore the original</button></div></div>
+<div class="wd-body">
+<p class="note" style="margin:0 0 4px"><b>Downloaded tarball</b> (editable: change one character)</p>
+<textarea class="codebox" id="h-src" spellcheck="false" style="min-height:130px"></textarea>
+<div class="kv" id="h-kv" style="margin-top:10px"></div>
+<div class="verdict" id="h-res"></div>
+</div>
+</div>
+</section>
+
+<section id="incidents" title="Name the attack vector">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

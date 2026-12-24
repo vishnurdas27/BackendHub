@@ -1,0 +1,30 @@
+<!--
+title: Halloween Problem Lab
+topic: halloween-problem
+desc: Run "give everyone under ₹25,000 a 10% raise" through a salary index one row at a time and watch the same employees get raised again and again, then fix it with spooling or a snapshot; and run a batch job with OFFSET paging that silently skips half the queue, then fix it with keyset paging or frozen IDs.
+blurb: Watch an index scan raise the same rows repeatedly, then catch a batch loop skipping jobs.
+-->
+<section id="raise" title="The original Halloween problem">
+<p><code>UPDATE emp SET salary = salary * 1.1 WHERE salary &lt; 25000</code>, executed by walking an index on <code>salary</code> from lowest to highest. Raising a salary moves that row <i>further along</i> the index, ahead of the scan.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Protection</span><div class="seg" id="h-mode"><button data-v="naive" aria-pressed="true">None (update in place)</button><button data-v="spool">Spool the row IDs first</button><button data-v="snap">Statement snapshot (MVCC)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="h-step" type="button">Next index entry</button><button class="btn-s" id="h-run" type="button">Run to the end</button><button class="btn-s" id="h-reset" type="button">Reset</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2"><div><p class="note" style="margin:0 0 4px">Salary index (scan goes top to bottom)</p><div id="h-idx"></div></div><div><p class="note" style="margin:0 0 4px">Raises given</p><table class="rows" id="h-tbl"></table></div></div>
+<div class="verdict" id="h-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="batch" title="The same bug in your batch job">
+<p>200 pending jobs. A worker loops: fetch a page of 20 pending jobs, process them (which marks them <code>done</code>), fetch the next page. Processing removes rows from the very set it is paging through.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Paging</span><div class="seg" id="b-mode"><button data-v="offset" aria-pressed="true">OFFSET page × 20</button><button data-v="keyset">Keyset: WHERE id &gt; last</button><button data-v="frozen">Freeze the IDs first</button></div></div>
+<div class="btns"><button class="btn-s pri" id="b-go" type="button">Run the job</button></div>
+</div>
+<div class="wd-body"><pre class="codebox" id="b-sql" style="font-size:12px"></pre><div class="cells" id="b-cells" style="gap:2px"></div><div class="verdict" id="b-res" hidden></div></div>
+</div>
+</section>

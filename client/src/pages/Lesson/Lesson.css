@@ -1,0 +1,36 @@
+/* The lesson page around each lesson's own markup. The lessons' styles are in
+   src/lessons/ (lessons.css for the lab lessons, <name>.css for the notebook
+   ones), each limited to the lesson's element. */
+
+.lesson-body.is-pending { visibility: hidden; }
+.lesson-failed { max-width: 1080px; margin: 16px auto 0; background: var(--bad-bg); color: var(--bad); border-radius: 10px; padding: 10px 14px; font-weight: 700; }
+
+.lesson-loading { max-width: 1080px; margin: 0 auto; padding-block: 28px 80px; display: grid; gap: 16px; }
+
+/* Lab lessons were made for the original site's stylesheet. Where the app's
+   shared styles differ from it, put the original's values back. */
+.lsn-page .btn-s { line-height: inherit; }   /* the app's buttons set 1.4 */
+.lsn-page .tiles { margin-top: 18px; }       /* the original's .tiles had it */
+
+/* Notebook lessons (REST, GraphQL, gRPC) brought their own small top bar; the
+   app's top bar replaces it, and this row keeps its breadcrumb and notes link. */
+.lesson-nb .nb-bar { max-width: 1180px; margin: 0 auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.lesson-nb .nb-notes { font-weight: 700; font-size: 14.5px; color: var(--accent); }
+.lesson-nb .lesson-body { background: var(--bg); }
+/* Their contents rail stuck to the top of the window; keep it below the app's
+   top bar instead. */
+.lesson-nb .lesson-body .shell .rail { top: calc(var(--topbar-h) + 16px); max-height: calc(100vh - var(--topbar-h) - 32px); }
+/* Notebook lessons had no shared stylesheet at all. A few of the app's shared
+   class names match theirs (.tick, .lab, .tbl); undo what those add. The
+   lesson's own styles load after this file, so they still win. */
+/* The app gives every button font: inherit; their buttons kept the browser's
+   own line height. */
+.lesson-nb button { line-height: normal; }
+/* The app lets inline code break anywhere; theirs didn't (it changes how
+   their tables size columns). */
+.lesson-nb code { overflow-wrap: normal; }
+.lesson-nb .lesson-body .tick { background: none; }
+.lesson-nb .lesson-body .lab { font-weight: 400; }
+.lesson-nb .lesson-body .tbl table { line-height: inherit; }
+.lesson-nb .lesson-body .tbl th { white-space: normal; }
+.lesson-nb .lesson-body .tbl tbody tr:nth-child(even) td { background: none; }

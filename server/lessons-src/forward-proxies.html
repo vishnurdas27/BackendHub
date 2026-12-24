@@ -1,0 +1,37 @@
+<!--
+title: Forward Proxy Lab
+topic: forward-proxies
+desc: Send plain HTTP, an HTTPS CONNECT tunnel and TLS-inspected HTTPS through a forward proxy and see exactly what the proxy and the website learn for transparent, anonymous and elite proxies; then run an egress allowlist for your servers and catch a too-broad wildcard.
+blurb: See what a proxy can read in each mode, then lock down outbound traffic with an allowlist.
+-->
+<section id="see" title="What does the proxy see?">
+<p>A forward proxy sits between <i>clients</i> and the internet. How much it learns depends on the traffic, and how much the website learns about you depends on the kind of proxy.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Traffic</span><div class="seg" id="p-mode"><button data-v="http" aria-pressed="true">Plain HTTP</button><button data-v="tunnel">HTTPS (CONNECT tunnel)</button><button data-v="inspect">HTTPS + TLS inspection</button></div></div>
+<div class="ctl"><span>Proxy type</span><div class="seg" id="p-type"><button data-v="transparent" aria-pressed="true">Transparent</button><button data-v="anon">Anonymous</button><button data-v="elite">Elite</button></div></div>
+<div class="btns"><button class="btn-s pri" id="p-go" type="button">Send request</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="p-flow"></div>
+<div class="grid2" style="margin-top:10px"><div><p class="note" style="margin:0 0 4px"><b>The proxy can read</b></p><table class="rows" id="p-proxy"></table></div><div><p class="note" style="margin:0 0 4px"><b>The website sees</b></p><table class="rows" id="p-site"></table></div></div>
+<div class="verdict" id="p-res"></div>
+</div>
+</div>
+</section>
+
+<section id="egress" title="An egress allowlist for your servers">
+<p>Servers in a private network often reach the internet only through an outbound proxy that allows a list of hostnames. If a dependency is compromised, or an attacker finds an SSRF bug, the proxy decides what can leave.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="e-off"> No proxy: servers have direct internet access</label>
+<div class="ctl" id="e-list"><span>Allowlist</span></div>
+<div class="btns"><button class="btn-s pri" id="e-go" type="button">Run the six requests</button></div>
+</div>
+<div class="wd-body"><div class="scroll"><table class="rows" id="e-tbl"></table></div><div class="verdict" id="e-res" hidden></div></div>
+</div>
+</section>
+
+<section id="which" title="Forward or reverse proxy?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

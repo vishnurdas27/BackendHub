@@ -1,0 +1,31 @@
+<!--
+title: Static Site Deploy Lab
+topic: static-python-website-netlify
+desc: Push commits to a Pelican site on Netlify, break the build without breaking production, get preview URLs for pull requests, roll back instantly, and measure why a CDN beats one origin server for visitors far away.
+blurb: Push, break the build, preview a PR and roll back instantly on a static host.
+-->
+<section id="deploys" title="Atomic deploys and instant rollback">
+<p>Every push builds a complete new copy of the site (here with <code>pelican content</code>) and uploads it next to the old ones. Going live just moves a pointer, so it is <b>atomic</b>: visitors see the old site or the new one, never half of each. Rolling back moves the pointer back.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns"><button class="btn-s pri" id="d-push" type="button">Push to main</button><button class="btn-s" id="d-fail" type="button">Push a broken build</button><button class="btn-s" id="d-pr" type="button">Open a pull request</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="d-flow"></div>
+<div id="d-list" style="margin-top:10px"></div>
+<div class="verdict" id="d-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="cdn" title="One server vs a CDN">
+<p>A static site is just files, so it can be copied to edge servers all over the world. Compare how long visitors wait for the first byte when every request goes to one server in New York.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="ctl"><span>Hosting</span><div class="seg" id="c-mode"><button data-v="origin" aria-pressed="true">One server in New York</button><button data-v="cdn">CDN edges</button></div></div></div>
+<div class="wd-body"><div class="bars" id="c-bars"></div><p class="note">Time to first byte on a new HTTPS connection: about three round trips (TCP, TLS 1.3, the request). Round-trip times are typical values.</p></div>
+</div>
+</section>
+
+<section id="fit" title="Static host, or does it need a server?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

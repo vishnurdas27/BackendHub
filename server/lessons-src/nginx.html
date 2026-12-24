@@ -1,0 +1,31 @@
+<!--
+title: Nginx Lab: Locations and Upstreams
+topic: nginx
+desc: Type a URI and watch Nginx's real location-matching order (exact, longest prefix, ^~, then regex in order) pick a block, including the classic image-404 bug when ^~ is missing; then balance traffic over three backends, one of them slow, with round robin, least_conn and ip_hash.
+blurb: Trace Nginx's location matching step by step, then balance load around a slow backend.
+-->
+<section id="locations" title="Which location block wins?">
+<p>Nginx does not pick the first matching <code>location</code>. It checks exact matches, remembers the longest prefix, and then lets regular expressions override it, unless that prefix is marked <code>^~</code>.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>URI</span><input type="text" id="l-uri" value="/static/logo.png" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:230px"></div>
+<div class="btns" id="l-ex"><button class="btn-s" type="button">/</button><button class="btn-s" type="button">/health</button><button class="btn-s" type="button">/static/logo.png</button><button class="btn-s" type="button">/images/cat.JPG</button><button class="btn-s" type="button">/api/v2/users</button><button class="btn-s" type="button">/api/v2/admin/keys</button><button class="btn-s" type="button">/apiary</button></div>
+<label class="chk"><input type="checkbox" id="l-caret" checked> <code>^~</code> on /static/</label>
+</div>
+<div class="wd-body"><div class="grid2"><pre class="codebox" id="l-conf" style="font-size:12px"></pre><div><div id="l-steps"></div><div class="verdict" id="l-res"></div></div></div></div>
+</div>
+</section>
+
+<section id="upstream" title="Balancing around a slow backend">
+<p>Three backends, 4 workers each. Two answer in about 50 ms; backend C is having a bad day and takes 400 ms. 60 requests a second arrive, 40% of them from one office behind a single NAT address.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Method</span><div class="seg" id="u-m"><button data-v="rr" aria-pressed="true">round robin</button><button data-v="lc">least_conn</button><button data-v="ip">ip_hash</button></div></div>
+</div>
+<div class="wd-body">
+<div class="bars" id="u-bars"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="u-t-avg"><span>Average latency</span><b>–</b></div><div class="tile2" id="u-t-p95"><span>p95 latency</span><b>–</b></div><div class="tile2" id="u-t-q"><span>Longest queue at C</span><b>–</b></div></div>
+<div class="verdict" id="u-res"></div>
+</div>
+</div>
+</section>

@@ -24,4 +24,15 @@ const getTopic = (req, res, next) => {
   }
 };
 
-module.exports = { getHub, getTopic };
+const getLesson = (req, res, next) => {
+  try {
+    const lesson = contentService.getLesson(req.params.name);
+    if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
+    res.set('Cache-Control', CACHE);
+    return res.json(lesson);
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { getHub, getTopic, getLesson };

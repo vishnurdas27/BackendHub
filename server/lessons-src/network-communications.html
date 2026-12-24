@@ -1,0 +1,53 @@
+<!--
+title: Network Stack Lab
+topic: network-communications
+desc: Wrap an API request in HTTP, TLS, TCP, IP and Ethernet headers and see the overhead per packet, stream 30 packets over a lossy link with TCP and with UDP to compare stalls against gaps, and count the round trips a cold request needs before the first byte.
+blurb: Wrap a request in five layers, race TCP against UDP on a lossy link, and count round trips.
+-->
+<section id="layers" title="What actually goes on the wire">
+<p>Each layer wraps what the layer above hands it in its own header. Pick a payload and see how many packets it becomes and how much of what you send is headers.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Payload</span><div class="seg" id="l-pay"><button data-v="40">Tiny JSON (40 B)</button><button data-v="1200" aria-pressed="true">API response (1.2 KB)</button><button data-v="250000">Image (250 KB)</button></div></div>
+<label class="chk"><input type="checkbox" id="l-tls" checked> HTTPS (TLS)</label>
+</div>
+<div class="wd-body">
+<div id="l-stack"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="l-t-pk"><span>Packets</span><b>–</b></div><div class="tile2" id="l-t-hdr"><span>Header bytes</span><b>–</b></div><div class="tile2" id="l-t-ov"><span>Overhead</span><b>–</b></div></div>
+</div>
+</div>
+</section>
+
+<section id="tcpudp" title="TCP vs UDP on a lossy link">
+<p>The sender streams 30 numbered packets (think video frames or chunks of a file). Some get lost on the way. TCP resends them and delivers everything in order, so the application waits. UDP hands over whatever arrives, gaps and all.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Transport</span><div class="seg" id="t-proto"><button data-v="tcp" aria-pressed="true">TCP</button><button data-v="udp">UDP</button></div></div>
+<div class="ctl"><span class="lbl">Packet loss <output for="t-loss"></output></span><input type="range" id="t-loss" min="0" max="30" value="10"></div>
+<div class="btns"><button class="btn-s pri" id="t-go" type="button">Send 30 packets</button></div>
+</div>
+<div class="wd-body">
+<p class="note" style="margin:0 0 4px">On the wire</p><div class="cells" id="t-wire"></div>
+<p class="note" style="margin:10px 0 4px">Handed to the application</p><div class="cells" id="t-app"></div>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="t-t-got"><span>Delivered</span><b>–</b></div><div class="tile2" id="t-t-time"><span>Finished at</span><b>–</b></div><div class="tile2" id="t-t-stall"><span>Longest stall</span><b>–</b></div></div>
+<div class="verdict" id="t-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="rtt" title="Round trips before the first byte">
+<p>Before a single byte of your response arrives, a new connection may need DNS, a TCP handshake and a TLS handshake. Each one costs round trips.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Round-trip time <output for="r-rtt"></output></span><input type="range" id="r-rtt" min="5" max="300" step="5" value="80"></div>
+<label class="chk"><input type="checkbox" id="r-dns"> DNS answer cached</label>
+<label class="chk"><input type="checkbox" id="r-ka"> Reuse an open connection (keep-alive)</label>
+<label class="chk"><input type="checkbox" id="r-13" checked> TLS 1.3 (instead of 1.2)</label>
+</div>
+<div class="wd-body"><div class="bars" id="r-bars"></div><div class="verdict" id="r-res"></div></div>
+</div>
+</section>
+
+<section id="pick" title="TCP or UDP?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

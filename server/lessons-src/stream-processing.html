@@ -1,0 +1,67 @@
+<!--
+title: Stream Processing Lab
+topic: stream-processing
+desc: Group live events into tumbling, sliding and session windows, trade accuracy for speed with watermarks, and crash a stateful job to see why checkpoints matter.
+blurb: Window live events, tune a watermark for late data, and recover a crashed job from a checkpoint.
+-->
+<section id="windows" title="Windows: cutting an endless stream into pieces">
+<p>A stream never ends, so "count the clicks" needs a boundary. A <b>window</b> groups events by time. Each dot below is a click; pick a window type and size to see how they are grouped.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Window</span><div class="seg" id="v-type"><button data-v="tumbling" aria-pressed="true">Tumbling</button><button data-v="sliding">Sliding</button><button data-v="session">Session</button></div></div>
+<div class="ctl"><span class="lbl"><span id="v-size-l">Size</span> <output for="v-size"></output></span><input type="range" id="v-size" min="3" max="20" value="10"></div>
+<div class="btns"><button class="btn-s" id="v-new" type="button">New clicks</button><button class="btn-s" id="v-burst" type="button">Add a burst</button></div>
+</div>
+<div class="wd-body">
+<div class="tl" id="v-tl"></div>
+<p class="note" id="v-note"></p>
+</div>
+</div>
+<div class="concepts">
+<div class="concept"><b>Tumbling</b><p>Fixed size, no overlap. Every event lands in exactly one window. "Clicks per minute."</p></div>
+<div class="concept"><b>Sliding (hopping)</b><p>Fixed size, starting every step, so windows overlap and an event can count in several. "Clicks in the last minute, updated every 30 s."</p></div>
+<div class="concept"><b>Session</b><p>No fixed size: a window stays open while events keep coming and closes after a gap of silence. "One visit."</p></div>
+</div>
+</section>
+
+<section id="late" title="Late events and watermarks">
+<p>Phones go into tunnels and networks hiccup, so events arrive <b>after</b> the time they happened. A job that counts by event time must decide how long to wait before it closes a window. That promise is the <b>watermark</b>: "I don't expect anything older than this any more."</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Network delay, up to <output for="l-delay"></output></span><input type="range" id="l-delay" min="0" max="20" value="8"></div>
+<div class="ctl"><span class="lbl">Watermark waits <output for="l-lag"></output></span><input type="range" id="l-lag" min="0" max="20" value="2"></div>
+<div class="btns"><button class="btn-s" id="l-new" type="button">New traffic</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="l-t-late"><span>Late events dropped</span><b>–</b></div>
+<div class="tile2" id="l-t-acc"><span>Counts that are exact</span><b>–</b></div>
+<div class="tile2" id="l-t-wait"><span>Results arrive after window end</span><b>–</b></div>
+</div>
+<div id="l-bars"></div>
+<p class="note">60 clicks in 10-second tumbling windows, counted by the time they happened. Each row shows counted / really happened.</p>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Set the watermark wait to 0 with some network delay. Results are instant but wrong.</li>
+<li>Raise the wait until nothing is dropped. Every count is exact, and every result is that much later. Real jobs often add <b>allowed lateness</b>: emit early, then send a correction.</li>
+</ol></div>
+</section>
+
+<section id="state" title="Crash, checkpoint, replay">
+<p>A job that counts page views keeps state: the running totals. If the machine dies, that state is gone. <b>Checkpoints</b> save the state together with the stream offset it belongs to, so a restart can restore both and replay only what came after.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="c-on" checked> Checkpoint every 4 events</label>
+<div class="btns"><button class="btn-s pri" id="c-run" type="button">Process 8 events, crash after the 6th</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="c-flow"></div>
+<div class="verdict" id="c-verdict" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="pick" title="Which window?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

@@ -1,0 +1,32 @@
+<!--
+title: Concurrent Writes Lab
+topic: concurrent-writes
+desc: Edit one shopping cart on a phone and a laptop while offline, then sync with last-write-wins, version vectors with siblings, or an add-wins set, and see which items get lost or come back from the dead; then compare version vectors to tell "happened before" from "concurrent".
+blurb: Edit a cart on two offline devices and sync with LWW, version vectors or an OR-Set.
+-->
+<section id="cart" title="One cart, two devices, no network">
+<p>Both devices start with <b>milk</b> in the cart and then go offline. Make changes on each side, then sync. Pick how the replicas resolve the conflict.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Conflict handling</span><div class="seg" id="c-mode"><button data-v="lww" aria-pressed="true">Last write wins</button><button data-v="vv">Version vectors + merge</button><button data-v="or">Add-wins set (OR-Set)</button></div></div>
+<label class="chk" id="c-skew-l"><input type="checkbox" id="c-skew"> Laptop clock is 2 minutes slow</label>
+<div class="btns"><button class="btn-s" id="c-p1" type="button">Try: both add something</button><button class="btn-s" id="c-p2" type="button">Try: phone removes milk, laptop adds eggs</button><button class="btn-s" id="c-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body">
+<div class="cols" id="c-devices"></div>
+<div class="btns" style="justify-content:center;margin:10px 0"><button class="btn-s pri" id="c-sync" type="button">⇄ Sync</button></div>
+<div class="lg" id="c-log"></div>
+<div class="verdict" id="c-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="vectors" title="Before, after or concurrent?">
+<p>A version vector counts how many writes each replica has seen. Compare two: if one is greater or equal in every position, it <b>happened after</b> the other and can safely replace it. If each is ahead somewhere, the writes were <b>concurrent</b> and both must be kept.</p>
+<div class="wd">
+<div class="wd-body">
+<div id="v-ui"></div>
+<div class="verdict" id="v-res"></div>
+</div>
+</div>
+</section>

@@ -1,0 +1,4 @@
+.gbtn { display: grid; gap: 10px; justify-items: center; min-height: 44px; }
+.gbtn-slot { width: 100%; display: flex; justify-content: center; min-height: 44px; }
+.gbtn-busy { margin: 0; font-weight: 700; color: var(--ink-2); }
+.gbtn-error { margin: 0; color: var(--bad); font-size: 14.5px; }

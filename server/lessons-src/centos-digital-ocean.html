@@ -1,0 +1,45 @@
+<!--
+title: VPS Hardening Lab
+topic: centos-digital-ocean
+desc: Log in with an SSH key and see why the private key never leaves your laptop, expose a fresh server to a day of internet bots and tune sshd, fail2ban and the firewall until nothing gets in, then put the first-hour setup steps in order.
+blurb: Log in with SSH keys, survive a day of internet bots, and order the first-hour setup.
+-->
+<section id="keys" title="How an SSH key login works">
+<p>With a password, a secret travels to the server. With an SSH key, nothing secret travels at all: the server holds your <b>public</b> key and asks you to prove you have the matching <b>private</b> key by signing a random challenge.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Log in with</span><div class="seg" id="k-mode"><button data-v="key" aria-pressed="true">SSH key</button><button data-v="pw">Password</button></div></div>
+<div class="btns"><button class="btn-s pri" id="k-go" type="button">ssh deploy@203.0.113.10</button><button class="btn-s" id="k-steal" type="button">Server was compromised: what did the attacker get?</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="k-flow"></div><div class="verdict" id="k-res" hidden></div></div>
+</div>
+</section>
+
+<section id="bots" title="24 hours on the public internet">
+<p>A new droplet gets its first SSH login attempts from bots within minutes. Configure the server, then fast-forward one day.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="b-root" checked> PermitRootLogin yes</label>
+<label class="chk"><input type="checkbox" id="b-pw" checked> PasswordAuthentication yes</label>
+<label class="chk"><input type="checkbox" id="b-weak" checked> Passwords are weak</label>
+<label class="chk"><input type="checkbox" id="b-f2b"> fail2ban</label>
+<label class="chk"><input type="checkbox" id="b-fw"> Firewall: only 22, 80, 443 open</label>
+<div class="btns"><button class="btn-s pri" id="b-go" type="button">Fast-forward 24 hours</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="b-t-att"><span>Login attempts</span><b>0</b></div>
+<div class="tile2" id="b-t-ban"><span>IPs banned</span><b>0</b></div>
+<div class="tile2" id="b-t-other"><span>Other ports probed</span><b>0</b></div>
+<div class="tile2" id="b-t-res"><span>Server</span><b>–</b></div>
+</div>
+<div class="lg" id="b-log" style="margin-top:10px"></div>
+<div class="verdict" id="b-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="order" title="The first hour on a new server">
+<p>Put the setup steps in a safe order. One wrong order can lock you out of your own server.</p>
+<div class="wd"><div class="wd-body" id="o-order"></div></div>
+</section>

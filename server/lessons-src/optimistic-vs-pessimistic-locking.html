@@ -1,0 +1,42 @@
+<!--
+title: Locking Lab: Optimistic vs Pessimistic
+topic: optimistic-vs-pessimistic-locking
+desc: Step two people through booking the last seat with no locking, a version column, and SELECT FOR UPDATE, then change the number of users and hot rows to see where optimistic retries pile up and where pessimistic waits do, and cause (and avoid) a deadlock.
+blurb: Book the last seat twice, compare retries with waits under contention, and cause a deadlock.
+-->
+<section id="seat" title="Two people, one seat left">
+<p>Alice and Bob both try to book the last seat on flight 7 at the same moment. Step through their statements one by one.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Locking</span><div class="seg" id="s-mode"><button data-v="none">None</button><button data-v="opt" aria-pressed="true">Optimistic (version column)</button><button data-v="pes">Pessimistic (FOR UPDATE)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="s-step" type="button">Next statement</button><button class="btn-s" id="s-all" type="button">Play all</button><button class="btn-s" id="s-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="s-db"></div>
+<div class="grid2" style="margin-top:10px"><div><p class="note" style="margin:0 0 4px"><b>Alice</b></p><div id="s-t1"></div></div><div><p class="note" style="margin:0 0 4px"><b>Bob</b></p><div id="s-t2"></div></div></div>
+<div class="verdict" id="s-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="contention" title="When does each one win?">
+<p>Optimistic locking costs nothing until there is a conflict, then the loser redoes its work. Pessimistic locking always pays for locks, and makes others wait. Which is better depends on how often transactions collide.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Concurrent users <output for="c-users"></output></span><input type="range" id="c-users" min="2" max="60" value="10"></div>
+<div class="ctl"><span class="lbl">Rows they update <output for="c-rows"></output></span><input type="range" id="c-rows" min="1" max="500" value="200"></div>
+</div>
+<div class="wd-body"><div class="bars" id="c-bars"></div><div class="verdict" id="c-res"></div></div>
+</div>
+</section>
+
+<section id="deadlock" title="Deadlock">
+<p>Transfer 1 moves money from account A to B; transfer 2 from B to A. Each locks the row it debits first, then the one it credits.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="d-order"> Always lock rows in id order (A before B)</label>
+<div class="btns"><button class="btn-s pri" id="d-go" type="button">Run both transfers</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="d-flow"></div><div class="verdict" id="d-res" hidden></div></div>
+</div>
+</section>

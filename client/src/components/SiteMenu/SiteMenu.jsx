@@ -82,6 +82,7 @@ export default function SiteMenu({ onClose }) {
             <h3>Interactive lessons</h3>
             <div className="gm-links">
               {hub.lessons.map((l) => <Link key={l.href} to={l.href} onClick={onClose}>{l.title}</Link>)}
+              <Link to="/lessons" onClick={onClose}><b>All {hub.allLessons.length} lessons →</b></Link>
             </div>
           </div>
         </div>

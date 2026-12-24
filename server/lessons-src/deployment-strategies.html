@@ -1,0 +1,45 @@
+<!--
+title: Rollout Strategies Lab
+topic: deployment-strategies
+desc: Release a version to ten servers with recreate, rolling, blue-green and canary strategies, ship a bad build and compare downtime, failed requests and rollback speed (with and without automatic rollback), then roll a feature out with a flag and hit the kill switch.
+blurb: Ship a bad build with four strategies and compare the damage, then flip a feature flag.
+-->
+<section id="rollout" title="Ship v2 to ten servers">
+<p>Pick a strategy and release. Then mark v2 as buggy (it fails 40% of its requests) and release again. Watch the error rate, and how long it takes to get back to safety.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Strategy</span><div class="seg" id="r-strat"><button data-v="recreate">Recreate</button><button data-v="rolling" aria-pressed="true">Rolling</button><button data-v="bluegreen">Blue-green</button><button data-v="canary">Canary</button></div></div>
+<label class="chk"><input type="checkbox" id="r-bug"> v2 is buggy</label>
+<label class="chk"><input type="checkbox" id="r-auto" checked> Roll back automatically when errors pass 5%</label>
+<div class="btns"><button class="btn-s pri" id="r-go" type="button">Release v2</button></div>
+</div>
+<div class="wd-body">
+<div id="r-servers"></div>
+<div class="tiles" style="margin-top:10px">
+<div class="tile2" id="r-t-down"><span>Downtime</span><b>–</b></div>
+<div class="tile2" id="r-t-fail"><span>Failed requests</span><b>–</b></div>
+<div class="tile2" id="r-t-cap"><span>Servers needed</span><b>–</b></div>
+<div class="tile2" id="r-t-back"><span>Rollback took</span><b>–</b></div>
+</div>
+<canvas class="chart" id="r-chart" aria-label="Error rate during the release" style="margin-top:10px"></canvas>
+<div class="legend"><span><i style="background:var(--bad)"></i>error rate (%)</span><span><i style="background:var(--muted)"></i>each step = 1 minute</span></div>
+<div class="verdict" id="r-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="flags" title="Deploy is not release: feature flags">
+<p>The new checkout is already deployed everywhere, switched off. A <b>feature flag</b> decides who sees it. Each square is a user.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Rollout <output for="f-pct"></output></span><input type="range" id="f-pct" min="0" max="100" value="10"></div>
+<div class="ctl"><span>Assign users</span><div class="seg" id="f-mode"><button data-v="sticky" aria-pressed="true">By hash of user id</button><button data-v="random">Randomly per request</button></div></div>
+<div class="btns"><button class="btn-s" id="f-refresh" type="button">Everyone reloads the page</button><button class="btn-s" id="f-kill" type="button">Kill switch</button></div>
+</div>
+<div class="wd-body"><div class="cells" id="f-users" style="gap:3px"></div><div class="verdict" id="f-res"></div></div>
+</div>
+</section>
+
+<section id="pick" title="Pick the strategy">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

@@ -1,0 +1,43 @@
+<!--
+title: Gossip Lab
+topic: gossip-protocol
+desc: Spread a rumor through 64 nodes with push, pull and push-pull gossip, change the fanout and message loss and see convergence stay near log N rounds, run it 200 times for averages, then tell a dead node from a broken link with SWIM's indirect probes.
+blurb: Spread a rumor through 64 nodes, tune fanout and loss, and catch a dead node with SWIM.
+-->
+<section id="spread" title="Spread a rumor">
+<p>Every round, each node talks to a few random peers. No coordinator, no fixed topology, yet information reaches everyone in about <b>log N</b> rounds, and it keeps working when messages get lost.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Style</span><div class="seg" id="g-mode"><button data-v="push" aria-pressed="true">Push</button><button data-v="pull">Pull</button><button data-v="pushpull">Push-pull</button></div></div>
+<div class="ctl"><span class="lbl">Fanout <output for="g-fan"></output></span><input type="range" id="g-fan" min="1" max="4" value="2"></div>
+<div class="ctl"><span class="lbl">Message loss <output for="g-loss"></output></span><input type="range" id="g-loss" min="0" max="60" step="5" value="10"></div>
+<div class="btns"><button class="btn-s pri" id="g-go" type="button">Spread a rumor</button><button class="btn-s" id="g-many" type="button">Run it 200 times</button></div>
+</div>
+<div class="wd-body">
+<div class="cells" id="g-grid" style="gap:3px;max-width:330px"></div>
+<div class="tiles" style="margin-top:10px">
+<div class="tile2" id="g-t-round"><span>Rounds</span><b>0</b></div>
+<div class="tile2" id="g-t-know"><span>Nodes that know</span><b>1 / 64</b></div>
+<div class="tile2" id="g-t-msg"><span>Messages sent</span><b>0</b></div>
+<div class="tile2" id="g-t-avg"><span>Average of 200 runs</span><b>–</b></div>
+</div>
+<canvas class="chart" id="g-chart" aria-label="Nodes that know the rumor, per round" style="margin-top:10px"></canvas>
+</div>
+</div>
+</section>
+
+<section id="swim" title="Dead, or just unreachable?">
+<p>Node A pings B and hears nothing. Is B dead, or is only the path from A broken? SWIM-style failure detection asks other nodes to try (<b>indirect probes</b>) before accusing anyone.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>What really happened</span><div class="seg" id="s-case"><button data-v="dead" aria-pressed="true">B crashed</button><button data-v="link">Only the A–B link is broken</button></div></div>
+<label class="chk"><input type="checkbox" id="s-indirect" checked> Indirect probes through C and D</label>
+<div class="btns"><button class="btn-s pri" id="s-go" type="button">A probes B</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="s-flow"></div><div class="verdict" id="s-res" hidden></div></div>
+</div>
+</section>
+
+<section id="kinds" title="Anti-entropy or rumor mongering?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

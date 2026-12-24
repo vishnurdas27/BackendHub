@@ -1,0 +1,42 @@
+<!--
+title: Docker Build Cache Lab
+topic: docker
+desc: Change a file and rebuild to see which image layers come from cache and why instruction order matters, lose a database by removing its container and save it with a volume, and find out why localhost does not reach the database in Docker Compose.
+blurb: Rebuild with the layer cache, lose data without a volume, and fix localhost in Compose.
+-->
+<section id="cache" title="Layers and the build cache">
+<p>Each instruction in a Dockerfile makes a layer. Docker reuses a layer from cache if the instruction and its inputs are unchanged, but once one layer is rebuilt, <b>every layer after it</b> is rebuilt too. Make a change and build.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Dockerfile</span><div class="seg" id="c-order"><button data-v="naive" aria-pressed="true">COPY . . first</button><button data-v="smart">package.json first</button></div></div>
+<label class="chk"><input type="checkbox" id="c-ignore"> .dockerignore (excludes README, .git, node_modules)</label>
+<div class="btns" id="c-change"><button class="btn-s" type="button" data-k="src">Edit src/server.js</button><button class="btn-s" type="button" data-k="pkg">Add a dependency</button><button class="btn-s" type="button" data-k="readme">Edit README.md</button><button class="btn-s" type="button" data-k="base">Bump base image</button></div>
+</div>
+<div class="wd-body">
+<div id="c-layers"></div>
+<div class="tiles" style="margin-top:10px">
+<div class="tile2" id="c-t-time"><span>This build</span><b>–</b></div>
+<div class="tile2" id="c-t-hit"><span>Layers from cache</span><b>–</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="volumes" title="Where did my data go?">
+<p>A container's own filesystem disappears with the container. Data that must survive belongs in a <b>volume</b>. Run Postgres, add rows, replace the container (as every upgrade does) and count again.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="v-vol"> Mount a volume: <code>-v pgdata:/var/lib/postgresql/data</code></label>
+<div class="btns"><button class="btn-s pri" id="v-run" type="button">1. docker run postgres</button><button class="btn-s" id="v-ins" type="button">2. INSERT 3 orders</button><button class="btn-s" id="v-rm" type="button">3. docker rm -f db</button><button class="btn-s" id="v-count" type="button">4. Run it again, then count</button></div>
+</div>
+<div class="wd-body"><div class="cells" id="v-cells"></div><div class="lg" id="v-log" style="margin-top:10px"></div></div>
+</div>
+</section>
+
+<section id="network" title="Why can't my API reach the database?">
+<p>In <code>docker compose</code>, the <code>api</code> and <code>db</code> services each run in their own container on a shared network. Which address should the API use for Postgres?</p>
+<div class="wd">
+<div class="wd-ctl"><div class="btns" id="n-host"><button class="btn-s" type="button" data-h="localhost">localhost:5432</button><button class="btn-s" type="button" data-h="db">db:5432</button><button class="btn-s" type="button" data-h="ip">172.18.0.3:5432</button><button class="btn-s" type="button" data-h="hostgw">host.docker.internal:5432</button></div></div>
+<div class="wd-body"><div class="fl" id="n-flow"></div><div class="verdict" id="n-res" hidden></div></div>
+</div>
+</section>

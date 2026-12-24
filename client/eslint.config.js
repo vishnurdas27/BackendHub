@@ -18,4 +18,15 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // The lessons' scripts are ported as they were from the original site, so
+    // they behave the same. Allow their leftovers (unused names, empty catch
+    // blocks); undefined names and the rest still fail the lint.
+    files: ['src/lessons/*.js'],
+    ignores: ['src/lessons/kit.js', 'src/lessons/registry.js'],
+    rules: {
+      'no-unused-vars': 'off',
+      'no-empty': 'off',
+    },
+  },
 ])

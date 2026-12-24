@@ -1,0 +1,27 @@
+<!--
+title: Database Types Lab
+topic: types-of-databases
+desc: Run five typical queries against the same shop modelled as relational tables, documents, key-value pairs, a wide-column store and a graph, and see which model answers each naturally; then tick your app's requirements to get a ranked recommendation, and sort real systems by type.
+blurb: Run five queries against five data models, then tick requirements to pick a database.
+-->
+<section id="models" title="Same data, five models">
+<p>The same shop (customers, orders, products, who bought what) stored five ways. Pick a query to see how each model answers it and what it costs.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Query</span><div class="seg" id="m-q"><button data-v="order" aria-pressed="true">Order #1042 with its items</button><button data-v="session">Session by id</button><button data-v="daily">Revenue per day, last year</button><button data-v="recs">"Bought what Ana bought"</button><button data-v="report">Ad-hoc report with joins</button></div></div>
+</div>
+<div class="wd-body"><div class="cols" id="m-cols"></div><div class="verdict" id="m-res"></div></div>
+</div>
+</section>
+
+<section id="pick" title="Pick a database for your app">
+<p>Tick what your application genuinely needs. Each type earns points for strengths and loses them for things it is bad at.</p>
+<div class="wd">
+<div class="wd-ctl" id="p-reqs"></div>
+<div class="wd-body"><div class="bars" id="p-bars"></div><div class="verdict" id="p-res"></div></div>
+</div>
+</section>
+
+<section id="sort" title="Which type is it?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

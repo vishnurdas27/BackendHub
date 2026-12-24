@@ -1,0 +1,37 @@
+<!--
+title: Memcached Lab: Slabs, CAS and Lost Servers
+topic: memcached
+desc: Store 5,000 values in memcached's slab classes and tune the growth factor to see how much memory is wasted per item; race two clients adding to the same cart with get/set and then with gets/cas; and kill one of four servers to compare how many keys miss with modulo hashing and with consistent hashing.
+blurb: Tune slab classes, fix a lost update with CAS, and lose a server without a miss storm.
+-->
+<section id="slabs" title="Where memory goes: slab classes">
+<p>Memcached avoids fragmentation by cutting memory into fixed-size chunks. Chunk sizes start at 96 bytes and grow by a <b>growth factor</b> (default 1.25). Each item goes into the smallest chunk that fits, and the rest of the chunk is wasted.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Growth factor <output for="m-f"></output></span><input type="range" id="m-f" min="1.05" max="2" step="0.05" value="1.25"></div>
+<div class="ctl"><span>Values</span><div class="seg" id="m-mix"><button data-v="small" aria-pressed="true">Sessions (300–700 B)</button><button data-v="mixed">Mixed (50 B – 20 KB)</button><button data-v="pages">HTML fragments (8–14 KB)</button></div></div>
+</div>
+<div class="wd-body"><div class="bars" id="m-bars"></div><div class="tiles" style="margin-top:10px"><div class="tile2" id="m-t-cls"><span>Slab classes up to 1 MB</span><b>–</b></div><div class="tile2" id="m-t-waste"><span>Memory wasted inside chunks</span><b>–</b></div></div><div class="verdict" id="m-res"></div></div>
+</div>
+</section>
+
+<section id="cas" title="Two clients, one cart">
+<p>A cart is stored as one serialized value. Two app servers add an item at the same moment. Step through with plain <code>get</code>/<code>set</code>, then with <code>gets</code>/<code>cas</code>, where the server only accepts a write if the value has not changed since you read it.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Commands</span><div class="seg" id="c-mode"><button data-v="set" aria-pressed="true">get + set</button><button data-v="cas">gets + cas</button></div></div>
+<div class="btns"><button class="btn-s pri" id="c-step" type="button">Next step</button><button class="btn-s" id="c-all" type="button">Play all</button><button class="btn-s" id="c-reset" type="button">Start over</button></div>
+</div>
+<div class="wd-body"><div class="cells" id="c-val"></div><div class="grid2" style="margin-top:8px"><div><p class="note" style="margin:0 0 4px"><b>App 1</b> adds a lamp</p><div id="c-a"></div></div><div><p class="note" style="margin:0 0 4px"><b>App 2</b> adds a mug</p><div id="c-b"></div></div></div><div class="verdict" id="c-res" hidden></div></div>
+</div>
+</section>
+
+<section id="lost" title="One server dies">
+<p>Memcached servers don't know about each other: the <i>client</i> decides which server holds each key. 1,000 hot keys are spread over four servers. Then server 3 dies.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Client hashing</span><div class="seg" id="l-mode"><button data-v="mod" aria-pressed="true">hash(key) mod N</button><button data-v="ring">Consistent hashing (ketama)</button></div></div>
+</div>
+<div class="wd-body"><div class="cells" id="l-cells" style="gap:2px"></div><div class="tiles" style="margin-top:10px"><div class="tile2" id="l-t-miss"><span>Keys that now miss</span><b>–</b></div><div class="tile2" id="l-t-db"><span>Extra DB reads (at 50k gets/s)</span><b>–</b></div></div><div class="verdict" id="l-res"></div></div>
+</div>
+</section>

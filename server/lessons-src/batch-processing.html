@@ -1,0 +1,71 @@
+<!--
+title: MapReduce Lab
+topic: batch-processing
+desc: Run a word count through map, shuffle and reduce, add a combiner to cut network traffic, then watch one hot key turn a reducer into a straggler and fix it with salting.
+blurb: Run word count through map, shuffle and reduce, then fix a straggler caused by a hot key.
+-->
+<section id="idea" title="Bounded data, all at once">
+<p>A batch job reads a fixed pile of input (yesterday's logs, every order this month), crunches all of it, and writes a result. Nobody waits on it interactively, so it is tuned for <b>throughput</b>, not latency. MapReduce splits the work into three phases that run across many machines.</p>
+<div class="concepts">
+<div class="concept"><span class="big">map</span><b>Turn each record into key/value pairs</b><p>Runs in parallel on each chunk of input, close to where the data is stored.</p></div>
+<div class="concept"><span class="big">shuffle</span><b>Bring equal keys together</b><p>Pairs are sorted and sent over the network so each key lands on one reducer.</p></div>
+<div class="concept"><span class="big">reduce</span><b>Combine each key's values</b><p>Sum, count, join, dedupe. One output file per reducer.</p></div>
+</div>
+</section>
+
+<section id="wc" title="Word count, step by step">
+<p>Edit the text, choose how many mappers and reducers to use, and run the job. Each line is one input record.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl" style="flex:1 1 260px"><span>Input</span><textarea class="codebox" id="w-text" spellcheck="false" style="min-height:96px">the cat sat on the mat
+the dog sat on the log
+a cat and a dog ran
+the end</textarea></div>
+<div class="ctl"><span class="lbl">Mappers <output for="w-m"></output></span><input type="range" id="w-m" min="1" max="4" value="2"></div>
+<div class="ctl"><span class="lbl">Reducers <output for="w-r"></output></span><input type="range" id="w-r" min="1" max="3" value="2"></div>
+<label class="chk"><input type="checkbox" id="w-comb"> Combiner (pre-sum on each mapper)</label>
+<div class="btns"><button class="btn-s pri" id="w-run" type="button">Run the job</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="w-t-rec"><span>Input records</span><b>–</b></div>
+<div class="tile2" id="w-t-pairs"><span>Pairs sent in the shuffle</span><b>–</b></div>
+<div class="tile2" id="w-t-keys"><span>Distinct words</span><b>–</b></div>
+</div>
+<div class="cols" id="w-cols"></div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Run it, then tick <b>Combiner</b> and run again. Each mapper sums its own words first, so fewer pairs cross the network. Same answer, less shuffle.</li>
+<li>Change the reducer count. A word always goes to <code>hash(word) % reducers</code>, so every copy of "the" meets on the same reducer.</li>
+</ol></div>
+</section>
+
+<section id="skew" title="Stragglers and skewed keys">
+<p>A job is only done when its <b>slowest</b> reducer is done. If one key is far more common than the rest (one celebrity's followers, one huge customer), the reducer that owns it becomes a straggler.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Reducers <output for="k-r"></output></span><input type="range" id="k-r" min="1" max="8" value="4"></div>
+<div class="ctl"><span class="lbl">Hottest key's share <output for="k-hot"></output></span><input type="range" id="k-hot" min="0" max="60" step="5" value="35"></div>
+<label class="chk"><input type="checkbox" id="k-salt"> Salt the hot key (split it into one piece per reducer)</label>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="k-t-job"><span>Job time</span><b>–</b></div>
+<div class="tile2" id="k-t-ideal"><span>If perfectly even</span><b>–</b></div>
+<div class="tile2" id="k-t-eff"><span>Reducers kept busy</span><b>–</b></div>
+</div>
+<div id="k-bars"></div>
+<p class="note">10 million records, 200 distinct keys, each reducer handles 1 million records a minute.</p>
+</div>
+</div>
+</section>
+
+<section id="order" title="Put the job in order">
+<p>Tap the steps of a nightly batch job in the order they happen.</p>
+<div class="wd"><div class="wd-body" id="o-order"></div></div>
+</section>
+
+<section id="pick" title="Batch or stream?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

@@ -13,5 +13,4 @@
 .side ol a:hover { background: var(--tint); }
 .side ol a.cur { background: var(--sc-bg); color: var(--ink); font-weight: 700; }
 .side ol .tick { margin-top: 3px; }
-.side .lsn { margin-left: auto; color: var(--sc); font-size: 12px; }
 @media (max-width: 920px) { .side { display: none; } }

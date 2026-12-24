@@ -1,0 +1,45 @@
+<!--
+title: Replication Lab: Lag, Acks and Quorums
+topic: replication
+desc: Post a comment and reload against lagging followers to break read-your-writes and monotonic reads, then fix each; send writes with asynchronous, semi-synchronous and synchronous replication and compare latency, data lost when the leader dies, and what happens when a follower is down; and size a leaderless quorum.
+blurb: Break read-your-writes with lag, compare async and sync acks, and size a quorum.
+-->
+<section id="lag" title="Replication lag you can see">
+<p>Writes go to the leader; reads are spread over followers that apply changes a little later. Follower 1 is 0.2 s behind; follower 2 lags by the amount you choose.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Follower 2 lag <output for="l-lag"></output></span><input type="range" id="l-lag" min="0" max="5" step="0.5" value="2"></div>
+<div class="ctl"><span>Read routing</span><div class="seg" id="l-mode"><button data-v="any" aria-pressed="true">Any follower</button><button data-v="ryw">Read-your-writes</button><button data-v="sticky">Monotonic (sticky follower)</button></div></div>
+<div class="btns"><button class="btn-s pri" id="l-a" type="button">Post a comment, then reload</button><button class="btn-s" id="l-b" type="button">Reload twice while Bob posts</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="l-flow"></div><div class="verdict" id="l-res" hidden></div></div>
+</div>
+</section>
+
+<section id="acks" title="When does the leader say OK?">
+<p>Follower 1 is in the same data centre (1 ms away); follower 2 is in another region (80 ms). The leader handles 2,000 writes a second and asynchronous followers trail by about 0.5 s.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Replication</span><div class="seg" id="a-mode"><button data-v="async" aria-pressed="true">Asynchronous</button><button data-v="semi">Semi-synchronous (1 follower)</button><button data-v="sync">Synchronous (all)</button></div></div>
+<label class="chk"><input type="checkbox" id="a-down"> Follower 2 is down</label>
+<div class="btns"><button class="btn-s pri" id="a-go" type="button">Send a write</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="a-flow"></div>
+<div class="tiles"><div class="tile2" id="a-t-lat"><span>Write latency</span><b>–</b></div><div class="tile2" id="a-t-loss"><span>Acknowledged writes lost if the leader dies</span><b>–</b></div><div class="tile2" id="a-t-avail"><span>Can still accept writes?</span><b>–</b></div></div>
+<div class="verdict" id="a-res"></div>
+</div>
+</div>
+</section>
+
+<section id="quorum" title="Leaderless quorums">
+<p>In Dynamo-style databases (Cassandra, Riak), a write goes to W of N replicas and a read asks R of them. If W + R &gt; N, every read set overlaps every write set, so at least one replica returns the latest value.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">N replicas <output for="q-n"></output></span><input type="range" id="q-n" min="1" max="7" value="3"></div>
+<div class="ctl"><span class="lbl">W <output for="q-w"></output></span><input type="range" id="q-w" min="1" max="7" value="2"></div>
+<div class="ctl"><span class="lbl">R <output for="q-r"></output></span><input type="range" id="q-r" min="1" max="7" value="2"></div>
+</div>
+<div class="wd-body"><div class="cells" id="q-cells"></div><div class="verdict" id="q-res"></div></div>
+</div>
+</section>

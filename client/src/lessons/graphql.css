@@ -1,0 +1,138 @@
+/* graphql lesson styles. Ported from prototype/site/graphql-lesson.html, with every
+   rule limited to .lsx-graphql (the lesson's own element). */
+/* Layout: same study-notebook system as the REST guide — sticky contents rail, one readable column; operation types (query / mutation / subscription) carry their own colors */
+.lsx-graphql{
+  color-scheme: light;
+  --bg:#F5F7FB; --paper:#FFFFFF; --ink:#152033; --muted:#5A6678; --line:#DCE2EC; --tint:#EEF2FA;
+  --accent:#B0127A; --accent-soft:#FBE3F1;
+  --q:#16865A; --q-bg:#E2F4EB;
+  --mu:#B46A00; --mu-bg:#FBEFD9;
+  --sub:#7A3FC4; --sub-bg:#F0E7FB;
+  --blue:#2347C9; --blue-bg:#E3E9FB;
+  --bad:#C2373B; --bad-bg:#FBE4E4;
+  --code-bg:#1B2433; --code-ink:#E6ECF5; --code-key:#F39AD3; --code-str:#9DDCB0; --code-num:#FFC27A; --code-dim:#8794A8;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+.lsx-graphql *{box-sizing:border-box}
+.lsx-graphql{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){.lsx-graphql{scroll-behavior:auto}.lsx-graphql *{transition:none!important;animation:none!important}}
+.lsx-graphql{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.lsx-graphql a{color:var(--accent)}
+.lsx-graphql :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.lsx-graphql .shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-block:32px 80px}
+@media (max-width:900px){.lsx-graphql .shell{grid-template-columns:minmax(0,1fr);gap:0}}
+.lsx-graphql .rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+.lsx-graphql .rail h2{font-family:var(--f-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lsx-graphql .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lsx-graphql .rail a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px}
+.lsx-graphql .rail a:hover{background:var(--tint)}
+.lsx-graphql .rail a .tick{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.lsx-graphql .rail a.done .tick{background:var(--q);border-color:var(--q)}
+.lsx-graphql .progress{margin-top:16px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.lsx-graphql .bar{height:6px;background:var(--tint);border-radius:3px;overflow:hidden;margin-top:6px}
+.lsx-graphql .bar i{display:block;height:100%;background:var(--q);width:0;transition:width .3s}
+@media (max-width:900px){.lsx-graphql .rail{position:static;max-height:none;margin-bottom:24px}.lsx-graphql .rail details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}}
+.lsx-graphql .rail summary{cursor:pointer;font-weight:700}
+@media (min-width:901px){.lsx-graphql .rail summary{display:none}}
+.lsx-graphql main{min-width:0}
+.lsx-graphql .hero{padding-block:8px 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.lsx-graphql .eyebrow{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.lsx-graphql h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin:.3em 0 .35em;text-wrap:balance}
+.lsx-graphql .lede{font-size:1.15rem;max-width:62ch;margin:0}
+.lsx-graphql .strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lsx-graphql section{padding-block:36px;border-bottom:1px solid var(--line)}
+.lsx-graphql section > *{max-width:72ch}
+.lsx-graphql section > .wide{max-width:none}
+.lsx-graphql h2.sec{font-family:var(--f-display);font-weight:700;font-size:1.85rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+.lsx-graphql h2.sec .n{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);font-weight:400}
+.lsx-graphql h3{font-family:var(--f-display);font-size:1.25rem;margin:1.6em 0 .4em}
+.lsx-graphql p{margin:.6em 0}
+.lsx-graphql .done-btn{margin-top:20px;font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.lsx-graphql .done-btn[aria-pressed="true"]{background:var(--q-bg);border-color:var(--q);color:var(--q);font-weight:700}
+.lsx-graphql .btn{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.lsx-graphql .op{font-family:var(--f-mono);font-weight:600;font-size:.78em;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.lsx-graphql .op.q{color:var(--q);background:var(--q-bg)} .lsx-graphql .op.mu{color:var(--mu);background:var(--mu-bg)} .lsx-graphql .op.sub{color:var(--sub);background:var(--sub-bg)}
+.lsx-graphql .op.rest{color:var(--blue);background:var(--blue-bg)}
+.lsx-graphql code{font-family:var(--f-mono);font-size:.88em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.lsx-graphql .analogy,.lsx-graphql .tip,.lsx-graphql .warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.98rem}
+.lsx-graphql .analogy{background:var(--paper);border:1px solid var(--line)}
+.lsx-graphql b.lbl{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.lsx-graphql .analogy b.lbl{color:var(--accent)}
+.lsx-graphql .tip{background:var(--q-bg)} .lsx-graphql .tip b.lbl{color:var(--q)}
+.lsx-graphql .warn{background:var(--mu-bg)} .lsx-graphql .warn b.lbl{color:var(--mu)}
+.lsx-graphql pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;padding:16px 18px;border-radius:12px;overflow-x:auto;margin:14px 0}
+.lsx-graphql pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.lsx-graphql .k{color:var(--code-key)} .lsx-graphql .s{color:var(--code-str)} .lsx-graphql .num{color:var(--code-num)} .lsx-graphql .c{color:var(--code-dim)}
+.lsx-graphql .codehead{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:14px 0 -8px}
+.lsx-graphql .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.lsx-graphql .pair > div{min-width:0}
+.lsx-graphql .pair pre{margin:14px 0 0}
+.lsx-graphql .tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.lsx-graphql table{border-collapse:collapse;width:100%;font-size:15px}
+.lsx-graphql th,.lsx-graphql td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.lsx-graphql th{font-family:var(--f-display);font-weight:700;background:var(--tint);font-size:14px}
+.lsx-graphql tr:last-child td{border-bottom:none}
+.lsx-graphql figure{margin:20px 0}
+.lsx-graphql .diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.lsx-graphql .diagram svg{display:block;width:100%;min-width:560px;height:auto}
+.lsx-graphql figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.lsx-graphql svg text{font-family:var(--f-body);fill:var(--ink)}
+.lsx-graphql svg .mono{font-family:var(--f-mono)}
+.lsx-graphql svg .box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.lsx-graphql svg .box-a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.lsx-graphql svg .box-g{fill:var(--q-bg);stroke:var(--q);stroke-width:1.5}
+.lsx-graphql svg .box-o{fill:var(--mu-bg);stroke:var(--mu);stroke-width:1.5}
+.lsx-graphql svg .box-v{fill:var(--sub-bg);stroke:var(--sub);stroke-width:1.5}
+.lsx-graphql svg .box-b{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.5}
+.lsx-graphql svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.lsx-graphql svg .ln-a{stroke:var(--accent);stroke-width:2;fill:none}
+.lsx-graphql svg .ln-g{stroke:var(--q);stroke-width:2;fill:none}
+.lsx-graphql svg .ln-b{stroke:var(--blue);stroke-width:2;fill:none}
+.lsx-graphql svg .muted{fill:var(--muted)} .lsx-graphql svg .acc{fill:var(--accent)} .lsx-graphql svg .grn{fill:var(--q)} .lsx-graphql svg .blu{fill:var(--blue)} .lsx-graphql svg .red{fill:var(--bad)}
+.lsx-graphql .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.lsx-graphql .pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.lsx-graphql .pcard h4{font-family:var(--f-display);font-size:1.05rem;margin:0 0 4px}
+.lsx-graphql .pcard p{margin:0;font-size:.95rem;color:var(--muted)}
+.lsx-graphql .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+/* field picker */
+.lsx-graphql .picker{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:16px}
+@media (max-width:700px){.lsx-graphql .picker{grid-template-columns:minmax(0,1fr)}}
+.lsx-graphql .tree{font-family:var(--f-mono);font-size:14px;display:grid;gap:2px}
+.lsx-graphql .tree label{display:flex;gap:8px;align-items:center;cursor:pointer;padding:2px 4px;border-radius:5px}
+.lsx-graphql .tree label:hover{background:var(--tint)}
+.lsx-graphql .tree .grp{font-weight:600;color:var(--accent);margin-top:8px}
+.lsx-graphql .tree .ind{padding-left:20px}
+.lsx-graphql .tree input{accent-color:var(--accent)}
+.lsx-graphql .tree select{font-family:var(--f-mono);font-size:13px;padding:4px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.lsx-graphql .outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;min-width:0}
+.lsx-graphql .outs > div{min-width:0}
+.lsx-graphql .outs h5,.lsx-graphql .lab{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lsx-graphql .outs pre{margin:0;min-height:200px}
+.lsx-graphql .meter{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px}
+.lsx-graphql .meter div{background:var(--tint);border-radius:8px;padding:8px 12px}
+.lsx-graphql .meter b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+/* query squares */
+.lsx-graphql .sq{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.lsx-graphql .sq i{width:12px;height:12px;border-radius:2px;background:var(--bad)}
+.lsx-graphql .sq i.b{background:var(--blue)} .lsx-graphql .sq i.g{background:var(--q)}
+.lsx-graphql .ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
+.lsx-graphql .ctrl input[type=range]{accent-color:var(--accent)}
+.lsx-graphql .vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.lsx-graphql .vs > div{background:var(--bg);border-radius:10px;padding:12px;min-width:0}
+.lsx-graphql .big{font-family:var(--f-display);font-weight:800;font-size:2rem;font-variant-numeric:tabular-nums}
+.lsx-graphql .pill{font-family:var(--f-mono);font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px}
+.lsx-graphql .ok{background:var(--q-bg);color:var(--q)} .lsx-graphql .no{background:var(--bad-bg);color:var(--bad)}
+.lsx-graphql .feed{display:grid;gap:6px;margin-top:10px}
+.lsx-graphql .feed div{font-family:var(--f-mono);font-size:13px;background:var(--sub-bg);color:var(--ink);padding:8px 10px;border-radius:8px;border-left:3px solid var(--sub);animation:lsx-graphql-pop .35s ease}
+@keyframes lsx-graphql-pop{from{transform:translateY(-4px)}to{transform:none}}
+.lsx-graphql .q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.lsx-graphql .q p.qt{font-weight:700;margin:0 0 10px}
+.lsx-graphql .q .opts{display:grid;gap:6px}
+.lsx-graphql .q button{font:inherit;text-align:left;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.lsx-graphql .q button.right{border-color:var(--q);background:var(--q-bg)} .lsx-graphql .q button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.lsx-graphql .q .why{font-size:.93rem;color:var(--muted);margin-top:8px}
+.lsx-graphql ul.clean{padding-left:1.2em} .lsx-graphql ul.clean li{margin:.3em 0}
+.lsx-graphql footer{color:var(--muted);font-size:14px;padding-top:28px}

@@ -1,0 +1,50 @@
+<!--
+title: Protobuf Wire Format Lab
+topic: protocol-buffers
+desc: Type values into a schema and watch the exact bytes Protobuf writes, take varints apart bit by bit, and sort schema changes into safe and breaking.
+blurb: Watch the exact bytes Protobuf writes, take varints apart, and sort schema changes into safe and breaking.
+-->
+<section id="wire" title="Encode a message, byte by byte">
+<p>Protobuf never writes field <i>names</i>. Each field becomes a <b>tag</b> (its number and a wire type), then its value. Edit the values below and compare with the same data as JSON.</p>
+<pre class="plan"><span class="k">message</span> User {
+  <span class="k">int32</span>  id     = <span class="w">1</span>;
+  <span class="k">string</span> name   = <span class="w">2</span>;
+  <span class="k">bool</span>   active = <span class="w">3</span>;
+}</pre>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>id</span><input type="number" id="w-id" value="150" style="width:120px"></div>
+<div class="ctl"><span>name</span><input type="text" id="w-name" value="Ana" style="font:inherit;font-size:14.5px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:160px"></div>
+<label class="chk"><input type="checkbox" id="w-active" checked> active</label>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="w-t-pb"><span>Protobuf</span><b>–</b></div>
+<div class="tile2" id="w-t-json"><span>JSON</span><b>–</b></div>
+<div class="tile2" id="w-t-save"><span>Smaller by</span><b>–</b></div>
+</div>
+<div id="w-rows"></div>
+<p class="note">Tag byte = <code>(field_number &lt;&lt; 3) | wire_type</code>. Wire type 0 = varint, 2 = length-delimited (strings, bytes, nested messages).</p>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Set id to 0, clear the name, untick active. In proto3, default values are not written at all: the message can be zero bytes.</li>
+<li>Set id to -1. A negative <code>int32</code> takes 10 bytes! Use <code>sint32</code> (zigzag encoding) for fields that are often negative.</li>
+</ol></div>
+</section>
+
+<section id="varint" title="Varints: small numbers, small bytes">
+<p>Integers are stored as <b>varints</b>: 7 bits of the number per byte, lowest group first. The top bit of each byte says "more bytes follow". So 1 takes one byte and 300 takes two.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Number</span><input type="number" id="v-n" value="300" min="0" style="width:140px"></div>
+<div class="btns" id="v-quick"><button class="btn-s" type="button">1</button><button class="btn-s" type="button">127</button><button class="btn-s" type="button">128</button><button class="btn-s" type="button">300</button><button class="btn-s" type="button">16384</button><button class="btn-s" type="button">1000000</button></div>
+</div>
+<div class="wd-body" id="v-out"></div>
+</div>
+</section>
+
+<section id="evolve" title="Safe or breaking schema change?">
+<p>Old and new code will read each other's messages for months. A change is safe only if both still understand the bytes. Sort these changes.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

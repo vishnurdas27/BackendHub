@@ -1,0 +1,41 @@
+<!--
+title: XML Lab
+topic: xml
+desc: Break an XML document in the five classic ways and read the parser's complaint, see the tree a parser builds, and query a catalogue with live XPath.
+blurb: Break XML the classic ways, see the parsed tree, and query a catalogue with live XPath.
+-->
+<section id="wf" title="Well-formed or not?">
+<p>A parser refuses any document that breaks XML's syntax rules: one root element, every tag closed and properly nested, matching case, quoted attributes, and <code>&amp;</code> / <code>&lt;</code> escaped in text. Edit the document or load a broken one. This is your browser's real XML parser.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns" id="x-bad"><button class="btn-s" type="button" data-k="ok">Fix it</button><button class="btn-s" type="button" data-k="close">Unclosed tag</button><button class="btn-s" type="button" data-k="case">Wrong case</button><button class="btn-s" type="button" data-k="nest">Bad nesting</button><button class="btn-s" type="button" data-k="amp">Raw &amp;</button><button class="btn-s" type="button" data-k="quote">Unquoted attribute</button><button class="btn-s" type="button" data-k="roots">Two roots</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<div><textarea class="codebox" id="x-src" spellcheck="false" style="min-height:220px"></textarea></div>
+<div><div class="verdict" id="x-verdict" style="margin-top:0"></div><pre class="plan" id="x-tree" style="margin-top:10px"></pre></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="xpath" title="Find things with XPath">
+<p>XPath walks the tree: <code>/</code> steps to a child, <code>//</code> searches at any depth, <code>@</code> reads an attribute, and <code>[ ]</code> filters. Try the examples, then write your own.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl" style="flex:1 1 300px"><span>XPath expression</span><input type="text" id="p-expr" value="//book[@lang='en']/title" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;font-weight:400;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:100%"></div>
+<div class="btns" id="p-quick"><button class="btn-s" type="button">/catalog/book/title</button><button class="btn-s" type="button">//book[@lang='en']/title</button><button class="btn-s" type="button">//book[price &gt; 20]/author</button><button class="btn-s" type="button">//price/@currency</button><button class="btn-s" type="button">count(//book)</button><button class="btn-s" type="button">sum(//price)</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<pre class="plan" id="p-doc"></pre>
+<div><p class="note" style="margin:0 0 6px"><b>Result</b></p><div id="p-out"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="valid" title="Not well-formed, or just invalid?">
+<p><b>Well-formed</b> means the syntax is right, so it parses. <b>Valid</b> means it also follows a schema (XSD or DTD): the right elements, in the right order, with the right types. Sort each problem.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

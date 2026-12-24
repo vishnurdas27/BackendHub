@@ -1,0 +1,50 @@
+<!--
+title: Terraform Plan Lab
+topic: infrastructure-as-code
+desc: Change Terraform configuration and read the plan (create, update in place, replace, destroy), apply it, cause drift by clicking in the console and watch the next plan put it back, guard a bucket with prevent_destroy, and run a shell script and an Ansible playbook twice to see idempotency.
+blurb: Edit Terraform config, read the plan, fix drift, and run a playbook twice.
+-->
+<section id="plan" title="Config, state and the plan">
+<p>You describe the infrastructure you want. Terraform compares it with its <b>state</b> (what it created last time, refreshed against the real cloud) and prints a <b>plan</b>: exactly what it will create, change, replace or destroy. Nothing happens until you apply.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">web servers <output for="t-count"></output></span><input type="range" id="t-count" min="0" max="5" value="2"></div>
+<div class="ctl"><span>instance_type</span><div class="seg" id="t-type"><button data-v="t3.small" aria-pressed="true">t3.small</button><button data-v="t3.large">t3.large</button></div></div>
+<div class="ctl"><span>ami</span><div class="seg" id="t-ami"><button data-v="ubuntu-22.04" aria-pressed="true">ubuntu-22.04</button><button data-v="ubuntu-24.04">ubuntu-24.04</button></div></div>
+<div class="ctl"><span>bucket</span><div class="seg" id="t-bucket"><button data-v="shop-assets" aria-pressed="true">shop-assets</button><button data-v="shop-static">shop-static</button></div></div>
+<label class="chk"><input type="checkbox" id="t-protect"> <code>prevent_destroy</code> on the bucket</label>
+<div class="btns"><button class="btn-s pri" id="t-apply" type="button">terraform apply</button><button class="btn-s" id="t-drift" type="button">Someone resizes web[0] in the console</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<pre class="plan" id="t-hcl" style="margin:0"></pre>
+<pre class="plan" id="t-out" style="margin:0"></pre>
+</div>
+<p class="note" style="margin:10px 0 4px"><b>What is really running in the cloud</b></p>
+<div class="cells" id="t-real"></div>
+<div class="verdict" id="t-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="idem" title="Run it twice: idempotency">
+<p>Configuration tools should describe a <b>state</b> ("this line is in the file"), not a list of actions ("append this line"). Then running them again changes nothing. Try both on the same server.</p>
+<div class="wd">
+<div class="wd-ctl"><div class="btns"><button class="btn-s" id="i-sh" type="button">Run setup.sh</button><button class="btn-s" id="i-yml" type="button">Run playbook.yml</button><button class="btn-s" id="i-reset" type="button">Fresh server</button></div></div>
+<div class="wd-body">
+<div class="grid2">
+<div><p class="note" style="margin:0 0 4px"><b>setup.sh</b></p><pre class="plan" style="margin:0">echo "max_conn=200" &gt;&gt; /etc/app.conf
+useradd deploy
+apt-get install -y nginx</pre>
+<p class="note" style="margin:8px 0 4px"><b>playbook.yml</b></p><pre class="plan" style="margin:0">- lineinfile: path=/etc/app.conf line="max_conn=200"
+- user: name=deploy state=present
+- apt: name=nginx state=present</pre></div>
+<div><p class="note" style="margin:0 0 4px"><b>/etc/app.conf on the server</b></p><pre class="plan" id="i-file" style="margin:0;min-height:60px"></pre><div class="lg" id="i-log" style="margin-top:8px"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tools" title="Terraform or Ansible?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

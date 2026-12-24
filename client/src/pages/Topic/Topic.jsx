@@ -13,6 +13,7 @@ import TopicSidebar from '../../components/TopicSidebar/TopicSidebar';
 import Toc, { TocList } from '../../components/Toc/Toc';
 import { useActiveHeading } from '../../utils/useActiveHeading';
 import { sectionStyle } from '../../utils/helpers';
+import { useSignInPath } from '../../utils/useSignInPath';
 import './Topic.css';
 
 // Topic bodies are large, so each is fetched when first opened and kept for
@@ -53,7 +54,7 @@ function TopicChips({ label, slugs }) {
       <div className="chips">
         {topics.map((t) => (
           <Link key={t.slug} to={`/topics/${t.slug}`} className={`chip${isStudied(t.slug) ? ' is-done' : ''}`} style={sectionStyle(sectionsById.get(t.section))}>
-            <span className="tick" />{t.title}{t.hasLesson ? ' ★' : ''}
+            <span className="tick" />{t.title}
           </Link>
         ))}
       </div>
@@ -65,7 +66,8 @@ export default function Topic() {
   const { slug } = useParams();
   const { hash } = useLocation();
   const { hub, sectionsById, topicsBySection, loading: hubLoading } = useContent();
-  const { user, canSignIn, signIn } = useAuth();
+  const { user, canSignIn } = useAuth();
+  const signInPath = useSignInPath();
   const { isStudied, updateTopic, setLastTopic } = useProgress();
   const { topic, error } = useTopic(slug);
 
@@ -227,7 +229,7 @@ export default function Topic() {
           ) : (
             <>
               <p>Sign in to mark topics studied, keep quiz scores and build your review deck, on every device.</p>
-              {canSignIn && <button className="btn-done" type="button" onClick={() => signIn().catch(() => {})}>Sign in with Google</button>}
+              {canSignIn && <Link className="btn-done" to={signInPath}>Sign in with Google</Link>}
             </>
           )}
         </div>

@@ -10,6 +10,8 @@ import LoginPage from './pages/LoginPage/LoginPage';
 import AuthCallback from './pages/AuthCallback/AuthCallback';
 import ComingSoon from './pages/ComingSoon/ComingSoon';
 import NotFound from './pages/NotFound/NotFound';
+import Lesson from './pages/Lesson/Lesson';
+import Lessons from './pages/Lessons/Lessons';
 import './styles/globals.css';
 import './styles/content.css';
 
@@ -24,7 +26,6 @@ const COMING_SOON = [
   ['code', 'Code examples'],
   ['labs', 'Hands-on labs'],
   ['tests/:id', 'Section test'],
-  ['lessons/:name', 'Interactive lesson'],
   ['lab', 'API Lab'],
   ['lab/:id', 'API Lab exercise'],
 ];
@@ -41,6 +42,8 @@ export default function App() {
                 <Route path="/" element={<AppLayout />}>
                   <Route index element={<Home />} />
                   <Route path="topics/:slug" element={<Topic />} />
+                  <Route path="lessons" element={<Lessons />} />
+                  <Route path="lessons/:name" element={<Lesson />} />
                   <Route path="login" element={<LoginPage />} />
                   {COMING_SOON.map(([path, title]) => (
                     <Route key={path} path={path} element={<ComingSoon title={title} />} />

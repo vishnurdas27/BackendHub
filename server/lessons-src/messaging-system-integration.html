@@ -1,0 +1,71 @@
+<!--
+title: Message Broker Lab
+topic: messaging-system-integration
+desc: Route messages through direct, topic and fanout exchanges, match replies to requests with correlation IDs, and watch queue depth grow when consumers fall behind.
+blurb: Route messages through exchanges, match replies with correlation IDs, and watch a backlog grow.
+-->
+<section id="routing" title="Exchanges and routing keys">
+<p>In RabbitMQ (AMQP) a producer never writes to a queue directly. It publishes to an <b>exchange</b> with a <b>routing key</b>, and the exchange copies the message to every queue whose <b>binding</b> matches. Change the exchange type and the key, and see where messages land.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Exchange type</span><div class="seg" id="r-type"><button data-v="direct" aria-pressed="true">direct</button><button data-v="topic">topic</button><button data-v="fanout">fanout</button></div></div>
+<div class="ctl" style="flex:1 1 220px"><span>Routing key</span><input type="text" id="r-key" value="order.eu.created" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;font-weight:400;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:100%"></div>
+<div class="btns" id="r-keys"><button class="btn-s" type="button">order.eu.created</button><button class="btn-s" type="button">order.us.created</button><button class="btn-s" type="button">order.eu.refunded</button><button class="btn-s" type="button">user.signup</button></div>
+<div class="btns"><button class="btn-s pri" id="r-send" type="button">Publish</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="r-flow"></div>
+<p class="note" id="r-note"></p>
+</div>
+</div>
+<div class="try"><b>Notice</b><ul>
+<li><b>direct</b> needs the key to equal the binding exactly. <code>order.eu.refunded</code> matches nothing and is dropped.</li>
+<li><b>topic</b> bindings use <code>*</code> (exactly one word) and <code>#</code> (zero or more words), so one binding can catch a whole family of keys.</li>
+<li><b>fanout</b> ignores the key and copies to every bound queue: pub/sub.</li>
+</ul></div>
+</section>
+
+<section id="reply" title="Request-reply and correlation IDs">
+<p>Sometimes a service needs an answer back over the broker. The client sends requests to a queue and listens on its own reply queue. Replies can come back <b>in any order</b>, so each request carries a <code>correlation_id</code> that the reply copies.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="q-corr" checked> Use correlation IDs</label>
+<div class="btns"><button class="btn-s pri" id="q-run" type="button">Ask for 3 prices at once</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="q-flow"></div>
+<div class="lg" id="q-log"></div>
+</div>
+</div>
+</section>
+
+<section id="depth" title="Queue depth and consumer lag">
+<p>A queue is a buffer. When messages arrive faster than consumers finish them, the backlog grows without limit. Little's law tells you how long a new message waits: <b>wait ≈ backlog ÷ throughput</b>.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Arrivals <output for="m-in"></output></span><input type="range" id="m-in" min="20" max="400" step="10" value="180"></div>
+<div class="ctl"><span class="lbl">Consumers <output for="m-n"></output></span><input type="range" id="m-n" min="1" max="8" value="3"></div>
+<div class="ctl"><span class="lbl">Each handles <output for="m-rate"></output></span><input type="range" id="m-rate" min="10" max="100" step="5" value="50"></div>
+<div class="btns"><button class="btn-s" id="m-burst" type="button">Traffic spike (+3,000)</button><button class="btn-s" id="m-clear" type="button">Purge</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="m-t-in"><span>In / s</span><b>–</b></div>
+<div class="tile2" id="m-t-out"><span>Out / s</span><b>–</b></div>
+<div class="tile2" id="m-t-depth"><span>Backlog</span><b>–</b></div>
+<div class="tile2" id="m-t-wait"><span>Wait for a new message</span><b>–</b></div>
+</div>
+<canvas class="chart" id="m-chart" aria-label="Queue depth over the last 60 seconds"></canvas>
+<div class="legend"><span><i style="background:var(--warn)"></i>Backlog (messages)</span><span>last 60 simulated seconds</span></div>
+</div>
+</div>
+<div class="try"><b>Try this</b><ol>
+<li>Push arrivals above consumers × rate. The backlog climbs in a straight line and never comes back down.</li>
+<li>Fire a spike with capacity to spare: the backlog drains at (capacity − arrivals) per second. Alert on backlog and on its growth rate.</li>
+</ol></div>
+</section>
+
+<section id="pick" title="Which broker fits?">
+<p>RabbitMQ (AMQP), Kafka and MQTT all move messages, but they are built for different jobs.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

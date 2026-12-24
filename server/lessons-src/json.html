@@ -1,0 +1,47 @@
+<!--
+title: JSON Lab
+topic: json
+desc: Feed the real JSON parser the mistakes everyone makes, catch a number that silently loses precision, validate payloads against a JSON Schema, and measure pretty vs minified vs gzipped size.
+blurb: Break the JSON parser, catch silent precision loss, validate against a schema, and measure payload size.
+-->
+<section id="parse" title="Valid JSON or not?">
+<p>JSON is strict: double quotes only, no trailing commas, no comments, no <code>NaN</code> or <code>undefined</code>. Load a classic mistake or edit freely. This is your browser's <code>JSON.parse</code>.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns" id="j-bad"><button class="btn-s" type="button" data-k="ok">Valid</button><button class="btn-s" type="button" data-k="comma">Trailing comma</button><button class="btn-s" type="button" data-k="single">Single quotes</button><button class="btn-s" type="button" data-k="comment">Comment</button><button class="btn-s" type="button" data-k="key">Unquoted key</button><button class="btn-s" type="button" data-k="nan">NaN</button><button class="btn-s" type="button" data-k="big">Huge id</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<textarea class="codebox" id="j-src" spellcheck="false" style="min-height:200px"></textarea>
+<div><div class="verdict" id="j-verdict" style="margin-top:0"></div><dl class="kv" id="j-types" style="margin-top:10px"></dl></div>
+</div>
+</div>
+</div>
+<div class="try"><b>Notice</b><ul><li><b>Huge id</b> parses without any error, yet the number changes. JavaScript numbers are 64-bit floats, exact only up to 2<sup>53</sup> − 1 (9,007,199,254,740,991). That is why Twitter's API sends ids as strings too: <code>"id_str"</code>.</li></ul></div>
+</section>
+
+<section id="schema" title="Parsing is not validation">
+<p><code>{"qty": -3}</code> is perfectly valid JSON. Whether it is a valid <i>order</i> is a separate question, answered by a <b>JSON Schema</b>. Edit the payload, or break it with the buttons, and read the errors with their paths.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns" id="v-bad"><button class="btn-s" type="button" data-k="ok">Valid order</button><button class="btn-s" type="button" data-k="missing">Missing email</button><button class="btn-s" type="button" data-k="type">id as a string</button><button class="btn-s" type="button" data-k="neg">Negative qty</button><button class="btn-s" type="button" data-k="enum">Unknown status</button><button class="btn-s" type="button" data-k="empty">No items</button></div>
+</div>
+<div class="wd-body">
+<div class="grid2">
+<div><p class="note" style="margin:0 0 4px"><b>Payload</b></p><textarea class="codebox" id="v-src" spellcheck="false" style="min-height:230px"></textarea></div>
+<div><p class="note" style="margin:0 0 4px"><b>Schema (simplified)</b></p><pre class="plan" id="v-schema" style="max-height:230px;overflow:auto"></pre></div>
+</div>
+<div id="v-out" style="margin-top:10px"></div>
+</div>
+</div>
+</section>
+
+<section id="size" title="How big is it on the wire?">
+<p>Whitespace makes JSON readable and bigger. Repeated keys make it compress very well. Change the number of records and compare.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span class="lbl">Records <output for="z-n"></output></span><input type="range" id="z-n" min="1" max="500" value="100"></div>
+</div>
+<div class="wd-body"><div id="z-bars"></div><p class="note" id="z-note"></p></div>
+</div>
+</section>

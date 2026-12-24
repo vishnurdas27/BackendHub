@@ -1,0 +1,30 @@
+<!--
+title: Real-Time Delivery Lab
+topic: api-communication-protocols
+desc: Deliver the same stream of events with short polling, long polling, Server-Sent Events, WebSockets and webhooks, and compare requests made, delay before the client knows, and connections held open; then pick a protocol for each scenario.
+blurb: Deliver one event stream five ways and compare requests, delay and open connections.
+-->
+<section id="deliver" title="Five ways to hear about an event">
+<p>Your server has updates for a client (an order status, a chat message, a stock price). How does the client find out? Pick a technique and run one minute of events.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Technique</span><div class="seg" id="d-mode"><button data-v="poll" aria-pressed="true">Short polling</button><button data-v="long">Long polling</button><button data-v="sse">SSE</button><button data-v="ws">WebSocket</button><button data-v="hook">Webhook</button></div></div>
+<div class="ctl"><span class="lbl">Poll every <output for="d-int"></output></span><input type="range" id="d-int" min="1" max="30" value="5"></div>
+<div class="btns"><button class="btn-s pri" id="d-go" type="button">Run 60 seconds</button></div>
+</div>
+<div class="wd-body">
+<div class="fl" id="d-flow"></div>
+<div class="tiles">
+<div class="tile2" id="d-t-req"><span>Requests / messages</span><b>–</b></div>
+<div class="tile2" id="d-t-empty"><span>Empty responses</span><b>–</b></div>
+<div class="tile2" id="d-t-lag"><span>Average delay</span><b>–</b></div>
+<div class="tile2" id="d-t-conn"><span>Held-open connection</span><b>–</b></div>
+</div>
+<div class="verdict" id="d-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="pick" title="Which protocol fits?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

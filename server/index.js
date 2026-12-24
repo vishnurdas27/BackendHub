@@ -1,12 +1,15 @@
 const env = require('./config/env');
 const { createApp } = require('./app');
-const { pool } = require('./lib/db');
+const { pool, warmUp } = require('./lib/db');
 
 const app = createApp();
 const PORT = env.PORT || 5000;
 
 const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT} [${env.NODE_ENV}]`);
+  warmUp()
+    .then(() => console.log('Database connected'))
+    .catch((err) => console.error('Database not reachable:', err.message));
 });
 
 // Close the DB pool cleanly on Ctrl-C / container stop so we don't leave

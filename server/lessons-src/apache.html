@@ -1,0 +1,34 @@
+<!--
+title: Apache Lab: MPMs and Virtual Hosts
+topic: apache
+desc: Put up to 3,000 keep-alive clients on a 4 GB server running the prefork, worker and event MPMs and see where memory and idle connections run out, then send requests with different Host headers through name-based virtual hosts and find out which site answers, including the default-vhost trap.
+blurb: Compare prefork, worker and event under keep-alive, then match Host headers to vhosts.
+-->
+<section id="mpm" title="Prefork, worker or event?">
+<p>Each client loads a page, then thinks for about 10 seconds before the next one. A request needs 0.1 s of work. With keep-alive, the connection then stays open for 5 s in case the client sends another request. The server has 4 GB of RAM.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>MPM</span><div class="seg" id="a-mpm"><button data-v="prefork" aria-pressed="true">prefork + mod_php</button><button data-v="worker">worker</button><button data-v="event">event</button></div></div>
+<div class="ctl"><span class="lbl">Clients <output for="a-n"></output></span><input type="range" id="a-n" min="50" max="3000" step="50" value="200"></div>
+<label class="chk"><input type="checkbox" id="a-ka" checked> KeepAlive On (5 s)</label>
+</div>
+<div class="wd-body">
+<div class="bars" id="a-bars"></div>
+<div class="bars" id="a-mem" style="margin-top:8px"></div>
+<div class="verdict" id="a-res"></div>
+</div>
+</div>
+</section>
+
+<section id="vhost" title="Which virtual host answers?">
+<p>One Apache serves several sites on one IP address. It picks the <code>&lt;VirtualHost&gt;</code> by port, then by matching the request's Host header against <code>ServerName</code> and <code>ServerAlias</code>. If nothing matches, the <b>first</b> vhost for that port answers.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Scheme</span><div class="seg" id="v-port"><button data-v="443" aria-pressed="true">https (443)</button><button data-v="80">http (80)</button></div></div>
+<div class="ctl"><span>Host header</span><input type="text" id="v-host" value="blog.example.com" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:200px"></div>
+<div class="btns" id="v-ex"><button class="btn-s" type="button">www.example.com</button><button class="btn-s" type="button">us.shop.example.com</button><button class="btn-s" type="button">203.0.113.7</button><button class="btn-s" type="button">evil-clone.net</button></div>
+<label class="chk"><input type="checkbox" id="v-def"> Put a catch-all default vhost first</label>
+</div>
+<div class="wd-body"><div class="grid2"><pre class="codebox" id="v-conf" style="font-size:12px"></pre><div><div id="v-steps"></div><div class="verdict" id="v-res"></div></div></div></div>
+</div>
+</section>

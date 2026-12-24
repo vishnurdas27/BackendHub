@@ -47,7 +47,7 @@ section.extra .case p b, section.extra .model b, section.extra .iq-q b { font-fa
 /* ---------- finish + pager ---------- */
 .finish { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 30px 0 0; padding: 18px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
 .finish p { margin: 0; flex: 1 1 240px; color: var(--muted); font-size: 15px; }
-.btn-done { font: inherit; border: 1.5px solid var(--good); background: var(--paper); color: var(--good); font-weight: 700; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+.btn-done { display: inline-block; text-decoration: none; font: inherit; border: 1.5px solid var(--good); background: var(--paper); color: var(--good); font-weight: 700; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
 .btn-done[aria-pressed="true"] { background: var(--good); color: #fff; }
 .pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 22px; }
 .pager a { display: block; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }

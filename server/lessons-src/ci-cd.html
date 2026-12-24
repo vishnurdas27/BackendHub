@@ -1,0 +1,41 @@
+<!--
+title: CI/CD Pipeline Lab
+topic: ci-cd
+desc: Run a pipeline on a timeline, plant different kinds of bugs and see which stage catches each and how fast you hear about it, cut the wait with parallel jobs, add a manual approval, and see why you build an artifact once and promote it instead of rebuilding per environment.
+blurb: Run a pipeline, plant bugs to see which stage catches them, and promote one artifact.
+-->
+<section id="pipe" title="Run the pipeline">
+<p>Every push runs the same stages. The point is <b>fast, reliable feedback</b>: a broken commit should fail as early and as cheaply as possible, and nothing reaches production without passing every check. Plant a problem and run it.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>This commit has</span><div class="seg" id="p-bug"><button data-v="none" aria-pressed="true">No problems</button><button data-v="lint">A lint error</button><button data-v="unit">A failing unit test</button><button data-v="cve">A vulnerable dependency</button><button data-v="e2e">A bug only E2E catches</button></div></div>
+<label class="chk"><input type="checkbox" id="p-par"> Run independent jobs in parallel</label>
+<label class="chk"><input type="checkbox" id="p-gate" checked> Manual approval before production</label>
+<div class="btns"><button class="btn-s pri" id="p-go" type="button">git push</button><button class="btn-s" id="p-ok" type="button" disabled>Approve production deploy</button></div>
+</div>
+<div class="wd-body">
+<div id="p-gantt"></div>
+<div class="tiles" style="margin-top:10px">
+<div class="tile2" id="p-t-fb"><span>Feedback after</span><b>–</b></div>
+<div class="tile2" id="p-t-total"><span>Pipeline time</span><b>–</b></div>
+<div class="tile2" id="p-t-prod"><span>Production</span><b>–</b></div>
+</div>
+<div class="verdict" id="p-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="artifact" title="Build once, promote everywhere">
+<p>Staging passed, so you deploy to production. But is production running the <b>same thing</b> you tested? Not if the pipeline builds again for each environment.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Pipeline</span><div class="seg" id="a-mode"><button data-v="rebuild" aria-pressed="true">Rebuild for each environment</button><button data-v="promote">Build once, promote the artifact</button></div></div>
+<div class="btns"><button class="btn-s pri" id="a-go" type="button">Ship it</button></div>
+</div>
+<div class="wd-body"><div class="fl" id="a-flow"></div><div class="verdict" id="a-res" hidden></div></div>
+</div>
+</section>
+
+<section id="ci-cd-cd" title="Integration, delivery or deployment?">
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

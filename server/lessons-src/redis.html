@@ -1,0 +1,46 @@
+<!--
+title: Redis Lab: Commands, Durability and Slots
+topic: redis
+desc: Type real Redis commands into a working in-browser emulator (strings with expiry, lists, sets, sorted sets, hashes) and run ready-made cache, rate-limiter and leaderboard recipes; crash the server under RDB snapshots and the AOF fsync policies to count lost writes; and compute real cluster hash slots, with hash tags to avoid CROSSSLOT errors.
+blurb: Run real Redis commands, crash it under RDB and AOF, and compute cluster hash slots.
+-->
+<section id="cli" title="Try Redis">
+<p>A small Redis emulator running in your browser. Type commands, or load a recipe. Expiry uses the real clock, so <code>TTL</code> counts down.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns" id="c-pre"><button class="btn-s" type="button" data-p="cache">Cache with expiry</button><button class="btn-s" type="button" data-p="rate">Rate limiter</button><button class="btn-s" type="button" data-p="board">Leaderboard</button><button class="btn-s" type="button" data-p="queue">Job queue</button><button class="btn-s" type="button" data-p="session">Session hash</button><button class="btn-s" type="button" data-p="clear">FLUSHALL</button></div>
+</div>
+<div class="wd-body">
+<div class="codebox" id="c-out" style="height:240px;overflow:auto;font-size:12.5px;white-space:pre-wrap" aria-live="polite"></div>
+<form id="c-form" style="display:flex;gap:8px;margin-top:8px"><span class="mono" style="align-self:center">127.0.0.1:6379&gt;</span><input type="text" id="c-in" autocomplete="off" spellcheck="false" placeholder="SET greeting hello EX 20" style="flex:1;font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:6px 9px"><button class="btn-s pri" type="submit">Run</button></form>
+<p class="note">Supported: SET (EX, NX), GET, DEL, EXISTS, EXPIRE, TTL, INCR, INCRBY, DECR, TYPE, KEYS, LPUSH, RPUSH, LPOP, RPOP, LRANGE, LLEN, SADD, SREM, SMEMBERS, SISMEMBER, SCARD, SINTER, ZADD, ZINCRBY, ZSCORE, ZRANK, ZRANGE, ZREVRANGE (WITHSCORES), HSET, HGET, HGETALL, HDEL, HINCRBY, PING, FLUSHALL.</p>
+</div>
+</div>
+</section>
+
+<section id="persist" title="Crash it: what survives?">
+<p>Redis keeps data in memory and writes it to disk in one of two ways: <b>RDB</b> snapshots every so often, or an <b>AOF</b> log of every write, flushed to disk on a schedule. 1,000 writes a second arrive. Choose a policy and a moment to pull the plug.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Persistence</span><div class="seg" id="p-mode"><button data-v="none">None</button><button data-v="rdb" aria-pressed="true">RDB every 60 s</button><button data-v="aofno">AOF, fsync by OS</button><button data-v="aofsec">AOF, fsync every second</button><button data-v="aofall">AOF, fsync always</button></div></div>
+<div class="ctl"><span class="lbl">Crash at <output for="p-t"></output></span><input type="range" id="p-t" min="5" max="295" step="1" value="170"></div>
+</div>
+<div class="wd-body">
+<canvas class="chart" id="p-chart" aria-label="Writes not yet safely on disk over time"></canvas>
+<div class="tiles" style="margin-top:10px"><div class="tile2" id="p-t-lost"><span>Writes lost in the crash</span><b>–</b></div><div class="tile2" id="p-t-max"><span>Max write throughput</span><b>–</b></div><div class="tile2" id="p-t-boot"><span>Restart with 10 GB of data</span><b>–</b></div></div>
+<div class="verdict" id="p-res"></div>
+</div>
+</div>
+</section>
+
+<section id="slots" title="Which node owns a key?">
+<p>Redis Cluster splits the key space into 16,384 slots: <code>slot = CRC16(key) mod 16384</code>, computed here for real. A command touching several keys only works if they share a slot. Wrap the common part in <code>{braces}</code> (a hash tag) and only that part is hashed.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="ctl"><span>Key 1</span><input type="text" id="k-a" value="user:42:profile" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:180px"></div>
+<div class="ctl"><span>Key 2</span><input type="text" id="k-b" value="user:42:cart" spellcheck="false" style="font:inherit;font-family:var(--f-mono);font-size:14px;border:1.5px solid var(--line);border-radius:9px;padding:5px 8px;width:180px"></div>
+<div class="btns"><button class="btn-s" id="k-tag" type="button">Use hash tags</button></div>
+</div>
+<div class="wd-body"><div class="cols" id="k-nodes"></div><div class="verdict" id="k-res"></div></div>
+</div>
+</section>

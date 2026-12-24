@@ -1,0 +1,53 @@
+<!--
+title: Secure Containers Lab
+topic: secure-containers
+desc: Lint a Dockerfile live and watch image size, known CVEs and root access change as you harden it, then give an attacker code execution inside a container and see how far runtime flags let them go.
+blurb: Harden a Dockerfile live, then see how far an attacker gets inside your container.
+-->
+<section id="dockerfile" title="Harden a Dockerfile">
+<p>Every line of a Dockerfile decides what ends up in the image: the OS packages an attacker can use, the user the app runs as, and any secret you copied in by mistake. Edit it, or load one of the two versions, and watch the checks.</p>
+<div class="wd">
+<div class="wd-ctl">
+<div class="btns"><button class="btn-s" id="d-bad" type="button">Load the risky version</button><button class="btn-s pri" id="d-good" type="button">Load the hardened version</button></div>
+</div>
+<div class="wd-body">
+<div class="tiles">
+<div class="tile2" id="d-size"><span>Image size</span><b>–</b></div>
+<div class="tile2" id="d-cve"><span>Known CVEs in base</span><b>–</b></div>
+<div class="tile2" id="d-user"><span>Runs as</span><b>–</b></div>
+<div class="tile2" id="d-sec"><span>Secrets in image</span><b>–</b></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<textarea class="codebox" id="d-src" spellcheck="false" style="min-height:300px"></textarea>
+<div id="d-checks"></div>
+</div>
+<p class="note">Sizes and CVE counts are typical figures for each kind of base image, not live scan results. Real scanners such as Trivy or Grype report the exact list.</p>
+</div>
+</div>
+</section>
+
+<section id="runtime" title="The attacker is inside: how far do they get?">
+<p>A bug in your app gives an attacker a shell <b>inside the container</b>. What happens next depends on how the container was started. Choose the runtime settings, then run the attack.</p>
+<div class="wd">
+<div class="wd-ctl">
+<label class="chk"><input type="checkbox" id="r-root" checked> Runs as root</label>
+<label class="chk"><input type="checkbox" id="r-priv"> --privileged</label>
+<label class="chk"><input type="checkbox" id="r-sock"> Mounts /var/run/docker.sock</label>
+<label class="chk"><input type="checkbox" id="r-ro"> Read-only root filesystem</label>
+<label class="chk"><input type="checkbox" id="r-caps"> --cap-drop=ALL</label>
+<label class="chk"><input type="checkbox" id="r-nnp"> no-new-privileges</label>
+<label class="chk"><input type="checkbox" id="r-mem"> Memory and PID limits</label>
+<div class="btns"><button class="btn-s pri" id="r-go" type="button">Run the attack</button><button class="btn-s" id="r-harden" type="button">Apply all hardening</button></div>
+</div>
+<div class="wd-body">
+<div id="r-cmd" class="plan" style="margin-bottom:10px"></div>
+<div class="lg" id="r-log"></div>
+<div class="verdict" id="r-res" hidden></div>
+</div>
+</div>
+</section>
+
+<section id="sort" title="Build time or run time?">
+<p>Some protections are baked into the <b>image</b> when you build it; others are set when the container <b>runs</b>, by Docker or Kubernetes.</p>
+<div class="wd"><div class="wd-body" id="s-sort"></div></div>
+</section>

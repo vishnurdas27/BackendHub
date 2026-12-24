@@ -4,11 +4,13 @@ import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
 import Roadmap from '../../components/Roadmap/Roadmap';
 import { percent, sectionStyle } from '../../utils/helpers';
+import { useSignInPath } from '../../utils/useSignInPath';
 import './Home.css';
 
 export default function Home() {
   const { hub, loading, error, reload, topicsBySlug, topicsBySection } = useContent();
-  const { user, canSignIn, signIn } = useAuth();
+  const { user, canSignIn } = useAuth();
+  const signInPath = useSignInPath();
   const { progress, studiedCount, isStudied } = useProgress();
 
   if (loading) return <main className="home wrap"><div className="skeleton" style={{ height: 320 }} /></main>;
@@ -29,7 +31,6 @@ export default function Home() {
   const deckCount = Object.values(progress.topics).filter((t) => t.inDeck).length;
   const last = progress.lastSlug && topicsBySlug.get(progress.lastSlug);
   const firstTopic = hub.topics[0];
-  const lessonSlugs = new Set(hub.topics.filter((t) => t.hasLesson).map((t) => t.slug));
 
   return (
     <main className="home wrap">
@@ -85,7 +86,7 @@ export default function Home() {
             <span className="lab">Your progress</span>
             <b>Not saved yet</b>
             {canSignIn
-              ? <span><button type="button" className="lnk-btn" onClick={() => signIn().catch(() => {})}>Sign in with Google</button> to save it on every device.</span>
+              ? <span><Link className="lnk-btn" to={signInPath}>Sign in with Google</Link> to save it on every device.</span>
               : <span>Sign-in is not set up on this copy yet.</span>}
           </div>
         )}
@@ -138,7 +139,7 @@ export default function Home() {
       </div>
 
       <h2 className="h-sec" id="lessons">Interactive lessons</h2>
-      <p className="h-sub">Eight hands-on lessons with playgrounds and simulations you can click. Every topic page also opens with an animated walkthrough.</p>
+      <p className="h-sub">Every topic now has a hands-on lesson with simulations you can click: {hub.allLessons.length} in all. Start with these eight, or <Link to="/lessons">browse them by section</Link>.</p>
       <div className="lessons">
         {hub.lessons.map((l) => (
           <Link key={l.href} className="lesson" to={l.href}>
@@ -150,9 +151,10 @@ export default function Home() {
           </Link>
         ))}
       </div>
+      <div className="cta"><Link className="btn ghost" to="/lessons">All {hub.allLessons.length} lessons →</Link></div>
 
       <h2 className="h-sec" id="path">All topics by section</h2>
-      <p className="h-sub">Every topic, grouped into its ten sections. The roadmap above picks the order; use this as the full map. Each dot fills in as you mark topics studied. ★ marks topics with an interactive lesson.</p>
+      <p className="h-sub">Every topic, grouped into its ten sections. The roadmap above picks the order; use this as the full map. Each dot fills in as you mark topics studied.</p>
       <div className="path">
         {hub.sections.map((s) => {
           const topics = topicsBySection.get(s.id) || [];
@@ -172,8 +174,8 @@ export default function Home() {
                 <div className="chips">
                   {topics.map((t) => (
                     <Link key={t.slug} to={`/topics/${t.slug}`} title={t.summary}
-                      className={`chip${lessonSlugs.has(t.slug) ? ' star' : ''}${isStudied(t.slug) ? ' is-done' : ''}`}>
-                      <span className="tick" />{t.title}{lessonSlugs.has(t.slug) ? ' ★' : ''}
+                      className={`chip${isStudied(t.slug) ? ' is-done' : ''}`}>
+                      <span className="tick" />{t.title}
                     </Link>
                   ))}
                 </div>
