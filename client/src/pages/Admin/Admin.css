@@ -1,0 +1,59 @@
+/* Site usage (admin). Builds on the dashboard's cards and number strip. */
+.ad { transition: opacity .2s; }
+.ad.is-refreshing { opacity: .7; }
+.ad-days { margin-top: 14px; }
+.ad-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+.ad-foot { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); }
+
+/* ---------- daily columns: one measure per chart, dates shared ---------- */
+.dc { margin: 0 0 18px; }
+.dc figcaption { font-size: 14px; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+.dc-plot { display: grid; grid-template-columns: 64px minmax(0, 1fr); height: 96px; }
+.dc-axis { position: relative; }
+.dc-axis span { position: absolute; right: 10px; transform: translateY(50%); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dc-area { position: relative; display: flex; align-items: flex-end; height: 100%; }
+.dc-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); pointer-events: none; }
+.dc-grid.is-base { border-top-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
+/* The whole column is the hover target, not just the bar. */
+.dc-col { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+.dc-col.is-on { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.dc-bar { position: relative; width: min(72%, 24px); min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.dc-col.is-on .dc-bar { background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.dc-peak { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.dc-tip { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); display: grid; gap: 1px; padding: 6px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(21, 32, 51, .14); font-size: 12.5px; color: var(--muted); white-space: nowrap; pointer-events: none; z-index: 2; }
+.dc-tip b { font-size: 14.5px; color: var(--ink); }
+.dc-dates { display: flex; justify-content: space-between; margin-left: 64px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+/* ---------- tables ---------- */
+.ad-table summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); }
+.ad-scroll { overflow-x: auto; }
+.ad-table table, .ad-people { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ad-table table { margin-top: 10px; }
+.ad-table th, .ad-table td, .ad-people th, .ad-people td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ad-table thead th, .ad-people thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+.ad-table tbody th, .ad-people tbody th { font-weight: 400; }
+.ad-table td, .ad-people .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ad-people tbody tr:last-child > * { border-bottom: none; }
+.ad-name { display: block; font-weight: 700; }
+.ad-mail { display: block; font-size: 13px; color: var(--muted); }
+.ad-now { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--good); }
+.ad-now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+
+.ad-totals { margin: 0; display: grid; gap: 2px; }
+.ad-totals div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.ad-totals div:last-child { border-bottom: none; }
+.ad-totals dt { color: var(--ink-2); }
+.ad-totals dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.ad-top { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 15px; }
+.ad-top li::marker { color: var(--muted); font-weight: 700; }
+.ad-top li { padding-left: 4px; }
+.ad-top a { font-weight: 700; }
+.ad-top span { color: var(--muted); font-size: 13.5px; margin-left: 8px; }
+
+@media (max-width: 1060px) { .ad-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .dc-plot { grid-template-columns: 52px minmax(0, 1fr); }
+  .dc-dates { margin-left: 52px; }
+  .dc-col { padding: 0; }
+}

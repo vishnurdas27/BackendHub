@@ -7,6 +7,7 @@ import { getInitials, percent } from '../../utils/helpers';
 import Search from '../Search/Search';
 import { useSignInPath } from '../../utils/useSignInPath';
 import { useReviewDue } from '../../utils/review';
+import { useUsagePing } from '../../utils/useUsagePing';
 import './AppLayout.css';
 
 // The places to go. The phone tab bar adds Home; the brand does that job in
@@ -15,6 +16,7 @@ const NAV = [
   { to: '/topics', label: 'Topics', icon: <path d="M5 5h14M5 12h14M5 19h9" /> },
   { to: '/lessons', label: 'Lessons', icon: <><rect x="4" y="5" width="16" height="12" rx="2" /><path d="m10 9 4 2-4 2z" /><path d="M8 20h8" /></> },
   { to: '/review', label: 'Review', due: true, icon: <><rect x="4" y="7" width="13" height="13" rx="2" /><path d="M8 4h10a2 2 0 0 1 2 2v10" /></> },
+  { to: '/practice', label: 'Practice', also: ['/interview', '/tests', '/projects', '/lab', '/labs', '/code', '/glossary'], icon: <><path d="m8.5 12 2.5 2.5 5-5" /><circle cx="12" cy="12" r="8.5" /></> },
   { to: '/roadmap', label: 'Roadmap', icon: <><circle cx="6" cy="18" r="2" /><circle cx="18" cy="6" r="2" /><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" /></> },
 ];
 
@@ -102,7 +104,11 @@ function Account() {
             <span><b>{studiedCount}</b> of {total} topics studied</span>
             <div className="ap-bar"><i style={{ width: `${pct}%` }} /></div>
           </div>
-          <button type="button" className="btn-s" onClick={signOut}>Sign out</button>
+          <div className="ap-acts">
+            <Link className="btn-s solid" to="/dashboard">Your dashboard</Link>
+            {user.isAdmin && <Link className="btn-s" to="/admin">Site usage</Link>}
+            <button type="button" className="btn-s" onClick={signOut}>Sign out</button>
+          </div>
         </div>
       )}
     </div>
@@ -111,7 +117,12 @@ function Account() {
 
 export default function AppLayout() {
   const location = useLocation();
-  const { authError } = useAuth();
+  const { authError, user } = useAuth();
+  useUsagePing(user?.id);
+  // Practice also lights up on the pages it leads to.
+  const navClass = (n) => ({ isActive }) => (
+    isActive || n.also?.some((p) => location.pathname === p || location.pathname.startsWith(`${p}/`)) ? 'active' : undefined
+  );
 
   // A new page starts at the top, or at the #section in its address. (Topic
   // and lesson pages go to the #section themselves once their content has
@@ -132,7 +143,7 @@ export default function AppLayout() {
             <span className="mark">BE</span><span className="txt">Backend Hub</span>
           </Link>
           <nav className="tnav" aria-label="Main">
-            {NAV.map((n) => <NavLink key={n.to} to={n.to}>{n.label}{n.due && <DueBadge />}</NavLink>)}
+            {NAV.map((n) => <NavLink key={n.to} to={n.to} className={navClass(n)}>{n.label}{n.due && <DueBadge />}</NavLink>)}
           </nav>
           <Search />
           <Account />
@@ -148,7 +159,7 @@ export default function AppLayout() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /></svg><span>Home</span>
         </NavLink>
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to}>
+          <NavLink key={n.to} to={n.to} className={navClass(n)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{n.icon}</svg><span>{n.label}</span>{n.due && <DueBadge />}
           </NavLink>
         ))}

@@ -21,7 +21,7 @@
 .you-sync { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---------- the four places, numbered by how much is in each ---------- */
-.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.places { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
 .place { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: start; align-items: baseline; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .15s; }
 .place:hover, .place:focus-visible { border-color: var(--accent); }
 .place-n { font-family: var(--f-display); font-weight: 800; font-size: 2.1rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -48,11 +48,9 @@
 .lesson p { margin: 0; color: #C9D3E3; font-size: 14.5px; position: relative; }
 .lesson svg { position: absolute; right: -10px; bottom: -10px; width: 110px; height: 110px; opacity: .16; }
 
-.later { margin-top: 40px; font-size: 14.5px; color: var(--muted); max-width: 80ch; }
-.later b { color: var(--warn); }
 .credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
 
-@media (max-width: 1060px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1060px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } .place:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 860px) { .home .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 @media (max-width: 560px) { .places { grid-template-columns: minmax(0, 1fr); } }
 /* Phones: the lessons become a strip you swipe through. */

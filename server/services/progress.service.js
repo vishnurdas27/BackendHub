@@ -21,7 +21,8 @@ function toTopic(row) {
 }
 
 // Everything the browser needs to paint progress: per-topic state (with how
-// many of the topic's flashcards were seen, are due and are mastered), the
+// many of the topic's flashcards were seen, are due, are mastered and were
+// missed last time), the
 // topic opened last, recent activity with the current streak, and how many new
 // cards were started today. One query, so it costs one round trip.
 async function getProgress(userId, today) {
@@ -49,7 +50,7 @@ async function getProgress(userId, today) {
     return {
       topics: Object.fromEntries([...slugs].map((slug) => [
         slug,
-        { ...toTopic(bySlug.get(slug) || NO_TOPIC), cardsSeen: 0, cardsDue: 0, cardsMastered: 0, ...counts[slug] },
+        { ...toTopic(bySlug.get(slug) || NO_TOPIC), cardsSeen: 0, cardsDue: 0, cardsMastered: 0, cardsMissed: 0, ...counts[slug] },
       ])),
       lastSlug: lastSlug ?? null,
       activity,

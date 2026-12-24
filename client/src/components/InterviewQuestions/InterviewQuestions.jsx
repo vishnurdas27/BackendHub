@@ -1,39 +1,32 @@
-import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useInterview } from '../../utils/interview';
+import InterviewQuestion from './InterviewQuestion';
 import './InterviewQuestions.css';
 
-// A topic's interview questions. Try answering first, then reveal the model
-// answer. (Saving answers and "I can answer this" arrives with the Interview
-// page in the next phase.)
-export default function InterviewQuestions({ title, questions }) {
-  const [open, setOpen] = useState({});
+// A topic's interview questions, at the end of its page. Answers and "I can
+// answer this" are the same ones the interview page shows.
+export default function InterviewQuestions({ questions }) {
+  const { answers, loaded, canSave, save } = useInterview();
   if (!questions.length) return null;
+  const ready = questions.filter((q) => answers[q.id]?.confident).length;
 
   return (
     <section className="extra" id="interview">
       <h2>Interview questions</h2>
-      <p className="sub">Answer out loud or on paper before revealing the model answer.</p>
-      {questions.map((q) => {
-        const level = (q.level || 'Basic').toLowerCase();
-        const shown = Boolean(open[q.id]);
-        return (
-          <div className="iq" key={q.id}>
-            <div className="iq-h">
-              <span className={`lvl lvl-${level}`}>{q.level}</span>
-              <span className="iq-t">{title}</span>
-            </div>
-            <div className="iq-q" dangerouslySetInnerHTML={{ __html: q.question }} />
-            <button type="button" className="btn-s" aria-expanded={shown} onClick={() => setOpen((o) => ({ ...o, [q.id]: !shown }))}>
-              {shown ? 'Hide model answer' : 'Show model answer'}
-            </button>
-            {shown && (
-              <div className="model">
-                <div className="lab">Model answer</div>
-                <div dangerouslySetInnerHTML={{ __html: q.model }} />
-              </div>
-            )}
-          </div>
-        );
-      })}
+      <p className="sub">
+        Answer in your own words before you look at the model answer.
+        {canSave && loaded && ready > 0 && ` You can answer ${ready} of ${questions.length}.`}
+        {' '}<Link to="/interview">All interview questions</Link>
+      </p>
+      {questions.map((q) => (
+        <InterviewQuestion
+          key={`${q.id}-${loaded}`}
+          q={q}
+          saved={answers[q.id]}
+          canSave={canSave}
+          onSave={save}
+        />
+      ))}
     </section>
   );
 }

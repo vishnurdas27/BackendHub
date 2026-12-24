@@ -20,26 +20,66 @@ progress to Supabase through the Express API.
   quiz, flashcards, my notes, mark as studied).
 - Tests: `npm test` in `server/` runs the API against an in-memory Postgres.
 
-## Phase 2: study tools
+## Phase 2: study tools (done)
 
-Migration `002_card_reviews` holds each person's card schedule. Test results,
-interview answers and project steps will need migrations of their own.
+Each tool's saved state has its own migration: `002_card_reviews` (card
+schedule), `003_usage`, `004_interview` (answers and marks), `005_practice`
+(test scores and project steps).
 
 - Flashcard review with spaced repetition (intervals 1, 3, 7, 16, 35, 90 days;
   20 new cards a day), as on the original `review.html`: done, at `/review`.
   The schedule is worked out on the server (`server/utils/srs.js`).
-- Dashboard: progress by section, quiz scores, activity heatmap, weak spots.
-- Interview prep: all 283 questions, saved answers, "I can answer this".
-- Section tests (10), practice projects (12) with step checklists, glossary,
-  code examples, hands-on labs.
-- Highlights and glossary pop-ups inside the notes.
-- One-time import of progress from the old site's `localStorage` (`hub-v2`).
+- Dashboard: progress by section, quiz scores, activity heatmap, weak spots:
+  done, at `/dashboard`.
+- Site usage for the admin (not on the original site): done, at `/admin`,
+  with migration `003_usage` (time and answers per person per day, last
+  seen).
+- Interview prep: done, at `/interview` (all 283 questions, filters, saved
+  answers, "I can answer this"), and on each topic page.
+- Section tests (10, at `/tests`), practice projects (12, at `/projects`)
+  with step checklists, glossary (`/glossary`), code examples (`/code`) and
+  hands-on labs (`/labs`): done, under Practice (`/practice`).
+- Glossary pop-ups inside the notes: done (the first use of each term).
+- Import of progress from the old site's `localStorage` (`hub-v2`): done,
+  at `/import`. The old site's dashboard now has an *Export progress*
+  section; older copies can use `copy(localStorage.getItem('hub-v2'))` in
+  the browser console.
 
-## Phase 3: API Lab
+Not carried over:
 
-The 30 in-browser Express + PostgreSQL exercises and the sandbox: port
-`lab-core.js`, `lab-runtime.js` and the PGlite setup into React, with lab
-progress saved per user.
+- Highlights in the notes (the old site let you highlight passages; the
+  import keeps the note text, not the highlights).
+- "Claude feedback" on interview answers. It only worked when the old site
+  ran inside claude.ai; here it would need an Anthropic API key on the
+  server and a cost per answer. The API Lab's code review was the same.
+
+## Phase 3: API Lab (done)
+
+The 30 in-browser Express + PostgreSQL exercises and the sandbox, at `/lab`.
+`server/scripts/build-lab.js` (run by `npm run content:extract`) ports the
+original lab without rewriting it:
+
+- `lab-core.js` becomes `client/src/lab/labCore.js`, an ES module whose
+  `mountLab(root, hub)` returns a cleanup function. PostgreSQL comes from the
+  `@electric-sql/pglite` package instead of files in the repository, and
+  CodeMirror 5 from npm instead of a CDN. `lab-runtime.js` (Express, pg,
+  bcryptjs, jsonwebtoken in a Web Worker) is imported as text.
+- `lab.css` is scoped under `.labx` so its class names can't clash.
+- Each exercise page (brief, starter code, tests, solution) becomes
+  `server/content/lab/<id>.json`; the home page and sandbox too.
+- `client/src/lab/labHub.js` stands in for the old `window.Hub`: results go
+  to `lab_results` and code to `lab_saves` (migration `006_lab`), or to this
+  browser when signed out.
+
+The edits to `lab-core.js` are exact text replacements; if the prototype
+changes so one no longer applies, the script stops with an error.
+
+## Phase 5: deploy (next)
+
+Hosting for the API (Node 22) and the client (static files), production
+`.env` values, the Supabase redirect URLs and Google OAuth origins for the
+real domain, and `ADMIN_EMAILS`: the checklist is
+[DEPLOY.md](DEPLOY.md). It needs a host chosen first.
 
 ## Phase 4: interactive lessons (done)
 
@@ -87,5 +127,5 @@ covers two). 66 lessons in all, listed by section at `/lessons`.
 ## Known issues carried over from the static site
 
 - `labs.html` has 66 links to `../../scripts` and `../../notes`, which only
-  exist inside `prototype/source/Backend-Engineers-Guide.zip`. Point them at
-  the GitHub repository when the Labs page is rebuilt.
+  exist inside `prototype/source/Backend-Engineers-Guide.zip`. The rebuilt
+  Labs and Code pages point them at the GitHub repository instead.

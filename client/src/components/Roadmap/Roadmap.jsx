@@ -3,19 +3,24 @@ import { Link } from 'react-router-dom';
 import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
 import { percent, sectionStyle } from '../../utils/helpers';
+import { useLab } from '../../utils/lab';
 import { isBuilt } from '../../utils/routes';
 import './Roadmap.css';
 
 // Eight phases from the first Express route to interview-ready. A phase's
-// progress counts its core topics marked studied. (Its API Lab exercises join
-// once the API Lab is rebuilt; until then each phase points to its lessons.)
+// progress counts its core topics marked studied and its API Lab exercises
+// passed, as on the original site.
 export default function Roadmap() {
   const { hub, topicsBySlug, sectionsById, lessonsByHref } = useContent();
   const { isStudied } = useProgress();
+  const { results } = useLab();
+  const exercises = new Map(hub.lab.exercises.map((x) => [x.id, x]));
 
   const phases = hub.roadmap.map((phase, index) => {
     const done = phase.core.filter((slug) => isStudied(slug)).length;
-    return { ...phase, index, done, pct: percent(done, phase.core.length) };
+    const labs = phase.labs.filter((id) => exercises.has(id));
+    const labsDone = labs.filter((id) => results[id]?.passed).length;
+    return { ...phase, labs, index, done, labsDone, pct: percent(done + labsDone, phase.core.length + labs.length) };
   });
   const currentIndex = Math.max(0, phases.findIndex((p) => p.pct < 100));
   const finished = phases.filter((p) => p.pct === 100).length;
@@ -64,7 +69,10 @@ export default function Roadmap() {
             <p>{shown.goal}</p>
           </div>
           <div className="rm-dp">
-            <span>{shown.pct === 100 ? <span className="rm-done">Phase complete</span> : `${shown.done} of ${shown.core.length} core topics studied`}</span>
+            <span>
+              {shown.pct === 100 ? <span className="rm-done">Phase complete</span> : `${shown.done} of ${shown.core.length} core topics studied`}
+              {shown.pct < 100 && shown.labs.length > 0 && `, ${shown.labsDone} of ${shown.labs.length} lab exercises passed`}
+            </span>
             <div className="bar"><i style={{ width: `${shown.pct}%` }} /></div>
             {nextTopic && (
               <Link className="btn primary" to={`/topics/${nextTopic}`}>
@@ -87,6 +95,11 @@ export default function Roadmap() {
           <div>
             <h4>Try it</h4>
             <ul className="rm-labs">
+              {shown.labs.map((id) => (
+                <li key={id} className={results[id]?.passed ? 'is-done' : undefined}>
+                  <Link to={`/lab/${id}`}><i /><span>{exercises.get(id).title}</span><small>{results[id]?.passed ? 'Passed' : 'API Lab'}</small></Link>
+                </li>
+              ))}
               {lessons.map((l) => (
                 <li key={l.href}>
                   <Link to={l.href} style={sectionStyle(sectionsById.get(l.section))}><i /><span>{l.title}</span></Link>

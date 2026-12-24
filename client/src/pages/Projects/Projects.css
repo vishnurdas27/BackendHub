@@ -1,0 +1,37 @@
+/* Practice projects. */
+.pjs { max-width: 900px; margin: 0 auto; padding-block: 28px 90px; }
+.pjs-head h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 .3em; }
+.pjs-head .lede { font-size: 1.08rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+.pjs-count { margin: 12px 0 0; font-weight: 700; color: var(--good); }
+.pjs-count.is-out { font-weight: 400; color: var(--ink-2); }
+.pjs .secnav { margin-top: 22px; }
+
+.pj { margin-top: 26px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sc); border-radius: 16px; padding: 20px 22px; }
+.pj-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.pj-label { font-size: 13.5px; font-weight: 700; color: var(--sc); }
+.pj h2 { font-family: var(--f-display); font-size: 1.4rem; line-height: 1.2; margin: 2px 0 4px; letter-spacing: -.01em; }
+.pj-stack { margin: 0; font-size: 14px; color: var(--muted); }
+.pj-prog { flex: none; display: grid; gap: 5px; justify-items: end; font-size: 13.5px; color: var(--muted); padding-top: 2px; }
+.pj-prog b { font-family: var(--f-display); font-size: 1.2rem; color: var(--ink); }
+.pj-prog div { width: 110px; height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
+.pj-prog i { display: block; height: 100%; background: var(--good); }
+.pj-sum { margin: 12px 0 14px; color: var(--ink-2); max-width: 70ch; }
+
+.pj-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pj-steps label { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+.pj-steps li:hover label { background: var(--bg); }
+.pj-steps input { width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--good); cursor: pointer; }
+.pj-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-bg); color: var(--sc); font-size: 12.5px; font-weight: 700; margin-top: 1px; }
+.pj-steps b { display: block; font-size: 15.5px; }
+.pj-detail { display: block; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+.pj-steps li.is-done b { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--good) 70%, transparent); }
+.pj-steps li.is-done .pj-detail { color: var(--muted); }
+.pj-h3 { font-size: 14.5px; margin: 16px 0 6px; color: var(--ink-2); }
+.pj-stretch { margin: 0; padding-left: 1.3em; font-size: 14.5px; color: var(--ink-2); display: grid; gap: 3px; }
+.pj-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 14.5px; font-weight: 700; }
+
+@media (max-width: 560px) {
+  .pj { padding: 16px; }
+  .pj-head { flex-direction: column; gap: 8px; }
+  .pj-prog { justify-items: start; }
+}

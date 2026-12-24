@@ -93,6 +93,8 @@ Then edit them:
     string, with your database password in place of `[YOUR-PASSWORD]`. (The
     direct connection needs IPv6, which many home networks lack.)
   - `SUPABASE_URL`: the Project URL, `https://<project-ref>.supabase.co`.
+  - `ADMIN_EMAILS`: your Google account's email, so you can open the site
+    usage page at `/admin`. Several admins: separate them with commas.
 - `client/.env`
   - `VITE_SUPABASE_URL`: the same Project URL.
   - `VITE_SUPABASE_PUBLISHABLE_KEY`: the publishable key (`sb_publishable_…`).
@@ -108,10 +110,12 @@ cd server; npm install; npm run db:migrate
 ```
 
 This runs `server/db/migrations/*.sql` in order and records each one, so
-running it again does nothing. It creates the `profiles`, `topic_progress`,
-`study_days` and `topic_notes` tables, turns on row-level security for each,
-and adds the trigger that creates a profile when someone signs in for the
-first time.
+running it again does nothing (and running it after pulling new code applies
+only the new ones). It creates the tables for profiles, topic progress, study
+days, notes, flashcard reviews, site usage, interview answers, test scores,
+project steps and the API Lab, turns on row-level security for each, and
+adds the trigger that creates a profile when someone signs in for the first
+time.
 
 ## 6. Run the app
 

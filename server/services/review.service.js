@@ -2,17 +2,22 @@ const { withUser } = require('../lib/db');
 const { cardsById, getCard } = require('./content.service');
 const { nextState, waits, GRADES, NEW_PER_DAY, MASTERED_BOX } = require('../utils/srs');
 
-// Per topic, from the person's card_reviews rows: cards seen, due now and
-// mastered. Rows for cards no longer in the content are left out.
+// How many of the person's cards the dashboard lists as missed most.
+const HARD_CARDS = 6;
+
+// Per topic, from the person's card_reviews rows: cards seen, due now,
+// mastered, and missed (last answered Again). Rows for cards no longer in the
+// content are left out.
 function cardCounts(rows, now = new Date()) {
   const bySlug = {};
   for (const row of rows) {
     const card = getCard(row.card_id);
     if (!card) continue;
-    const counts = bySlug[card.slug] || (bySlug[card.slug] = { cardsSeen: 0, cardsDue: 0, cardsMastered: 0 });
+    const counts = bySlug[card.slug] || (bySlug[card.slug] = { cardsSeen: 0, cardsDue: 0, cardsMastered: 0, cardsMissed: 0 });
     counts.cardsSeen++;
     if (new Date(row.due_at) <= now) counts.cardsDue++;
     if (row.box >= MASTERED_BOX) counts.cardsMastered++;
+    if (row.box === 0) counts.cardsMissed++;
   }
   return bySlug;
 }
@@ -100,6 +105,9 @@ async function gradeCard(userId, cardId, grade, today) {
       `with activity as (
          insert into public.study_days (user_id, day) values ($1, $5::date)
          on conflict (user_id, day) do update set actions = public.study_days.actions + 1
+       ), usage as (
+         insert into public.daily_usage (user_id, day, answers) values ($1, $5::date, 1)
+         on conflict (user_id, day) do update set answers = public.daily_usage.answers + 1
        )
        insert into public.card_reviews (user_id, card_id, box, due_at, first_day)
        values ($1, $2, $3, $4, $5::date)
@@ -129,4 +137,29 @@ async function gradeCard(userId, cardId, grade, today) {
   });
 }
 
-module.exports = { getSession, gradeCard, cardCounts };
+// For the dashboard: how many answers the person has given in all, and the
+// cards they miss most (missed at least once and not mastered since), with
+// their questions. Most missed first, then the most recently answered.
+async function getStats(userId) {
+  return withUser(userId, async (db) => {
+    const { rows } = await db.query(
+      `select
+         (select coalesce(sum(reviews), 0)::int from public.card_reviews where user_id = $1) as answered,
+         (select coalesce(json_agg(r order by r.lapses desc, r.reviewed_at desc), '[]') from (
+            select card_id, lapses, reviewed_at from public.card_reviews
+            where user_id = $1 and lapses > 0 and box < $2
+            order by lapses desc, reviewed_at desc
+            limit $3) r) as missed`,
+      // A few spare rows, in case some cards have left the content.
+      [userId, MASTERED_BOX, HARD_CARDS * 3],
+    );
+    const hardCards = rows[0].missed
+      .map((row) => ({ card: getCard(row.card_id), lapses: row.lapses }))
+      .filter((h) => h.card)
+      .slice(0, HARD_CARDS)
+      .map(({ card, lapses }) => ({ id: card.id, slug: card.slug, front: card.front, lapses }));
+    return { answered: rows[0].answered, hardCards };
+  });
+}
+
+module.exports = { getSession, gradeCard, getStats, cardCounts };

@@ -1,0 +1,25 @@
+/* Import from the old site. */
+.imp { max-width: 760px; margin: 0 auto; padding-block: 24px 90px; }
+.imp h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; margin: 10px 0 .35em; }
+.imp .lede { font-size: 1.05rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+
+.imp-steps { margin: 24px 0 0; padding-left: 1.3em; display: grid; gap: 12px; color: var(--ink-2); }
+.imp-steps b { color: var(--ink); }
+.imp-cmd { display: block; margin: 8px 0; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; font-family: var(--f-mono); font-size: 14px; color: var(--ink); overflow-x: auto; white-space: nowrap; user-select: all; }
+
+.imp-box { margin-top: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.imp-box > p:first-child { margin-top: 0; }
+.imp-label { display: block; font-weight: 700; margin-bottom: 6px; }
+.imp-text { width: 100%; box-sizing: border-box; font-family: var(--f-mono); font-size: 13.5px; line-height: 1.45; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); resize: vertical; }
+.imp-text:focus { outline: none; border-color: var(--accent); }
+.imp-file { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.imp-file label { cursor: pointer; }
+.imp-file input:focus-visible + label, .imp-file label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.imp-error { color: var(--bad); font-weight: 700; margin: 12px 0 0; }
+
+.imp-preview { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.imp-preview h2 { font-family: var(--f-display); font-size: 1.2rem; margin: 0 0 8px; }
+.imp-list { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 18px; }
+.imp-preview .imp-list { margin-top: 0; }
+.imp-list b { font-family: var(--f-display); font-size: 1.15rem; margin-right: 4px; }
+.imp-note { font-size: 14.5px; color: var(--muted); margin: 0 0 14px; max-width: 62ch; }

@@ -35,6 +35,9 @@
 .rm-labs a:hover { background: var(--tint); }
 .rm-labs i { width: 8px; height: 8px; border-radius: 50%; background: var(--sc, var(--accent)); flex: none; }
 .rm-labs span { flex: 1; min-width: 0; }
+.rm-labs small { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.rm-labs .is-done i { background: var(--good); }
+.rm-labs .is-done small { color: var(--good); }
 .rm-chk a { font-size: 14.5px; font-weight: 700; text-decoration: none; }
 .rm-chk a:hover { text-decoration: underline; }
 .rm-pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }

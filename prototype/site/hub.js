@@ -358,6 +358,21 @@
   }
 
   /* ================= dashboard ================= */
+  /* Export: everything saved in this browser, as a file (or on the clipboard
+     where downloads are blocked), for the new site's Import page. */
+  (function(){
+    var box=$('[data-export]');if(!box)return;
+    var msg=$('[data-export-msg]',box),json=function(){return JSON.stringify(S)};
+    $('[data-export-file]',box).addEventListener('click',function(){
+      try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='backend-hub-progress.json';
+        document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},0);msg.textContent='Saved as backend-hub-progress.json.'}
+      catch(e){msg.textContent='This page can\'t save files here. Use "Copy to clipboard" instead.'}
+    });
+    $('[data-export-copy]',box).addEventListener('click',function(){
+      var ok=function(){msg.textContent='Copied. Paste it on the new site\'s Import page.'},no=function(){msg.textContent='Couldn\'t reach the clipboard. Use "Save as a file" instead.'};
+      try{navigator.clipboard.writeText(json()).then(ok,no)}catch(e){no()}
+    });
+  })();
   var tiles=$('[data-tiles]');
   function renderDash(){
     if(!tiles)return;

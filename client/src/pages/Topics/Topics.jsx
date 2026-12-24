@@ -53,7 +53,7 @@ export default function Topics() {
         <p className="lede">
           {total} topics in {hub.sections.length} sections, in reading order. Each one has notes with an animated
           walkthrough, a quiz and flashcards, and an interactive lesson. Not sure where to start? Follow
-          the <Link to="/roadmap">roadmap</Link>.
+          the <Link to="/roadmap">roadmap</Link>. To look up a term, use the <Link to="/glossary">glossary</Link>.
         </p>
         <label className="lp-search">
           <span className="visually-hidden">Filter topics</span>

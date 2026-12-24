@@ -58,6 +58,7 @@ export function AuthProvider({ children }) {
       name: profile?.displayName || meta.full_name || meta.name || session.user.email,
       avatarUrl: profile?.avatarUrl || meta.avatar_url || null,
       lastSlug: profile?.lastSlug || null,
+      isAdmin: Boolean(profile?.isAdmin),
     };
   }, [session, profile]);
 

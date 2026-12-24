@@ -34,7 +34,7 @@ export default function RoadmapPage() {
         <h1>Roadmap</h1>
         <p className="lede">
           {hub.roadmap.length} phases from your first Express route to interview-ready. Read each phase’s core
-          topics, try their lessons, then check yourself. A phase fills in as you mark its core topics studied.
+          topics, try their lessons, then check yourself. A phase fills in as you study its core topics and pass its API Lab exercises.
           {!user && canSignIn && <> <Link to={signInPath}>Sign in</Link> to keep your progress on every device.</>}
         </p>
       </header>

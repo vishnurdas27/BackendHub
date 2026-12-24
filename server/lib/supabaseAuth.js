@@ -31,6 +31,9 @@ function supabaseVerifier(supabaseUrl, { keys, jwtSecret } = {}) {
       email: typeof payload.email === 'string' ? payload.email : null,
       name: meta.full_name || meta.name || null,
       avatarUrl: meta.avatar_url || meta.picture || null,
+      // How they signed in ("google"); the admin check relies on Google
+      // having verified the email.
+      provider: typeof payload.app_metadata?.provider === 'string' ? payload.app_metadata.provider : null,
     };
   };
 }

@@ -27,3 +27,8 @@ export function getInitials(name = '') {
     .map((w) => w[0].toUpperCase())
     .join('') || '?';
 }
+
+// The glossary page's anchor for a term: "API gateway" -> "g-api-gateway".
+export function glossaryId(term) {
+  return `g-${term.replace(/\s*\(.*\)\s*$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+}

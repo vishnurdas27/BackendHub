@@ -8,3 +8,18 @@
 .iq-q { font-weight: 700; font-size: 1.04rem; margin: 10px 0; }
 .model { margin-top: 12px; background: var(--tint); border-radius: 10px; padding: 12px 14px; font-size: 15.5px; }
 .model .lab { margin-bottom: 4px; }
+.iq.is-confident { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+a.iq-t { text-decoration: none; }
+a.iq-t:hover { color: var(--accent); text-decoration: underline; }
+.iq-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--good); }
+.iq-ok::before { content: ""; width: 12px; height: 7px; border: solid var(--good); border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.iq-ans { margin: 4px 0 12px; }
+.iq-lab { display: flex; align-items: baseline; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+.iq-status { font-weight: 400; color: var(--muted); }
+.iq-ans textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 96px; font: inherit; font-size: 15.5px; line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.iq-ans textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--paper); }
+.iq-note { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+.iq-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.iq-conf { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.iq-conf input { width: 18px; height: 18px; accent-color: var(--good); }
+@media (max-width: 560px) { .iq-conf { margin-left: 0; } }

@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
 import HtmlContent from '../../components/HtmlContent/HtmlContent';
+import GlossaryNotes from '../../components/GlossaryNotes/GlossaryNotes';
 import VizPlayer from '../../components/VizPlayer/VizPlayer';
 import Quiz from '../../components/Quiz/Quiz';
 import MyNotes from '../../components/MyNotes/MyNotes';
@@ -184,7 +185,7 @@ export default function Topic() {
           <TocList items={tocItems} active={active} />
         </details>
 
-        <HtmlContent as="article" className="notes" html={topic.notes} />
+        <GlossaryNotes html={topic.notes} slug={topic.slug} />
 
         {topic.realWorld && (
           <section className="extra" id="real-world">
@@ -193,7 +194,7 @@ export default function Topic() {
           </section>
         )}
 
-        <InterviewQuestions key={`iq-${topic.slug}`} title={topic.title} questions={topic.interview} />
+        <InterviewQuestions key={`iq-${topic.slug}`} questions={topic.interview} />
 
         {topic.project && (
           <section className="extra" id="project">
@@ -208,7 +209,7 @@ export default function Topic() {
                 <div className="proj-p"><b>{topic.project.steps}</b> steps</div>
               </div>
               <p>{topic.project.summary}</p>
-              <p className="proj-soon">The step-by-step checklist comes with Practice projects, which are still moving over from the original site.</p>
+              <Link className="btn-s" to={`/projects#proj-${topic.project.key}`}>Open the step-by-step checklist</Link>
             </article>
           </section>
         )}

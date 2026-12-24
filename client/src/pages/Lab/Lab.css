@@ -1,0 +1,9 @@
+/* The API Lab pages. The lab's own styles are in src/lab/lab.css (ported). */
+.lab-local {
+  margin: 12px auto 0;
+  max-width: 1640px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.lab-local a { color: var(--accent); font-weight: 700; }
+.labx .lhome { max-width: 1180px; margin: 0 auto; padding-block: 18px 40px; }

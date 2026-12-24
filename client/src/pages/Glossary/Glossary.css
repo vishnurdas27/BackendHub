@@ -1,0 +1,13 @@
+.gl-page { max-width: 900px; }
+.gl-az { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 22px; }
+.gl-az a { min-width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); font-weight: 700; text-decoration: none; font-size: 14.5px; }
+.gl-az a:hover, .gl-az a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.gl-group { margin-top: 26px; }
+.gl-group h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0 0 8px; color: var(--accent); scroll-margin-top: calc(var(--topbar-h) + 16px); }
+.gl-group dl { margin: 0; display: grid; gap: 6px; }
+.gl-group dl > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; scroll-margin-top: calc(var(--topbar-h) + 24px); }
+.gl-group dl > div.is-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.gl-group dt { font-weight: 700; }
+.gl-group dd { margin: 0; color: var(--ink-2); }
+.gl-group dd a { font-weight: 700; white-space: nowrap; }
+@media (max-width: 640px) { .gl-group dl > div { grid-template-columns: minmax(0, 1fr); } }

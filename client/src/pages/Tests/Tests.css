@@ -1,0 +1,38 @@
+/* Section tests: the list (.tl) and one test (.tt). */
+.tl, .tt { max-width: 860px; margin: 0 auto; padding-block: 28px 90px; }
+.tl-head h1, .tt-head h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 .3em; }
+.tl-head .lede, .tt-head .lede { font-size: 1.05rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+.tl-taken { margin: 12px 0 0; font-weight: 700; color: var(--good); }
+
+.tt-no { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--sc-bg, var(--tint)); color: var(--sc, var(--accent)); font-family: var(--f-display); font-weight: 800; font-size: 1.05rem; }
+
+.tl-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 8px; }
+.tl-list a { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 12px 12px; transition: border-color .15s, background .15s; }
+.tl-list a:hover, .tl-list a:focus-visible { border-color: var(--sc); background: color-mix(in srgb, var(--sc-bg) 40%, var(--paper)); }
+.tl-name { display: grid; flex: 1; min-width: 0; }
+.tl-name b { font-size: 1.05rem; }
+.tl-name span { font-size: 14px; color: var(--muted); }
+.tl-score { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.tl-score b { font-family: var(--f-display); font-size: 1.25rem; color: var(--ink); }
+.tl-score.is-none { color: var(--muted); }
+
+.tt-head { display: flex; gap: 14px; align-items: flex-start; margin-top: 8px; scroll-margin-top: 90px; }
+.tt-quiz { margin-top: 26px; padding-top: 0; border-top: 0; }
+.tt-bar { position: sticky; top: var(--topbar-h); z-index: 4; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 10px 0; margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tt-qn { color: var(--muted); }
+.qq .qt code, .qq button code { font-size: .92em; }
+
+.tr { margin-top: 28px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--sc, var(--accent)); border-radius: 16px; padding: 22px 24px; scroll-margin-top: 80px; }
+.tr:focus { outline: none; }
+.tr h2 { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; margin: 0; color: var(--ink-2); }
+.tr h2 b { font-size: 3rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.tr-verdict { font-size: 1.1rem; margin: 6px 0 0; }
+.tr-best { margin: 6px 0 0; color: var(--muted); }
+.tr h3 { font-size: 15px; margin: 20px 0 8px; color: var(--ink-2); }
+.tr-topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tr-topics li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 9px; }
+.tr-topics li.is-miss { background: var(--warn-bg); }
+.tr-topics li.is-miss span { color: var(--warn); font-weight: 700; }
+.tr-topics li.is-ok span { color: var(--good); font-weight: 700; }
+.tr-topics a { font-weight: 700; }
+.tr-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }

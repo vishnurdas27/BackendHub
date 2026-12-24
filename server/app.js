@@ -16,6 +16,12 @@ const contentRoutes = require('./routes/content');
 const progressRoutes = require('./routes/progress');
 const notesRoutes = require('./routes/notes');
 const reviewRoutes = require('./routes/review');
+const usageRoutes = require('./routes/usage');
+const interviewRoutes = require('./routes/interview');
+const practiceRoutes = require('./routes/practice');
+const adminRoutes = require('./routes/admin');
+const labRoutes = require('./routes/lab');
+const importRoutes = require('./routes/import');
 
 // Builds the Express app without starting it, so tests can run it on any port
 // and swap in their own token checker.
@@ -36,6 +42,9 @@ function createApp({ verifyToken } = {}) {
   }));
   if (env.NODE_ENV !== 'test') app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
   app.use(compression());
+  // An import from the old site carries notes and lab code, so it gets more
+  // room; the body is parsed once, so the general limit below then skips it.
+  app.use('/api/import', express.json({ limit: '2mb' }));
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api', apiLimiter);
@@ -56,6 +65,12 @@ function createApp({ verifyToken } = {}) {
   app.use('/api/progress', progressRoutes);
   app.use('/api/notes', notesRoutes);
   app.use('/api/review', reviewRoutes);
+  app.use('/api/usage', usageRoutes);
+  app.use('/api/interview', interviewRoutes);
+  app.use('/api/practice', practiceRoutes);
+  app.use('/api/lab', labRoutes);
+  app.use('/api/import', importRoutes);
+  app.use('/api/admin', adminRoutes);
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 

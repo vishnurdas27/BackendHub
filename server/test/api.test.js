@@ -23,12 +23,12 @@ after(async () => {
 });
 
 test('migrations apply once and are recorded', async () => {
-  assert.deepEqual(t.migrated.applied, ['001_core', '002_card_reviews']);
+  assert.deepEqual(t.migrated.applied, ['001_core', '002_card_reviews', '003_usage', '004_interview', '005_practice', '006_lab']);
   const { migrate } = require('../lib/migrate');
   const client = await t.pool.connect();
   try {
     const again = await migrate(client);
-    assert.deepEqual(again, { applied: [], alreadyApplied: ['001_core', '002_card_reviews'] });
+    assert.deepEqual(again, { applied: [], alreadyApplied: ['001_core', '002_card_reviews', '003_usage', '004_interview', '005_practice', '006_lab'] });
   } finally {
     client.release();
   }

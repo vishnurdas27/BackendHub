@@ -19,4 +19,12 @@ const gradeCard = async (req, res, next) => {
   }
 };
 
-module.exports = { getSession, gradeCard };
+const getStats = async (req, res, next) => {
+  try {
+    return res.json(await reviewService.getStats(req.user.id));
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { getSession, gradeCard, getStats };

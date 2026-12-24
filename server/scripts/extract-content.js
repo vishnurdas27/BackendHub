@@ -8,6 +8,11 @@
 //                               flashcards
 //   content/lessons/<name>.json one interactive lesson's markup (its styles
 //                               and behaviour live in client/src/lessons/)
+//   content/tests.json          the ten section tests
+//   content/projects.json       the practice projects and their steps
+//   content/code.json           code examples (code.html)
+//   content/labs.json           hands-on labs (labs.html)
+//   content/lab/                the API Lab (lab*.html), see build-lab.js
 // Links between pages are rewritten to the React app's routes. Re-run it after
 // changing the prototype; the output is committed so the API needs no build.
 const fs = require('fs');
@@ -15,6 +20,7 @@ const path = require('path');
 const vm = require('vm');
 const { parse } = require('node-html-parser');
 const { buildLessons } = require('./build-lessons');
+const { buildLab } = require('./build-lab');
 
 const SITE = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'prototype', 'site'));
 const OUT = path.join(__dirname, '..', 'content');
@@ -77,6 +83,95 @@ function rewriteLinks(el) {
 
 const html = (el) => (el ? rewriteLinks(el).innerHTML.trim() : null);
 const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+// ── Section tests and practice projects ─────────────────────────────────────
+
+// test-01.html … test-10.html: one test per section, multiple choice, each
+// question tagged with the topic it checks.
+function extractTests() {
+  return Object.keys(HUB.tests).sort().map((id) => {
+    const page = parse(fs.readFileSync(path.join(SITE, `test-${id}.html`), 'utf8')).querySelector('div.page');
+    if (!page) throw new Error(`test-${id}.html has no <div class="page">`);
+    return {
+      id,
+      section: id,
+      title: text(page.querySelector('h1')),
+      description: text(page.querySelector('p.desc')),
+      questions: page.querySelectorAll('section.quiz div.qq').map((q) => ({
+        topic: q.getAttribute('data-topic'),
+        question: html(q.querySelector('.qt')).replace(/^\d+\.\s*/, ''),
+        options: q.querySelectorAll('.opts button').map((b) => b.innerHTML.trim()),
+        answer: Number(q.getAttribute('data-a')),
+        why: html(q.querySelector('.why')),
+      })),
+    };
+  });
+}
+
+// projects.html: twelve projects, each a list of steps to tick off.
+function extractProjects() {
+  const page = parse(fs.readFileSync(path.join(SITE, 'projects.html'), 'utf8')).querySelector('div.page');
+  const sectionOfProject = (key) => (/^sec-(\d\d)$/.exec(key) || [])[1] || sectionOf(key);
+  return page.querySelectorAll('article.proj').map((a) => {
+    const key = a.getAttribute('data-proj');
+    const head = a.querySelector('.proj-h');
+    return {
+      key,
+      section: sectionOfProject(key),
+      label: text(head.querySelector('.lab')).replace(/\s*·\s*practice project$/i, ''),
+      title: text(head.querySelector('h3')),
+      stack: text(head.querySelector('.stack')),
+      summary: html(a.querySelector(':scope > p')),
+      steps: a.querySelectorAll('ol.steps li').map((li) => {
+        const span = li.querySelector('label > span');
+        const b = span.querySelector('b');
+        const title = text(b);
+        b.remove();
+        return { title, detail: html(span) };
+      }),
+      stretch: a.querySelectorAll('ul.stretch li').map((li) => html(li)),
+      links: a.querySelectorAll('.proj-links a').map((l) => ({ href: route(l.getAttribute('href')), label: text(l) })),
+    };
+  });
+}
+
+// The labs come from github.com/djeada/Backend-Engineers-Guide (projects/<lab>/),
+// and link to its scripts and notes by relative path: send those to GitHub.
+const SOURCE_REPO = 'https://github.com/djeada/Backend-Engineers-Guide';
+function fixRepoLinks(el) {
+  for (const a of el.querySelectorAll('a.hd-anchor')) a.remove();
+  for (const a of el.querySelectorAll('a[href]')) {
+    const href = a.getAttribute('href');
+    const m = /^\.\.\/\.\.\/(.+)$/.exec(href);
+    if (m) a.setAttribute('href', `${SOURCE_REPO}/${m[1].endsWith('/') ? 'tree' : 'blob'}/HEAD/${m[1]}`);
+    else if (/^[\w-]+\.md$/.test(href)) a.replaceWith(a.innerHTML);
+  }
+  return el;
+}
+
+// code.html and labs.html: collapsible items, each a short description and a
+// body of notes and highlighted code. Code examples are grouped by section.
+function extractLibrary(file) {
+  const page = parse(fs.readFileSync(path.join(SITE, file), 'utf8')).querySelector('div.page');
+  if (!page) throw new Error(`${file} has no <div class="page">`);
+  let section = null;
+  const items = [];
+  for (const el of page.childNodes) {
+    if (el.tagName === 'H2' && el.classList.contains('grp-h')) section = (el.getAttribute('id') || '').replace(/^sec-/, '') || null;
+    if (el.tagName === 'DETAILS' && el.classList.contains('item')) {
+      const summary = el.querySelector('summary');
+      items.push({
+        id: el.getAttribute('id'),
+        section,
+        title: text(summary.querySelector('.it-t')),
+        description: text(summary.querySelector('.it-d')),
+        html: html(fixRepoLinks(el.querySelector('.item-b'))),
+      });
+    }
+  }
+  const intro = page.querySelector(':scope > div.blk');
+  return { description: text(page.querySelector('p.desc')), intro: intro ? html(parse(intro.outerHTML)) : null, items };
+}
 
 // ── One topic page ──────────────────────────────────────────────────────────
 
@@ -295,6 +390,11 @@ function main() {
     checks: p.chk.map(([href, label]) => ({ href: route(href), label })),
   }));
 
+  const code = extractLibrary('code.html');
+  fs.writeFileSync(path.join(OUT, 'code.json'), JSON.stringify(code));
+  const labs = extractLibrary('labs.html');
+  fs.writeFileSync(path.join(OUT, 'labs.json'), JSON.stringify(labs));
+
   const hub = {
     sections: HUB.sections.map((sec) => ({ ...sec, blurb: blurbs[sec.id] || '' })),
     topics,
@@ -311,13 +411,22 @@ function main() {
       tracks: HUB_LAB.tracks.map(([id, name]) => ({ id, name })),
       exercises: HUB_LAB.ex.map((e) => ({ id: e.id, title: e.t, track: e.tr, level: e.lv, tests: e.n, companies: e.co })),
     },
+    library: { code: code.items.length, labs: labs.items.length },
     search: HUB.extra.map((e) => ({ href: route(e.href), title: e.t, sub: e.sub })),
   };
   fs.writeFileSync(path.join(OUT, 'hub.json'), JSON.stringify(hub));
+  const tests = extractTests();
+  fs.writeFileSync(path.join(OUT, 'tests.json'), JSON.stringify(tests));
+  const projects = extractProjects();
+  fs.writeFileSync(path.join(OUT, 'projects.json'), JSON.stringify(projects));
 
   const size = (f) => `${(fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0)} KB`;
   console.log(`Wrote content/hub.json (${size('hub.json')}), ${topics.length} topics to content/topics/ and ${lessons.length} lessons to content/lessons/.`);
   console.log(`Cards: ${topics.reduce((n, t) => n + t.cardCount, 0)} · quiz questions: ${topics.reduce((n, t) => n + t.quizCount, 0)} · lessons: ${lessons.length} · roadmap phases: ${roadmap.length}`);
+  console.log(`Code examples: ${code.items.length} · hands-on labs: ${labs.items.length}`);
+  console.log(`Section tests: ${tests.length} (${tests.reduce((n, t) => n + t.questions.length, 0)} questions) · projects: ${projects.length} (${projects.reduce((n, p) => n + p.steps.length, 0)} steps)`);
+  const lab = buildLab({ site: SITE, out: OUT, client: path.join(__dirname, '..', '..', 'client'), route });
+  console.log(`API Lab: ${lab.exercises} exercises to content/lab/, engine and styles to client/src/lab/`);
   const built = buildLessons();
   console.log(`Built ${built.built} topic lessons from lessons-src/; ${built.total} lessons in all.`);
   if (unknownLinks.size) console.warn(`Links left as they were (no matching route): ${[...unknownLinks].join(', ')}`);

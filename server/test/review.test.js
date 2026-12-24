@@ -73,11 +73,12 @@ test('new cards, answers and cards coming due', async () => {
   assert.equal(good.status, 200);
   assert.equal(good.body.card.box, 1);
   assert.ok(near(new Date(good.body.card.dueAt) - Date.now(), DAY));
-  assert.deepEqual(good.body.topic, { slug: 'redis', cardsSeen: 1, cardsDue: 0, cardsMastered: 0 });
+  assert.deepEqual(good.body.topic, { slug: 'redis', cardsSeen: 1, cardsDue: 0, cardsMastered: 0, cardsMissed: 0 });
   assert.equal(good.body.newToday, 1);
 
   const again = await t.request('POST', '/review/cards/redis:c1', { token: carol, body: { grade: 0, today } });
   assert.equal(again.body.card.box, 0);
+  assert.equal(again.body.topic.cardsMissed, 1, 'a card answered Again counts as missed');
   assert.ok(near(new Date(again.body.card.dueAt) - Date.now(), 10 * MIN));
 
   const later = await t.request('GET', `/review?today=${today}`, { token: carol });
@@ -101,6 +102,7 @@ test('new cards, answers and cards coming due', async () => {
   const progress = await t.request('GET', `/progress?today=${today}`, { token: carol });
   assert.equal(progress.body.topics.redis.cardsSeen, 2);
   assert.equal(progress.body.topics.redis.cardsDue, 0);
+  assert.equal(progress.body.topics.redis.cardsMissed, 1);
   assert.equal(progress.body.topics.redis.inDeck, true);
   assert.deepEqual(progress.body.review, { newToday: 2, newPerDay: 20 });
   assert.ok(progress.body.activity[today] >= 3, 'answers count toward the streak');
@@ -131,6 +133,35 @@ test('at most 20 new cards a day', async () => {
   assert.deepEqual(done.body.cards, []);
   assert.equal(done.body.newToday, 20);
   assert.equal(done.body.newWaiting, 10, 'the rest wait for tomorrow');
+});
+
+test('stats: answers given and the cards missed most', async () => {
+  assert.equal((await t.request('GET', '/review/stats')).status, 401);
+
+  // Carol so far: redis:c0 answered once, redis:c1 twice and missed once.
+  // Add a card missed three times, one missed but mastered since, and one
+  // whose topic has left the content.
+  await t.pool.query(
+    `insert into public.card_reviews (user_id, card_id, box, due_at, first_day, reviews, lapses, reviewed_at) values
+       ($1, 'redis:c5', 2, now() + interval '3 days', current_date - 30, 4, 3, now() - interval '1 day'),
+       ($1, 'redis:c6', 5, now() + interval '35 days', current_date - 30, 3, 2, now() - interval '2 days'),
+       ($1, 'gone-topic:c1', 0, now(), current_date - 30, 10, 9, now())`,
+    [CAROL],
+  );
+  const res = await t.request('GET', '/review/stats', { token: carol });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.answered, 20);
+  assert.deepEqual(res.body.hardCards.map((c) => [c.id, c.lapses]), [['redis:c5', 3], ['redis:c1', 1]],
+    'most missed first; mastered and removed cards left out');
+  assert.deepEqual(Object.keys(res.body.hardCards[0]), ['id', 'slug', 'front', 'lapses']);
+  assert.ok(res.body.hardCards[0].front.length > 0);
+
+  const progress = await t.request('GET', `/progress?today=${today}`, { token: carol });
+  assert.equal(progress.body.topics.redis.cardsMastered, 1);
+  assert.equal(progress.body.topics['gone-topic'], undefined);
+
+  const fresh = await t.request('GET', '/review/stats', { token: dave });
+  assert.deepEqual(fresh.body.hardCards, [], "someone else's misses aren't listed");
 });
 
 test('bad review requests are refused', async () => {

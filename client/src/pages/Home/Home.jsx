@@ -3,7 +3,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useContent } from '../../context/ContentContext';
 import { useProgress } from '../../context/ProgressContext';
 import { percent, sectionStyle } from '../../utils/helpers';
-import { COMING_SOON } from '../../utils/routes';
 import { useSignInPath } from '../../utils/useSignInPath';
 import { useReviewDue } from '../../utils/review';
 import './Home.css';
@@ -41,9 +40,9 @@ export default function Home() {
     { to: '/topics', title: 'Topics', count: total, text: `Notes for every topic in ${hub.sections.length} sections, each with an animated walkthrough, a quiz and flashcards.` },
     { to: '/lessons', title: 'Lessons', count: hub.allLessons.length, text: 'One interactive lesson per topic: simulations and step-through animations you can click.' },
     { to: '/review', title: 'Review', count: hub.topics.reduce((n, t) => n + t.cardCount, 0), text: 'Flashcards from every topic. Cards you know come back less often; cards you miss come back soon.' },
+    { to: '/practice', title: 'Practice', count: Object.values(hub.interviewCounts).reduce((a, b) => a + b, 0), text: 'Interview questions with model answers, a test for each section, step-by-step projects, and an API lab that runs in your browser.' },
     { to: '/roadmap', title: 'Roadmap', count: hub.roadmap.length, text: 'A study order in phases, from your first Express route to interview-ready.' },
   ];
-  const later = COMING_SOON.filter((c) => !c.hidden).map((c) => c.title);
 
   return (
     <main className="home wrap">
@@ -72,6 +71,7 @@ export default function Home() {
           </p>
           <div className="you-links">
             {due > 0 && <Link className="btn-s solid" to="/review">Review {due} {due === 1 ? 'card' : 'cards'} due</Link>}
+            {user && <Link className="you-link" to="/dashboard">Your dashboard</Link>}
             <Link className="you-link" to="/roadmap">Open the roadmap</Link>
           </div>
           <p className="you-sync">
@@ -124,9 +124,6 @@ export default function Home() {
         ))}
       </div>
 
-      <p className="later">
-        <b>Coming soon</b>, moving over from the original site: {later.join(', ')}.
-      </p>
       <p className="credit">
         Notes from <a href="https://github.com/djeada/Backend-Engineers-Guide" target="_blank" rel="noopener noreferrer">Backend Engineer's Guide</a> by
         Adam Djellouli, MIT License. Primers, quizzes, flashcards, interview questions, projects, interactive lessons and this hub were added for study.

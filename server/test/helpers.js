@@ -64,8 +64,8 @@ async function startTestServer() {
   const baseUrl = `http://127.0.0.1:${http.address().port}/api`;
 
   // A token like the ones Supabase issues after Google sign-in.
-  async function tokenFor(userId, { email = 'learner@example.com', key = privateKey, audience = 'authenticated', expiresIn = '1h', meta = {} } = {}) {
-    return new jose.SignJWT({ email, role: audience, user_metadata: meta })
+  async function tokenFor(userId, { email = 'learner@example.com', key = privateKey, audience = 'authenticated', expiresIn = '1h', meta = {}, provider = 'google' } = {}) {
+    return new jose.SignJWT({ email, role: audience, user_metadata: meta, app_metadata: { provider, providers: [provider] } })
       .setProtectedHeader({ alg: 'ES256', kid: 'test-key' })
       .setSubject(userId)
       .setIssuer(ISSUER)

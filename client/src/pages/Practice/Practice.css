@@ -1,0 +1,19 @@
+.pr { max-width: 980px; margin: 0 auto; padding-block: 36px 90px; }
+.pr-head h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 .3em; }
+.pr-head .lede { font-size: 1.1rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+
+.pr-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.pr-item { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; transition: border-color .15s; }
+a.pr-item:hover, a.pr-item:focus-visible { border-color: var(--accent); }
+.pr-n { display: grid; font-family: var(--f-display); font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--accent); }
+.pr-n small { font-family: var(--f-body); font-size: 13.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+.pr-body { display: grid; gap: 4px; }
+.pr-body b { font-family: var(--f-display); font-size: 1.3rem; }
+.pr-body > span { color: var(--ink-2); font-size: 15px; max-width: 62ch; }
+.pr-body .pr-yours { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--good); }
+.pr-also { margin-top: 22px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .pr-item { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pr-n { display: flex; align-items: baseline; gap: 8px; font-size: 2rem; }
+}

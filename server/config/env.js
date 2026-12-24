@@ -28,4 +28,7 @@ module.exports = {
   DATABASE_URL: process.env.DATABASE_URL,
   SUPABASE_URL: process.env.SUPABASE_URL.replace(/\/$/, ''),
   SUPABASE_JWT_SECRET: process.env.SUPABASE_JWT_SECRET || '',
+  // Who may open the admin usage page: comma-separated emails of Google
+  // accounts. Empty means nobody.
+  ADMIN_EMAILS: (process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean),
 };
